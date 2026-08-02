@@ -57,10 +57,10 @@ mkdir -p plugins/starter-kit/skills/my-skill
 在 `plugins/` 下建目录，写 `.claude-plugin/plugin.json`，然后在 `.claude-plugin/marketplace.json` 的 `plugins` 数组里加一条：
 
 ```json
-{ "name": "新插件名", "source": "./新插件名", "description": "..." }
+{ "name": "新插件名", "source": "./plugins/新插件名", "description": "..." }
 ```
 
-`metadata.pluginRoot` 已设为 `./plugins`，所以 `source` 直接写目录名即可。
+`source` 写从仓库根算起的完整相对路径。不要依赖 `metadata.pluginRoot` —— 实测它不会作用于 `./` 开头的路径。
 
 ## 本地开发
 

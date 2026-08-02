@@ -6,13 +6,10 @@
     "email": "zhaoxiangchong12321@gmail.com",
     "url": "https://github.com/Zhao-xc-coder"
   },
-  "metadata": {
-    "pluginRoot": "./plugins"
-  },
   "plugins": [
     {
       "name": "starter-kit",
-      "source": "./starter-kit",
+      "source": "./plugins/starter-kit",
       "description": "编写 Skill / Agent 的脚手架与审查工具",
       "version": "0.1.0",
       "category": "authoring",
