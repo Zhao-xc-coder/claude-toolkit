@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "starter-kit",
+  "displayName": "Starter Kit",
+  "version": "0.1.0",
+  "description": "编写 Skill / Agent 的脚手架与审查工具",
+  "author": {
+    "name": "Zhao-xc-coder",
+    "email": "zhaoxiangchong12321@gmail.com"
+  },
+  "repository": "https://github.com/Zhao-xc-coder/claude-toolkit",
+  "license": "MIT",
+  "keywords": ["skill", "agent", "scaffold", "authoring"]
+}

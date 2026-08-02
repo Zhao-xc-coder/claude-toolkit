@@ -1,0 +1,26 @@
+# Claude Code 本地状态
+.claude/settings.local.json
+.claude/.credentials.json
+
+# 依赖 / 构建产物
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志与临时文件
+*.log
+tmp/
+.tmp/
