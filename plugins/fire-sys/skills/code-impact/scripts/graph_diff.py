@@ -18,6 +18,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import platform_rules  # noqa: E402
 from _common import (  # noqa: E402
     emit,
     fan_in_counts,
@@ -107,43 +108,79 @@ STRONG_RULES = [
         r"(^|[_/:])(key|button|btn|touch)($|[_/:(])"
         r"|(loop|zone|detector|sensor).*(scan|poll|read|sample)", re.I)),
 ]
-# §1 的代理判据：向下直接调用 HAL / 寄存器操作
-HAL_CALLEE = re.compile(r"\b(HAL|LL)_(GPIO|UART|SPI|I2C|TIM|DAC|ADC)_|_IRQHandler", re.I)
-# 弱信号 —— 只列清单，不当场问
-WEAK_RULES = re.compile(r"(_IRQHandler|_Handler|_isr|_task$|encode|decode|crc)", re.I)
+# 弱信号 —— 只列清单，不当场问。ISR 的命名模式来自平台预设，这里只放通用部分
+WEAK_RULES = re.compile(r"(_task$|encode|decode|crc)", re.I)
+# 全大写的叶子函数名，通常是寄存器操作宏或厂商底层 API —— 平台无关
+ALLCAPS_LEAF = re.compile(r"^[A-Z][A-Z0-9_]*$")
+
+
+def func_name(nid: str) -> str:
+    """从节点 id 里取函数名。形如 `hal/led.c::set_alarm_led`。"""
+    return nid.split("::")[-1].strip()
+
+
+def node_path(nodes: dict, nid: str) -> str:
+    attrs = nodes.get(nid) or {}
+    src = attrs.get("source_file") or attrs.get("file") or attrs.get("path") or ""
+    if not src and "::" in nid:
+        src = nid.split("::")[0]
+    return str(src).replace("\\", "/").lstrip("./")
 
 
 def top_dir(nodes: dict, nid: str) -> str:
     """节点所属的顶层子目录。取不到时返回空串（视作同一目录，不触发边界截断）。"""
-    attrs = nodes.get(nid) or {}
-    src = attrs.get("source_file") or attrs.get("file") or attrs.get("path") or ""
-    src = str(src).replace("\\", "/").lstrip("./")
+    src = node_path(nodes, nid)
     return src.split("/")[0] if "/" in src else ""
 
 
-def classify_candidate(nid: str, nodes: dict, out_adj: dict) -> dict | None:
-    """判定是否高置信候选。强规则命中 + 出度≤3 或直接调用 HAL。"""
-    if WEAK_RULES.search(nid):
+def touches_driver(nid: str, nodes: dict, out_adj: dict, rules: dict) -> tuple:
+    """这个函数是否直接碰硬件。三条判据，任一成立即可，全部平台无关或来自预设。
+
+    返回 (是否成立, 判据说明)。
+    """
+    driver_call = rules.get("driver_call") or ""
+    driver_dirs = re.compile(rules.get("driver_dirs") or "", re.I)
+
+    for callee in out_adj.get(nid, []):
+        # ① 被调用者匹配平台预设的厂商 API 模式
+        if driver_call and re.search(driver_call, func_name(callee)):
+            return True, f"调用厂商驱动 API（{rules.get('platform')} 预设）"
+        # ② 被调用者住在驱动层目录 —— 跨厂商的行业惯例
+        callee_path = node_path(nodes, callee)
+        if callee_path and driver_dirs.pattern and driver_dirs.match(callee_path):
+            return True, "调用驱动层目录下的函数"
+        # ③ 被调用者是全大写叶子 —— 通常是寄存器宏或底层 API
+        if ALLCAPS_LEAF.match(func_name(callee)) and not out_adj.get(callee):
+            return True, "调用全大写叶子（疑似寄存器宏）"
+    return False, ""
+
+
+def classify_candidate(nid: str, nodes: dict, out_adj: dict, rules: dict) -> dict | None:
+    """判定是否高置信候选。强规则命中 + 出度≤3 或直接碰硬件。"""
+    name = func_name(nid)
+    isr_pat = rules.get("isr") or ""
+    if WEAK_RULES.search(name) or (isr_pat and re.search(isr_pat, name)):
         return None
-    hit = next((name for name, pat in STRONG_RULES if pat.search(nid)), None)
+    hit = next((rule for rule, pat in STRONG_RULES if pat.search(nid)), None)
     callees = out_adj.get(nid, [])
-    calls_hal = any(HAL_CALLEE.search(c) for c in callees)
-    if hit is None and calls_hal:
-        hit = "§1 寄存器写入（经 HAL 调用推断）"
+    is_driver, why = touches_driver(nid, nodes, out_adj, rules)
+    if hit is None and is_driver:
+        hit = f"§1 寄存器写入（{why}）"
     if hit is None:
         return None
-    if len(callees) > 3 and not calls_hal:
+    if len(callees) > 3 and not is_driver:
         return None  # 出度高说明是编排层，真正的缝在它下面
     return {
         "node": nid,
         "rule": hit,
         "out_degree": len(callees),
-        "calls_hal": calls_hal,
-        "source_file": (nodes.get(nid) or {}).get("source_file", ""),
+        "touches_driver": is_driver,
+        "driver_evidence": why,
+        "source_file": node_path(nodes, nid),
     }
 
 
-def propagate(seeds, rev_adj, out_adj, nodes, seam_nodes, hubs) -> tuple:
+def propagate(seeds, rev_adj, out_adj, nodes, seam_nodes, hubs, rules) -> tuple:
     """三段式停止：枢纽剪枝 → 已登记缝 → 高置信候选 → 目录边界兜底。
 
     返回 (影响集, 剪枝记录, 未收敛边界, 待确认候选)。
@@ -171,7 +208,7 @@ def propagate(seeds, rev_adj, out_adj, nodes, seam_nodes, hubs) -> tuple:
             if caller in seam_nodes:                             # 2 已登记的缝
                 frontier.append(caller)
                 continue
-            cand = classify_candidate(caller, nodes, out_adj)
+            cand = classify_candidate(caller, nodes, out_adj, rules)
             if cand:                                             # 3 高置信候选
                 impact.add(caller)
                 candidates.append({**cand, "from": node})
@@ -228,6 +265,8 @@ def main() -> None:
     parser.add_argument("--changed-files", default="",
                         help="逗号分隔，或 @文件名（每行一个）")
     parser.add_argument("--seams", default="")
+    parser.add_argument("--repo", default="",
+                        help="被分析仓库路径，用于自动探测平台；不传则只用平台无关规则")
     parser.add_argument("--hub-percentile", type=float, default=95.0)
     parser.add_argument("--hub-threshold", type=int, default=0,
                         help="给定则覆盖分位数计算")
@@ -282,13 +321,22 @@ def main() -> None:
             fwd.setdefault(src, set()).add(dst)
         return {k: sorted(v) for k, v in fwd.items()}
 
+    rules = platform_rules.resolve(os.path.abspath(args.repo)) if args.repo else {
+        "platform": "generic",
+        "driver_call": "",
+        "driver_dirs": platform_rules.DRIVER_DIRS,
+        "isr": platform_rules.PRESETS["generic"]["isr"],
+        "detected": {"platform": "generic", "confidence": "none",
+                     "note": "未传 --repo，跳过平台探测，只用平台无关规则。"},
+    }
+
     impact_head, pruned_h, unres_h, cand_h = propagate(
         seeds_head, reverse_adjacency(head_edges), forward_adjacency(head_edges),
-        head_nodes, seam_nodes, hubs,
+        head_nodes, seam_nodes, hubs, rules,
     )
     impact_base, pruned_b, unres_b, cand_b = propagate(
         seeds_base, reverse_adjacency(base_edges), forward_adjacency(base_edges),
-        base_nodes, seam_nodes, hubs,
+        base_nodes, seam_nodes, hubs, rules,
     )
     impact = impact_head | impact_base
 
@@ -304,10 +352,10 @@ def main() -> None:
 
     pruned = dedupe(pruned_h + pruned_b, ("from", "hub"))
     unresolved = dedupe(unres_h + unres_b, ("from", "boundary"))
-    # 候选按「调用 HAL > 出度低」排序，前 3 条当场问
+    # 候选按「直接碰硬件 > 出度低」排序，前 3 条当场问
     candidates = sorted(
         dedupe(cand_h + cand_b, ("node",)),
-        key=lambda c: (not c["calls_hal"], c["out_degree"], c["node"]),
+        key=lambda c: (not c["touches_driver"], c["out_degree"], c["node"]),
     )
 
     touched_seams = sorted(
@@ -335,6 +383,8 @@ def main() -> None:
             "nodes_removed": sorted(base_ids - head_ids),
             "edges_added": [list(e) for e in added_edges],
             "edges_removed": [list(e) for e in removed_edges],
+            "platform": rules.get("platform"),
+            "platform_detection": rules.get("detected"),
             "hub_threshold": threshold,
             "hub_percentile": args.hub_percentile,
             "hubs_hit": sorted({p["hub"] for p in pruned}),

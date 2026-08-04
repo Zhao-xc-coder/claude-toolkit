@@ -15,6 +15,15 @@
       "category": "authoring",
       "keywords": ["skill", "agent", "scaffold", "authoring"],
       "license": "MIT"
+    },
+    {
+      "name": "fire-sys",
+      "source": "./plugins/fire-sys",
+      "description": "火灾报警控制器研发与认证流程 skill：变更影响评估、代码影响评估",
+      "version": "0.1.0",
+      "category": "engineering",
+      "keywords": ["fire-alarm", "facp", "certification", "ccc", "ul864", "en54", "impact-analysis"],
+      "license": "MIT"
     }
   ]
 }

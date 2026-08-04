@@ -44,14 +44,47 @@
 
 **这是最可靠的一类候选**：写寄存器几乎必然产生可观测的对外行为。
 
-```bash
-# HAL / LL 层调用
-grep -rnE '\b(HAL|LL)_(GPIO|UART|SPI|I2C|TIM|DAC|ADC)_[A-Za-z]+\(' --include=*.c
-# 裸寄存器写入（模式以 \w 开头，不能以 -> 开头 —— grep 会把它当命令行选项）
-grep -rnE '\w\s*->\s*(ODR|BSRR|BRR|CR[0-9]?|DR|TDR|CCR[0-9]?)\s*(=|\|=|&=)' --include=*.c
-# volatile 指针解引用写
-grep -rnE '\*\s*\(\s*volatile[^)]*\)\s*[A-Za-z_][A-Za-z0-9_]*\s*=' --include=*.c
+**优先用平台无关的形态，不要枚举厂商寄存器名。** 内存映射寄存器访问在 C 里的形态是跨厂商的 —— 共同点不是 `ODR`/`BSRR` 这些具体名字，而是**写入一个全大写的成员或标识符**：
+
+```c
+GPIOB->BSRR   = (1 << 3);    // STM32
+PORTA->PCR[5] = 0x100;       // NXP
+P1OUT        |= BIT0;        // MSP430 / AVR / 8051
 ```
+
+```bash
+# 写全大写成员 —— 覆盖上面全部三种写法。模式以 \w 开头，不能以 -> 开头
+# （grep 会把 -> 当命令行选项直接报错）
+grep -rnE '\w\s*->\s*[A-Z][A-Z0-9_]*(\s*\[[^]]*\])?\s*(=|\|=|&=|\^=)' --include=*.c
+# volatile 指针解引用写 —— C 语言级，完全通用。
+# `[^;]*=` 而不是 `\)\s*[A-Za-z_]`：后者只匹配具名地址，漏掉裸十六进制地址。
+# 这个写法还顺带把读排除了 —— `int v = *(volatile int*)0x1000;` 不命中。
+grep -rnE '\*\s*\(\s*volatile\b[^;]*=' --include=*.c
+# 对全大写宏做位操作
+grep -rnE '\b[A-Z][A-Z0-9_]{2,}\s*(\|=|&=|\^=)' --include=*.c
+```
+
+只调 SDK 封装、自己不碰寄存器的驱动层函数，用**厂商 API 模式**补。这部分平台相关，由 [platform_rules.py](../code-impact/scripts/platform_rules.py) 探测 `#include` 自动选预设：
+
+| 平台 | 探测依据 | 驱动调用模式 |
+| :--- | :--- | :--- |
+| stm32 | `stm32*_hal.h`、`core_cm*` | `(HAL\|LL)_xxx_yyy` |
+| esp-idf | `driver/gpio.h`、`esp_system.h` | `gpio_/uart_/spi_/i2c_...` |
+| nxp | `fsl_*.h`、`MK*.h` | `GPIO_Xxx`、`LPUART_Xxx` |
+| zephyr | `zephyr/` | `gpio_/uart_/spi_...` |
+| linux | `sys/ioctl.h`、`linux/*.h` | `ioctl`、`mmap`、`gpiod_*` |
+| arduino | `Arduino.h` | `digitalWrite`、`pinMode` |
+| generic | 探测不出时的兜底 | 无 —— 只用上面的通用形态 + 驱动层目录 |
+
+跑 `python platform_rules.py --repo <路径>` 看探测结果。探测错或项目用自有 BSP 时，在仓库根建 `.code-impact.json` 覆盖：
+
+```json
+{ "platform": "custom",
+  "driver_call": "\\bmy_bsp_[a-z]+",
+  "driver_dirs": "^(hal|myport|chip)(/|$)" }
+```
+
+**兜底判据是目录，不是 API 名。** `hal/ drivers/ bsp/ port/ arch/ mcu/ chip/ soc/ periph/` 这些目录名是跨厂商的行业惯例 —— 即使完全探测不出平台，"被调用者住在驱动层目录"这一条仍然成立。所以非 STM32、非 HAL、甚至非单片机的项目照样能用，只是精度略降。
 
 **先扫宏定义再扫使用点**，两步走 —— 宏包裹的寄存器访问是这一类最大的盲区：
 
