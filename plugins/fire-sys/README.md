@@ -2,7 +2,7 @@
 
 火灾报警控制器（FACP）研发与认证流程 skill。
 
-**当前版本 0.1.0** · [变更记录](CHANGELOG.md)
+**当前版本 0.2.0** · [变更记录](CHANGELOG.md)
 
 > ⚠️ **尚未在真实固件仓库验证过。** 所有测试基于合成图与合成 C 文件。首次在真实项目上跑，预期会发现需要调整的地方 —— 见[已知限制](#已知限制)。
 
@@ -62,6 +62,27 @@ claude plugin install fire-sys@zxc-claude-toolkit
 ```
 
 描述你要做的变更（换了哪颗料、改了什么电路、升了哪个固件版本），它会逐条比对 CCC / UL 864 / EN 54 三个体系的触发规则。
+
+## 报告长什么样
+
+两个 skill 都产出**固定结构**的报告 —— 模型出 JSON，[render_report.py](skills/code-impact/scripts/render_report.py) 渲染，所以每次跑出来的结构一致、可以横向对比。
+
+```
+<仓库根>/impact-reports/
+├── code/feat-alarm-timing.md      ← 进 git，PR 里评审人直接读
+├── code/feat-alarm-timing.html    ← 不进 git，本地看 / 转发
+└── change/2026-08-05-换电源模块.{md,html}
+```
+
+同一分支重跑**覆盖**，一个分支一份。分支合并后删掉对应的 `.md`。
+
+**Markdown 版**：验证项是 `- [ ]` 任务列表，测试工程师能在 GitHub 上边测边勾。
+
+**HTML 版**：完全自包含（样式内联、零外部引用，约 9 KB），深浅色自适应，明细默认折叠。**打印时 CSS 会自动展开所有折叠、避免表格跨页断裂** —— 台架上多半是纸质清单，手上还拿着万用表，屏幕前勾选不现实。
+
+「不可达」「凭证不足未生成」这类**不给勾选框** —— 它们是记录不是待办，给了会让人以为要去做。
+
+必填 section 缺失时脚本报错并**不生成任何文件**，不会留下半成品。格式见 [REPORT-FORMAT.md](skills/code-impact/REPORT-FORMAT.md)。
 
 ## SEAMS.md 是什么
 

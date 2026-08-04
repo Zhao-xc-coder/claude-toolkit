@@ -51,9 +51,32 @@ description: 评估一个产品改动（换料、改电路、改结构、升级�
 
 按重要性降序排列 —— 发出去通常只有一次机会。
 
-## 5. 交付 Brief
+## 5. 交付
 
-给决策人看的是 Brief，不是原始比对表。三句话之内说清：能不能改、改了要付什么、什么时候能改。原始表作为附件放在下面。
+**产出 JSON，不要自己排版。** 格式见 [../code-impact/REPORT-FORMAT.md](../code-impact/REPORT-FORMAT.md)，与 `/code-impact` 共用同一个渲染脚本。
+
+```bash
+python ${CLAUDE_SKILL_DIR}/../code-impact/scripts/render_report.py \
+    --data <报告数据>.json --out-dir <仓库根>/impact-reports
+```
+
+`meta.skill` 填 `change-impact`。必填 section，顺序固定：
+
+| id | kind | 内容 |
+| :--- | :--- | :--- |
+| `brief` | 顶层字段 | 能不能改、要付什么、什么时候能改。**三句话之内** |
+| `delta_table` | table | 改前 → 改后对照表 |
+| `verdicts` | table `collapsed` | 逐体系判定：触发 / 依据 / 强度 / 代价 |
+| `questions` | checklist | 待向机构书面确认的问题，按重要性降序 |
+| `timeline` | table | 相关死线（证书延续、CSFM 3/31、标准换版等） |
+
+`brief.level`：有硬性阻断用 `block`，有待确认项用 `warn`，全部畅通用 `ok`。
+
+决策人看的是 brief，不是原始比对表 —— 所以 `verdicts` 加 `collapsed`，明细默认收起。
+
+`gaps` 用于记录：无依据未判定的项、用户明确豁免的项、本次未覆盖的体系。无内容时给空数组。
+
+**Done when** 脚本返回 `ok: true` 且列出了写入的文件路径。
 
 ## 完成条件
 

@@ -24,3 +24,6 @@ desktop.ini
 *.log
 tmp/
 .tmp/
+
+# 影响评估报告：MD 进 git 随 PR 走，HTML 不进（体积大、diff 无意义）
+impact-reports/**/*.html
