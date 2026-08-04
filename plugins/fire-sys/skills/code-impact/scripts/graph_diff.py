@@ -93,10 +93,63 @@ def seed_nodes(nodes: dict, changed_files: list) -> list:
     return sorted(set(seeds))
 
 
-def propagate(seeds: list, rev_adj: dict, seam_nodes: set, hubs: set) -> tuple[set, list]:
-    """沿反向边向上传播。遇缝停、遇枢纽剪枝。返回 (影响集, 剪枝记录)。"""
-    impact = set()
-    pruned = []
+# 强规则 —— 命中即高置信候选。与 CANDIDATES.md 的 §1/§3/§4/§5/§6 对应
+STRONG_RULES = [
+    ("§4 人机输出", re.compile(
+        r"(^|[_/:])(led|lamp|indicator|lcd|oled|display|screen|backlight"
+        r"|buzzer|beep|sounder|horn|relay|actuate|linkage)($|[_/:(])", re.I)),
+    ("§5 存储写入", re.compile(
+        r"(flash|eeprom|fram|nvs|nvm).*(write|erase|program|save|store)"
+        r"|(^|[_/:])(save|store|persist|commit)($|[_/:(])", re.I)),
+    ("§3 协议收发", re.compile(
+        r"(^|[_/:])(send|recv|receive|transmit|tx|rx)($|[_/:(])", re.I)),
+    ("§6 输入入口", re.compile(
+        r"(^|[_/:])(key|button|btn|touch)($|[_/:(])"
+        r"|(loop|zone|detector|sensor).*(scan|poll|read|sample)", re.I)),
+]
+# §1 的代理判据：向下直接调用 HAL / 寄存器操作
+HAL_CALLEE = re.compile(r"\b(HAL|LL)_(GPIO|UART|SPI|I2C|TIM|DAC|ADC)_|_IRQHandler", re.I)
+# 弱信号 —— 只列清单，不当场问
+WEAK_RULES = re.compile(r"(_IRQHandler|_Handler|_isr|_task$|encode|decode|crc)", re.I)
+
+
+def top_dir(nodes: dict, nid: str) -> str:
+    """节点所属的顶层子目录。取不到时返回空串（视作同一目录，不触发边界截断）。"""
+    attrs = nodes.get(nid) or {}
+    src = attrs.get("source_file") or attrs.get("file") or attrs.get("path") or ""
+    src = str(src).replace("\\", "/").lstrip("./")
+    return src.split("/")[0] if "/" in src else ""
+
+
+def classify_candidate(nid: str, nodes: dict, out_adj: dict) -> dict | None:
+    """判定是否高置信候选。强规则命中 + 出度≤3 或直接调用 HAL。"""
+    if WEAK_RULES.search(nid):
+        return None
+    hit = next((name for name, pat in STRONG_RULES if pat.search(nid)), None)
+    callees = out_adj.get(nid, [])
+    calls_hal = any(HAL_CALLEE.search(c) for c in callees)
+    if hit is None and calls_hal:
+        hit = "§1 寄存器写入（经 HAL 调用推断）"
+    if hit is None:
+        return None
+    if len(callees) > 3 and not calls_hal:
+        return None  # 出度高说明是编排层，真正的缝在它下面
+    return {
+        "node": nid,
+        "rule": hit,
+        "out_degree": len(callees),
+        "calls_hal": calls_hal,
+        "source_file": (nodes.get(nid) or {}).get("source_file", ""),
+    }
+
+
+def propagate(seeds, rev_adj, out_adj, nodes, seam_nodes, hubs) -> tuple:
+    """三段式停止：枢纽剪枝 → 已登记缝 → 高置信候选 → 目录边界兜底。
+
+    返回 (影响集, 剪枝记录, 未收敛边界, 待确认候选)。
+    """
+    impact: set = set()
+    pruned, unresolved, candidates = [], [], []
     frontier = list(seeds)
     visited = set(seeds)
 
@@ -104,17 +157,36 @@ def propagate(seeds: list, rev_adj: dict, seam_nodes: set, hubs: set) -> tuple[s
         node = frontier.pop()
         impact.add(node)
         if node in seam_nodes and node not in seeds:
-            continue  # 到缝就停，缝本身计入影响集
+            continue  # 到已登记的缝就停，缝本身计入影响集
+        node_dir = top_dir(nodes, node)
         for caller in rev_adj.get(node, []):
             if caller in visited:
                 continue
             visited.add(caller)
-            if caller in hubs:
+
+            if caller in hubs:                                   # 1 枢纽剪枝
                 impact.add(caller)
                 pruned.append({"from": node, "hub": caller, "reason": "枢纽剪枝"})
                 continue
-            frontier.append(caller)
-    return impact, pruned
+            if caller in seam_nodes:                             # 2 已登记的缝
+                frontier.append(caller)
+                continue
+            cand = classify_candidate(caller, nodes, out_adj)
+            if cand:                                             # 3 高置信候选
+                impact.add(caller)
+                candidates.append({**cand, "from": node})
+                continue
+            caller_dir = top_dir(nodes, caller)
+            if node_dir and caller_dir and caller_dir != node_dir:  # 4 目录边界
+                impact.add(caller)
+                unresolved.append(
+                    {"from": node, "boundary": caller,
+                     "from_dir": node_dir, "to_dir": caller_dir,
+                     "reason": "跨顶层目录，未收敛到已登记的缝"}
+                )
+                continue
+            frontier.append(caller)                              # 5 继续向上
+    return impact, pruned, unresolved, candidates
 
 
 def cluster(impact: set, edges: list) -> list:
@@ -204,21 +276,39 @@ def main() -> None:
     seeds_base = seed_nodes(base_nodes, changed)
     seeds = sorted(set(seeds_head) | set(seeds_base))
 
-    impact_head, pruned_head = propagate(
-        seeds_head, reverse_adjacency(head_edges), seam_nodes, hubs
+    def forward_adjacency(edges: list) -> dict:
+        fwd: dict = {}
+        for src, dst in edges:
+            fwd.setdefault(src, set()).add(dst)
+        return {k: sorted(v) for k, v in fwd.items()}
+
+    impact_head, pruned_h, unres_h, cand_h = propagate(
+        seeds_head, reverse_adjacency(head_edges), forward_adjacency(head_edges),
+        head_nodes, seam_nodes, hubs,
     )
-    impact_base, pruned_base = propagate(
-        seeds_base, reverse_adjacency(base_edges), seam_nodes, hubs
+    impact_base, pruned_b, unres_b, cand_b = propagate(
+        seeds_base, reverse_adjacency(base_edges), forward_adjacency(base_edges),
+        base_nodes, seam_nodes, hubs,
     )
     impact = impact_head | impact_base
 
-    # base/head 各传播一遍，同一条剪枝会记录两次 —— 去重后按 (from, hub) 排序
-    pruned = [
-        {"from": frm, "hub": hub, "reason": reason}
-        for frm, hub, reason in sorted(
-            {(p["from"], p["hub"], p["reason"]) for p in pruned_head + pruned_base}
-        )
-    ]
+    # base/head 各传播一遍，同一条记录会出现两次 —— 按主键去重后排序，保证重跑稳定
+    def dedupe(records: list, key: tuple) -> list:
+        seen, out = set(), []
+        for rec in sorted(records, key=lambda r: tuple(str(r.get(k, "")) for k in key)):
+            sig = tuple(rec.get(k) for k in key)
+            if sig not in seen:
+                seen.add(sig)
+                out.append(rec)
+        return out
+
+    pruned = dedupe(pruned_h + pruned_b, ("from", "hub"))
+    unresolved = dedupe(unres_h + unres_b, ("from", "boundary"))
+    # 候选按「调用 HAL > 出度低」排序，前 3 条当场问
+    candidates = sorted(
+        dedupe(cand_h + cand_b, ("node",)),
+        key=lambda c: (not c["calls_hal"], c["out_degree"], c["node"]),
+    )
 
     touched_seams = sorted(
         (
@@ -250,14 +340,25 @@ def main() -> None:
             "hubs_hit": sorted({p["hub"] for p in pruned}),
             "pruned": pruned,
             "touched_seams": touched_seams,
+            "unresolved_boundaries": unresolved,
+            "candidates_to_confirm": candidates[:3],
+            "candidates_backlog": candidates[3:],
             "seams_parsed": len(seams),
             "unresolved_seam_specs": unresolved_seams,
+            "coverage": {
+                "seams_registered": len(seams),
+                "seams_touched": len(touched_seams),
+                "unresolved_paths": len(unresolved),
+                "candidates_pending": len(candidates),
+            },
             "clusters": cluster(impact, head_edges + base_edges),
             "next_step": (
-                "clusters 是结构边界。再按凭证（issue/bug 号）切语义边界："
-                "一簇里出现多个不同单号就再切一层。"
-                "pruned 与 unresolved_seam_specs 都要写进产出物 —— 前者是无法收敛的传播，"
-                "后者说明 SEAMS.md 里的节点在图上找不到，缝清单可能已过期。"
+                "① candidates_to_confirm 前 3 条当场问用户，每条给填好的完整猜测"
+                "（观察方式/安全等级/标准条款），一条缝一个问题；确认后立即写入 SEAMS.md "
+                "并用于本次分析。② candidates_backlog 与 unresolved_boundaries 进产出物末尾的"
+                "补缝候选清单，不打断。③ clusters 是结构边界，再按凭证（issue/bug 号）"
+                "切语义边界。④ coverage 四个数必须写进产出物 —— 缺了它，基于 3 条缝的分析"
+                "和基于 30 条缝的分析看起来一模一样。"
             ),
         }
     )
