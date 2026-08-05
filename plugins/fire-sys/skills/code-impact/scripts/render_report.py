@@ -129,6 +129,11 @@ def render_md(data: dict) -> str:
     out.append(f"\n## {LEVEL_MARK.get(level, '')} 结论：{brief.get('verdict', '')}\n")
     out.append(f"\n{brief.get('text', '')}\n")
 
+    stats = tally(data)
+    out.append("\n| " + " | ".join(label for label, _n, _l in stats) + " |\n")
+    out.append("| " + " | ".join(":-:" for _ in stats) + " |\n")
+    out.append("| " + " | ".join(f"**{n}**" for _l, n, _lv in stats) + " |\n")
+
     for sec in data.get("sections", []):
         if sec.get("id") == "brief":
             continue
@@ -201,10 +206,17 @@ ul.chk dd{margin:0}
 .tag{display:inline-block;font-size:.78rem;padding:.1rem .5rem;border-radius:99px;
 border:1px solid currentColor;margin-left:.4rem;vertical-align:.08em}
 .must{color:var(--red)}.should{color:var(--amber)}.skip{color:var(--mut)}
-nav.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;
-padding:.9rem 1.2rem;margin:1.6rem 0;font-size:.92rem}
-nav.toc ol{margin:.4rem 0 0;padding-left:1.3rem}
-nav.toc li{margin:.2rem 0}
+.stats{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+.stat{flex:1 1 6rem;padding:.7rem .9rem;border:1px solid var(--line);
+border-left-width:4px;border-radius:8px;background:var(--card)}
+.stat b{display:block;font-size:1.5rem;line-height:1.15;font-weight:700}
+.stat span{font-size:.82rem;color:var(--mut)}
+.stat.must{border-left-color:var(--red)}.stat.must b{color:var(--red)}
+.stat.should{border-left-color:var(--amber)}.stat.should b{color:var(--amber)}
+.stat.skip{border-left-color:var(--line)}.stat.skip b{color:var(--mut)}
+details.toc{margin:1.2rem 0;font-size:.92rem}
+details.toc ol{margin:.5rem 0 0;padding-left:1.3rem}
+details.toc li{margin:.2rem 0}
 details{border:1px solid var(--line);border-radius:8px;padding:.7rem 1rem;
 margin:1rem 0;background:var(--card)}
 details>summary{cursor:pointer;font-weight:600}
@@ -216,7 +228,10 @@ font-size:.85rem;color:var(--mut)}
  :root{--bg:#fff;--fg:#000;--mut:#444;--line:#bbb;--card:#fff;--code:#f0f0f0}
  body{font-size:11pt}
  .wrap{max-width:none;padding:0}
- nav.toc{display:none}
+ details.toc{display:none}
+ .stats{gap:.4rem}
+ .stat{flex:1 1 auto;padding:.4rem .6rem}
+ .stat b{font-size:1.1rem}
  details{border:0;padding:0;background:none}
  details>summary{list-style:none}
  details:not([open])>*:not(summary){display:revert}
@@ -293,12 +308,35 @@ def html_section(sec: dict) -> str:
     else:
         parts.append(f"<p>{html_inline(sec.get('text', ''))}</p>")
 
-    body = "".join(parts)
-    # 明细类默认折叠 —— 评审人不该先趟过原始数据。打印时 CSS 会强制展开
+    # 明细类默认折叠 —— 评审人不该先趟过原始数据。打印时 CSS 会强制展开。
+    # 锚点必须留在 <details> 上，否则目录跳不过来（折叠节曾因此断链）。
     if sec.get("collapsed"):
-        return (f'<details><summary>{esc(sec.get("title", sid))}</summary>'
-                + body.split("</h2>", 1)[-1] + "</details>")
-    return body
+        inner = "".join(parts[1:])  # 去掉 h2，标题由 summary 承担
+        return (f'<details id="{sid}"><summary>{esc(sec.get("title", sid))}</summary>'
+                f"{inner}</details>")
+    return "".join(parts)
+
+
+def tally(data: dict) -> list:
+    """从 sections / gaps 里数出工作量指标。读者在顶部想知道的是「这次有多少活、
+    有多糟」，不是「能跳到哪一节」—— 所以指标条排在目录前面。"""
+    counts = {"must": 0, "should": 0, "skip": 0}
+    for sec in data.get("sections", []):
+        if sec.get("kind") != "checklist":
+            continue
+        for group in sec.get("groups", []):
+            level = group.get("level", "")
+            if level in counts:
+                counts[level] += len(group.get("items", []))
+    gap_total = sum(len(g.get("items", [])) for g in data.get("gaps", []))
+
+    stats = [("必测", counts["must"], "must"), ("建议测", counts["should"], "should")]
+    if counts["skip"]:
+        stats.append(("记录项", counts["skip"], "skip"))
+    stats.append(("未覆盖", gap_total, "skip" if gap_total == 0 else "should"))
+    if (data.get("brief") or {}).get("level") == "block":
+        stats.insert(0, ("硬阻断", 1, "must"))
+    return stats
 
 
 def render_html(data: dict) -> str:
@@ -333,10 +371,14 @@ def render_html(data: dict) -> str:
     head.append(f'<div class="verdict {level}"><h2>结论：{esc(brief.get("verdict", ""))}</h2>'
                 f"<p>{html_inline(brief.get('text', ''))}</p></div>")
 
+    head.append('<div class="stats">' + "".join(
+        f'<div class="stat {lvl}"><b>{n}</b><span>{esc(label)}</span></div>'
+        for label, n, lvl in tally(data)) + "</div>")
+
     toc = "".join(f'<li><a href="#{esc(s.get("id"))}">{esc(s.get("title"))}</a></li>'
                   for s in sections)
-    head.append(f'<nav class="toc"><b>目录</b><ol>{toc}'
-                f'<li><a href="#gaps">未覆盖的部分</a></li></ol></nav>')
+    head.append(f'<details class="toc"><summary>目录</summary><ol>{toc}'
+                f'<li><a href="#gaps">未覆盖的部分</a></li></ol></details>')
 
     body = "".join(html_section(s) for s in sections)
 

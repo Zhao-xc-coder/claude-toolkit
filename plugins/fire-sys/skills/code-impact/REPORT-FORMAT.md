@@ -17,7 +17,7 @@ python ${CLAUDE_SKILL_DIR}/scripts/render_report.py --print-schema   # 查必填
   "title": "代码改动影响评估 — feat/alarm-timing",
   "meta": {
     "skill": "code-impact",
-    "skill_version": "0.2.0",
+    "skill_version": "0.2.1",
     "input_label": "feat/alarm-timing",
     "input_detail": "87cb5c7..8899164",
     "platform": "stm32（high）",
