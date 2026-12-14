@@ -29,11 +29,11 @@ python review.py path/to/design.md --check
 
 ```sh
 git tag --list "dev-workflow-v*"
-python sync.py dev-workflow-v0.1.2
-python sync.py dev-workflow-v0.1.2 --apply
+python sync.py dev-workflow-v0.1.3
+python sync.py dev-workflow-v0.1.3 --apply
 ```
 
-如需只回退本次访谈规则，执行 `python sync.py dev-workflow-v0.1.1 --only idea-to-prd --apply`。重新运行预览可核对安装文件与目标标签是否一致。
+如需只回退本次访谈规则，执行 `python sync.py dev-workflow-v0.1.2 --only idea-to-prd --apply`。重新运行预览可核对安装文件与目标标签是否一致。
 
 默认检查三个技能。可加 `--only design-to-code` 单独处理一个。目标为 `$CODEX_HOME/skills`，未设置时用 `~/.codex/skills`。只处理这三个目录的 `SKILL.md` 和 `agents/openai.yaml`。修改前检查标签里是否保存了原文件，遇到未知内容先停下。每个文件单独写入和校验，中途失败可排查后重试。退出码 0 表示一致，1 表示预览发现差异，2 表示错误。
 
