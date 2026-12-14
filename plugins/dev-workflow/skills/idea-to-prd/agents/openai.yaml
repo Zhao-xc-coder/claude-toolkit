@@ -1,0 +1,4 @@
+interface:
+  display_name: "从想法到 PRD"
+  short_description: "通过分轮访谈澄清产品目标、使用场景、交叉影响和可验收的需求"
+  default_prompt: "用 $idea-to-prd 带我把已有想法梳理成需求大纲，逐轮确认使用场景后再形成可验收的 PRD。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "从 PRD 到技术设计"
+  short_description: "以已确认的产品需求为依据，逐步确定模块职责、接口、交互和验证方案"
+  default_prompt: "用 $prd-to-design 根据已确认的 PRD 和现有工程，引导我确定总体设计、模块封装和验证方案，先完成设计评审。"

@@ -1,0 +1,9 @@
+{
+  "name": "dev-workflow",
+  "version": "0.1.0",
+  "description": "通过访谈梳理需求，评审模块设计，按确认范围分步实现",
+  "author": { "name": "Zhao-xc-coder" },
+  "repository": "https://github.com/Zhao-xc-coder/claude-toolkit",
+  "license": "MIT",
+  "keywords": ["prd", "design", "implementation"]
+}

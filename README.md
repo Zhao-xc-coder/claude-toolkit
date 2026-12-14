@@ -20,6 +20,7 @@ claude plugin install starter-kit@zxc-claude-toolkit
 | :--- | :--- | :--- |
 | `starter-kit` | skill `new-skill` | 在本仓库中脚手架一个新 Skill |
 | | agent `skill-reviewer` | 审查 SKILL.md / agent 定义的规范性 |
+| [`dev-workflow`](plugins/dev-workflow/README.md) | `idea-to-prd`、`prd-to-design`、`design-to-code` | 需求访谈、技术设计评审和分步实现 |
 
 ## 仓库结构
 

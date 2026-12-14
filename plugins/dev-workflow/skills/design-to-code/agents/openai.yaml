@@ -1,0 +1,4 @@
+interface:
+  display_name: "从模块设计到可审阅代码"
+  short_description: "按已确认的模块设计分步实现，统一代码风格和中文注释，说明关键取舍并验证"
+  default_prompt: "用 $design-to-code 按已确认的模块设计分步实现当前功能，先说明范围和验收，再用项目惯用的简洁写法完成实现与验证。"
