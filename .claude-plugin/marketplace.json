@@ -29,7 +29,7 @@
       "name": "dev-workflow",
       "source": "./plugins/dev-workflow",
       "description": "需求访谈、模块设计评审、测试用例设计与覆盖分析、开发自测和独立验证",
-      "version": "0.3.11",
+      "version": "0.3.12",
       "category": "engineering",
       "keywords": ["prd", "design", "implementation", "testing"],
       "license": "MIT"
