@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="dd0bf7c24ea3585bfce6d745eb731340e82eba798368058eed665597e061b6bf">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>STM32 Programmer 统一测试总览 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="00-overview.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#1-优先处理事项">1. 优先处理事项</a>
+<a href="#2-各模块进度">2. 各模块进度</a>
+<a href="#3-覆盖与实测">3. 覆盖与实测</a>
+<a href="#4-单元测试覆盖率与重要路径">4. 单元测试覆盖率与重要路径</a>
+<a href="#5-待决判据">5. 待决判据</a>
+<a href="#6-台架取证">6. 台架取证</a>
+<a href="#7-执行与回归">7. 执行与回归</a>
+<a href="#8-全部用例索引">8. 全部用例索引</a>
+<a href="#9-首版开发自测">9. 首版开发自测</a>
+<a href="#10-实板烧录与串口验证">10. 实板烧录与串口验证</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="stm32-programmer-统一测试总览" class="level1">
+<h1>STM32 Programmer 统一测试总览</h1>
+<p><strong>正式用例 v0.1　·　待评审，未执行　·　2026-12-19</strong>　　目标版本 v0.1.0　·　test-case-design v0.1.10</p>
+<p>覆盖已确认的<a href="../../DESIGN.html">技术设计稿 0.3</a>、<a href="../design/06-acceptance.html">验收计划</a>与<a href="../design/07-consistency.html">一致性复核</a>。<a href="#9-首版开发自测">DEV-01</a> 记录主机检查与只读连接。<a href="#10-实板烧录与串口验证">DEV-02</a> 记录一次 LCM Application 实板烧录。<strong>下载、校验和软件复位通过，串口 Shell 验证未通过。</strong> 两次开发自测均不计入正式用例通过率。</p>
+<blockquote>
+<p><strong>本轮评审</strong>　64 条正式用例中有 52 条主机用例与走查、12 条实板用例。13 项验收要求均已关联用例，其中 9 项判据完整，4 项需要确定测量条件。先查 <a href="#5-待决判据">G1～G4</a>，再按功能核对关键路径和回归范围。</p>
+</blockquote>
+<p><a href="#8-全部用例索引">全部用例索引</a>　·　<a href="01-plan.html">M01 配置与固件选择</a>　·　<a href="02-device.html">M02 设备选择与互斥</a>　·　<a href="03-program.html">M03 烧录、校验与恢复</a>　·　<a href="04-results.html">M04 输出、日志与协同</a>　·　<a href="05-delivery.html">M05 安装与版本管理</a></p>
+<section id="1-优先处理事项" class="level2">
+<h2>1. 优先处理事项</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>优先检查</th>
+<th>当前状态</th>
+<th>误判的影响</th>
+<th>用例与下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地址与擦除</td>
+<td>关键级 · 待评审</td>
+<td>内容全对仍可能错址，尾部可能覆盖参数</td>
+<td>核对 <a href="01-plan.html#tc-m01-009">TC-M01-009</a>、<a href="01-plan.html#tc-m01-012">TC-M01-012</a>、<a href="01-plan.html#tc-m01-013">TC-M01-013</a>、<a href="03-program.html#tc-m03-003">TC-M03-003</a> 的零提交断言</td>
+</tr>
+<tr>
+<td>一轮内只写原板</td>
+<td>关键级 · 待评审</td>
+<td>探针相同仍可能换板，重投可能二次擦写</td>
+<td>按 <a href="02-device.html#tc-m02-005">TC-M02-005</a>、<a href="04-results.html#tc-m04-005">TC-M04-005</a>、<a href="04-results.html#tc-m04-006">TC-M04-006</a>、<a href="02-device.html#hil-010">HIL-010</a> 核实身份和持久边界</td>
+</tr>
+<tr>
+<td>校验与运行</td>
+<td>关键级 · 待评审</td>
+<td>进度和退出码可能掩盖写入中断</td>
+<td>对照 <a href="03-program.html#tc-m03-004">TC-M03-004</a>、<a href="03-program.html#tc-m03-005">TC-M03-005</a>、<a href="03-program.html#tc-m03-006">TC-M03-006</a> 逐阶段回放</td>
+</tr>
+<tr>
+<td>正式固件恢复</td>
+<td>关键级 · 待评审</td>
+<td>测试失败被恢复结果冲掉，或在原板不明时误恢复</td>
+<td>核对 <a href="03-program.html#tc-m03-012">TC-M03-012</a>、<a href="04-results.html#tc-m04-008">TC-M04-008</a>、<a href="03-program.html#hil-008">HIL-008</a> 的提交次数与归属</td>
+</tr>
+<tr>
+<td>量化判据</td>
+<td>四项待定</td>
+<td>短时观察不能证明长期保持或稳定</td>
+<td>查看 <a href="#5-待决判据">取证方法和建议次序</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>缺陷回归与关闭</strong>　首次编制没有已确认产品缺陷，无旧版复现、偶发频率或关闭记录。R 编号为设计决策，截图中的历史连接现象不计为本工具缺陷。发生实际缺陷后按<a href="#7-执行与回归">交接规则</a>登记。</p>
+</section>
+<section id="2-各模块进度" class="level2">
+<h2>2. 各模块进度</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模块与报告</th>
+<th>用例 v0.1</th>
+<th>风险分布</th>
+<th>开发自测</th>
+<th>独立验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01-plan.html">M01 配置与固件选择</a></td>
+<td>13 条待评审 · 0 条实板</td>
+<td>关键级 10，增强级 3</td>
+<td>局部自测 · 构建与文件核对</td>
+<td>未执行</td>
+</tr>
+<tr>
+<td><a href="02-device.html">M02 设备选择与互斥</a></td>
+<td>10 条待评审 · 4 条实板</td>
+<td>关键级 9，增强级 1</td>
+<td>局部自测 · 设备只读检查</td>
+<td>未执行</td>
+</tr>
+<tr>
+<td><a href="03-program.html">M03 烧录、校验与恢复</a></td>
+<td>20 条待评审 · 6 条实板</td>
+<td>关键级 18，增强级 2</td>
+<td>局部自测 · 替身与实板烧录</td>
+<td>未执行</td>
+</tr>
+<tr>
+<td><a href="04-results.html">M04 输出、日志与协同</a></td>
+<td>11 条待评审 · 2 条实板</td>
+<td>关键级 8，增强级 3</td>
+<td>局部自测 · 退出码与外部串口观察</td>
+<td>未执行</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html">M05 安装与版本管理</a></td>
+<td>10 条待评审 · 0 条实板</td>
+<td>关键级 3，增强级 6，基础级 1</td>
+<td>局部自测 · 工具发现与预览</td>
+<td>未执行</td>
+</tr>
+</tbody>
+</table></div>
+<p>五份报告均按 2026-12-19 的设计基线编制，首版实现为 0.1.0。23 组功能分别定级。关键级 48 条，增强级 15 条，基础级 1 条。用例等级是本稿评审建议。每个模块第 2 节可从覆盖表和路径清单直达原用例。</p>
+</section>
+<section id="3-覆盖与实测" class="level2">
+<h2>3. 覆盖与实测</h2>
+<p><strong>按验收项去重</strong>　9/13 完整，0/13 已评审。完整表示适用场景和行为判据已有用例。实物能否满足这些条件仍待执行。G1～G4 所在的四项不计完整。完成评审还要求相关场景的用例版本均获确认。A06 按范围走查保留在分母，Q、R、HIL 和参数行不另加分母。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>需求与验收</th>
+<th>验收场景</th>
+<th>设计覆盖</th>
+<th>主路径入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D01</a> → <a href="../design/06-acceptance.html#验收索引">A01</a></td>
+<td>脱离 IDE 的统一入口</td>
+<td>完整</td>
+<td><a href="04-results.html#tc-m04-001">TC-M04-001</a>、<a href="05-delivery.html#tc-m05-001">TC-M05-001</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D02</a> → <a href="../design/06-acceptance.html#验收索引">A02</a></td>
+<td>默认组合与职责</td>
+<td>完整</td>
+<td><a href="03-program.html#tc-m03-001">TC-M03-001</a>、<a href="03-program.html#tc-m03-002">TC-M03-002</a>、<a href="03-program.html#hil-003">HIL-003</a>、<a href="03-program.html#hil-004">HIL-004</a>、<a href="04-results.html#hil-005">HIL-005</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D03</a> → <a href="../design/06-acceptance.html#验收索引">A03</a></td>
+<td>后端与能力边界</td>
+<td>完整</td>
+<td><a href="02-device.html#tc-m02-002">TC-M02-002</a>、<a href="05-delivery.html#tc-m05-005">TC-M05-005</a>、<a href="05-delivery.html#tc-m05-006">TC-M05-006</a>、<a href="05-delivery.html#tc-m05-007">TC-M05-007</a>、<a href="02-device.html#hil-002">HIL-002</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D04</a> → <a href="../design/06-acceptance.html#验收索引">A04</a></td>
+<td>识别、合并和配置漂移</td>
+<td>完整</td>
+<td><a href="01-plan.html#tc-m01-001">TC-M01-001</a>、<a href="01-plan.html#tc-m01-002">TC-M01-002</a>、<a href="01-plan.html#tc-m01-003">TC-M01-003</a>、<a href="02-device.html#tc-m02-002">TC-M02-002</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D05</a> → <a href="../design/06-acceptance.html#验收索引">A05</a></td>
+<td>固件选择、快照与恢复</td>
+<td>完整</td>
+<td><a href="01-plan.html#tc-m01-005">TC-M01-005</a>、<a href="01-plan.html#tc-m01-009">TC-M01-009</a>、<a href="01-plan.html#tc-m01-012">TC-M01-012</a>、<a href="03-program.html#tc-m03-011">TC-M03-011</a>、<a href="03-program.html#tc-m03-012">TC-M03-012</a>、<a href="03-program.html#hil-008">HIL-008</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D06</a> → <a href="../design/06-acceptance.html#验收索引">A06</a></td>
+<td>暂缓事项范围</td>
+<td>完整</td>
+<td><a href="05-delivery.html#tc-m05-008">TC-M05-008</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D07</a> → <a href="../design/06-acceptance.html#验收索引">A07</a></td>
+<td>探针与会话互斥</td>
+<td>完整</td>
+<td><a href="02-device.html#tc-m02-003">TC-M02-003</a>、<a href="02-device.html#tc-m02-004">TC-M02-004</a>、<a href="02-device.html#tc-m02-005">TC-M02-005</a>、<a href="02-device.html#hil-009">HIL-009</a>、<a href="02-device.html#hil-010">HIL-010</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D08</a> → <a href="../design/06-acceptance.html#验收索引">A08</a></td>
+<td>独立与组合操作</td>
+<td>判据待定 · <a href="#5-待决判据">G1</a></td>
+<td><a href="03-program.html#tc-m03-001">TC-M03-001</a>、<a href="03-program.html#tc-m03-007">TC-M03-007</a>、<a href="03-program.html#tc-m03-014">TC-M03-014</a>、<a href="03-program.html#hil-006">HIL-006</a>、<a href="03-program.html#hil-012">HIL-012</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D09</a> → <a href="../design/06-acceptance.html#验收索引">A09</a></td>
+<td>重试、截止与停止</td>
+<td>判据待定 · <a href="#5-待决判据">G2</a></td>
+<td><a href="03-program.html#tc-m03-004">TC-M03-004</a>、<a href="03-program.html#tc-m03-006">TC-M03-006</a>、<a href="03-program.html#tc-m03-009">TC-M03-009</a>、<a href="03-program.html#tc-m03-010">TC-M03-010</a>、<a href="04-results.html#tc-m04-006">TC-M04-006</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D10</a> → <a href="../design/06-acceptance.html#验收索引">A10</a></td>
+<td>结果、日志与脱敏</td>
+<td>完整</td>
+<td><a href="04-results.html#tc-m04-001">TC-M04-001</a>、<a href="04-results.html#tc-m04-002">TC-M04-002</a>、<a href="04-results.html#tc-m04-004">TC-M04-004</a>、<a href="04-results.html#tc-m04-005">TC-M04-005</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D11</a> → <a href="../design/06-acceptance.html#验收索引">A11</a></td>
+<td>外部观察交接</td>
+<td>判据待定 · <a href="#5-待决判据">G3</a></td>
+<td><a href="04-results.html#tc-m04-007">TC-M04-007</a>、<a href="04-results.html#tc-m04-008">TC-M04-008</a>、<a href="04-results.html#tc-m04-009">TC-M04-009</a>、<a href="04-results.html#hil-005">HIL-005</a>、<a href="03-program.html#hil-008">HIL-008</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D12</a> → <a href="../design/06-acceptance.html#验收索引">A12</a></td>
+<td>安装、更新和回退</td>
+<td>完整</td>
+<td><a href="05-delivery.html#tc-m05-002">TC-M05-002</a>、<a href="05-delivery.html#tc-m05-003">TC-M05-003</a>、<a href="05-delivery.html#tc-m05-004">TC-M05-004</a></td>
+</tr>
+<tr>
+<td><a href="../../DESIGN.html#决策基线">D13</a> → <a href="../design/06-acceptance.html#验收索引">A13</a></td>
+<td>整体验收与放行</td>
+<td>判据待定 · <a href="#5-待决判据">G4</a></td>
+<td><a href="05-delivery.html#tc-m05-009">TC-M05-009</a>、<a href="05-delivery.html#tc-m05-010">TC-M05-010</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>补充决策与反查</strong>　下列入口按来源归集。各模块每条用例列出适用 D、A 和补充决策，可反查<a href="../../DESIGN.html#评审决策">确认记录</a>与<a href="../design/06-acceptance.html#评审决策验收">设计验收表</a>。同一用例可验证多个条件。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>补充决策</th>
+<th>验证重点</th>
+<th>关联用例 v0.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../design/06-acceptance.html#补充决策验收">Q-01</a></td>
+<td>本次构建与历史制品</td>
+<td><a href="01-plan.html#tc-m01-004">TC-M01-004</a>、<a href="01-plan.html#tc-m01-005">TC-M01-005</a>、<a href="01-plan.html#tc-m01-006">TC-M01-006</a>、<a href="01-plan.html#tc-m01-007">TC-M01-007</a>、<a href="01-plan.html#tc-m01-008">TC-M01-008</a>、<a href="03-program.html#tc-m03-013">TC-M03-013</a>、<a href="03-program.html#hil-007">HIL-007</a>、<a href="03-program.html#hil-008">HIL-008</a>、<a href="05-delivery.html#tc-m05-009">TC-M05-009</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#补充决策验收">Q-02</a></td>
+<td>策略恢复与结果分列</td>
+<td><a href="01-plan.html#tc-m01-007">TC-M01-007</a>、<a href="01-plan.html#tc-m01-008">TC-M01-008</a>、<a href="01-plan.html#tc-m01-009">TC-M01-009</a>、<a href="02-device.html#tc-m02-005">TC-M02-005</a>、<a href="03-program.html#tc-m03-011">TC-M03-011</a>、<a href="03-program.html#tc-m03-012">TC-M03-012</a>、<a href="03-program.html#tc-m03-013">TC-M03-013</a>、<a href="03-program.html#hil-008">HIL-008</a>、<a href="04-results.html#tc-m04-007">TC-M04-007</a>、<a href="04-results.html#tc-m04-008">TC-M04-008</a>、<a href="05-delivery.html#tc-m05-009">TC-M05-009</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#评审决策验收">R-01</a></td>
+<td>地址与双摘要</td>
+<td><a href="01-plan.html#tc-m01-006">TC-M01-006</a>、<a href="01-plan.html#tc-m01-009">TC-M01-009</a>、<a href="01-plan.html#tc-m01-010">TC-M01-010</a>、<a href="01-plan.html#tc-m01-011">TC-M01-011</a>、<a href="03-program.html#tc-m03-003">TC-M03-003</a>、<a href="03-program.html#hil-003">HIL-003</a>、<a href="03-program.html#tc-m03-013">TC-M03-013</a>、<a href="03-program.html#hil-008">HIL-008</a>、<a href="05-delivery.html#tc-m05-005">TC-M05-005</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#评审决策验收">R-02</a></td>
+<td>会话身份与连续性</td>
+<td><a href="02-device.html#tc-m02-001">TC-M02-001</a>、<a href="02-device.html#tc-m02-002">TC-M02-002</a>、<a href="02-device.html#hil-002">HIL-002</a>、<a href="02-device.html#tc-m02-003">TC-M02-003</a>、<a href="02-device.html#tc-m02-004">TC-M02-004</a>、<a href="02-device.html#hil-009">HIL-009</a>、<a href="02-device.html#tc-m02-005">TC-M02-005</a>、<a href="02-device.html#hil-010">HIL-010</a>、<a href="03-program.html#tc-m03-009">TC-M03-009</a>、<a href="03-program.html#tc-m03-012">TC-M03-012</a>、<a href="03-program.html#tc-m03-013">TC-M03-013</a>、<a href="03-program.html#hil-008">HIL-008</a>、<a href="04-results.html#tc-m04-009">TC-M04-009</a>、<a href="04-results.html#hil-005">HIL-005</a>、<a href="05-delivery.html#tc-m05-008">TC-M05-008</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#评审决策验收">R-03</a></td>
+<td>阶段判定与一次复核</td>
+<td><a href="03-program.html#tc-m03-002">TC-M03-002</a>、<a href="03-program.html#tc-m03-004">TC-M03-004</a>、<a href="03-program.html#tc-m03-005">TC-M03-005</a>、<a href="03-program.html#tc-m03-006">TC-M03-006</a>、<a href="03-program.html#hil-004">HIL-004</a>、<a href="03-program.html#tc-m03-009">TC-M03-009</a>、<a href="03-program.html#tc-m03-010">TC-M03-010</a>、<a href="03-program.html#tc-m03-014">TC-M03-014</a>、<a href="04-results.html#tc-m04-004">TC-M04-004</a>、<a href="05-delivery.html#tc-m05-006">TC-M05-006</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#评审决策验收">R-04</a></td>
+<td>擦除影响边界</td>
+<td><a href="01-plan.html#tc-m01-010">TC-M01-010</a>、<a href="01-plan.html#tc-m01-011">TC-M01-011</a>、<a href="01-plan.html#tc-m01-012">TC-M01-012</a>、<a href="01-plan.html#tc-m01-013">TC-M01-013</a>、<a href="02-device.html#tc-m02-002">TC-M02-002</a>、<a href="03-program.html#tc-m03-003">TC-M03-003</a>、<a href="03-program.html#hil-003">HIL-003</a>、<a href="03-program.html#tc-m03-005">TC-M03-005</a>、<a href="05-delivery.html#tc-m05-005">TC-M05-005</a>、<a href="05-delivery.html#tc-m05-007">TC-M05-007</a>、<a href="05-delivery.html#tc-m05-008">TC-M05-008</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#评审决策验收">R-05</a></td>
+<td>操作契约</td>
+<td><a href="01-plan.html#tc-m01-008">TC-M01-008</a>、<a href="02-device.html#tc-m02-006">TC-M02-006</a>、<a href="03-program.html#tc-m03-001">TC-M03-001</a>、<a href="03-program.html#tc-m03-002">TC-M03-002</a>、<a href="03-program.html#tc-m03-014">TC-M03-014</a>、<a href="03-program.html#hil-012">HIL-012</a>、<a href="05-delivery.html#tc-m05-001">TC-M05-001</a>、<a href="05-delivery.html#tc-m05-002">TC-M05-002</a>、<a href="05-delivery.html#tc-m05-005">TC-M05-005</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#评审决策验收">R-06</a></td>
+<td>请求记录与重投</td>
+<td><a href="02-device.html#tc-m02-003">TC-M02-003</a>、<a href="02-device.html#tc-m02-004">TC-M02-004</a>、<a href="03-program.html#tc-m03-003">TC-M03-003</a>、<a href="03-program.html#tc-m03-010">TC-M03-010</a>、<a href="04-results.html#tc-m04-003">TC-M04-003</a>、<a href="04-results.html#tc-m04-005">TC-M04-005</a>、<a href="04-results.html#tc-m04-006">TC-M04-006</a>、<a href="04-results.html#hil-011">HIL-011</a>、<a href="05-delivery.html#tc-m05-010">TC-M05-010</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#评审决策验收">R-07</a></td>
+<td>恢复任务和启动分列</td>
+<td><a href="03-program.html#tc-m03-012">TC-M03-012</a>、<a href="04-results.html#tc-m04-004">TC-M04-004</a>、<a href="04-results.html#tc-m04-007">TC-M04-007</a>、<a href="04-results.html#tc-m04-008">TC-M04-008</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#评审决策验收">R-08</a></td>
+<td>标识脱敏</td>
+<td><a href="02-device.html#tc-m02-001">TC-M02-001</a>、<a href="02-device.html#hil-001">HIL-001</a>、<a href="04-results.html#tc-m04-001">TC-M04-001</a>、<a href="04-results.html#tc-m04-002">TC-M04-002</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#评审决策验收">R-09</a></td>
+<td>配置与场景归属</td>
+<td><a href="01-plan.html#tc-m01-001">TC-M01-001</a>、<a href="01-plan.html#tc-m01-002">TC-M01-002</a>、<a href="01-plan.html#tc-m01-003">TC-M01-003</a>、<a href="01-plan.html#tc-m01-004">TC-M01-004</a>、<a href="03-program.html#tc-m03-011">TC-M03-011</a>、<a href="05-delivery.html#tc-m05-002">TC-M05-002</a>、<a href="05-delivery.html#tc-m05-003">TC-M05-003</a>、<a href="05-delivery.html#tc-m05-004">TC-M05-004</a>、<a href="05-delivery.html#tc-m05-007">TC-M05-007</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#评审决策验收">R-10</a></td>
+<td>串口证据归属</td>
+<td><a href="03-program.html#hil-007">HIL-007</a>、<a href="03-program.html#hil-008">HIL-008</a>、<a href="04-results.html#tc-m04-009">TC-M04-009</a>、<a href="04-results.html#hil-005">HIL-005</a></td>
+</tr>
+<tr>
+<td><a href="../design/06-acceptance.html#评审决策验收">R-11</a></td>
+<td>读回与错误分类</td>
+<td><a href="03-program.html#tc-m03-006">TC-M03-006</a>、<a href="03-program.html#hil-004">HIL-004</a>、<a href="03-program.html#tc-m03-007">TC-M03-007</a>、<a href="03-program.html#tc-m03-008">TC-M03-008</a>、<a href="03-program.html#hil-006">HIL-006</a>、<a href="04-results.html#tc-m04-003">TC-M04-003</a>、<a href="04-results.html#tc-m04-004">TC-M04-004</a>、<a href="05-delivery.html#tc-m05-005">TC-M05-005</a>、<a href="05-delivery.html#tc-m05-006">TC-M05-006</a></td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>关联 A 项完整 / 已评审</th>
+<th>单元</th>
+<th>集成与走查</th>
+<th>实板功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M01</td>
+<td>6/8 完整，0/8 已评审</td>
+<td>未执行</td>
+<td>未执行</td>
+<td>本页无独立编号，引用实际路径</td>
+</tr>
+<tr>
+<td>M02</td>
+<td>5/8 完整，0/8 已评审</td>
+<td>未执行</td>
+<td>未执行</td>
+<td>未执行，见实板索引</td>
+</tr>
+<tr>
+<td>M03</td>
+<td>7/10 完整，0/10 已评审</td>
+<td>未执行</td>
+<td>未执行</td>
+<td>未执行，见实板索引</td>
+</tr>
+<tr>
+<td>M04</td>
+<td>5/8 完整，0/8 已评审</td>
+<td>未执行</td>
+<td>未执行</td>
+<td>未执行，见实板索引</td>
+</tr>
+<tr>
+<td>M05</td>
+<td>8/11 完整，0/11 已评审</td>
+<td>未执行</td>
+<td>未执行</td>
+<td>本页无独立编号，引用实际路径</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>实测口径</strong>　正式用例未执行，无正式通过率。首版开发检查单列，独立验证尚未执行。模块引用的 A 项可以重合，局部覆盖沿用整项判定，不能把模块行相加。多个执行方式或变体保留同一编号。下表门槛与实测分开。</p>
+</section>
+<section id="4-单元测试覆盖率与重要路径" class="level2">
+<h2>4. 单元测试覆盖率与重要路径</h2>
+<p>按 test-case-design v0.1.10 的三级下限，以实际代码职责逐功能分别对照。每阶段独立统计。表内数字为最低要求。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模块与功能</th>
+<th>语句 / 分支下限</th>
+<th>重要路径</th>
+<th>阶段与实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01-plan.html#tc-m01-001">F11 识别工程与合并参数</a></td>
+<td>增强级 · 90% / 80%</td>
+<td><a href="01-plan.html#重要路径清单">3 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-004">F12 场景选择与来源</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="01-plan.html#重要路径清单">3 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-007">F13 快照与计划完整性</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="01-plan.html#重要路径清单">3 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-010">F14 有效段与物理擦除边界</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="01-plan.html#重要路径清单">4 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="02-device.html#tc-m02-001">F21 唯一探针与锁内目标</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="02-device.html#重要路径清单">4 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="02-device.html#tc-m02-003">F22 操作锁和整轮会话</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="02-device.html#重要路径清单">3 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="02-device.html#tc-m02-005">F23 连接连续性与临时身份</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="02-device.html#重要路径清单">2 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="02-device.html#tc-m02-006">F24 连接方式与复位限制</a></td>
+<td>增强级 · 90% / 80%</td>
+<td><a href="02-device.html#重要路径清单">1 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-001">F31 操作分派与提交</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="03-program.html#重要路径清单">4 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-004">F32 阶段判定与独立复核</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="03-program.html#重要路径清单">4 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-007">F33 精确读取和交付</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="03-program.html#重要路径清单">3 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-009">F34 重连降频与时限</a></td>
+<td>增强级 · 90% / 80%</td>
+<td><a href="03-program.html#重要路径清单">2 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-011">F35 恢复策略、资格与正式固件</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="03-program.html#重要路径清单">5 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-014">F36 暂停保持和继续运行</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="03-program.html#重要路径清单">2 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-001">F41 独立输出与日志隔离</a></td>
+<td>增强级 · 90% / 80%</td>
+<td><a href="04-results.html#重要路径清单">3 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-004">F42 结论与请求去重</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="04-results.html#重要路径清单">4 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-007">F43 测试与恢复分别判定</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="04-results.html#重要路径清单">2 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-009">F44 外部启动证据归属</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="04-results.html#重要路径清单">2 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-001">F51 帮助与版本展示</a></td>
+<td>基础级 · 80% / 70%</td>
+<td><a href="05-delivery.html#重要路径清单">1 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-002">F52 隔离安装与稳定入口</a></td>
+<td>增强级 · 90% / 80%</td>
+<td><a href="05-delivery.html#重要路径清单">3 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-005">F53 厂商适配与兼容能力</a></td>
+<td>关键级 · 95% / 90%</td>
+<td><a href="05-delivery.html#重要路径清单">3 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-008">F54 范围和交付复核</a></td>
+<td>交付物走查，暂无生产逻辑</td>
+<td><a href="05-delivery.html#重要路径清单">2 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-010">F55 重复与长时间交接</a></td>
+<td>增强级 · 90% / 80%</td>
+<td><a href="05-delivery.html#重要路径清单">1 条待核</a></td>
+<td>自测、独立验证均无计数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>统计范围</strong>　纳入全部自研逻辑，包括未命中处理、参数校验、映射、后端调用决策和错误出口。按实际构建核实文件、函数、混合区域和漏报。测试框架、替身、纯生成代码、厂商内部与第三方内部排除。生成区域内手写逻辑照计，纯硬件读写和物理效果单列实测。各模块第 2 节给出预期统计边界。</p>
+<p><strong>计算方法</strong>　执行语句数除以适用可执行语句数，已走分支结果数除以适用分支结果总数。保存分子、分母、构建、工具版本和过滤依据，用未舍入比率分别判断。不得用行覆盖率替代语句覆盖率。确认分母确为零时附依据列不适用。未运行、工具不支持、混合等级只有汇总时保留缺口。</p>
+<p><strong>共享与回归</strong>　自研适配层按最高风险关键级，由 <a href="05-delivery.html">M05 安装与版本管理</a> 唯一归集。相同版本、构建、阶段内按语句与分支标识取并集，重复调用不累加。不同阶段或不可比构建分别留证。变更后全量重跑适配层单元行，按影响复核调用方，影响不明全量回归。当前未执行。</p>
+<p><strong>重要路径</strong>　各等级均按报告内 P 编号核对触发、状态、禁止副作用及回收。两项比率均达到下限并逐路径通过，才满足覆盖要求。低于任一下限记未达标，断言不符记失败，缺证记待验证。实板与功能验收另判，不能用平均数抵消。</p>
+</section>
+<section id="5-待决判据" class="level2">
+<h2>5. 待决判据</h2>
+<p>设计稿 0.3 未固定下列量值。建议先评审 G1 的保持证据，再结合基准测量确定 G2～G4。可以先评审不依赖具体时长的逻辑分支，量化项补齐后仅复审受影响的用例。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>缺口及关联</th>
+<th>须确定的量</th>
+<th>如何取得依据</th>
+<th>确认前的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1 · A08 · <a href="03-program.html#hil-012">HIL-012</a></td>
+<td>暂停断开后连续观察时长、采样间隔与记录器分辨率</td>
+<td>先量运行时最大事件间隔及仪器丢帧情况，再按可检出的最短意外运行和调试保持需求选窗口。留存连续轨迹</td>
+<td>出现提前运行即可失败。无事件但窗口不足或缺采集证据，保持能力待核</td>
+</tr>
+<tr>
+<td>G2 · A09 · <a href="03-program.html#tc-m03-009">TC-M03-009</a>、<a href="03-program.html#tc-m03-010">TC-M03-010</a>、<a href="05-delivery.html#tc-m05-010">TC-M05-010</a></td>
+<td>默认重连次数与退避、各阶段时限和整轮截止，单位 ms</td>
+<td>按版本、频率、镜像大小与恢复路径分组。采冷启动、慢链路及正常耗时，结合上层可用总预算确定余量</td>
+<td>用模拟时钟验证给定值。额外两次与 500 ms 仅作样本，不能据此判产品默认值达标</td>
+</tr>
+<tr>
+<td>G3 · A11 · <a href="04-results.html#hil-005">HIL-005</a></td>
+<td>复位到登录、观察心跳的等待界限和有效复位轮数</td>
+<td>对齐独立复位标记与串口时间戳，逐轮量首提示、身份确认和两次心跳。记录重枚举造成的空窗</td>
+<td>旧提示或错板永不通过。无法确认归属或轮数不足时只保留单轮事实</td>
+</tr>
+<tr>
+<td>G4 · A13 · <a href="05-delivery.html#tc-m05-009">TC-M05-009</a>、<a href="05-delivery.html#tc-m05-010">TC-M05-010</a></td>
+<td>代表性负载、连续运行时长及有效烧录次数</td>
+<td>以实际日常频率、共享台架负载、器件可用擦写预算和历史故障频率定计划，先用替身测资源趋势，再单列允许的实板轮次</td>
+<td>历史频率未知。失效立即记录，未达到计划不判通过，禁止用跨中断时段凑连续时长</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>执行条件另记</strong>　厂商原始样本、适配器版本、擦除影响上界、读回对齐、UID 可取得性、连接事件链及可区分固件标识需要实测。对应的保守行为已有判据。缺少条件时登记受阻的版本、设备和补测方法，不扩大兼容声明。</p>
+</section>
+<section id="6-台架取证" class="level2">
+<h2>6. 台架取证</h2>
+<p><strong>边界</strong>　以下为正式实板用例的执行条件。已进行的单次开发自测见 <a href="#10-实板烧录与串口验证">DEV-02</a>。只使用可恢复的独立开发台架，先核实板号、探针号、供电、可擦区域、现有内容、基准镜像和恢复办法。越界、破坏性中断及故障竞争在主机替身进行。无法证明影响上界时不在板上试写。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>实板原号</th>
+<th>责任模块与观察</th>
+<th>关键取证点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="02-device.html#hil-001">HIL-001</a></td>
+<td>M02 现场枚举与探针对应</td>
+<td>设备清单时间、本机完整序号及退出码</td>
+</tr>
+<tr>
+<td><a href="02-device.html#hil-002">HIL-002</a></td>
+<td>M02 独立确认目标信息与连接副作用</td>
+<td>独立读数 V、测量时间、族号及容量</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-003">HIL-003</a></td>
+<td>M03 验证真实擦除影响与有效段</td>
+<td>实物版本、边界参照、前镜像及模式</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-004">HIL-004</a></td>
+<td>M03 独立校验能检出单字节差异</td>
+<td>两次比较字节数、首个差异、厂商调用</td>
+</tr>
+<tr>
+<td><a href="04-results.html#hil-005">HIL-005</a></td>
+<td>M04 四线 SWD 下区分连接复位与最终启动</td>
+<td>标记采集开始、预检、NORMAL、末尾软件复位时间与启动波形</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-006">HIL-006</a></td>
+<td>M03 首末字节和跨块读取</td>
+<td>地址、字节顺序、返回长度、分块证据</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-007">HIL-007</a></td>
+<td>M03 按清单切换两种可辨固件</td>
+<td>路径、装载段、实际读回、版本应答</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-008">HIL-008</a></td>
+<td>M03 实板恢复只用开测前的 Application A</td>
+<td>初始双摘要、实物记录、T 读回及父快照</td>
+</tr>
+<tr>
+<td><a href="02-device.html#hil-009">HIL-009</a></td>
+<td>M02 两工作区和外部调试器竞争</td>
+<td>两端时间戳、锁状态、探针调用</td>
+</tr>
+<tr>
+<td><a href="02-device.html#hil-010">HIL-010</a></td>
+<td>M02 原探针重接与同型换板</td>
+<td>比较结果、复位标记及事件覆盖时段</td>
+</tr>
+<tr>
+<td><a href="04-results.html#hil-011">HIL-011</a></td>
+<td>M04 真实请求重投与写前受控取消</td>
+<td>任务号、探针调用、提交与文件数量</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-012">HIL-012</a></td>
+<td>M03 从现有 PC 继续与下载后全程暂停</td>
+<td>时间轴、计数、连接副作用、采样间隔</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>连接与测量</strong>　按 <a href="../design/02-device.html#连接方式与硬件边界">M02 接线表</a> 核对 Windows 11 x64、AFP-LCM V1.0、STM32H533VET6 和 STLINK-V3MINIE。目标独立供电。CN4 的 3、5 或 7、6、4 分别接 J3 的 1、2、3、4，CN4-12 留空。串口另接 CN4-13、14 至 J3-5、6。记录厂商 CLI、探针固件、SWD 实际频率和连接副作用。示例电压与频率不是门槛。</p>
+<p>测电压时使用直流量程覆盖板卡声明供电范围的仪表，记录量程、分辨率、有效校准与同步测点。需要逻辑观察时用兼容目标电平的独立采集器，记录阈值、采样率、时间基准和丢帧检测。以已知活动信号确认活性。任何额外复位、采集缺口或串口映射变化都必须记录。</p>
+<p><strong>人工交接</strong>　操作者核对接线和空闲状态后通知采集方。采集方先标记任务、板卡、窗口、初始字节与时钟，回报就绪后才开始可能触发复位的动作。USART6 采用 115200、8N1、无流控。SecureCRT 与串口 MCP 二选一，使用独立终端日志或台架记录器。无可用观察手段时保留证据缺口。不得归档口令。</p>
+<p><strong>停止与恢复</strong>　身份或连续性失效、供电异常、目标不明、写入中断、校验最终失败或边界冲突，立即停止新增动作，保存最后可信状态。禁止自动重放。仅在确认原板、快照和恢复条件后依场景处置。状态不明时保持现场，人工诊断另立记录。退出先核实自有进程、操作锁，再归档并释放会话。</p>
+</section>
+<section id="7-执行与回归" class="level2">
+<h2>7. 执行与回归</h2>
+<p><strong>主机约定</strong>　从相应模块或安装后的 CLI 入口施加输入。仅替换厂商程序、文件故障、时钟和硬件等外部依赖。双层用例先在单元边界检查决策，再通过真实进程或文件交接验证相同行。上层策略以外部测试调用者提供的明确意图为准，分别核对上层应做的动作和 CLI 返回，未交付的公共执行器不计入覆盖。</p>
+<p>每轮以独立报告保存用例号、版本、数据行及变体、被测构建、依赖和环境、操作者、请求与会话引用、操作前后状态、期望和实际值、断言及原始证据。同行列举多个输入时按书写顺序加 .1、.2 等后缀，全部必跑。小集合逐值遍历。大型组合以边界、相邻越界、正常对照及故障交叠选样。时间先后由屏障和事件证据判定。</p>
+<p><strong>验收和缺陷</strong>　新用例待评审。明确通过后才作为相应版本的验收依据。实质变化保留原记录并按受影响范围复审。任何禁止副作用一经观察即判失败，不能被后续成功抵消。执行条件不足时记录受阻与续测条件。每个已确认缺陷关联可检出原错的用例及具体数据行，优先自动化。</p>
+<p>旧版与新版按同一输入和判据对照。只有旧版命中原错误且新版通过才成立。旧版无法复现时记录对照受限，保留新版结论。偶发缺陷记录历史有效分母、触发、负载、目标次数或连续时长与中断规则。先评审验证量再执行。开发自测、独立复测、必要回归和证据均满足后按流程关闭。其余保持待验证，特殊关闭由用户逐项确认。</p>
+<p><strong>交接</strong>　后续由 design-to-code 记录开发自测，code-to-test 独立验证。交接已评审的版本、编号、风险、统计边界、关键路径、共享回归、实板约束与缺口。首版按<a href="../design/06-acceptance.html#放行条件">设计放行条件</a>逐项核对。原始 Markdown 与同名 HTML 一起维护，离线阅读时保留相对目录。</p>
+</section>
+<section id="8-全部用例索引" class="level2">
+<h2>8. 全部用例索引</h2>
+<p>按模块和用例原号查找。编号和行为名称均可跳转，模块报告保留详细步骤与断言。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>M01 用例</th>
+<th>验证行为</th>
+<th>风险与方式</th>
+<th>验收项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01-plan.html#tc-m01-001">TC-M01-001</a></td>
+<td><a href="01-plan.html#tc-m01-001">首次分析只生成可核对的候选</a></td>
+<td>增强级 · 主机</td>
+<td>A04</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-002">TC-M01-002</a></td>
+<td><a href="01-plan.html#tc-m01-002">逐层覆盖和路径基准</a></td>
+<td>增强级 · 主机</td>
+<td>A04、A10</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-003">TC-M01-003</a></td>
+<td><a href="01-plan.html#tc-m01-003">拒绝非法配置和隐式迁移</a></td>
+<td>增强级 · 主机</td>
+<td>A04、A12</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-004">TC-M01-004</a></td>
+<td><a href="01-plan.html#tc-m01-004">五种预设与唯一目标</a></td>
+<td>关键级 · 主机</td>
+<td>A04、A05</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-005">TC-M01-005</a></td>
+<td><a href="01-plan.html#tc-m01-005">本轮 Build 抵御旧产物与增量误判</a></td>
+<td>关键级 · 主机</td>
+<td>A04、A05、A10</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-006">TC-M01-006</a></td>
+<td><a href="01-plan.html#tc-m01-006">历史制品须有独立的初始记录</a></td>
+<td>关键级 · 主机</td>
+<td>A05、A10</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-007">TC-M01-007</a></td>
+<td><a href="01-plan.html#tc-m01-007">双工作区交付只使用私有副本</a></td>
+<td>关键级 · 主机</td>
+<td>A05、A07</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-008">TC-M01-008</a></td>
+<td><a href="01-plan.html#tc-m01-008">父快照独立于单次副本</a></td>
+<td>关键级 · 主机</td>
+<td>A05、A07、A11</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-009">TC-M01-009</a></td>
+<td><a href="01-plan.html#tc-m01-009">固定文件与计划两份摘要</a></td>
+<td>关键级 · 主机</td>
+<td>A04、A05、A08</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-010">TC-M01-010</a></td>
+<td><a href="01-plan.html#tc-m01-010">由独立字节表验证三种格式</a></td>
+<td>关键级 · 主机</td>
+<td>A03、A05、A08</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-011">TC-M01-011</a></td>
+<td><a href="01-plan.html#tc-m01-011">无效镜像在设备访问前停止</a></td>
+<td>关键级 · 主机</td>
+<td>A05、A08</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-012">TC-M01-012</a></td>
+<td><a href="01-plan.html#tc-m01-012">尾部 1788 字节改变许可结论</a></td>
+<td>关键级 · 主机</td>
+<td>A03、A05、A08</td>
+</tr>
+<tr>
+<td><a href="01-plan.html#tc-m01-013">TC-M01-013</a></td>
+<td><a href="01-plan.html#tc-m01-013">稀疏段、非等长扇区和跨 Bank</a></td>
+<td>关键级 · 主机</td>
+<td>A03、A05、A08</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>M02 用例</th>
+<th>验证行为</th>
+<th>风险与方式</th>
+<th>验收项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="02-device.html#tc-m02-001">TC-M02-001</a></td>
+<td><a href="02-device.html#tc-m02-001">选择不依赖枚举次序</a></td>
+<td>关键级 · 主机</td>
+<td>A03、A07、A08</td>
+</tr>
+<tr>
+<td><a href="02-device.html#tc-m02-002">TC-M02-002</a></td>
+<td><a href="02-device.html#tc-m02-002">入锁后复查设备和布局</a></td>
+<td>关键级 · 主机</td>
+<td>A03、A04、A07</td>
+</tr>
+<tr>
+<td><a href="02-device.html#hil-001">HIL-001</a></td>
+<td><a href="02-device.html#hil-001">现场枚举与探针对应</a></td>
+<td>关键级 · 实板</td>
+<td>A03、A07、A08</td>
+</tr>
+<tr>
+<td><a href="02-device.html#hil-002">HIL-002</a></td>
+<td><a href="02-device.html#hil-002">独立确认目标信息与连接副作用</a></td>
+<td>关键级 · 实板</td>
+<td>A03、A04、A08</td>
+</tr>
+<tr>
+<td><a href="02-device.html#tc-m02-003">TC-M02-003</a></td>
+<td><a href="02-device.html#tc-m02-003">会话与独立操作的双向竞争</a></td>
+<td>关键级 · 主机</td>
+<td>A07、A09、A11</td>
+</tr>
+<tr>
+<td><a href="02-device.html#tc-m02-004">TC-M02-004</a></td>
+<td><a href="02-device.html#tc-m02-004">清理次序与孤儿进程</a></td>
+<td>关键级 · 主机</td>
+<td>A07、A09</td>
+</tr>
+<tr>
+<td><a href="02-device.html#hil-009">HIL-009</a></td>
+<td><a href="02-device.html#hil-009">两工作区和外部调试器竞争</a></td>
+<td>关键级 · 实板</td>
+<td>A07、A11</td>
+</tr>
+<tr>
+<td><a href="02-device.html#tc-m02-005">TC-M02-005</a></td>
+<td><a href="02-device.html#tc-m02-005">身份与连续性须同时成立</a></td>
+<td>关键级 · 主机</td>
+<td>A05、A07、A09、A11</td>
+</tr>
+<tr>
+<td><a href="02-device.html#hil-010">HIL-010</a></td>
+<td><a href="02-device.html#hil-010">原探针重接与同型换板</a></td>
+<td>关键级 · 实板</td>
+<td>A07、A09、A11</td>
+</tr>
+<tr>
+<td><a href="02-device.html#tc-m02-006">TC-M02-006</a></td>
+<td><a href="02-device.html#tc-m02-006">按真实接线选择连接方式</a></td>
+<td>增强级 · 主机</td>
+<td>A02、A03、A08</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>M03 用例</th>
+<th>验证行为</th>
+<th>风险与方式</th>
+<th>验收项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="03-program.html#tc-m03-001">TC-M03-001</a></td>
+<td><a href="03-program.html#tc-m03-001">各入口的硬件动作上限</a></td>
+<td>关键级 · 主机</td>
+<td>A02、A08、A12</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-002">TC-M03-002</a></td>
+<td><a href="03-program.html#tc-m03-002">默认下载及下载并暂停</a></td>
+<td>关键级 · 主机</td>
+<td>A02、A08、A10</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-003">TC-M03-003</a></td>
+<td><a href="03-program.html#tc-m03-003">最终参数必须对应被冻结的计划</a></td>
+<td>关键级 · 主机</td>
+<td>A04、A05、A08</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-003">HIL-003</a></td>
+<td><a href="03-program.html#hil-003">验证真实擦除影响与有效段</a></td>
+<td>关键级 · 实板</td>
+<td>A02、A03、A05、A08</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-004">TC-M03-004</a></td>
+<td><a href="03-program.html#tc-m03-004">同一非零返回码的不同失败阶段</a></td>
+<td>关键级 · 主机</td>
+<td>A08、A09、A10</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-005">TC-M03-005</a></td>
+<td><a href="03-program.html#tc-m03-005">区分未知擦除观测与未知边界</a></td>
+<td>关键级 · 主机</td>
+<td>A03、A08、A09、A10</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-006">TC-M03-006</a></td>
+<td><a href="03-program.html#tc-m03-006">只读复核只允许一次</a></td>
+<td>关键级 · 主机</td>
+<td>A08、A09、A10</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-004">HIL-004</a></td>
+<td><a href="03-program.html#hil-004">独立校验能检出单字节差异</a></td>
+<td>关键级 · 实板</td>
+<td>A02、A08、A10</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-007">TC-M03-007</a></td>
+<td><a href="03-program.html#tc-m03-007">分块与末块交付</a></td>
+<td>关键级 · 主机</td>
+<td>A08、A09、A10</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-008">TC-M03-008</a></td>
+<td><a href="03-program.html#tc-m03-008">拒绝覆盖与半文件发布</a></td>
+<td>关键级 · 主机</td>
+<td>A08、A09、A10</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-006">HIL-006</a></td>
+<td><a href="03-program.html#hil-006">首末字节和跨块读取</a></td>
+<td>关键级 · 实板</td>
+<td>A03、A08</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-009">TC-M03-009</a></td>
+<td><a href="03-program.html#tc-m03-009">写前有限重连不刷新预算</a></td>
+<td>增强级 · 主机</td>
+<td>A07、A09</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-010">TC-M03-010</a></td>
+<td><a href="03-program.html#tc-m03-010">总截止时间跨阶段生效</a></td>
+<td>增强级 · 主机</td>
+<td>A09、A10</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-011">TC-M03-011</a></td>
+<td><a href="03-program.html#tc-m03-011">七个默认场景和唯一责任方</a></td>
+<td>关键级 · 主机</td>
+<td>A05、A11</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-012">TC-M03-012</a></td>
+<td><a href="03-program.html#tc-m03-012">三策略逐行穿过异常矩阵</a></td>
+<td>关键级 · 主机</td>
+<td>A05、A09、A11</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-013">TC-M03-013</a></td>
+<td><a href="03-program.html#tc-m03-013">恢复始终绑定同一会话和原计划</a></td>
+<td>关键级 · 主机</td>
+<td>A05、A07、A09、A11</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-007">HIL-007</a></td>
+<td><a href="03-program.html#hil-007">按清单切换两种可辨固件</a></td>
+<td>关键级 · 实板</td>
+<td>A05、A08、A11</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-008">HIL-008</a></td>
+<td><a href="03-program.html#hil-008">实板恢复只用开测前的 Application A</a></td>
+<td>关键级 · 实板</td>
+<td>A05、A07、A11</td>
+</tr>
+<tr>
+<td><a href="03-program.html#tc-m03-014">TC-M03-014</a></td>
+<td><a href="03-program.html#tc-m03-014">控制失败保留先前结果</a></td>
+<td>关键级 · 主机</td>
+<td>A02、A08、A09</td>
+</tr>
+<tr>
+<td><a href="03-program.html#hil-012">HIL-012</a></td>
+<td><a href="03-program.html#hil-012">从现有 PC 继续与下载后全程暂停</a></td>
+<td>关键级 · 实板</td>
+<td>A03、A08</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>M04 用例</th>
+<th>验证行为</th>
+<th>风险与方式</th>
+<th>验收项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="04-results.html#tc-m04-001">TC-M04-001</a></td>
+<td><a href="04-results.html#tc-m04-001">无 IDE 的双模式契约</a></td>
+<td>增强级 · 主机</td>
+<td>A01、A10</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-002">TC-M04-002</a></td>
+<td><a href="04-results.html#tc-m04-002">同尾号探针与全部持久记录</a></td>
+<td>增强级 · 主机</td>
+<td>A07、A10</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-003">TC-M04-003</a></td>
+<td><a href="04-results.html#tc-m04-003">记录区不可用时保住原始事实</a></td>
+<td>增强级 · 主机</td>
+<td>A09、A10</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-004">TC-M04-004</a></td>
+<td><a href="04-results.html#tc-m04-004">四种状态和错误分类</a></td>
+<td>关键级 · 主机</td>
+<td>A08、A09、A10</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-005">TC-M04-005</a></td>
+<td><a href="04-results.html#tc-m04-005">同号并发重投与跨版本查询</a></td>
+<td>关键级 · 主机</td>
+<td>A07、A09、A10</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-006">TC-M04-006</a></td>
+<td><a href="04-results.html#tc-m04-006">提交前后崩溃窗口</a></td>
+<td>关键级 · 主机</td>
+<td>A09、A10</td>
+</tr>
+<tr>
+<td><a href="04-results.html#hil-011">HIL-011</a></td>
+<td><a href="04-results.html#hil-011">真实请求重投与写前受控取消</a></td>
+<td>关键级 · 实板</td>
+<td>A07、A09、A10</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-007">TC-M04-007</a></td>
+<td><a href="04-results.html#tc-m04-007">逐项回放六组业务与恢复结论</a></td>
+<td>关键级 · 主机</td>
+<td>A05、A10、A11</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-008">TC-M04-008</a></td>
+<td><a href="04-results.html#tc-m04-008">恢复意图、创建、提交和观察独立</a></td>
+<td>关键级 · 主机</td>
+<td>A05、A10、A11</td>
+</tr>
+<tr>
+<td><a href="04-results.html#tc-m04-009">TC-M04-009</a></td>
+<td><a href="04-results.html#tc-m04-009">观察窗口隔离和错板排除</a></td>
+<td>关键级 · 主机</td>
+<td>A02、A10、A11</td>
+</tr>
+<tr>
+<td><a href="04-results.html#hil-005">HIL-005</a></td>
+<td><a href="04-results.html#hil-005">四线 SWD 下区分连接复位与最终启动</a></td>
+<td>关键级 · 实板</td>
+<td>A02、A08、A10、A11</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>M05 用例</th>
+<th>验证行为</th>
+<th>风险与方式</th>
+<th>验收项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="05-delivery.html#tc-m05-001">TC-M05-001</a></td>
+<td><a href="05-delivery.html#tc-m05-001">独立入口无需编辑器或服务</a></td>
+<td>基础级 · 主机</td>
+<td>A01、A12</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-002">TC-M05-002</a></td>
+<td><a href="05-delivery.html#tc-m05-002">首次安装、更新与回退</a></td>
+<td>增强级 · 主机</td>
+<td>A01、A12</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-003">TC-M05-003</a></td>
+<td><a href="05-delivery.html#tc-m05-003">切换故障和旧版兼容限制</a></td>
+<td>增强级 · 主机</td>
+<td>A03、A12</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-004">TC-M05-004</a></td>
+<td><a href="05-delivery.html#tc-m05-004">厂商发现与一次锁定</a></td>
+<td>增强级 · 主机</td>
+<td>A01、A03、A10、A12</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-005">TC-M05-005</a></td>
+<td><a href="05-delivery.html#tc-m05-005">厂商调用与计划逐项对应</a></td>
+<td>关键级 · 主机</td>
+<td>A02、A03、A05、A08</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-006">TC-M05-006</a></td>
+<td><a href="05-delivery.html#tc-m05-006">按版本和语言回放原始证据</a></td>
+<td>关键级 · 主机</td>
+<td>A03、A08、A09、A10</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-007">TC-M05-007</a></td>
+<td><a href="05-delivery.html#tc-m05-007">兼容记录不跨设备和版本继承</a></td>
+<td>关键级 · 主机</td>
+<td>A03、A05、A08、A12</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-008">TC-M05-008</a></td>
+<td><a href="05-delivery.html#tc-m05-008">确认暂缓事项未形成操作门槛</a></td>
+<td>增强级 · 走查</td>
+<td>A06、A07</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-009">TC-M05-009</a></td>
+<td><a href="05-delivery.html#tc-m05-009">发布证据不全时不得判整体通过</a></td>
+<td>增强级 · 走查</td>
+<td>A13</td>
+</tr>
+<tr>
+<td><a href="05-delivery.html#tc-m05-010">TC-M05-010</a></td>
+<td><a href="05-delivery.html#tc-m05-010">重复和连续运行的有效样本</a></td>
+<td>增强级 · 主机</td>
+<td>A09、A13</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="01-plan.html">M01 配置与固件选择</a>　·　<a href="02-device.html">M02 设备选择与互斥</a>　·　<a href="03-program.html">M03 烧录、校验与恢复</a>　·　<a href="04-results.html">M04 输出、日志与协同</a>　·　<a href="05-delivery.html">M05 安装与版本管理</a>　·　<a href="#top">返回页首</a></p>
+</section>
+<section id="9-首版开发自测" class="level2">
+<h2>9. 首版开发自测</h2>
+<p><strong>DEV-01 · 2026-12-19</strong>　用户要求先交付 LCM Application 自动下载。正式用例 v0.1 仍待评审，本节记录独立于正式用例计数的首版开发检查。未改变设计稿 0.3。自测时本机 stm32_programmer.py 和 test_programmer.py 的 SHA-256 前 12 位分别为 099A2FA719E8、514565B46F50。Git 按仓库规则统一为 LF 后，分别为 CCE77147E3A6、BD7E670B83F5。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>结果与证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>构建检查</td>
+<td>CMake 4.4.3、GNU Arm 15.3.1。本机 Application 构建及离线预览通过。初次沙箱编译报 DLL 重定位。链接器有 newlib 系统调用桩告警，未据此推断串口结果</td>
+</tr>
+<tr>
+<td>镜像</td>
+<td>48608 字节，BIN SHA-256 为 573c6b2e466b7b5893d7da1a81ba289cd0a0dc9d895621de0d148e01677e795f</td>
+</tr>
+<tr>
+<td>主机开发检查</td>
+<td>程序入口、预览、目标不符、文件混用、校验缺证、编译失败，共 6 项通过。命令及限制见<a href="../../README.md">使用说明</a></td>
+</tr>
+<tr>
+<td>只读连接</td>
+<td>本机 check 返回 0，H533/523 族、512 KiB。未下发擦写、复位、暂停指令</td>
+</tr>
+<tr>
+<td>范围</td>
+<td>DEV-01 仅检查主机流程和只读连接。后续实板写入及应用观察单列在 DEV-02</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="10-实板烧录与串口验证" class="level2">
+<h2>10. 实板烧录与串口验证</h2>
+<p><strong>DEV-02 · 2026-12-19 · STM32 Programmer v0.1.0</strong>　LCM Application 实板下载、校验和软件复位通过。外部串口检查未收到登录提示或回显，Shell 验证未通过。下表取自同一台架的会话记录，时间为开发机本地时间。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>检查项</th>
+<th>观察结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20:25:22</td>
+<td>串口接收</td>
+<td>烧录前打开 COM5，115200、8N1、无流控。外部工具负责采集，烧录 CLI 不占用串口</td>
+</tr>
+<tr>
+<td>20:25:23</td>
+<td>构建与镜像</td>
+<td>Application 增量构建无需重新编译。ELF 与 BIN 核对通过，48,608 字节，SHA-256 与 DEV-01 相同。写入区间为 <code>[0x08000000, 0x0800BDE0)</code></td>
+</tr>
+<tr>
+<td>20:25:23</td>
+<td>目标预检</td>
+<td>STM32CubeProgrammer 2.24.0、STLINK-V3MINIE V3J17M11、四线 SWD 8000 kHz、3.31 V。识别 STM32H533/523，设备 ID 0x478，512 KiB，未接 NRST</td>
+</tr>
+<tr>
+<td>20:25:24</td>
+<td>写入与校验通过</td>
+<td>一次下载，厂商程序依次报告 <code>File download complete</code> 和 <code>Download verified successfully</code></td>
+</tr>
+<tr>
+<td>20:25:25</td>
+<td>软件复位通过</td>
+<td>厂商程序报告 <code>Software reset is performed</code>，烧录 CLI 退出码为 0</td>
+</tr>
+<tr>
+<td>20:25:30 至 20:26:12</td>
+<td>启动观察</td>
+<td>串口接收 0 字节，无登录提示。SWD 两次读取应用心跳，计数从 0x1CB 增至 0x1D8，应用有运行迹象</td>
+</tr>
+<tr>
+<td>20:27:20 至 20:28:12</td>
+<td>Shell 验证未通过</td>
+<td>重新打开 COM5 并使能 DTR、RTS。发送回车和测试字符均收到 0 字节。无复位复查时，发送回车前后板端 USART6 接收计数未增加。未完成登录和命令验证</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复测建议</strong>　先按<a href="../design/02-device.html#连接方式与硬件边界">接线表</a>核对 VCP 两根信号线及共地，再单独打开串口，复查登录提示、命令响应和板端接收计数。现有记录无法确定无回显的原因。</p>
+<p><strong>验证范围</strong>　仅记录一次正常下载及随后的串口检查。尚未测量实际擦除边界、注入独立校验差异或采集复位波形。<a href="03-program.html#hil-003">HIL-003</a>、<a href="03-program.html#hil-004">HIL-004</a>、<a href="04-results.html#hil-005">HIL-005</a> 均未按正式用例执行。独立验证与覆盖率测量仍待开展。</p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow 9fafe78f85ba8ae5fad61969e8c19bb8a7ebc5fa067112540f2f584611a944e3 -->

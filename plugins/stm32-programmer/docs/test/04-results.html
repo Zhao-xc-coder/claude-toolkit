@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="d33989fba3056f110a49a7d0edb4c3162a66682a26272ac354de30f8ed9e058a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>M04 输出、日志与协同测试报告 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="04-results.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#1-范围与结论">1. 范围与结论</a>
+<a href="#2-测试用例">2. 测试用例</a>
+<a href="#3-开发自测">3. 开发自测</a>
+<a href="#4-独立验证">4. 独立验证</a>
+<a href="#5-问题与复测">5. 问题与复测</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="m04-输出日志与协同测试报告" class="level1">
+<h1>M04 输出、日志与协同测试报告</h1>
+<p><a href="00-overview.html">测试总览</a>　·　<a href="../design/04-results.html">设计原文</a>　·　报告与用例 v0.1　·　2026-12-19　·　test-case-design v0.1.10</p>
+<p><strong>11 条用例　·　33 行操作与数据　·　2 条实板用例　·　正式用例待评审，首版已做局部自测</strong></p>
+<p><a href="#2-测试用例">本页索引</a>　/　<a href="#重要路径清单">路径清单</a>　/　<a href="#tc-m04-001">第一条用例</a>　/　<a href="#hil-011">实板入口</a>　/　<a href="#5-问题与复测">问题与复测</a></p>
+<section id="1-范围与结论" class="level2">
+<h2>1. 范围与结论</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>基线</th>
+<th>本轮说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求与设计</td>
+<td><a href="../../DESIGN.html#决策基线">B13 与 Q、R 确认结果</a> · 已确认设计稿 0.3 · <a href="../design/06-acceptance.html#验收索引">验收索引</a>。首次编制，目标 v0.1.0</td>
+</tr>
+<tr>
+<td>验证范围</td>
+<td>独立输出与日志隔离、结论与请求去重、测试与恢复分别判定、外部启动证据归属。超出模块的观察按责任方交接。</td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>增强级、关键级。按功能分别提议。关键级 8 条，增强级 3 条</td>
+</tr>
+<tr>
+<td>评审与覆盖</td>
+<td>5/8 完整，0/8 已评审。分母为本模块关联的 A 编号，沿用项目整项状态，跨模块不相加。</td>
+</tr>
+<tr>
+<td>实际结论</td>
+<td>烧录退出码为 0，外部串口 Shell 验证未通过，详见<a href="#3-开发自测">开发自测</a>。正式用例未执行，独立验证未执行。</td>
+</tr>
+<tr>
+<td>当前风险</td>
+<td>A08 G1 暂停断开后的保持时长，A09 G2 生产重试与超时预算，A11 G3 启动窗口和复位轮次。见<a href="00-overview.html#5-待决判据">判据清单</a>。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>故障字典</strong>　按同一行从左到右一一对应。每个编号单独注入一次，编号作为数据行后缀。用已标注的事件序列产生预期，另与 <a href="../design/04-results.html#错误分类与日志">M04 细分码</a> 核对。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>子码</th>
+<th>单独注入的事实（依次）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1001、1002</td>
+<td>工具缺失、所需能力未验证</td>
+</tr>
+<tr>
+<td>2001、2002、2003</td>
+<td>非法参数、版本不兼容、同号不同意图</td>
+</tr>
+<tr>
+<td>3001、3002、3003</td>
+<td>选择不唯一、占用、目标连续性失效</td>
+</tr>
+<tr>
+<td>4001、4002、4003</td>
+<td>通信超时、断开、独立 read 短读</td>
+</tr>
+<tr>
+<td>5001、5002、5003</td>
+<td>文件摘要错误、计划地址冲突、擦除不合规</td>
+</tr>
+<tr>
+<td>6001、6002、6003</td>
+<td>明确擦除失败、明确写入失败、已提交且状态不明</td>
+</tr>
+<tr>
+<td>7001、7002、7003</td>
+<td>校验短读、完整数据不等、厂商校验失败</td>
+</tr>
+<tr>
+<td>8001、8002</td>
+<td>复位失败、暂停或继续未确认</td>
+</tr>
+<tr>
+<td>9001、9002、9003</td>
+<td>输出证据矛盾、用户取消、清理失败</td>
+</tr>
+<tr>
+<td>9004、9005、9006</td>
+<td>日志或索引不可用、文件发布冲突、请求记录缺失</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>观察边界</strong>　结果归并用真实模块接口。业务标签及串口结论由独立观察方提供。只检查 CLI 交接事实与上层预期的对应，不把 Serial MCP、Shell 或公共执行工具内部逻辑计入本项目。</p>
+</section>
+<section id="2-测试用例" class="level2">
+<h2>2. 测试用例</h2>
+<p><strong>覆盖对应表</strong>　编号直达用例。每行先核对功能所属的检查项，再按路径清单落实具体断言。覆盖列沿用项目整项判据，所有用例版本均为 0.1。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>需求与设计</th>
+<th>功能与验收场景</th>
+<th>深度与依据</th>
+<th>用例编号</th>
+<th>覆盖与评审</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01→A01、D07→A07、D09→A09、D10→A10 · R-06、R-08、R-11</td>
+<td>F41 独立输出与日志隔离。正常、边界、异常、切换与隔离</td>
+<td>增强级 · 不同消费者若读取不同状态会误导后续诊断</td>
+<td><a href="#tc-m04-001">TC-M04-001</a>、<a href="#tc-m04-002">TC-M04-002</a>、<a href="#tc-m04-003">TC-M04-003</a></td>
+<td>A09 判据待定，其余见总览。待评审</td>
+</tr>
+<tr>
+<td>D07→A07、D08→A08、D09→A09、D10→A10 · R-03、R-06、R-07、R-11</td>
+<td>F42 结论与请求去重。正常、边界、故障注入、隔离、停止和恢复</td>
+<td>关键级 · 误判成功或重复投递可触发额外写入，调用方未必察觉</td>
+<td><a href="#tc-m04-004">TC-M04-004</a>、<a href="#tc-m04-005">TC-M04-005</a>、<a href="#tc-m04-006">TC-M04-006</a>、<a href="#hil-011">HIL-011</a></td>
+<td>A08、A09 判据待定，其余见总览。待评审</td>
+</tr>
+<tr>
+<td>D05→A05、D10→A10、D11→A11 · Q-02、R-07</td>
+<td>F43 测试与恢复分别判定。正常、边界、故障注入、隔离、停止和恢复</td>
+<td>关键级 · 恢复成功可能掩盖原故障，缺失子任务会让现场不可追溯</td>
+<td><a href="#tc-m04-007">TC-M04-007</a>、<a href="#tc-m04-008">TC-M04-008</a></td>
+<td>A11 判据待定，其余见总览。待评审</td>
+</tr>
+<tr>
+<td>D02→A02、D08→A08、D10→A10、D11→A11 · R-02、R-10</td>
+<td>F44 外部启动证据归属。正常、边界、故障注入、隔离、停止和恢复</td>
+<td>关键级 · 旧输出或错板信息可造成业务假通过</td>
+<td><a href="#tc-m04-009">TC-M04-009</a>、<a href="#hil-005">HIL-005</a></td>
+<td>A11、A08 判据待定，其余见总览。待评审</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>单元测试覆盖率门槛</strong>　依据 test-case-design v0.1.10。本轮为建议分级。逐功能分别核算，分母按实现后文件、函数和混合区域确认。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能与等级</th>
+<th>预计纳入的自研范围</th>
+<th>语句下限</th>
+<th>分支下限</th>
+<th>用例起点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F41 增强级</td>
+<td>结果序列化、任务目录、日志与脱敏</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="#tc-m04-001">TC-M04-001</a></td>
+</tr>
+<tr>
+<td>F42 关键级</td>
+<td>状态合并、稳定请求号、持久边界和中断恢复</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="#tc-m04-004">TC-M04-004</a></td>
+</tr>
+<tr>
+<td>F43 关键级</td>
+<td>父子关联、状态投影及外部汇总契约</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="#tc-m04-007">TC-M04-007</a></td>
+</tr>
+<tr>
+<td>F44 关键级</td>
+<td>CLI 侧关联号与事件交接，业务解析由外部观察</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="#tc-m04-009">TC-M04-009</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>统计范围明细</strong>　上表对应各功能的预期位置。所有自研决策、转换、错误处理及未命中逻辑纳入两项统计。仅排除厂商与第三方内部、纯生成和测试代码。直接硬件动作单列实物证据。详见<a href="00-overview.html#4-单元测试覆盖率与重要路径">统计规则</a>。</p>
+<p><strong>共用适配器与调用方</strong>　自研 CubeProgrammer 适配层唯一统计归 <a href="05-delivery.html#tc-m05-005">M05 · F53</a>。计划按关键级取证，因默认下载与恢复依赖其目标选择、擦除参数和阶段解析。厂商程序内部不计入。以下按业务入口保留各自等级。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>依赖方向</th>
+<th>调用方责任与风险</th>
+<th>路径样本及全量回归入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M01 → 能力记录</td>
+<td>关键级 · 将最大影响与分区比较</td>
+<td><a href="01-plan.html#tc-m01-012">TC-M01-012</a>、<a href="01-plan.html#tc-m01-013">TC-M01-013</a></td>
+</tr>
+<tr>
+<td>M02 → 枚举与连接</td>
+<td>关键级 · 核对 SN 及原板，增强级 · 连接副作用</td>
+<td><a href="02-device.html#tc-m02-001">TC-M02-001</a>、<a href="02-device.html#tc-m02-002">TC-M02-002</a>、<a href="02-device.html#tc-m02-006">TC-M02-006</a>、<a href="02-device.html#hil-002">HIL-002</a></td>
+</tr>
+<tr>
+<td>M03 → 写入、读回、控制</td>
+<td>关键级 · 提交和恢复，增强级 · 重连预算</td>
+<td><a href="03-program.html#tc-m03-003">TC-M03-003</a>、<a href="03-program.html#tc-m03-006">TC-M03-006</a>、<a href="03-program.html#tc-m03-009">TC-M03-009</a>、<a href="03-program.html#tc-m03-012">TC-M03-012</a>、<a href="03-program.html#hil-008">HIL-008</a></td>
+</tr>
+<tr>
+<td>M04 接收阶段记录</td>
+<td>关键级 · 结果判定，增强级 · 归档</td>
+<td><a href="#tc-m04-004">TC-M04-004</a>、<a href="#tc-m04-002">TC-M04-002</a></td>
+</tr>
+<tr>
+<td>M05 → 探测与适配</td>
+<td>增强级 · 发现，关键级 · 参数与证据</td>
+<td><a href="05-delivery.html#tc-m05-004">TC-M05-004</a>、<a href="05-delivery.html#tc-m05-005">TC-M05-005</a>、<a href="05-delivery.html#tc-m05-006">TC-M05-006</a>、<a href="05-delivery.html#tc-m05-007">TC-M05-007</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>变更回归</strong>　实现、配置及旧新版本待交付。共享部分修改后，两阶段均重跑适配器全部单元用例和参数行，包含原失败项。由变更点沿参数、实例、共享状态、错误返回追溯调用方。范围明确时逐项说明排除依据，未知时覆盖上表所有调用方全部相关用例及实板路径。统计去重见<a href="00-overview.html#4-单元测试覆盖率与重要路径">统计规则</a>。</p>
+<section id="重要路径清单" class="level3">
+<h3>重要路径清单</h3>
+<p>表中列出每条路径的一项辨别性断言及对应数据行，其他行也须逐条执行。主机与实板均指开发自测、独立验证分别留证，走查由独立验证完成。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>路径与用例</th>
+<th>触发条件</th>
+<th>必须核对的结果</th>
+<th>用例与方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-m04-001">无 IDE 的双模式契约</a> · P-M04-001 · 增强级</td>
+<td>核对主机时钟跳变和多次尝试</td>
+<td>时间字段有时区，耗时与单调时钟差一致。实测、请求、未知分开</td>
+<td><a href="#tc-m04-001">TC-M04-001</a> · 主机 V02</td>
+</tr>
+<tr>
+<td><a href="#tc-m04-002">同尾号探针与全部持久记录</a> · P-M04-002 · 增强级</td>
+<td>扫描 result.json、execution.log、programmer_raw.log、请求索引和异常文本</td>
+<td>完整 SN、UID、凭据、固件全文零泄露，保留原有通道顺序、任务号与业务结论</td>
+<td><a href="#tc-m04-002">TC-M04-002</a> · 主机 V02</td>
+</tr>
+<tr>
+<td><a href="#tc-m04-003">记录区不可用时保住原始事实</a> · P-M04-003 · 增强级</td>
+<td>写入和校验确认后令结果落盘失败</td>
+<td>记录日志缺口与修改事实，不报告全成功，不重写</td>
+<td><a href="#tc-m04-003">TC-M04-003</a> · 主机 V02</td>
+</tr>
+<tr>
+<td><a href="#tc-m04-004">四种状态和错误分类</a> · P-M04-004 · 关键级</td>
+<td>首次校验失败后分别给一次完整通过、短读或内容不同</td>
+<td>初始 7003 仍保留。后续正常时成功带警告。后两项部分完成，分别 7001、7002，禁止运行</td>
+<td><a href="#tc-m04-004">TC-M04-004</a> · 主机 V02</td>
+</tr>
+<tr>
+<td><a href="#tc-m04-005">同号并发重投与跨版本查询</a> · P-M04-005 · 关键级</td>
+<td>同号换目标、换操作、换地址计划，再以新业务 J2 明确发起</td>
+<td>同号不同意图 2003，无新提交。独立 J2 可执行一次，与 J1 记录隔离</td>
+<td><a href="#tc-m04-005">TC-M04-005</a> · 主机 V02</td>
+</tr>
+<tr>
+<td><a href="#tc-m04-006">提交前后崩溃窗口</a> · P-M04-006 · 关键级</td>
+<td>进程已启动后分别丢失回显、强制结束、截断最终记录</td>
+<td>全过程至多一个写进程，不从当前目录重建计划，不能确认的阶段保留未知</td>
+<td><a href="#tc-m04-006">TC-M04-006</a> · 主机 V02</td>
+</tr>
+<tr>
+<td><a href="#hil-011">真实请求重投与写前受控取消</a> · P-HIL-011 · 关键级</td>
+<td>以新号 J3 做独立检查</td>
+<td>新任务可获得已释放资源。J1、J2 记录仍可辨，未触发自动补烧</td>
+<td><a href="#hil-011">HIL-011</a> · 实板 S03</td>
+</tr>
+<tr>
+<td><a href="#tc-m04-007">逐项回放六组业务与恢复结论</a> · P-M04-007 · 关键级</td>
+<td>FAIL 搭配 SUCCESS、FAILED 和 SKIPPED</td>
+<td>整轮均失败。分列已恢复、恢复也失败、跳过留现场，业务失败不被覆盖</td>
+<td><a href="#tc-m04-007">TC-M04-007</a> · 主机 V02</td>
+</tr>
+<tr>
+<td><a href="#tc-m04-008">恢复意图、创建、提交和观察独立</a> · P-M04-008 · 关键级</td>
+<td>恢复写后分别复位失败、必要清理失败</td>
+<td>已提交，C1 为 PARTIAL，恢复 FAILED。两例保留各自真实复位状态</td>
+<td><a href="#tc-m04-008">TC-M04-008</a> · 主机 V02</td>
+</tr>
+<tr>
+<td><a href="#tc-m04-009">观察窗口隔离和错板排除</a> · P-M04-009 · 关键级</td>
+<td>交换 COM 后重枚举，另只给 development 或仅一个心跳值</td>
+<td>重新确认映射，禁止沿用旧窗口。仅报告已证实响应，缺少唯一构建或心跳变化不判通过</td>
+<td><a href="#tc-m04-009">TC-M04-009</a> · 主机 V02</td>
+</tr>
+<tr>
+<td><a href="#hil-005">四线 SWD 下区分连接复位与最终启动</a> · P-HIL-005 · 关键级</td>
+<td>按独立请求逐轮仅复位运行并新建观察窗口</td>
+<td>每轮写入零次，逐轮保存启动及交互结论。次数与观察时限待定，不能以最后一轮代表整组</td>
+<td><a href="#hil-005">HIL-005</a> · 实板 S03</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>用例评审记录</strong>　2026-12-19 首次提交本页 11 条 v0.1。待评审，尚无通过或退回记录。设计稿确认范围与用例评审分开。后续按编号保留意见、变动依据和复审版本。</p>
+<p><strong>缺陷关联共用说明</strong>　目前没有已确认产品缺陷，本页全部用例的缺陷回归、前后对照、偶发验证和关闭条件暂无适用记录。出现缺陷后在命中用例和第 5 节双向补录。</p>
+</section>
+<section id="tc-m04-001" class="level3">
+<h3>TC-M04-001</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>无 IDE 的双模式契约</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · <a href="../design/04-results.html">M04</a> · <a href="../design/06-acceptance.html#验收索引">D01→A01、D10→A10</a> · <a href="../design/06-acceptance.html#评审决策验收">R-08</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>F41 · 增强级。不同消费者若读取不同状态会误导后续诊断</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-M04-001 · <a href="#重要路径清单">路径清单</a> · <a href="00-overview.html#7-执行与回归">主机约定</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>各行及并列变体独立重置，行内按先后执行。以不同输入触发同一功能的可区分结果，逐项比对观察列。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测、独立验证分别取证 · 单元与集成 · 自动执行</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>普通终端禁用 IDE、MCP 与 stdin 交互。相同脱敏输入轨迹分别走两个入口，共享业务语义</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐行核对返回、次数、顺序和未选对象。未列入预期的擦写、控制和跨任务修改次数均为零。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 待评审 · 未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据行</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>从两个工作目录调用同一查询，一次默认一次 JSON，厂商夹带中文进度和告警</td>
+<td>捕获标准输出原始字节、错误流、退出码和结果文件</td>
+<td>Text 先给结论。JSON 是唯一 UTF-8 对象，无横幅、提示或进度。状态、阶段、主码、警告与归档一致</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>核对主机时钟跳变和多次尝试</td>
+<td>任务号、时区、单调耗时 ms、频率 kHz、电压 V、容量字节</td>
+<td>时间字段有时区，耗时与单调时钟差一致。实测、请求、未知分开</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>模拟输出截断、进程强杀、非法对象或退出码冲突</td>
+<td>调用方接收记录与后续动作</td>
+<td>消费者报告执行异常，只能查询原记录，不补写或推断成功</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　分开保存脱敏记录和原始断言。关闭观察者，保留未决请求，下一轮使用隔离记录区。</p>
+<p><a href="#2-测试用例">本页索引</a>　·　<a href="00-overview.html">测试总览</a>　·　<a href="#tc-m04-002">下一条</a></p>
+</section>
+<section id="tc-m04-002" class="level3">
+<h3>TC-M04-002</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>同尾号探针与全部持久记录</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · <a href="../design/04-results.html">M04</a> · <a href="../design/06-acceptance.html#验收索引">D07→A07、D10→A10</a> · <a href="../design/06-acceptance.html#评审决策验收">R-08</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>F41 · 增强级。不同消费者若读取不同状态会误导后续诊断</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-M04-002 · <a href="#重要路径清单">路径清单</a> · <a href="00-overview.html#7-执行与回归">主机约定</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>各行及并列变体独立重置，行内按先后执行。以不同输入触发同一功能的可区分结果，逐项比对观察列。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测、独立验证分别取证 · 单元与集成 · 自动执行</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>两个不同完整 SN 同后缀，使用可搜索的合成 UID、凭据和固件标记。并发两任务</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐行核对返回、次数、顺序和未选对象。未列入预期的擦写、控制和跨任务修改次数均为零。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 待评审 · 未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据行</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>列出并选择两探针，厂商双通道分别输出敏感标记</td>
+<td>本机枚举、实际选中目标、两任务目录</td>
+<td>本机可准确选全号，任务目录不同，归档代号可区分且不能作为硬件选择键</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>扫描 result.json、execution.log、programmer_raw.log、请求索引和异常文本</td>
+<td>标记命中数、顺序、通道与来源</td>
+<td>完整 SN、UID、凭据、固件全文零泄露，保留原有通道顺序、任务号与业务结论</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>工作区外执行一次，再轮转已结束日志</td>
+<td>目录、活动记录与其他任务文件</td>
+<td>落到用户日志区。活动任务不被清理，不影响设备或其他项目</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　分开保存脱敏记录和原始断言。关闭观察者，保留未决请求，下一轮使用隔离记录区。</p>
+<p><a href="#tc-m04-001">上一条</a>　·　<a href="#2-测试用例">本页索引</a>　·　<a href="00-overview.html">测试总览</a>　·　<a href="#tc-m04-003">下一条</a></p>
+</section>
+<section id="tc-m04-003" class="level3">
+<h3>TC-M04-003</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>记录区不可用时保住原始事实</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · <a href="../design/04-results.html">M04</a> · <a href="../design/06-acceptance.html#验收索引">D09→A09、D10→A10</a> · <a href="../design/06-acceptance.html#评审决策验收">R-06、R-11</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>F41 · 增强级。不同消费者若读取不同状态会误导后续诊断</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-M04-003 · <a href="#重要路径清单">路径清单</a> · <a href="00-overview.html#7-执行与回归">主机约定</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>各行及并列变体独立重置，行内按先后执行。以不同输入触发同一功能的可区分结果，逐项比对观察列。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测、独立验证分别取证 · 单元与集成 · 自动执行</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>隔离目录可在指定阶段拒绝写入，另有标准输出捕获</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐行核对返回、次数、顺序和未选对象。未列入预期的擦写、控制和跨任务修改次数均为零。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 待评审 · 未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据行</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>预先禁止创建任务日志，再令提交索引拒写</td>
+<td>设备触点和厂商进程</td>
+<td>无日志位置时不触目标，提交不可持久化时不启动写进程，报告 9004</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>写入和校验确认后令结果落盘失败</td>
+<td>可用通道、已知状态和重放计数</td>
+<td>记录日志缺口与修改事实，不报告全成功，不重写</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>写入明确失败后同时让清理和日志失败</td>
+<td>主次错误及保留状态</td>
+<td>主错 6002，另保留 9003、9004。不能声称旧镜像完好</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　分开保存脱敏记录和原始断言。关闭观察者，保留未决请求，下一轮使用隔离记录区。</p>
+<p><a href="#tc-m04-002">上一条</a>　·　<a href="#2-测试用例">本页索引</a>　·　<a href="00-overview.html">测试总览</a>　·　<a href="#tc-m04-004">下一条</a></p>
+</section>
+<section id="tc-m04-004" class="level3">
+<h3>TC-M04-004</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>四种状态和错误分类</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · <a href="../design/04-results.html">M04</a> · <a href="../design/06-acceptance.html#验收索引">D08→A08、D09→A09、D10→A10</a> · <a href="../design/06-acceptance.html#评审决策验收">R-03、R-07、R-11</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>F42 · 关键级。误判成功或重复投递可触发额外写入，调用方未必察觉</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-M04-004 · <a href="#重要路径清单">路径清单</a> · <a href="00-overview.html#7-执行与回归">主机约定</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>各行及并列变体独立重置，行内按先后执行。以不同输入触发同一功能的可区分结果，逐项比对观察列。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>按表中异常点改变外部输入，禁止项一旦出现即留证。重放竞态与故障注入，联查恢复、回退及 HIL-011。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测、独立验证分别取证 · 单元 · 自动执行</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>给定独立证据表，逐行渲染两种输出，检查四位字符串与厂商整数退出码</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐行核对返回、次数、顺序和未选对象。未列入预期的擦写、控制和跨任务修改次数均为零。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 待评审 · 未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据行</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>完整成功、关键写入中断、写完校验后复位失败、设备忙分别结算</td>
+<td>状态、进程码、错误与最后可信阶段</td>
+<td>SUCCESS/0/0000、FAILED/1/6003、PARTIAL/2/8001、NOT_EXECUTED/3/3002。中断不表示零修改</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>首次校验失败后分别给一次完整通过、短读或内容不同</td>
+<td>S05、S06、最终校验和主码</td>
+<td>初始 7003 仍保留。后续正常时成功带警告。后两项部分完成，分别 7001、7002，禁止运行</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>按 M04 每个错误子码独立输入对应单故障，再叠加次要清理错误</td>
+<td>原始错误样本、文本与 JSON 主次码</td>
+<td>逐码与本页故障字典一致，清理不抢首错。未提交、已开始无成果、已有部分成果时取消依次为 NOT_EXECUTED、FAILED、PARTIAL，主码 9002</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　分开保存脱敏记录和原始断言。关闭观察者，保留未决请求，下一轮使用隔离记录区。</p>
+<p><a href="#tc-m04-003">上一条</a>　·　<a href="#2-测试用例">本页索引</a>　·　<a href="00-overview.html">测试总览</a>　·　<a href="#tc-m04-005">下一条</a></p>
+</section>
+<section id="tc-m04-005" class="level3">
+<h3>TC-M04-005</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>同号并发重投与跨版本查询</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · <a href="../design/04-results.html">M04</a> · <a href="../design/06-acceptance.html#验收索引">D07→A07、D09→A09、D10→A10</a> · <a href="../design/06-acceptance.html#评审决策验收">R-06</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>F42 · 关键级。误判成功或重复投递可触发额外写入，调用方未必察觉</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-M04-005 · <a href="#重要路径清单">路径清单</a> · <a href="00-overview.html#7-执行与回归">主机约定</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>各行及并列变体独立重置，行内按先后执行。以不同输入触发同一功能的可区分结果，逐项比对观察列。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>按表中异常点改变外部输入，禁止项一旦出现即留证。重放竞态与故障注入，联查恢复、回退及 HIL-011。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测、独立验证分别取证 · 集成 · 自动执行</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>两个工作区共享记录区，完整请求 J1，目标 P，版本 V1/V2 可互读。替身可冻结在提交后</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐行核对返回、次数、顺序和未选对象。未列入预期的擦写、控制和跨任务修改次数均为零。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 待评审 · 未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据行</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>屏障并发送同一 J1，执行中及完成后在另一工作区查状态和重投</td>
+<td>原子登记、真实任务号、所有厂商调用</td>
+<td>仅一个持有者。运行中只读，不冒认写成。终结后返回原结果，全程只有一个写进程</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>同号换目标、换操作、换地址计划，再以新业务 J2 明确发起</td>
+<td>冲突号、任务历史及写计数</td>
+<td>同号不同意图 2003，无新提交。独立 J2 可执行一次，与 J1 记录隔离</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>轮转普通日志后用 V2 重投，再模拟缺索引和损坏索引</td>
+<td>原任务、引用和新进程数</td>
+<td>不能靠轮转或切换版本绕过去重。查无记录 9006，不可用 9004，重投均零新增写入</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　分开保存脱敏记录和原始断言。关闭观察者，保留未决请求，下一轮使用隔离记录区。</p>
+<p><a href="#tc-m04-004">上一条</a>　·　<a href="#2-测试用例">本页索引</a>　·　<a href="00-overview.html">测试总览</a>　·　<a href="#tc-m04-006">下一条</a></p>
+</section>
+<section id="tc-m04-006" class="level3">
+<h3>TC-M04-006</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>提交前后崩溃窗口</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · <a href="../design/04-results.html">M04</a> · <a href="../design/06-acceptance.html#验收索引">D09→A09、D10→A10</a> · <a href="../design/06-acceptance.html#评审决策验收">R-06</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>F42 · 关键级。误判成功或重复投递可触发额外写入，调用方未必察觉</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-M04-006 · <a href="#重要路径清单">路径清单</a> · <a href="00-overview.html#7-执行与回归">主机约定</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>各行及并列变体独立重置，行内按先后执行。以不同输入触发同一功能的可区分结果，逐项比对观察列。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>按表中异常点改变外部输入，禁止项一旦出现即留证。重放竞态与故障注入，联查恢复、回退及 HIL-011。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测、独立验证分别取证 · 集成 · 自动执行</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>按时间点独立运行受控子进程，父任务持有原请求号。各轮仅对替身终止</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐行核对返回、次数、顺序和未选对象。未列入预期的擦写、控制和跨任务修改次数均为零。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 待评审 · 未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据行</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>在持久提交标记成功后、进程创建前令父进程退出</td>
+<td>持久记录与 OS 启动计数</td>
+<td>实际启动零次，查询仍按可能已擦写处理。禁止补写、补控制和恢复</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>进程已启动后分别丢失回显、强制结束、截断最终记录</td>
+<td>最后可信阶段、同号查询与启动计数</td>
+<td>全过程至多一个写进程，不从当前目录重建计划，不能确认的阶段保留未知</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>终态落盘后丢失标准输出，取原号查询</td>
+<td>终态记录、查询副作用和日志 ID</td>
+<td>找回原任务的确切结论，零新增硬件访问</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　分开保存脱敏记录和原始断言。关闭观察者，保留未决请求，下一轮使用隔离记录区。</p>
+<p><a href="#tc-m04-005">上一条</a>　·　<a href="#2-测试用例">本页索引</a>　·　<a href="00-overview.html">测试总览</a>　·　<a href="#hil-011">下一条</a></p>
+</section>
+<section id="hil-011" class="level3">
+<h3>HIL-011</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>真实请求重投与写前受控取消</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · <a href="../design/04-results.html">M04</a> · <a href="../design/06-acceptance.html#验收索引">D07→A07、D09→A09、D10→A10</a> · <a href="../design/06-acceptance.html#评审决策验收">R-06</a> · <a href="../design/06-acceptance.html#基准实板观察">实板基线</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>F42 · 关键级。误判成功或重复投递可触发额外写入，调用方未必察觉</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-HIL-011 · <a href="#重要路径清单">路径清单</a> · <a href="00-overview.html#6-台架取证">台架规程</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>按序执行，独立变体从首步重建初态。保留前步证据，用下步状态验证交接。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>危险故障由同组主机样本注入，现场只走本表条件。重放竞态与故障注入，联查恢复、回退及 HIL-011。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测、独立验证分别取证 · 实板功能与集成 · 人机协同</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>空闲基准台架与独立进程审计。准备一项可安全执行的下载和另一个写前可取消请求</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>每项预期有同轮实物证据，非目标无变化。触及停止条件立即中止并保留现场。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 待评审 · 未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>用 J1 完成一次允许的下载，原号从另一终端重投</td>
+<td>任务号、探针调用、提交与文件数量</td>
+<td>仅第一次发生写入，复用真实结果，无第二次擦除，日志未覆盖</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>用 J2 在写前明确屏障处取消，退出后重投</td>
+<td>取消时序、真实进程、最后阶段</td>
+<td>取消原因保留，J2 两次合计零提交。不能建立写前屏障时该行改为待测</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>以新号 J3 做独立检查</td>
+<td>锁归属与关联记录</td>
+<td>新任务可获得已释放资源。J1、J2 记录仍可辨，未触发自动补烧</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　归档三个请求引用，确认自有进程已退出、操作锁释放，不清除未决证据。</p>
+<p><a href="#tc-m04-006">上一条</a>　·　<a href="#2-测试用例">本页索引</a>　·　<a href="00-overview.html">测试总览</a>　·　<a href="#tc-m04-007">下一条</a></p>
+</section>
+<section id="tc-m04-007" class="level3">
+<h3>TC-M04-007</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>逐项回放六组业务与恢复结论</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · <a href="../design/04-results.html">M04</a> · <a href="../design/06-acceptance.html#验收索引">D05→A05、D10→A10、D11→A11</a> · <a href="../design/06-acceptance.html#评审决策验收">Q-02、R-07</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>F43 · 关键级。恢复成功可能掩盖原故障，缺失子任务会让现场不可追溯</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-M04-007 · <a href="#重要路径清单">路径清单</a> · <a href="00-overview.html#7-执行与回归">主机约定</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>各行及并列变体独立重置，行内按先后执行。以不同输入触发同一功能的可区分结果，逐项比对观察列。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>按表中异常点改变外部输入，禁止项一旦出现即留证。回放全部组合与跳过原因，联测 HIL-008。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测、独立验证分别取证 · 单元 · 自动执行</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>外部汇总观察方提供业务标签。需要的启动证据均齐全。每对标签各跑一次</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐行核对返回、次数、顺序和未选对象。未列入预期的擦写、控制和跨任务修改次数均为零。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 待评审 · 未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据行</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>PASS 搭配 SUCCESS、FAILED 和 NOT_REQUIRED</td>
+<td>业务、恢复、整轮三列和任务引用</td>
+<td>依次为通过、部分完成、通过。无恢复要求时无子任务</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>FAIL 搭配 SUCCESS、FAILED 和 SKIPPED</td>
+<td>父结论、两项失败原因、保留状态</td>
+<td>整轮均失败。分列已恢复、恢复也失败、跳过留现场，业务失败不被覆盖</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　分开保存脱敏记录和原始断言。关闭观察者，保留未决请求，下一轮使用隔离记录区。</p>
+<p><a href="#hil-011">上一条</a>　·　<a href="#2-测试用例">本页索引</a>　·　<a href="00-overview.html">测试总览</a>　·　<a href="#tc-m04-008">下一条</a></p>
+</section>
+<section id="tc-m04-008" class="level3">
+<h3>TC-M04-008</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>恢复意图、创建、提交和观察独立</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · <a href="../design/04-results.html">M04</a> · <a href="../design/06-acceptance.html#验收索引">D05→A05、D10→A10、D11→A11</a> · <a href="../design/06-acceptance.html#评审决策验收">Q-02、R-07</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>F43 · 关键级。恢复成功可能掩盖原故障，缺失子任务会让现场不可追溯</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-M04-008 · <a href="#重要路径清单">路径清单</a> · <a href="00-overview.html#7-执行与回归">主机约定</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>各行及并列变体独立重置，行内按先后执行。以不同输入触发同一功能的可区分结果，逐项比对观察列。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>按表中异常点改变外部输入，禁止项一旦出现即留证。回放全部组合与跳过原因，联测 HIL-008。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测、独立验证分别取证 · 单元 · 自动执行</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>默认业务 PASS 且要求恢复。提供可辨的真实子任务号 C1 与原始记录</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐行核对返回、次数、顺序和未选对象。未列入预期的擦写、控制和跨任务修改次数均为零。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 待评审 · 未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据行</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>上层先阻断，另在建 C1 后遭锁忙</td>
+<td>恢复状态、子 ID、提交位</td>
+<td>前者 SKIPPED 无 ID，后者 C1 为 NOT_EXECUTED/3002 且恢复 FAILED。均零提交，整轮部分完成</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>恢复写后分别复位失败、必要清理失败</td>
+<td>子任务、复位和已改变事实</td>
+<td>已提交，C1 为 PARTIAL，恢复 FAILED。两例保留各自真实复位状态</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>子任务成功但缺必需启动证据，另模拟测试取消、未执行、脚本异常</td>
+<td>启动记录、原业务和聚合判定</td>
+<td>恢复成功可与启动待核并存。无必要证据不报整轮通过。未测、取消和未知不补成 PASS</td>
+</tr>
+<tr>
+<td>V04</td>
+<td>在未计划恢复、有计划但未发起、已发起未完成三种时点取消</td>
+<td>策略、子任务引用及最后可信状态</td>
+<td>依次为 NOT_REQUIRED、SKIPPED、FAILED。只有最后一项保留已创建子任务号，提交位按实际记录，不再补写</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　分开保存脱敏记录和原始断言。关闭观察者，保留未决请求，下一轮使用隔离记录区。</p>
+<p><a href="#tc-m04-007">上一条</a>　·　<a href="#2-测试用例">本页索引</a>　·　<a href="00-overview.html">测试总览</a>　·　<a href="#tc-m04-009">下一条</a></p>
+</section>
+<section id="tc-m04-009" class="level3">
+<h3>TC-M04-009</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>观察窗口隔离和错板排除</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · <a href="../design/04-results.html">M04</a> · <a href="../design/06-acceptance.html#验收索引">D02→A02、D10→A10、D11→A11</a> · <a href="../design/06-acceptance.html#评审决策验收">R-02、R-10</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>F44 · 关键级。旧输出或错板信息可造成业务假通过</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-M04-009 · <a href="#重要路径清单">路径清单</a> · <a href="00-overview.html#7-执行与回归">主机约定</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>各行及并列变体独立重置，行内按先后执行。以不同输入触发同一功能的可区分结果，逐项比对观察列。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>按表中异常点改变外部输入，禁止项一旦出现即留证。重放错板、旧缓存、重枚举与 HIL-005、008。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测、独立验证分别取证 · 单元与集成 · 自动执行</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>两块板、两组 VCP 映射，录制独立时间轴。外部观察者负责匹配，CLI 不打开串口</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐行核对返回、次数、顺序和未选对象。未列入预期的擦写、控制和跨任务修改次数均为零。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 待评审 · 未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据行</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>注入上轮 login、另一板版本、预检复位和最后复位两组启动事件</td>
+<td>映射、接收起点、复位号及归属</td>
+<td>只接受同板本轮末尾复位后的证据，旧提示和预检启动均不计</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>交换 COM 后重枚举，另只给 development 或仅一个心跳值</td>
+<td>观察窗口和版本判断</td>
+<td>重新确认映射，禁止沿用旧窗口。仅报告已证实响应，缺少唯一构建或心跳变化不判通过</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>恢复时重放测试窗口心跳，另让 SecureCRT 占用串口</td>
+<td>两个观察 ID 与 CLI COM 调用数</td>
+<td>不借用旧证据，观察受阻不导致补写。CLI 零 COM 调用，纯下载可独立完成</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　分开保存脱敏记录和原始断言。关闭观察者，保留未决请求，下一轮使用隔离记录区。</p>
+<p><a href="#tc-m04-008">上一条</a>　·　<a href="#2-测试用例">本页索引</a>　·　<a href="00-overview.html">测试总览</a>　·　<a href="#hil-005">下一条</a></p>
+</section>
+<section id="hil-005" class="level3">
+<h3>HIL-005</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>四线 SWD 下区分连接复位与最终启动</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · <a href="../design/04-results.html">M04</a> · <a href="../design/06-acceptance.html#验收索引">D02→A02、D08→A08、D10→A10、D11→A11</a> · <a href="../design/06-acceptance.html#评审决策验收">R-02、R-10</a> · <a href="../design/06-acceptance.html#基准实板观察">实板基线</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>F44 · 关键级。旧输出或错板信息可造成业务假通过</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-HIL-005 · <a href="#重要路径清单">路径清单</a> · <a href="00-overview.html#6-台架取证">台架规程</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>按序执行，独立变体从首步重建初态。保留前步证据，用下步状态验证交接。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>危险故障由同组主机样本注入，现场只走本表条件。重放错板、旧缓存、重枚举与 HIL-005、008。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测、独立验证分别取证 · 实板功能与集成 · 人机协同</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>已知本次唯一版本的 Shell 镜像，外部独占 SecureCRT 或串口观察器。预置独立启动标记与接收记录</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>每项预期有同轮实物证据，非目标无变化。触及停止条件立即中止并保留现场。涉及 G3，完成<a href="00-overview.html#5-待决判据">判据清单</a>中的确认前不判该项通过。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 待评审 · 未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>操作者先确认 VCP 与目标，打开新窗口，再允许身份采集和正常下载</td>
+<td>标记采集开始、预检、NORMAL、末尾软件复位时间与启动波形</td>
+<td>接收早于可能复位的连接。各次复位独立编号，连接副作用不算本轮启动</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>只在末尾事件关联窗口登录，执行 version，间隔后执行两次 diag，随后 logout</td>
+<td>脱敏应答、板型、构建标识、心跳及资源释放</td>
+<td>板型与本次唯一标识吻合，两个心跳观察有进展。缺失关联、仅旧提示或通用标识时不得通过</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>按独立请求逐轮仅复位运行并新建观察窗口</td>
+<td>每轮复位、交互、释放、写入次数和耗时</td>
+<td>每轮写入零次，逐轮保存启动及交互结论。次数与观察时限待定，不能以最后一轮代表整组</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　执行可用的 logout，关闭唯一串口观察者，保存每轮脱敏证据。禁止用再次下载补齐启动记录。</p>
+<p><a href="#tc-m04-009">上一条</a>　·　<a href="#2-测试用例">本页索引</a>　·　<a href="00-overview.html">测试总览</a></p>
+</section>
+</section>
+<section id="3-开发自测" class="level2">
+<h2>3. 开发自测</h2>
+<p><strong>DEV-01 · 2026-12-19 · 0.1.0 首版</strong>　按本轮要求先实现 LCM Application 下载。下列为开发冒烟检查，关联用例 v0.1 的局部行为，未将未评审的正式用例标为通过。</p>
+<p>TC-M04-001、004 的部分路径。test_program 和 test_no_rewrite_or_reset 分别给出进程返回 0、1，主机端区分成功和未确认校验。只提供终端文本，未实现完整四态、JSON、持久记录及串口观察。</p>
+<p><strong>环境与复现</strong>　Windows x64、Python 3.13.6。工具根目录执行 <code>python -B test_programmer.py -v</code>，全工具共 6 项主机检查通过，各模块引用同一轮。<code>flash-lcm.cmd --dry-run</code> 对应配置、构建与文件核对。见<a href="00-overview.html#9-首版开发自测">主机检查与只读连接</a>。</p>
+<p><strong><a href="00-overview.html#10-实板烧录与串口验证">DEV-02 · 2026-12-19 · 实板烧录与串口验证</a></strong>　烧录工具退出码为 0。外部观察到应用心跳递增，但 COM5 接收 0 字节，USART6 接收计数未增加，Shell 验证未通过。</p>
+<p><strong>覆盖与剩余项</strong>　未采集语句或分支计数，重要路径尚未全量覆盖，未执行共享层全量回归。后续按已评审范围逐行留证，本模块保持待验证。</p>
+</section>
+<section id="4-独立验证" class="level2">
+<h2>4. 独立验证</h2>
+<p><strong>独立判据</strong>　依据评审后的行为、独立参照表、进程审计和原始设备记录复核，另存本阶段输入、偏差和证据。不能沿用开发自测的通过结论。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>本轮信息</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>执行标识</td>
+<td>未执行。工具构建、轮次、主机、配置、板卡和日期均无实测记录</td>
+</tr>
+<tr>
+<td>执行范围</td>
+<td>见上方各用例适用阶段。按独立输入复测，走查项独立核对。</td>
+</tr>
+<tr>
+<td>深度核对与回归</td>
+<td>按功能、重要路径及共享层计划逐项取证，暂无运行样本</td>
+</tr>
+<tr>
+<td>实际结果与偏差</td>
+<td>无执行记录。逐例按版本、步骤或数据行补充实际值、证据位置与判定</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>单元测试覆盖率</strong>　语句与分支均未采集。按功能分开记录命中数、总数、未舍入比率、构建、工具和排除依据。缺少原始计数时保留待验证。</p>
+<p><strong>重要路径逐项验证</strong>　未执行。后续按上方路径号、用例版本、变体、断言、实际值、证据与结论登记。本阶段与另一阶段不合并统计。</p>
+</section>
+<section id="5-问题与复测" class="level2">
+<h2>5. 问题与复测</h2>
+<p>没有已确认产品缺陷或历史执行证据。R-01～R-11 属于设计评审意见。未决判据及取证条件见<a href="00-overview.html#5-待决判据">判据清单</a>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>登记项</th>
+<th>首次编制状态与后续记录要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题与回归</td>
+<td>暂无。按缺陷编号记录发现版本、输入、步骤、现象和原始证据。优先复用能触发且断言可检出的数据行。</td>
+</tr>
+<tr>
+<td>修复前后对照</td>
+<td>未执行。使用相同评审用例、条件和判据，定位旧版失败断言及新版实际结果。旧版无法复现时记录对照限制。</td>
+</tr>
+<tr>
+<td>偶发性缺陷</td>
+<td>暂无。依据有效频率及风险预定触发量、连续时长、负载和中断规则，保留失败及无效样本。</td>
+</tr>
+<tr>
+<td>关闭与覆盖复核</td>
+<td>无关闭记录。自测、独立复测、必要回归和完整证据逐项核实。另核对两项覆盖率、重要路径及实板缺口。</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="00-overview.html#7-执行与回归">回归与交接约定</a>　·　<a href="00-overview.html">测试总览</a>　·　<a href="#2-测试用例">本页索引</a>　·　<a href="#top">返回页首</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow 7f07fb1d86269496074c489a858b9d062242c9d0c1c44f591251068033f0cf75 -->

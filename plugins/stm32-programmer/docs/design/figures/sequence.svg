@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="643" viewBox="0 0 920 643" role="img" aria-labelledby="title"><title id="title">默认下载的提交边界和末尾动作</title>
+<defs><marker id="a0" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#27615f" d="M0 0 L9 4 L0 8Z"/></marker><marker id="a1" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#9f5113" d="M0 0 L9 4 L0 8Z"/></marker><marker id="a2" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#536f87" d="M0 0 L9 4 L0 8Z"/></marker></defs>
+<rect width="920" height="643" fill="#f5f9fa" rx="14"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="15" width="192" height="42" rx="9" fill="#173d50" stroke="#173d50" stroke-width="1.35"/>
+<text x="108" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">调用方</text>
+<path d="M108 57 V627" stroke="#536f87" stroke-width="1.3" fill="none" stroke-dasharray="6 5" />
+<rect x="246.66666666666663" y="15" width="192" height="42" rx="9" fill="#dff3ed" stroke="#63a99f" stroke-width="1.35"/>
+<text x="342.66666666666663" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#056a60">串口观察方</text>
+<path d="M342.66666666666663 57 V627" stroke="#536f87" stroke-width="1.3" fill="none" stroke-dasharray="6 5" />
+<rect x="481.33333333333326" y="15" width="192" height="42" rx="9" fill="#dff3ed" stroke="#63a99f" stroke-width="1.35"/>
+<text x="577.3333333333333" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#056a60">烧录工具</text>
+<path d="M577.3333333333333 57 V627" stroke="#536f87" stroke-width="1.3" fill="none" stroke-dasharray="6 5" />
+<rect x="716" y="15" width="192" height="42" rx="9" fill="#dff3ed" stroke="#63a99f" stroke-width="1.35"/>
+<text x="812" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#056a60">ST CLI / 目标板</text>
+<path d="M812 57 V627" stroke="#536f87" stroke-width="1.3" fill="none" stroke-dasharray="6 5" />
+<path d="M108 106 H342.66666666666663" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<rect x="154.5333333333333" y="77" width="141.6" height="23" rx="2" fill="#f5f9fa" stroke="none" stroke-width="1.35"/>
+<text x="225.33333333333331" y="94" text-anchor="middle" font-size="15.3" font-weight="400" fill="#133a4a">1  按需建立接收窗口</text>
+<path d="M108 164 H577.3333333333333" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<rect x="231.36666666666662" y="135" width="222.6" height="23" rx="2" fill="#f5f9fa" stroke="none" stroke-width="1.35"/>
+<text x="342.66666666666663" y="152" text-anchor="middle" font-size="15.3" font-weight="400" fill="#133a4a">2  业务请求号、会话及冻结计划</text>
+<path d="M577.3333333333333 222 H812" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<rect x="591.4666666666667" y="193" width="206.39999999999998" height="23" rx="2" fill="#f5f9fa" stroke="none" stroke-width="1.35"/>
+<text x="694.6666666666666" y="210" text-anchor="middle" font-size="15.3" font-weight="400" fill="#133a4a">3  查重后加操作锁，核对目标</text>
+<path d="M577.3333333333333 280 H812" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<rect x="575.2666666666667" y="251" width="238.79999999999998" height="23" rx="2" fill="#f5f9fa" stroke="none" stroke-width="1.35"/>
+<text x="694.6666666666666" y="268" text-anchor="middle" font-size="15.3" font-weight="400" fill="#133a4a">4  校对实参，写前落盘后提交一次</text>
+<path d="M812 338 H577.3333333333333" stroke="#27615f" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#a0)"/>
+<rect x="615.7666666666667" y="309" width="157.79999999999998" height="23" rx="2" fill="#f5f9fa" stroke="none" stroke-width="1.35"/>
+<text x="694.6666666666666" y="326" text-anchor="middle" font-size="15.3" font-weight="400" fill="#133a4a">5  写入与校验分项证据</text>
+<path d="M577.3333333333333 396 H812" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<rect x="591.4666666666667" y="367" width="206.39999999999998" height="23" rx="2" fill="#f5f9fa" stroke="none" stroke-width="1.35"/>
+<text x="694.6666666666666" y="384" text-anchor="middle" font-size="15.3" font-weight="400" fill="#133a4a">6  仅符合条件时只读复核一次</text>
+<path d="M577.3333333333333 454 H812" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<rect x="599.5666666666666" y="425" width="190.2" height="23" rx="2" fill="#f5f9fa" stroke="none" stroke-width="1.35"/>
+<text x="694.6666666666666" y="442" text-anchor="middle" font-size="15.3" font-weight="400" fill="#133a4a">7  最终校验通过才请求复位</text>
+<path d="M812 512 H342.66666666666663" stroke="#27615f" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#a0)"/>
+<rect x="457.9333333333333" y="483" width="238.79999999999998" height="23" rx="2" fill="#f5f9fa" stroke="none" stroke-width="1.35"/>
+<text x="577.3333333333333" y="500" text-anchor="middle" font-size="15.3" font-weight="400" fill="#133a4a">8  本轮启动输出进入独立接收窗口</text>
+<path d="M577.3333333333333 570 H108" stroke="#27615f" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#a0)"/>
+<rect x="231.36666666666662" y="541" width="222.6" height="23" rx="2" fill="#f5f9fa" stroke="none" stroke-width="1.35"/>
+<text x="342.66666666666663" y="558" text-anchor="middle" font-size="15.3" font-weight="400" fill="#133a4a">9  释放操作锁，返回设备侧结论</text>
+<path d="M342.66666666666663 628 H108" stroke="#27615f" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#a0)"/>
+<rect x="146.43333333333334" y="599" width="157.79999999999998" height="23" rx="2" fill="#f5f9fa" stroke="none" stroke-width="1.35"/>
+<text x="225.33333333333331" y="616" text-anchor="middle" font-size="15.3" font-weight="400" fill="#133a4a">10  单列启动证据或缺口</text>
+</g></svg>

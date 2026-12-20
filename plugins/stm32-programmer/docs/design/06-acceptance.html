@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="61597fb69aaedfa8bf5337fd7c789064c708d73ccafb87ef2002b8c72c2986e4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>06 · 验收计划与交接 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="06-acceptance.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#首版范围">首版范围</a>
+<a href="#验收索引">验收索引</a>
+<a href="#补充决策验收">补充决策验收</a>
+<a href="#评审决策验收">评审决策验收</a>
+<a href="#测试深度与方法">测试深度与方法</a>
+<a href="#基准实板观察">基准实板观察</a>
+<a href="#放行条件">放行条件</a>
+<a href="#实现交接">实现交接</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="06--验收计划与交接" class="level1">
+<h1>06 · 验收计划与交接</h1>
+<p><strong>STM32 Programmer　·　v0.1.0 首版　·　设计稿 0.3　·　评审决策已回写</strong></p>
+<p><a href="../../DESIGN.html">技术设计总览</a>　/　<a href="05-delivery.html">安装与版本管理</a>　/　<a href="07-consistency.html">整体一致性复核</a></p>
+<p><strong>D13 · 方案 B　｜　Q-01、Q-02 与 R-01～R-11 已回写　｜　验收计划 · 产品用例未执行</strong></p>
+<p>本页把 13 项决策转换成可观察的验收条件，供技术评审查漏。表内编号为本轮设计的追溯索引。正式测试用例、分级评审、开发自测与独立验证将在后续阶段分别记录。本页不声明用例已通过评审或产品已通过测试。</p>
+<section id="首版范围" class="level2">
+<h2>首版范围</h2>
+<p><strong>首版必交</strong>　Windows x64 独立 Python CLI、环境诊断与版本管理、三层配置与本次覆盖、场景清单、Build 与 Artifact、完整计划与双摘要、擦除边界、私有快照、按策略恢复、会话互斥和临时身份、阶段证据与请求去重、ELF / HEX / BIN、基础及组合操作、有限重试、双模式输出与记录。以 Windows 11 x64、AFP-LCM V1.0、STM32H533VET6、STLINK-V3MINIE、SWD 无 NRST 为试点。验收时记录具体软件版本、镜像身份与板卡状态。</p>
+<p><strong>其他组合</strong>　同系列或其他 STM32、ST-Link V2 / V2-1、不同厂商 CLI 版本、需要 NRST 的硬件复位方式分别维护兼容记录。通用设计不等于全系列实测。缺少板卡时保留待验证条件，不能沿用基准组合的通过结论。</p>
+<p><strong>首版之外</strong>　D06 的设备授权和注册、额外烧录后端、EXE 交付、多板批量操作、跨平台发布、自动断点调试。编译、Serial MCP、项目 Shell 协议及公共执行工具在各自项目中维护。尚无 Serial MCP 时，允许使用人工观察与 SecureCRT 形成独立证据。 共享扇区自动读改写和长期 UID 绑定不在首版范围内。恢复前测试固件内容复核默认关闭。增量烧录预留，未验证前不作为默认策略。</p>
+</section>
+<section id="验收索引" class="level2">
+<h2>验收索引</h2>
+<p>每行从决策出发，列出模块入口、动作和验证证据。反查时先找 A 编号，再回到<a href="../../DESIGN.html#决策基线">原决策表</a>。A06 是范围确认，不新增授权逻辑。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>需求 → 验收</th>
+<th>设计与关键路径</th>
+<th>验证方法和判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01 → A01</td>
+<td><a href="04-results.html">输出、日志与协同</a>、<a href="05-delivery.html">安装与版本管理</a> · 统一入口</td>
+<td>在无 IDE、无 MCP 服务的终端发起查询。可独立运行并输出约定结果，不依赖对话状态</td>
+</tr>
+<tr>
+<td>D02 → A02</td>
+<td><a href="03-program.html">烧录、校验与恢复</a> · 默认组合</td>
+<td>主机替身记录每次调用，实板核对 HIL-003～005。工具只承担写入、校验和请求的末尾动作，不启动编译或业务测试</td>
+</tr>
+<tr>
+<td>D03 → A03</td>
+<td><a href="02-device.html">设备选择与互斥</a>、<a href="05-delivery.html">安装与版本管理</a> · 后端能力</td>
+<td>检查厂商版本、连接副作用、格式支持及不支持的明确返回。独立登记实测组合和待验证组合</td>
+</tr>
+<tr>
+<td>D04 → A04</td>
+<td><a href="01-plan.html">配置与固件选择</a>、<a href="02-device.html">设备选择与互斥</a> · 配置来源</td>
+<td>对照工程原始文件核对首次识别，变更运行条件并检查冲突报告。确认前无配置写入</td>
+</tr>
+<tr>
+<td>D05 → A05</td>
+<td><a href="01-plan.html">配置与固件选择</a>、<a href="03-program.html">烧录、校验与恢复</a> · Q-01、Q-02</td>
+<td>双模式、多源地址、私有快照、双摘要、三种策略和一次恢复。对照<a href="#补充决策验收">补充场景</a>检查来源、地址、可能影响范围与实际证据</td>
+</tr>
+<tr>
+<td>D06 → A06</td>
+<td><a href="../../DESIGN.html#决策基线">基线范围</a> · 暂缓</td>
+<td>文档与接口走查。正常任务不要求设备登记、权限分级或固定烧录配额</td>
+</tr>
+<tr>
+<td>D07 → A07</td>
+<td><a href="02-device.html">设备选择与互斥</a> · 会话及操作互斥</td>
+<td>同一资源跨 Chat 竞争、不同探针并行、外部接管、身份与连续性失效。零次冲突写入，退出可回收</td>
+</tr>
+<tr>
+<td>D08 → A08</td>
+<td><a href="03-program.html">烧录、校验与恢复</a> · OP-01～09 和组合</td>
+<td>查动作序列与目标结果。仅校验和仅复位不写 Flash，暂停与继续分别观察，默认流程执行顺序正确</td>
+</tr>
+<tr>
+<td>D09 → A09</td>
+<td><a href="03-program.html">烧录、校验与恢复</a>、<a href="04-results.html">输出、日志与协同</a> · 重试边界</td>
+<td>逐阶段注入失败，核对降频、次数、截止时间、停止位置及最后可信状态。写入调用无自动重放</td>
+</tr>
+<tr>
+<td>D10 → A10</td>
+<td><a href="01-plan.html">配置与固件选择</a>、<a href="04-results.html">输出、日志与协同</a> · 参数与结果</td>
+<td>核对优先级、退出码、警告、Text 与 JSON 业务语义、日志隔离及脱敏。脱敏标识与完整本机值可不同</td>
+</tr>
+<tr>
+<td>D11 → A11</td>
+<td><a href="04-results.html">输出、日志与协同</a> · 任务交接</td>
+<td>分别演练独立下载与外部串口观察。旧登录提示或版本不一致不能通过本轮启动验证</td>
+</tr>
+<tr>
+<td>D12 → A12</td>
+<td><a href="05-delivery.html">安装与版本管理</a> · 安装与切换</td>
+<td>新环境安装、更新、回退和中断恢复。记录两类程序版本与来源，保留本机配置</td>
+</tr>
+<tr>
+<td>D13 → A13</td>
+<td><a href="#放行条件">本页放行条件</a> · 汇总证据</td>
+<td>对照预设、兼容矩阵、缺陷记录、覆盖报告和实板证据评审首版，未完成项逐项可见</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="补充决策验收" class="level2">
+<h2>补充决策验收</h2>
+<p><a href="../../DESIGN.html#补充决策">总稿确认记录</a>保留两项原始决策。下表使用既有验收编号，以主机可控样本验证规则，以基准板验证真实效果。只描述预期结果，尚未执行。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>链接与验收号</th>
+<th>输入与操作</th>
+<th>通过依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="key">Q-01</b> · <a href="01-plan.html#两类入口">来源规则</a> · A04、A05</td>
+<td>本轮失败但上次 ELF 仍在、错配上次成功编号、缺记录。再给本轮成功且文件未变化的增量构建</td>
+<td>前三种零次写入，均不切换 Artifact。增量构建的编号和内容核对通过才允许继续</td>
+</tr>
+<tr>
+<td><b class="key">Q-01</b> · Artifact · A05、A10</td>
+<td>已登记的历史包、同名同大小但内容变化的文件、来源不明的文件</td>
+<td>历史包无须现场编译。变化文件停止，保留预期与实测 SHA-256。来源不明提示确认，不自动登记</td>
+</tr>
+<tr>
+<td><b class="key">Q-01</b> · <a href="01-plan.html#快照生命周期">任务快照</a> · A05、A07</td>
+<td>两个工作区交叉构建，分别模拟复制前替换、复制中断、生成快照后覆盖原文件</td>
+<td>失配或不完整的副本均不进入写入。成功的任务只使用各自快照，探针锁与构建隔离分别验证</td>
+</tr>
+<tr>
+<td><b class="key">Q-02</b> · <a href="03-program.html#场景默认值">默认场景</a> · A05、A11</td>
+<td>遍历七个场景。分别缺少正式固件、预存摘要或快照空间</td>
+<td><code>never</code> 不依赖恢复快照。其余两种策略在准备失败时不写测试固件</td>
+</tr>
+<tr>
+<td><b class="key">Q-02</b> · <a href="03-program.html#异常处理矩阵">异常矩阵</a> · A05、A09</td>
+<td>逐行检查三种策略，覆盖断言失败、串口超时、脚本退出且可接管或不可接管、主动取消、写入中断、校验或复位异常</td>
+<td>对每轮单独统计测试写入和恢复写入次数。符合条件才允许一次恢复。禁止条件优先，失败不递归，不重放写入</td>
+</tr>
+<tr>
+<td><b class="key">Q-02</b> · <a href="02-device.html#跨任务确认目标">原板复核</a> · A07、A09</td>
+<td>断开后重插同一 SN、同型号板卡更换、恢复快照损坏或任务失去台架控制</td>
+<td>均无自动恢复写入，记录阻断原因及最后可信设备状态，不靠 SN 单独认定原板</td>
+</tr>
+<tr>
+<td>Q-01、Q-02 · HIL-008 · A05、A11</td>
+<td>开测前保留 A，测试固件下载结束后检查 A 仍在。随后同名工程文件换成 B</td>
+<td>恢复只使用 Artifact A。比对摘要、有效段、复位及按需启动证据。恢复异常时保留 A 和原测试结果</td>
+</tr>
+<tr>
+<td><b class="key">Q-02</b> · <a href="04-results.html#测试与恢复结果">独立汇总</a> · A10、A11</td>
+<td>检查原六组及扩展情形，再增加恢复部分完成、取消、未取到必要启动证据</td>
+<td>Text 和 JSON 各自与原任务一致。失败用例不能因恢复成功而变成通过。未请求、被阻断与已执行失败可区分</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复核重点</strong>　判断规则可先在主机上验证。厂商进程行为、原板状态及启动证据必须另外核实。自动恢复受阻时，禁止把“没有执行恢复”解释为“已恢复成功”。</p>
+</section>
+<section id="评审决策验收" class="level2">
+<h2>评审决策验收</h2>
+<p>下列为回归条件，补充既有 A、HIL 项，不增加产品决策编号。按<a href="07-consistency.html#逐项复核">复核页</a>反查各项接口。先用受控样本和厂商替身检查调用序列。真实断电、破坏性中断及跨界写入不得拿工作板试错。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>来源及验收</th>
+<th>用例输入</th>
+<th>应留证据与否决条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="key">R-01</b> · A04、A05、A08</td>
+<td>同一 BIN 只改起址，交换格式、参考 ELF、清单、实际厂商地址，另仅改日志与合法频率</td>
+<td>关键变化或参数不符均零次擦写。非关键变化不破坏双摘要。原目录被覆盖但冻结计划未变时仍恢复 A</td>
+</tr>
+<tr>
+<td><b class="key">R-02</b> · A07、A09、A11</td>
+<td>两 Chat 跨调用竞争，测正常软件复位、同 SN 拔插、换 MCU、观察中断、外部接管、UID 不可用且有或无可靠替代依据</td>
+<td>普通下载不强制 UID，恢复不只凭 SN。禁止条件下零次恢复写入，正常复位不误断会话，异常退出释放资源</td>
+</tr>
+<tr>
+<td><b class="key">R-03</b> · A08～A10</td>
+<td>用相同非零退出码分别配写入中断、明确仅校验失败和矛盾输出。另测 100% 后截断、S03 独立证据缺失、复核通过、短读、超时及取消</td>
+<td>各请求最多提交一次。区分 S03 观察项和必需项，不推定已擦范围。仅符合条件的失败可复核一次，原错误仍在。最终校验通过才请求运行。复核成功且后续正常时成功并告警</td>
+</tr>
+<tr>
+<td><b class="key">R-04</b> · A03、A05、A08</td>
+<td>六扇区尾部、参数区与尾段共享、稀疏 HEX、非等长扇区和 Bank 边界，分别模拟有限、扩大与未知的擦除范围</td>
+<td>核对三种范围、去重、上界、保留区及实际参数。冲突或不能证明合规时不提交。无整片兜底和自动 RMW</td>
+</tr>
+<tr>
+<td><b class="key">R-05</b> · A02、A08、A12</td>
+<td>无操作、doctor、plan、快照管理、状态查询、check、flash、verify 及 program</td>
+<td>逐项断言枚举、连接、写入、校验和复位次数。离线入口不访问硬件，默认组合与显式仅写入可区分</td>
+</tr>
+<tr>
+<td><b class="key">R-06</b> · A09、A10</td>
+<td>并发同号、同号改计划、写前记录失败、落盘与启动之间崩溃、回显丢失、记录缺失、切换工作区后重投</td>
+<td>按业务请求号及动作统计总提交次数不超过一。未知只查，不分配新号补写。用户明确的新任务另计</td>
+</tr>
+<tr>
+<td><b class="key">R-07</b> · A05、A10、A11</td>
+<td>业务通过后恢复被阻断、已建子任务锁忙、复位或必要清理失败、取消及恢复成功但启动缺证</td>
+<td>对照 M04 的原六组和补充结果，核查子任务号、写入提交和最后可信状态。缺必要证据不判整轮通过</td>
+</tr>
+<tr>
+<td><b class="key">R-08</b> · A07、A10</td>
+<td>两台探针原 SN 不同、普通截断后相同。检查本机枚举、结果文件、执行日志和原始日志</td>
+<td>本机可唯一选择。持久记录无完整 SN、UID 或凭据。脱敏不改变任务、步骤、主码和结论</td>
+</tr>
+<tr>
+<td><b class="key">R-09</b> · A04、A05、A12</td>
+<td>重复键、未知字段、相对路径、多层覆盖、嵌套回归及旧版本回退</td>
+<td>非法配置明确定位且不触板。运行中不迁移。顶层策略唯一，本轮结束至多恢复一次</td>
+</tr>
+<tr>
+<td><b class="key">R-10</b> · A10、A11</td>
+<td>交换 COM、重枚举、注入旧登录提示、连接和末尾两次复位、恢复后沿用旧心跳</td>
+<td>仅本轮本板的有效窗口构成证据。无法区分版本或归属时待核，串口异常不能使固件自动重写</td>
+</tr>
+<tr>
+<td><b class="key">R-11</b> · A08～A10</td>
+<td>分块边界、末块非对齐、扩展越界、零长、短读、已存在文件、取消和清理失败</td>
+<td>读回与独立 read 的短读码区分，短读不能误报内容不一致。无半成品发布，原文件未被覆盖，清理错误单列</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="测试深度与方法" class="level2">
+<h2>测试深度与方法</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>建议分级</th>
+<th>对应场景和影响</th>
+<th>语句 / 分支覆盖率下限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础级</td>
+<td>帮助、版本展示和普通文本排版错误影响本次阅读，可直接发现</td>
+<td>80% / 70%</td>
+</tr>
+<tr>
+<td>增强级</td>
+<td>环境选择、合并、互斥、重试、日志落盘影响后续任务。增加状态切换、并发与恢复验证</td>
+<td>90% / 80%</td>
+</tr>
+<tr>
+<td>关键级</td>
+<td>错选目标或镜像、重复擦写、误报成功会破坏关键结果。增加受控故障注入、关键路径断言和专项回归</td>
+<td>95% / 90%</td>
+</tr>
+</tbody>
+</table></div>
+<p>分级依据为 D13 讨论稿及仓库 test-case-design v0.1.10 的门槛。具体功能等级在编制正式用例时复核。按实际职责划分自研逻辑，配置选择若影响真实写入，相关路径按较高等级检查。只替换外部依赖，厂商程序和第三方库的内部实现不进入自研覆盖率分母。实测副作用另行取证。</p>
+<p><strong>主机验证优先覆盖以下错误。</strong> 同名产物误选、无效路径掩盖、固件段边界错误、厂商输出与返回码矛盾、超时和取消竞态、校验失败后再次写入、外部进程延迟退出、清理失败覆盖原始错误。准备独立的预期地址段和动作序列，不能用被测解析器自行生成预期答案。危险的中断场景先用可控替身验证。</p>
+<p><strong>分别记录</strong>　已设计覆盖、已评审覆盖、执行结果及代码覆盖率。无用例、未评审、缺证据和执行失败分别保留。总览按验收编号去重。主机模拟不能代替实板证据，覆盖率达标仍需关键路径逐项通过。</p>
+</section>
+<section id="基准实板观察" class="level2">
+<h2>基准实板观察</h2>
+<p>沿用 D13 的 HIL-001～012。以下是待评审观察项，非操作授权。只在独立开发台架上执行。测试前记录板卡、探针、接线、固件身份、当前状态与计划恢复目标。正常路径用实际设备验证。写入状态不确定和严重中断先用替身验证。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号与用途</th>
+<th>触发与观察</th>
+<th>通过依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HIL-001　枚举</td>
+<td>仅连接基准探针，再执行设备发现</td>
+<td>设备数量与 SN 和现场一致，无目标写入</td>
+</tr>
+<tr>
+<td>HIL-002　目标信息</td>
+<td>目标独立供电，读取族号、容量、接口和电压</td>
+<td>与独立板卡记录一致。区分配置料号和实际族名</td>
+</tr>
+<tr>
+<td>HIL-003　下载</td>
+<td>已确认可擦的专用测试区，准备独立的 ELF、BIN 和稀疏 HEX 对照样本。工程直接输出 ELF 与 BIN</td>
+<td>记录有效段、允许范围、实际后端模式、尾部及空洞前后对照。仅对已验证的模式声明影响上界</td>
+</tr>
+<tr>
+<td>HIL-004　校验</td>
+<td>下载校验后独立读回，另选一份已知不同的样本</td>
+<td>比较全部有效段，差异地址准确。独立读回对照前后无额外擦写。校验失败分支先用主机样本覆盖</td>
+</tr>
+<tr>
+<td>HIL-005　无 NRST 复位</td>
+<td>J3 四线 SWD，外部观察方另接串口。分别记录预检、NORMAL 连接和末尾软件复位</td>
+<td>核对连接副作用与本轮启动窗口。仅收到旧提示或没有必要的启动证据时保留待核</td>
+</tr>
+<tr>
+<td>HIL-006　读取</td>
+<td>选已知数据区域，读合法边界及已知长度</td>
+<td>地址、字节序和内容与独立参考样本相符。短读报错，不修改其他区域</td>
+</tr>
+<tr>
+<td>HIL-007　切换</td>
+<td>选两个具有可区分行为或标识的固件，按清单切换</td>
+<td>核对两次目标路径、摘要、读回与外部表现，不以同名文件判定成功</td>
+</tr>
+<tr>
+<td>HIL-008　恢复</td>
+<td>先固定 Application A，另备 B，完成测试后按原计划恢复。另测改地址和断开阻断</td>
+<td>正常路径对照双摘要、原板、有效段及独立启动证据。阻断路径不提交恢复写入。真实任务号分别保留</td>
+</tr>
+<tr>
+<td>HIL-009　占用</td>
+<td>另一工作区在测试会话空档请求同一探针，另测外部调试占用</td>
+<td>冲突方未写入。操作锁释放没有结束上层会话。正常归档后可新建会话</td>
+</tr>
+<tr>
+<td>HIL-010　断开</td>
+<td>未发起写入时观察拔插、换板与原 SN 复接</td>
+<td>实测身份读取条件及事件可见性。复接不会自动恢复。不能观察到的事件列为能力限制</td>
+</tr>
+<tr>
+<td>HIL-011　重复调用</td>
+<td>正常及受控取消后分别重复原请求、新建独立请求</td>
+<td>重投不重放，新任务能获取已释放资源。日志不覆盖</td>
+</tr>
+<tr>
+<td>HIL-012　暂停与继续</td>
+<td>用调试测试镜像的可观测计数，分别检查暂停、断开保持和继续。另测下载并暂停</td>
+<td>独立证据显示计数停止后恢复，区分继续与重新启动。观察工具不得额外复位目标</td>
+</tr>
+</tbody>
+</table></div>
+<p>多次复位验证由调用方逐轮发起仅复位运行。每轮单独保存复位、启动、Shell 交互及资源释放证据，不能以最后一次成功代表整组。额外观察串口时，基准 USART6 使用 115200、8N1、无流控。由测试流程确认登录交互、版本和心跳变化。板上业务验证与烧录工具结果分开归档。测试人员手动操作、自动采集和人工观察可组合使用，必须注明证据来源。</p>
+</section>
+<section id="放行条件" class="level2">
+<h2>放行条件</h2>
+<ol type="1">
+<li>必需功能都有可重现的验收依据和已评审用例。D06 只核对范围。Q-01、Q-02 与 R-01～R-11 均可追溯到证据。无法证实的能力明确记录。</li>
+<li>主机必测项通过，达到已评审分级的语句与分支门槛，关键错误出口有独立证据。每项确认缺陷可回溯至修复前后的回归用例。</li>
+<li>基准实板必测项逐项留证，软件复位、实际写入、控制状态及释放行为均有观察结果。缺硬件或能力证据时登记受阻和续测条件，不能用模拟通过冲抵。</li>
+<li>核对 Text、JSON、退出码与原始证据的一致性，验证不同任务日志隔离、安装和版本回退。交付使用说明、配置说明、兼容记录及测试报告。</li>
+<li>连续运行时长、重复烧录次数及超时阈值按失效风险与样本实测在用例评审时确定。未经确认不写成门槛。不完整测试可保留局部结论，不能宣布整体通过。</li>
+</ol>
+</section>
+<section id="实现交接" class="level2">
+<h2>实现交接</h2>
+<p>以下按先评审正式用例、再分模块实施的安排给出实现依赖。先固定公共契约与厂商能力模型，再接入硬件。模块号表示责任边界，不要求源码按相同数量拆包。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤与允许范围</th>
+<th>复用接口及同类参考</th>
+<th>完成时应能观察到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · M04、M05，结果、请求记录、离线入口及能力模型</td>
+<td>参考 dev-workflow 的 sync.py 预览与应用分离。采用统一阶段和错误码</td>
+<td>无设备完成诊断、查重、脱敏和版本回退样例。验证 A01、A10、A12</td>
+</tr>
+<tr>
+<td>2 · M01，双模式、多源校验、三种范围和双摘要</td>
+<td>以 LCM 预设、既有 ELF 与 BIN 及独立稀疏样本为例，复用 M05 能力记录</td>
+<td>关键差异在写前被拒绝。恢复计划不随工作区漂移。验证 A03～A05</td>
+</tr>
+<tr>
+<td>3 · M02，互斥、目标与会话证据</td>
+<td>复用 M05 受控枚举样本，覆盖两个工作区和观察者异常</td>
+<td>操作与会话分别释放。自动恢复核对身份及连续性，验证 A03、A07、A09</td>
+</tr>
+<tr>
+<td>4 · M03，读回、阶段判定及一次提交</td>
+<td>复用 M01 计划、M02 设备操作和 M04 请求记录。以 HIL-004 的对照样本为例</td>
+<td>主机验证优先级与零重放，再检查硬件的擦除、保持和复位，验证 A02、A08、A09</td>
+</tr>
+<tr>
+<td>5 · M01～M05，跨模块联调及交付</td>
+<td>参考 LCM 的 Shell 说明和本页 HIL-007、008，复用关联任务号</td>
+<td>完成切换、恢复、人工串口交接和版本回退，核实 A05、A06、A11～A13</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>实现注释应解释的约束</strong>　为何 Build 不能回退到 Artifact、为何保留父任务快照、为何恢复受异常分类约束、为何设备锁跨工作区、为何以写入进程提交作为重试边界、为何单独校验采用读回、为何缺少末尾证据不能报告成功。无依赖的接口、样本准备和环境识别可独立评审。暂停保持、跨版本结果解析和实板恢复必须保留待验状态。</p>
+<p><strong>本轮产物</strong>　仅设计稿、图源与离线评审页。正式用例与报告按工作流后续独立维护，以 D、M、A、HIL 和问题编号为关联依据。</p>
+<hr />
+<p><a href="../../DESIGN.html">技术设计总览</a>　/　<a href="05-delivery.html">安装与版本管理</a>　/　<a href="07-consistency.html">整体一致性复核</a>　·　<a href="#top">返回页首</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow 964811061808c93a6685b78748fa142b15fed003b7a855d863b8e6955d4b0ff1 -->

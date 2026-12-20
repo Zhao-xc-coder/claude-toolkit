@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stm32-programmer"
+version = "0.1.0"
+description = "Build and flash the LCM Application with STM32CubeProgrammer"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+stm32-programmer = "stm32_programmer:main"
+
+[tool.setuptools]
+py-modules = ["stm32_programmer"]

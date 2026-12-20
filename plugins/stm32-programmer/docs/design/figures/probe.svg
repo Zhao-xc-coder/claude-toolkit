@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="332" viewBox="0 0 920 332" role="img" aria-labelledby="title"><title id="title">M02   /   同一探针同时只交给一项任务</title>
+<defs><marker id="a0" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#27615f" d="M0 0 L9 4 L0 8Z"/></marker><marker id="a1" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#9f5113" d="M0 0 L9 4 L0 8Z"/></marker><marker id="a2" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#536f87" d="M0 0 L9 4 L0 8Z"/></marker></defs>
+<rect width="920" height="332" fill="#f5f9fa" rx="14"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="20" y="28" text-anchor="start" font-size="15" font-weight="700" fill="#056a60">M02   /   同一探针同时只交给一项任务</text>
+<rect x="20" y="49" width="250" height="72" rx="9" fill="#173d50" stroke="#173d50" stroke-width="1.35"/>
+<text x="145" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">发现探针</text>
+<text x="145" y="103" text-anchor="middle" font-size="15" font-weight="400" fill="#d6eeee">列出稳定序列号与可用信息</text>
+<rect x="335" y="49" width="250" height="72" rx="9" fill="#ffffff" stroke="#94b9bc" stroke-width="1.35"/>
+<text x="460" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">选择唯一序列号</text>
+<text x="460" y="103" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">显式指定优先，禁止换机</text>
+<rect x="650" y="49" width="250" height="72" rx="9" fill="#ffffff" stroke="#94b9bc" stroke-width="1.35"/>
+<text x="775" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">查会话并申请操作锁</text>
+<text x="775" y="103" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">按 SN 互斥，其他会话返回忙</text>
+<path d="M270 85 H334" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<path d="M585 85 H649" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="303" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">筛选</text>
+<text x="618" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">确定</text>
+<path d="M775 121 V201" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="810" y="167" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">成功</text>
+<rect x="650" y="202" width="250" height="72" rx="9" fill="#ffffff" stroke="#94b9bc" stroke-width="1.35"/>
+<text x="775" y="233" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">锁内核对目标与布局</text>
+<text x="775" y="256" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">恢复前再次核对身份与连续性</text>
+<path d="M650 238 H586" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="618" y="227" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">匹配</text>
+<rect x="335" y="202" width="250" height="72" rx="9" fill="#dff3ed" stroke="#63a99f" stroke-width="1.35"/>
+<text x="460" y="233" text-anchor="middle" font-size="17" font-weight="700" fill="#056a60">持有操作锁交给 M03</text>
+<text x="460" y="256" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">本次收尾释放操作锁</text>
+<rect x="20" y="202" width="250" height="72" rx="9" fill="#fff0db" stroke="#dca464" stroke-width="1.35"/>
+<text x="145" y="233" text-anchor="middle" font-size="17" font-weight="700" fill="#914607">终止本次请求</text>
+<text x="145" y="256" text-anchor="middle" font-size="15" font-weight="400" fill="#914607">报告无设备或候选不唯一</text>
+<path d="M460 121 V160 H145 V201" stroke="#9f5113" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+<text x="287" y="151" text-anchor="middle" font-size="15" font-weight="700" fill="#914607">无法唯一选择</text>
+<text x="460" y="308" text-anchor="middle" font-size="15.5" font-weight="400" fill="#3c5b70">操作锁释放后，整轮会话仍保留。外部接管、原板变化或事件缺失时禁止自动恢复。</text>
+</g></svg>
