@@ -159,7 +159,25 @@ def test_versions_06_04(tmp_path):
                         assert r["code"] == "missing_capability"
             assert not owner.call("tasks")["tasks"]
             task = owner.call("acquire", device="SIM-B")["task"]
-            assert owner.call("capture", task=task, duration_ms=6000)["ok"]
+            assert owner.call("capture", task=task, duration_ms=45000)["ok"]
+            # 用相反版本的真实 Codex stdio 入口在在途任务上复核能力。只查模拟后台。
+            probe = Path(__file__).with_name("codex_discovery.py")
+            proc = await asyncio.to_thread(
+                subprocess.run,
+                [
+                    exe,
+                    str(probe),
+                    os.environ["QA_MANAGER"],
+                    "--peer",
+                    str(home),
+                    info["instance"],
+                    "new" if has_new else "old",
+                ],
+                capture_output=True,
+                check=False,
+                timeout=45,
+            )
+            assert proc.returncode == 0 and b"same live worker" in proc.stdout, proc.stderr[-500:]
             with closing(pipe.connect_once(pipe.endpoint(home))) as h:
                 pipe.packet(h, {"name": "info", "session": "f" * 32, "protocol": 0, "args": {}})
                 assert pipe.read_packet(h)["code"] == "incompatible"
@@ -171,7 +189,7 @@ def test_versions_06_04(tmp_path):
 
     for server, client, new in [(old, sys.executable, False), (sys.executable, old, True)]:
         home = tmp_path / ("new" if new else "old")
-        with start(home, server):
+        with start(home, server, idle=60000):
             asyncio.run(run(home, client, new))
 
 
@@ -246,7 +264,7 @@ def test_versions_06_01_05_06_07(tmp_path):
             check=False,
             timeout=90,
         )
-        assert (p.returncode == 0) == success, (cmd, p.stderr[-500:])
+        assert (p.returncode == 0) == success, (cmd, p.stderr[-1800:])
         return p.stderr
 
     def version():
@@ -288,8 +306,22 @@ def test_versions_06_01_05_06_07(tmp_path):
         time.sleep(1.2)
         rows = c.call("read", task=task)["text"].splitlines()
         assert rows == [f"N{i + 1}" for i in range(len(rows))] and rows
+
+        def refused():
+            assert b"service_active" in manage("activate", __version__, success=False)
+            assert version() == "0.1.0.dev2" and c.call("info")["instance"] == serial
+
         assert c.call("cancel", task=task, capture=True)["ok"]
+        refused()
+        assert c.call("mark", task=task, pause_ms=60000)["ok"]
+        refused()
         assert c.call("release", task=task)["ok"]
+        refused()
+        only = c.call("acquire", device="SIM-A")["task"]
+        assert c.call("capture", task=only, duration_ms=60000)["ready"]
+        assert c.call("release", task=only)["retained"]
+        refused()
+        assert c.call("cancel", task=only, capture=True)["ok"]
     previous = (configuration / "storage-index.json").read_bytes()
     manage("activate", __version__)
     assert version() == __version__ and (configuration / "storage-index.json").read_bytes() == previous

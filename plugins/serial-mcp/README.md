@@ -104,4 +104,4 @@ $env:RUN_WINDOWS_IPC = "1"
 uv run --locked python -m pytest -q Tests/Host/test_pipe.py Tests/Host/test_multi.py Tests/Host/test_installed.py
 ```
 
-安装包取证时，在独立候选环境另装测试依赖，仅复制 `Tests/Host` 到临时目录并将其放入 `PYTHONPATH`，排除源码路径再运行后面三份脚本。另测 `test_process.py` 时将 `QA_OLD_PYTHON` 指向隔离的 dev2 解释器，并用 dev3 解释器运行，测试将中断自己创建的模拟子进程。`Tests/Host/codex_discovery.py` 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。`Tests/Host/lcm_fixture.py` 只存协议样本。实板操作须另获用户确认。
+安装包取证时，在独立候选环境另装测试依赖，仅复制 `Tests/Host` 到临时目录并将其放入 `PYTHONPATH`，排除源码路径再运行后面三份脚本。另测 `test_process.py` 时将 `QA_OLD_PYTHON` 指向隔离的 dev2 解释器，并用 dev3 解释器运行，测试将中断自己创建的模拟子进程。跨版测试还需设置 `QA_MANAGER`、`QA_LOCK`、`QA_COMMIT`、`QA_OLD_KIT`、`QA_NEW_KIT`，分别指向管理脚本、依赖锁、已核实的开发包提交号及两套材料根目录。Windows 下用短的临时目录运行 `--basetemp`，完整扩展路径过长会导致依赖 DLL 加载失败。每次指定全新空路径。`Tests/Host/codex_discovery.py` 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。`Tests/Host/lcm_fixture.py` 只存协议样本。实板操作须另获用户确认。

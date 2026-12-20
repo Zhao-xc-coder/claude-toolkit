@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-def discover(manager, base, simulated=False):
+def discover(manager, base, simulated=False, peer=None):
     """@brief 在空白 CODEX_HOME 用本机 app-server 列出已安装的固定入口。"""
     codex = shutil.which("codex.exe")
     if not codex or not manager.is_file():
@@ -22,7 +22,7 @@ def discover(manager, base, simulated=False):
         + "\nargs = "
         + json.dumps(["-m", "hostsim"] if simulated else ["-I", str(manager), "run"])
         + "\n[mcp_servers.serial_review.env]\nSERIAL_MCP_HOME = "
-        + json.dumps(str(base / "local"))
+        + json.dumps(str(peer[0] if peer else base / "local"))
         + '\nSERIAL_MCP_IDLE_MS = "1100"\n'
         + (
             "PYTHONPATH = " + json.dumps(str(Path(__file__).resolve().parent)) + "\n"
@@ -133,6 +133,15 @@ def discover(manager, base, simulated=False):
                 meta = tool(31, "info")
                 if meta.get("physical") is not False or meta.get("backend") != "simulation":
                     raise RuntimeError("simulation required")
+                if peer:
+                    assert meta["instance"] == peer[1]
+                    assert tool(32, "info", require=["binary"])["ok"]
+                    check = tool(33, "info", require=["archive_backfill"])
+                    assert check["ok"] == peer[2]
+                    if not peer[2]:
+                        assert check["code"] == "missing_capability"
+                    print("same live worker", flush=True)
+                    return
                 assert len(tool(32, "list")["devices"]) == 2 and not tool(33, "tasks")["tasks"]
                 task = tool(34, "acquire", device="SIM-A", duration_ms=2500)["task"]
                 rec = tool(35, "capture", task=task, duration_ms=900)
@@ -163,4 +172,14 @@ def discover(manager, base, simulated=False):
 
 if __name__ == "__main__":
     with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
-        discover(Path(sys.argv[1]).resolve(), Path(folder), "--simulated" in sys.argv)
+        peer = (
+            (Path(sys.argv[3]), sys.argv[4], sys.argv[5] == "new")
+            if len(sys.argv) == 6 and sys.argv[2] == "--peer"
+            else None
+        )
+        discover(
+            Path(sys.argv[1]).resolve(),
+            Path(folder),
+            peer is not None or "--simulated" in sys.argv,
+            peer,
+        )
