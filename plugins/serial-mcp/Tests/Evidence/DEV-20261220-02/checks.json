@@ -1,0 +1,2475 @@
+[
+  {
+    "id": "F001",
+    "source": "host",
+    "file": "test_additional.py",
+    "name": "test_late_open_01_04_09",
+    "seconds": "0.120",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-04",
+      "TC-SM-01-09"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F002",
+    "source": "host",
+    "file": "test_additional.py",
+    "name": "test_hung_writer_02_11",
+    "seconds": "0.249",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-11"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F003",
+    "source": "host",
+    "file": "test_additional.py",
+    "name": "test_parallel_01_02_04_05_07",
+    "seconds": "0.129",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-02",
+      "TC-SM-01-04",
+      "TC-SM-01-05",
+      "TC-SM-01-07"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F004",
+    "source": "host",
+    "file": "test_additional.py",
+    "name": "test_duration_01_07",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-07"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F005",
+    "source": "host",
+    "file": "test_additional.py",
+    "name": "test_matching_02_03_04",
+    "seconds": "0.021",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-03",
+      "TC-SM-02-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F006",
+    "source": "host",
+    "file": "test_additional.py",
+    "name": "test_history_04_14",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-14"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F007",
+    "source": "host",
+    "file": "test_additional.py",
+    "name": "test_diagnosis_05_04",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F008",
+    "source": "host",
+    "file": "test_additional.py",
+    "name": "test_indicators_05_07_09",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-07",
+      "TC-SM-05-09"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F009",
+    "source": "host",
+    "file": "test_additional.py",
+    "name": "test_action_scope_03_04_05_10",
+    "seconds": "0.091",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-04",
+      "TC-SM-03-05",
+      "TC-SM-03-10"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F010",
+    "source": "host",
+    "file": "test_additional.py",
+    "name": "test_approval_03_01",
+    "seconds": "0.006",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F011",
+    "source": "host",
+    "file": "test_contract.py",
+    "name": "test_discovery_06_08",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-01",
+      "TC-SM-06-08"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F012",
+    "source": "host",
+    "file": "test_contract.py",
+    "name": "test_negotiation_06_03[peer0-need0-True]",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-03",
+      "TC-SM-06-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F013",
+    "source": "host",
+    "file": "test_contract.py",
+    "name": "test_negotiation_06_03[peer1-need1-True]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-03",
+      "TC-SM-06-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F014",
+    "source": "host",
+    "file": "test_contract.py",
+    "name": "test_negotiation_06_03[peer2-need2-False]",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-03",
+      "TC-SM-06-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F015",
+    "source": "host",
+    "file": "test_contract.py",
+    "name": "test_negotiation_06_03[peer3-need3-False]",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-03",
+      "TC-SM-06-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F016",
+    "source": "host",
+    "file": "test_contract.py",
+    "name": "test_negotiation_06_03[peer4-need4-True]",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-03",
+      "TC-SM-06-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F017",
+    "source": "host",
+    "file": "test_contract.py",
+    "name": "test_negotiation_06_03[peer5-need5-False]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-03",
+      "TC-SM-06-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F018",
+    "source": "host",
+    "file": "test_edges.py",
+    "name": "test_scope_02_07",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-03",
+      "TC-SM-02-07"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F019",
+    "source": "host",
+    "file": "test_edges.py",
+    "name": "test_queries_06_08",
+    "seconds": "0.118",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-02",
+      "TC-SM-04-01",
+      "TC-SM-06-08"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F020",
+    "source": "host",
+    "file": "test_edges.py",
+    "name": "test_interrupted_04_09",
+    "seconds": "0.168",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-07",
+      "TC-SM-04-09"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F021",
+    "source": "host",
+    "file": "test_edges.py",
+    "name": "test_pause_01_08",
+    "seconds": "0.022",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-08"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F022",
+    "source": "host",
+    "file": "test_edges.py",
+    "name": "test_fault_02_11[late-first_timeout]",
+    "seconds": "0.025",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11",
+      "TC-SM-03-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F023",
+    "source": "host",
+    "file": "test_edges.py",
+    "name": "test_fault_02_11[lease-control_lost]",
+    "seconds": "0.049",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11",
+      "TC-SM-03-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F024",
+    "source": "host",
+    "file": "test_edges.py",
+    "name": "test_fault_02_11[invalid-invalid_response]",
+    "seconds": "0.046",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11",
+      "TC-SM-03-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F025",
+    "source": "host",
+    "file": "test_edges.py",
+    "name": "test_fault_02_11[budget-write_timeout]",
+    "seconds": "0.045",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11",
+      "TC-SM-03-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F026",
+    "source": "host",
+    "file": "test_edges.py",
+    "name": "test_fault_02_11[large-search_limit]",
+    "seconds": "0.024",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11",
+      "TC-SM-03-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F027",
+    "source": "host",
+    "file": "test_edges.py",
+    "name": "test_fault_02_11[overflow-event_overflow]",
+    "seconds": "0.049",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11",
+      "TC-SM-03-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F028",
+    "source": "host",
+    "file": "test_edges.py",
+    "name": "test_boundary_02_10",
+    "seconds": "0.033",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F029",
+    "source": "host",
+    "file": "test_handoff.py",
+    "name": "test_project_02_08_05_02_03_05",
+    "seconds": "0.186",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-08",
+      "TC-SM-05-02",
+      "TC-SM-05-03",
+      "TC-SM-05-05"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F030",
+    "source": "host",
+    "file": "test_handoff.py",
+    "name": "test_bundle_03_08_04_01_04",
+    "seconds": "0.026",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-08",
+      "TC-SM-04-01",
+      "TC-SM-04-04"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F031",
+    "source": "host",
+    "file": "test_install.py",
+    "name": "test_package_06_07_09",
+    "seconds": "0.077",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-07",
+      "TC-SM-06-09"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F032",
+    "source": "host",
+    "file": "test_install.py",
+    "name": "test_installer_06_01_05",
+    "seconds": "0.097",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-01",
+      "TC-SM-06-05"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F033",
+    "source": "host",
+    "file": "test_install.py",
+    "name": "test_release_06_05_06",
+    "seconds": "0.066",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-05",
+      "TC-SM-06-06"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F034",
+    "source": "host",
+    "file": "test_install.py",
+    "name": "test_release_06_06_restore",
+    "seconds": "0.021",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-06"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F035",
+    "source": "host",
+    "file": "test_lcm.py",
+    "name": "test_start_05_02",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-08",
+      "TC-SM-05-02"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F036",
+    "source": "host",
+    "file": "test_lcm.py",
+    "name": "test_version_05_03",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-03"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F037",
+    "source": "host",
+    "file": "test_lcm.py",
+    "name": "test_heartbeat_05_04[800-6-10]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F038",
+    "source": "host",
+    "file": "test_lcm.py",
+    "name": "test_heartbeat_05_04[1000-8-12]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F039",
+    "source": "host",
+    "file": "test_lcm.py",
+    "name": "test_heartbeat_05_04[1200-10-14]",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F040",
+    "source": "host",
+    "file": "test_lcm.py",
+    "name": "test_heartbeat_05_04[1500-13-17]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F041",
+    "source": "host",
+    "file": "test_lcm.py",
+    "name": "test_switches_05_06",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-06"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F042",
+    "source": "host",
+    "file": "test_lifecycle.py",
+    "name": "test_idle_01_11",
+    "seconds": "0.093",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-01",
+      "TC-SM-01-11"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F043",
+    "source": "host",
+    "file": "test_lifecycle.py",
+    "name": "test_rollback_01_12[allocated]",
+    "seconds": "0.061",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-12"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F044",
+    "source": "host",
+    "file": "test_lifecycle.py",
+    "name": "test_rollback_01_12[opened]",
+    "seconds": "0.026",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-12"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F045",
+    "source": "host",
+    "file": "test_lifecycle.py",
+    "name": "test_rollback_01_12[pre_ready]",
+    "seconds": "0.050",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-12"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F046",
+    "source": "host",
+    "file": "test_lifecycle.py",
+    "name": "test_disconnect_02_08",
+    "seconds": "0.072",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-08",
+      "TC-SM-05-02"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F047",
+    "source": "host",
+    "file": "test_lifecycle.py",
+    "name": "test_restart_01_09",
+    "seconds": "0.144",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-09"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F048",
+    "source": "host",
+    "file": "test_lifecycle.py",
+    "name": "test_auth_03_03",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-03"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F049",
+    "source": "host",
+    "file": "test_lifecycle.py",
+    "name": "test_expiry_05_05",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-05"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F050",
+    "source": "host",
+    "file": "test_lifecycle.py",
+    "name": "test_matrix_06_03_08",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-03",
+      "TC-SM-06-04",
+      "TC-SM-06-08"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F051",
+    "source": "host",
+    "file": "test_lifecycle.py",
+    "name": "test_synthetic_03_01_02",
+    "seconds": "0.278",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-09"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F052",
+    "source": "host",
+    "file": "test_matrix.py",
+    "name": "test_clock_02_10",
+    "seconds": "0.042",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F053",
+    "source": "host",
+    "file": "test_matrix.py",
+    "name": "test_cross_02_12_04_11",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-12",
+      "TC-SM-04-11"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F054",
+    "source": "host",
+    "file": "test_matrix.py",
+    "name": "test_result_04_03",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-03"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F055",
+    "source": "host",
+    "file": "test_matrix.py",
+    "name": "test_volume_04_12",
+    "seconds": "0.156",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-12"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F056",
+    "source": "host",
+    "file": "test_matrix.py",
+    "name": "test_manifest_05_03",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-03"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F057",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_metadata_01_02",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-02"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F058",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_renumber_01_02_04",
+    "seconds": "0.094",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-02",
+      "TC-SM-01-04"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F059",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_duplex_02_01_02_06",
+    "seconds": "0.342",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-01",
+      "TC-SM-02-02",
+      "TC-SM-02-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F060",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_approval_03_04_05_06",
+    "seconds": "0.203",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-04",
+      "TC-SM-03-05",
+      "TC-SM-03-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F061",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_interrupt_02_08_11",
+    "seconds": "0.189",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-08",
+      "TC-SM-02-11"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F062",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_grant_format_03_04_10",
+    "seconds": "0.034",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-04",
+      "TC-SM-03-10"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F063",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_login_03_01_02_03[ok]",
+    "seconds": "0.457",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-03"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F064",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_login_03_01_02_03[rejected]",
+    "seconds": "0.409",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-03"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F065",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_login_03_01_02_03[short]",
+    "seconds": "0.382",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-03"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F066",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_login_03_01_02_03[silent]",
+    "seconds": "0.533",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-03"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F067",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_login_03_01_02_03[fault]",
+    "seconds": "0.378",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-03"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F068",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_login_03_01_02_03[late]",
+    "seconds": "0.533",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-03"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F069",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_login_03_01_02_03[revoked]",
+    "seconds": "0.323",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-03"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F070",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_login_03_01_02_03[wrong]",
+    "seconds": "0.251",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-03"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F071",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_login_03_01_02_03[echo]",
+    "seconds": "0.397",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-03"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F072",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_login_03_01_02_03[password_echo]",
+    "seconds": "0.470",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-03"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F073",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_write_02_10_11[partial]",
+    "seconds": "0.078",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F074",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_write_02_10_11[timeout]",
+    "seconds": "0.080",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F075",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_write_02_10_11[error]",
+    "seconds": "0.082",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F076",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_write_02_10_11[cancel]",
+    "seconds": "0.094",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F077",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_write_02_10_11[expired]",
+    "seconds": "0.262",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F078",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_human_01_08",
+    "seconds": "0.345",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-08"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F079",
+    "source": "host",
+    "file": "test_physical.py",
+    "name": "test_archive_04_06_07_12",
+    "seconds": "0.276",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-06",
+      "TC-SM-04-07",
+      "TC-SM-04-12"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F080",
+    "source": "host",
+    "file": "test_platform.py",
+    "name": "test_native_01_02",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-02"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F081",
+    "source": "host",
+    "file": "test_platform.py",
+    "name": "test_permissions_03_04_05_06",
+    "seconds": "0.567",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-04",
+      "TC-SM-03-05",
+      "TC-SM-03-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F082",
+    "source": "host",
+    "file": "test_platform.py",
+    "name": "test_ordered_01_04_02_06_09_04_07",
+    "seconds": "1.481",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-04",
+      "TC-SM-02-06",
+      "TC-SM-02-09",
+      "TC-SM-04-07"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F083",
+    "source": "host",
+    "file": "test_platform.py",
+    "name": "test_archive_queue_04_09",
+    "seconds": "0.065",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-09"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F084",
+    "source": "host",
+    "file": "test_release.py",
+    "name": "test_release_06_09",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-07",
+      "TC-SM-06-09"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F085",
+    "source": "host",
+    "file": "test_release.py",
+    "name": "test_activate_06_05_06",
+    "seconds": "0.061",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-05",
+      "TC-SM-06-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F086",
+    "source": "host",
+    "file": "test_review.py",
+    "name": "test_locate_04_11",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-01",
+      "TC-SM-04-04",
+      "TC-SM-04-11"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F087",
+    "source": "host",
+    "file": "test_review.py",
+    "name": "test_results_04_03",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-03",
+      "TC-SM-04-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F088",
+    "source": "host",
+    "file": "test_review.py",
+    "name": "test_continuity_04_14",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-14"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F089",
+    "source": "host",
+    "file": "test_review.py",
+    "name": "test_pause_05_07",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-08",
+      "TC-SM-05-07"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F090",
+    "source": "host",
+    "file": "test_review.py",
+    "name": "test_lights_05_11[target0]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-09",
+      "TC-SM-05-11"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F091",
+    "source": "host",
+    "file": "test_review.py",
+    "name": "test_lights_05_11[target1]",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-09",
+      "TC-SM-05-11"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F092",
+    "source": "host",
+    "file": "test_rules.py",
+    "name": "test_role_03_04_05",
+    "seconds": "4.473",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-04",
+      "TC-SM-03-05"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F093",
+    "source": "host",
+    "file": "test_rules.py",
+    "name": "test_template_03_04_05_10",
+    "seconds": "0.215",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-04",
+      "TC-SM-03-05",
+      "TC-SM-03-10"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F094",
+    "source": "host",
+    "file": "test_rules.py",
+    "name": "test_source_03_06_07_10",
+    "seconds": "0.316",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-06",
+      "TC-SM-03-07",
+      "TC-SM-03-10"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F095",
+    "source": "host",
+    "file": "test_rules.py",
+    "name": "test_switch_01_07_03_06[revoke]",
+    "seconds": "0.129",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-07",
+      "TC-SM-03-06"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F096",
+    "source": "host",
+    "file": "test_rules.py",
+    "name": "test_switch_01_07_03_06[expire]",
+    "seconds": "0.282",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-07",
+      "TC-SM-03-06"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F097",
+    "source": "host",
+    "file": "test_rules.py",
+    "name": "test_switch_01_07_03_06[freeze]",
+    "seconds": "0.302",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-07",
+      "TC-SM-03-06"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F098",
+    "source": "host",
+    "file": "test_rules.py",
+    "name": "test_switch_01_07_03_06[disconnect]",
+    "seconds": "0.138",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-07",
+      "TC-SM-03-06"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F099",
+    "source": "host",
+    "file": "test_rules.py",
+    "name": "test_input_03_08",
+    "seconds": "0.103",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-08"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F100",
+    "source": "host",
+    "file": "test_rules.py",
+    "name": "test_input_03_02_03",
+    "seconds": "11.945",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-02",
+      "TC-SM-03-03",
+      "TC-SM-03-09"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F101",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_identity_01_02",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-02"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F102",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_lease_01_07[59]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-07"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F103",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_lease_01_07[60]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-07"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F104",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_lease_01_07[61]",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-07"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F105",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_deadline_01_07",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-07"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F106",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_human_01_08[9]",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-08"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F107",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_human_01_08[10]",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-08"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F108",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_human_01_08[11]",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-08"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F109",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_readers_01_13",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-13"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F110",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_policy_03_04",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F111",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_origin_03_10",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-10"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F112",
+    "source": "host",
+    "file": "test_runtime.py",
+    "name": "test_mask_03_09",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-02",
+      "TC-SM-03-09"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F113",
+    "source": "host",
+    "file": "test_scenarios.py",
+    "name": "test_build_05_02_03",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-02",
+      "TC-SM-05-03"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F114",
+    "source": "host",
+    "file": "test_scenarios.py",
+    "name": "test_session_01_08_02_08_05_02_05",
+    "seconds": "0.024",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-08",
+      "TC-SM-02-08",
+      "TC-SM-05-02",
+      "TC-SM-05-05"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F115",
+    "source": "host",
+    "file": "test_scenarios.py",
+    "name": "test_lookup_04_01_02",
+    "seconds": "0.017",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-01",
+      "TC-SM-04-02",
+      "TC-SM-04-11"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F116",
+    "source": "host",
+    "file": "test_scenarios.py",
+    "name": "test_review_04_01_04",
+    "seconds": "0.005",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-01",
+      "TC-SM-04-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F117",
+    "source": "host",
+    "file": "test_scenarios.py",
+    "name": "test_review_05_07_09",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-05-07",
+      "TC-SM-05-09",
+      "TC-SM-05-11"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F118",
+    "source": "host",
+    "file": "test_segments.py",
+    "name": "test_coordinates_02_09_12_04_02",
+    "seconds": "0.896",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-09",
+      "TC-SM-02-12",
+      "TC-SM-04-02"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F119",
+    "source": "host",
+    "file": "test_segments.py",
+    "name": "test_hidden_02_12_04_02",
+    "seconds": "0.257",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-12",
+      "TC-SM-04-02"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F120",
+    "source": "host",
+    "file": "test_segments.py",
+    "name": "test_rotation_04_07",
+    "seconds": "0.300",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-07"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F121",
+    "source": "host",
+    "file": "test_segments.py",
+    "name": "test_preview_04_08",
+    "seconds": "0.628",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-08",
+      "TC-SM-04-13"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F122",
+    "source": "host",
+    "file": "test_segments.py",
+    "name": "test_budget_04_08_09",
+    "seconds": "0.236",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-08",
+      "TC-SM-04-09"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F123",
+    "source": "host",
+    "file": "test_segments.py",
+    "name": "test_recovery_04_07_09",
+    "seconds": "0.283",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-07",
+      "TC-SM-04-09"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F124",
+    "source": "host",
+    "file": "test_segments.py",
+    "name": "test_budget_04_06_09_interrupted",
+    "seconds": "0.108",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-06",
+      "TC-SM-04-09",
+      "TC-SM-01-09"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F125",
+    "source": "host",
+    "file": "test_segments.py",
+    "name": "test_context_04_06_07_09",
+    "seconds": "0.817",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-06",
+      "TC-SM-04-07",
+      "TC-SM-04-09"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F126",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_competition_01_04_12",
+    "seconds": "0.126",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-04",
+      "TC-SM-01-12"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F127",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_observers_01_05",
+    "seconds": "0.107",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-05"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F128",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_recover_01_07_03_06",
+    "seconds": "0.080",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-07",
+      "TC-SM-01-09",
+      "TC-SM-03-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F129",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_exchange_02_06",
+    "seconds": "0.043",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-02",
+      "TC-SM-02-06",
+      "TC-SM-02-12"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F130",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_isolation_02_12",
+    "seconds": "0.022",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-09",
+      "TC-SM-02-12"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F131",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_cancel_02_11",
+    "seconds": "0.051",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-11",
+      "TC-SM-06-02"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F132",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_short_02_11[short-short_write-2]",
+    "seconds": "0.021",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-11"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F133",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_short_02_11[lost-write_unknown-None]",
+    "seconds": "0.023",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-11"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F134",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_short_02_11[zero-short_write-0]",
+    "seconds": "0.048",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-11"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F135",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_timeout_02_07[SILENT-first_timeout]",
+    "seconds": "0.046",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-07"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F136",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_timeout_02_07[PART-gap_timeout]",
+    "seconds": "0.062",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-07"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F137",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_denied_03_05",
+    "seconds": "0.062",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-05"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F138",
+    "source": "host",
+    "file": "test_service.py",
+    "name": "test_untrusted_03_08",
+    "seconds": "0.046",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-08",
+      "TC-SM-03-10"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F139",
+    "source": "host",
+    "file": "test_storage.py",
+    "name": "test_directories_04_06_12",
+    "seconds": "0.151",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-06",
+      "TC-SM-04-12"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F140",
+    "source": "host",
+    "file": "test_storage.py",
+    "name": "test_rotate_04_07",
+    "seconds": "0.122",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-07"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F141",
+    "source": "host",
+    "file": "test_storage.py",
+    "name": "test_protect_04_08_13",
+    "seconds": "0.433",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-08",
+      "TC-SM-04-13"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F142",
+    "source": "host",
+    "file": "test_storage.py",
+    "name": "test_delete_failure_04_08",
+    "seconds": "0.059",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-08",
+      "TC-SM-04-13"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F143",
+    "source": "host",
+    "file": "test_storage.py",
+    "name": "test_preflight_04_09",
+    "seconds": "0.242",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-09"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F144",
+    "source": "host",
+    "file": "test_storage.py",
+    "name": "test_capture_and_export_04_02",
+    "seconds": "0.114",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-02",
+      "TC-SM-04-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F145",
+    "source": "host",
+    "file": "test_storage.py",
+    "name": "test_offline_root_04_09_12",
+    "seconds": "0.094",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-09",
+      "TC-SM-04-12"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F146",
+    "source": "host",
+    "file": "test_storage.py",
+    "name": "test_reader_bytes_01_13",
+    "seconds": "0.027",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-13"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F147",
+    "source": "host",
+    "file": "test_stream.py",
+    "name": "test_split_02_01[utf-8-E4 B8 AD]",
+    "seconds": "0.002",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-01"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F148",
+    "source": "host",
+    "file": "test_stream.py",
+    "name": "test_split_02_01[gbk-D6 D0]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-01"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F149",
+    "source": "host",
+    "file": "test_stream.py",
+    "name": "test_binary_02_02",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-02"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F150",
+    "source": "host",
+    "file": "test_stream.py",
+    "name": "test_text_02_03",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-03"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F151",
+    "source": "host",
+    "file": "test_stream.py",
+    "name": "test_scope_02_04",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F152",
+    "source": "host",
+    "file": "test_stream.py",
+    "name": "test_boundary_02_10[write-60-20]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F153",
+    "source": "host",
+    "file": "test_stream.py",
+    "name": "test_boundary_02_10[first-40-40]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F154",
+    "source": "host",
+    "file": "test_stream.py",
+    "name": "test_boundary_02_10[gap-70-10]",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F155",
+    "source": "host",
+    "file": "test_stream.py",
+    "name": "test_ring_02_09",
+    "seconds": "0.000",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-09"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F156",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_wire_02_06_11",
+    "seconds": "0.137",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-06",
+      "TC-SM-02-11"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F157",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_service_01_04_07_02_11",
+    "seconds": "0.847",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-04",
+      "TC-SM-01-07",
+      "TC-SM-02-11",
+      "TC-SM-03-06"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F158",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_service_01_02_04_09_02_08",
+    "seconds": "0.194",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-02",
+      "TC-SM-01-04",
+      "TC-SM-01-09",
+      "TC-SM-02-08"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F159",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_login_03_01_02_03",
+    "seconds": "0.443",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-02",
+      "TC-SM-03-03"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F160",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_approval_03_01_04_10",
+    "seconds": "0.088",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-01",
+      "TC-SM-03-04",
+      "TC-SM-03-10",
+      "TC-SM-04-08"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F161",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_contract_06_01_02_08",
+    "seconds": "0.003",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-01",
+      "TC-SM-06-02",
+      "TC-SM-06-08"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F162",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_pipe_01_01_04_03_07",
+    "seconds": "0.012",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-01",
+      "TC-SM-01-04",
+      "TC-SM-03-07"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F163",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_startup_01_01_09",
+    "seconds": "0.242",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-01",
+      "TC-SM-01-09"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F164",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_service_01_04_09_late",
+    "seconds": "0.168",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-04",
+      "TC-SM-01-09"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F165",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_service_01_05_08_02_09_04_06",
+    "seconds": "0.283",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-05",
+      "TC-SM-01-08",
+      "TC-SM-02-09",
+      "TC-SM-04-06"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F166",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_service_02_08_10_11_limits",
+    "seconds": "0.689",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-08",
+      "TC-SM-02-10",
+      "TC-SM-02-11",
+      "TC-SM-04-09"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F167",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_pipe_01_01_05_accept",
+    "seconds": "0.169",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-01",
+      "TC-SM-01-05"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F168",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_archive_04_07_09_02_12",
+    "seconds": "0.159",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-07",
+      "TC-SM-04-09",
+      "TC-SM-02-12"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F169",
+    "source": "host",
+    "file": "test_unit.py",
+    "name": "test_service_01_05_private",
+    "seconds": "0.074",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-05"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F170",
+    "source": "host",
+    "file": "test_vectors.py",
+    "name": "test_split_02_02",
+    "seconds": "0.062",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-02"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F171",
+    "source": "host",
+    "file": "test_vectors.py",
+    "name": "test_lines_02_01",
+    "seconds": "0.001",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-01"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F172",
+    "source": "host",
+    "file": "test_vectors.py",
+    "name": "test_recheck_04_13",
+    "seconds": "0.242",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-04-13",
+      "TC-SM-04-08"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F173",
+    "source": "host",
+    "file": "test_windows.py",
+    "name": "test_identity_01_02",
+    "seconds": "0.161",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-02"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F174",
+    "source": "host",
+    "file": "test_windows.py",
+    "name": "test_observers_01_05",
+    "seconds": "0.297",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-05"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F175",
+    "source": "host",
+    "file": "test_windows.py",
+    "name": "test_deadline_01_07",
+    "seconds": "0.037",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-07"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F176",
+    "source": "host",
+    "file": "test_windows.py",
+    "name": "test_feedback_01_08",
+    "seconds": "0.171",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-08"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F177",
+    "source": "host",
+    "file": "test_windows.py",
+    "name": "test_pattern_02_03_04",
+    "seconds": "0.044",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-03",
+      "TC-SM-02-04"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F178",
+    "source": "host",
+    "file": "test_windows.py",
+    "name": "test_arrival_02_06_07_08",
+    "seconds": "0.028",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-06",
+      "TC-SM-02-07",
+      "TC-SM-02-08"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F179",
+    "source": "host",
+    "file": "test_windows.py",
+    "name": "test_timing_02_10_11",
+    "seconds": "0.048",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-10",
+      "TC-SM-02-11"
+    ],
+    "unit_node": true
+  },
+  {
+    "id": "F180",
+    "source": "ipc",
+    "file": "test_pipe.py",
+    "name": "test_shared_process_01_01",
+    "seconds": "5.064",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-01",
+      "TC-SM-01-05",
+      "TC-SM-01-08",
+      "TC-SM-03-07",
+      "TC-SM-06-02"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F181",
+    "source": "ipc",
+    "file": "test_pipe.py",
+    "name": "test_sdk_stdio_06_01",
+    "seconds": "1.916",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-03-07",
+      "TC-SM-06-01",
+      "TC-SM-06-02",
+      "TC-SM-06-07"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F182",
+    "source": "ipc",
+    "file": "test_multi.py",
+    "name": "test_two_frontends_01_01_04_05_06_02",
+    "seconds": "2.284",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-01",
+      "TC-SM-01-04",
+      "TC-SM-01-05",
+      "TC-SM-02-06",
+      "TC-SM-02-11",
+      "TC-SM-03-05",
+      "TC-SM-03-07",
+      "TC-SM-06-02"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F183",
+    "source": "ipc",
+    "file": "test_multi.py",
+    "name": "test_binary_clients_02_02",
+    "seconds": "1.922",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-02",
+      "TC-SM-06-01"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F184",
+    "source": "ipc",
+    "file": "test_installed.py",
+    "name": "test_default_06_01",
+    "seconds": "0.340",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-01"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F185",
+    "source": "ipc",
+    "file": "test_installed.py",
+    "name": "test_wheel_roundtrip_02_06_06_01",
+    "seconds": "2.248",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-02-06",
+      "TC-SM-06-01"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F186",
+    "source": "ipc",
+    "file": "test_process.py",
+    "name": "test_worker_01_01_04",
+    "seconds": "6.930",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-01",
+      "TC-SM-01-04"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F187",
+    "source": "ipc",
+    "file": "test_process.py",
+    "name": "test_worker_01_09_04_06",
+    "seconds": "1.675",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-01-09",
+      "TC-SM-03-06",
+      "TC-SM-04-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F188",
+    "source": "ipc",
+    "file": "test_process.py",
+    "name": "test_versions_06_04",
+    "seconds": "10.382",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-04"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F189",
+    "source": "ipc",
+    "file": "test_process.py",
+    "name": "test_versions_06_06",
+    "seconds": "0.313",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-06"
+    ],
+    "unit_node": false
+  },
+  {
+    "id": "F190",
+    "source": "ipc",
+    "file": "test_process.py",
+    "name": "test_versions_06_01_05_06_07",
+    "seconds": "20.193",
+    "result": "passed",
+    "case_refs": [
+      "TC-SM-06-01",
+      "TC-SM-06-05",
+      "TC-SM-06-06",
+      "TC-SM-06-07",
+      "TC-SM-06-09"
+    ],
+    "unit_node": false
+  }
+]

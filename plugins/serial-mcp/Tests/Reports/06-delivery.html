@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="83a86374c778367e5ee2d8c5499d2937d4697fd2544f4f431a1b2b15a971160a">
+<meta name="source-sha256" content="de706e6c578d57a9681dcbdad0d7a0f3dd27c848ef0f023b456b2a3c0bb9fb17">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 06 安装、兼容与回退测试报告 · 评审稿</title>
 <style>
@@ -136,11 +136,11 @@ a{color:inherit}
 </tr>
 <tr>
 <td>实际结论</td>
-<td><a href="#3-开发自测">dev2 开发自测</a> · 适用 9 条，通过 2，受阻 7，未执行 0。本册未整体验收，独立验证未执行。</td>
+<td><a href="#3-开发自测">dev3 开发自测</a> · 适用 9 条，通过 6，受阻 3，未执行 0。本册未整体验收，独立验证未执行。</td>
 </tr>
 <tr>
 <td>当前风险</td>
-<td>已在隔离配置验证安装与工具发现，尚无用户聊天实用、正式发布及两套兼容版本切换的完整证据。</td>
+<td>完成 dev2 和 dev3 交叉调用及升级回退。仍需专用 Windows 测试用户、Codex 操作人和交付复核人。未打标签或发布。</td>
 </tr>
 </tbody>
 </table></div>
@@ -1025,6 +1025,119 @@ a{color:inherit}
 </section>
 <section id="3-开发自测" class="level2">
 <h2>3. 开发自测</h2>
+<section id="dev-20261220-02" class="level3">
+<h3>DEV-20261220-02</h3>
+<p><strong>2026-12-20 · 0.1.0.dev3 · 开发自测</strong>　适用 9 条，通过 6，受阻 3，未执行 0。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
+<p><a href="../Evidence/DEV-20261220-02/build.json">构建与环境</a> · <a href="../Evidence/DEV-20261220-02/checks.json">F 编号与检查名</a> · <a href="../Evidence/DEV-20261220-02/cases.json">逐项记录</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">单元覆盖与限制</a> · <a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>本轮观察</th>
+<th>检查</th>
+<th>结论</th>
+<th>续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-06-01">06-01</a> · v0.1</td>
+<td>两套空目录离线安装与同版核验成功，临时 Codex 发现 19 项。模拟查询及空缓存缺包中止已验证。</td>
+<td>F011、F032、F161、F181、F183～185、F190</td>
+<td>受阻</td>
+<td>评审前置为隔离 Windows 用户。现有验证隔离的是配置、安装和数据目录，需在专用测试账户复跑。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-02">06-02</a> · v0.2</td>
+<td>真实 Codex 空白配置完成模拟入口的 15 次调用，覆盖发现后查询、限时监听、期满、授权交互、超时和指定采集取消。双 stdio 另查独立等待取消。</td>
+<td>F131、F161、F180～182</td>
+<td>受阻</td>
+<td>实际操作人在 Codex 核实大段非匹配输入、摘要截断、单独取消等待、其他监听连续性和证据入口。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-03">06-03</a> · v0.1</td>
+<td>01～03　协议 1 和 2 各自兼容，新增可选字段可忽略，要求缺少范围能力、API 不兼容、协议无交集分别拒绝，证据不兼容提示换读取器</td>
+<td>F012～017、F050</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-04">06-04</a> · v0.1</td>
+<td>实装 dev2 与 dev3 双向接入同一在途模拟服务。Codex、SDK 和 Python 协商基础能力和新增补读。协议 0 请求拒绝，实例不变，递增序号继续。</td>
+<td>F012～017、F050、F188</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-05">06-05</a> · v0.1</td>
+<td>在活动任务、人工暂停、仅客户端和仅监听等状态逐次拒绝强切，后台序号仍连续。临界新申请触发拒绝，清空后切换，旧索引与归档可读。</td>
+<td>F032～033、F085、F190</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-06">06-06</a> · v0.1</td>
+<td>自检、迁移、切后核实失败分别恢复指针。中断隔离迁移进程仍指向旧版。实装 dev3 回到 dev2 后原件可读，格式 999 被拒绝且未覆盖。</td>
+<td>F033～034、F085、F189～190</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-07">06-07</a> · v0.1</td>
+<td>自动核验目标、提交、锁、迁移信息、版本和副本。改提交、缺依赖和混入本机绑定均拒绝。</td>
+<td>F031、F084、F181、F190</td>
+<td>受阻</td>
+<td>请交付复核人按独立基线核对本地候选与兼容、归属和迁移说明，只审副本，不打标签或正式发布。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-08">06-08</a> · v0.1</td>
+<td>01～02　19 项相同或乱序可用。重复替代和多余项明确列差，缺 physical 不影响模拟调用。VID/PID 边界 65536 拒绝，过滤缺陷已在开发侧修正</td>
+<td>F011、F019、F050、F161</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-09">06-09</a> · v0.1</td>
+<td>同批偏差、接口兼容、同版异提交、缺校验和缺迁移说明逐个检查，合法副本接受，冲突副本被拒绝。</td>
+<td>F031、F084、F190</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本册单元覆盖</strong>　语句与分支独立测量并分别比较原门槛。指标达标不代替重要路径和场景验收。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能组</th>
+<th>自研语句</th>
+<th>分支结果</th>
+<th>对照门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06A</td>
+<td>133/138</td>
+<td>23/28</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>06B</td>
+<td>101/103</td>
+<td>25/26</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>06C</td>
+<td>55/57</td>
+<td>8/10</td>
+<td>两项达标</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>实装复跑</strong>　首次嵌套环境的长路径导致 dev2 依赖的 DLL 无法加载。改用新的短临时根后，安装、缺包中止、在途切换保护、回退和交叉调用均通过。范围限本地副本，深路径兼容性不作保证。</p>
+</section>
 <section id="dev-20261220-01" class="level3">
 <h3>DEV-20261220-01</h3>
 <p><strong>2026-12-20 · 0.1.0.dev2 · 开发自测</strong>　适用 9 条，通过 2，受阻 7，未执行 0。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
@@ -1318,4 +1431,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow ef36df76788cc7684b3557d7da72829f9e7f5f549fe48b0de3484f23f6feb0ab -->
+<!-- dev-workflow a5b9c11650cb9969c2bb4e128fe28ad90f199e3788504e6b67b0cfeb835e7fb3 -->

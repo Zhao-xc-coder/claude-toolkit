@@ -1,0 +1,9734 @@
+{
+ "src/serial_mcp/__init__.py": {
+  "3:0:Assign": [
+   "",
+   1
+  ]
+ },
+ "src/serial_mcp/__main__.py": {
+  "3:0:ImportFrom": [
+   "",
+   0
+  ],
+  "5:0:If": [
+   "",
+   0
+  ],
+  "6:4:Expr": [
+   "",
+   0
+  ]
+ },
+ "src/serial_mcp/access.py": {
+  "3:0:ImportFrom": [
+   "",
+   1
+  ],
+  "5:0:ImportFrom": [
+   "",
+   1
+  ],
+  "9:0:ClassDef": [
+   "Permission",
+   1
+  ],
+  "10:4:AnnAssign": [
+   "Permission",
+   1
+  ],
+  "11:4:AnnAssign": [
+   "Permission",
+   1
+  ],
+  "12:4:AnnAssign": [
+   "Permission",
+   1
+  ],
+  "13:4:AnnAssign": [
+   "Permission",
+   1
+  ],
+  "14:4:AnnAssign": [
+   "Permission",
+   1
+  ],
+  "15:4:AnnAssign": [
+   "Permission",
+   1
+  ],
+  "16:4:AnnAssign": [
+   "Permission",
+   1
+  ],
+  "17:4:AnnAssign": [
+   "Permission",
+   1
+  ],
+  "18:4:AnnAssign": [
+   "Permission",
+   1
+  ],
+  "20:4:FunctionDef": [
+   "Permission.allow",
+   1
+  ],
+  "23:8:Expr": [
+   "Permission.allow",
+   1
+  ],
+  "24:8:Expr": [
+   "Permission.allow",
+   1
+  ],
+  "25:8:Expr": [
+   "Permission.allow",
+   1
+  ],
+  "26:8:If": [
+   "Permission.allow",
+   1
+  ],
+  "27:12:Expr": [
+   "Permission.allow",
+   1
+  ],
+  "28:8:If": [
+   "Permission.allow",
+   1
+  ],
+  "29:12:Expr": [
+   "Permission.allow",
+   1
+  ],
+  "32:0:ClassDef": [
+   "SensitiveWindow",
+   1
+  ],
+  "35:4:FunctionDef": [
+   "SensitiveWindow.__init__",
+   1
+  ],
+  "38:8:Assign": [
+   "SensitiveWindow.__init__",
+   1
+  ],
+  "39:8:Assign": [
+   "SensitiveWindow.__init__",
+   1
+  ],
+  "40:8:Assign": [
+   "SensitiveWindow.__init__",
+   1
+  ],
+  "42:4:FunctionDef": [
+   "SensitiveWindow.receive",
+   1
+  ],
+  "45:8:Return": [
+   "SensitiveWindow.receive",
+   1
+  ],
+  "47:4:FunctionDef": [
+   "SensitiveWindow.submit",
+   1
+  ],
+  "50:8:Assign": [
+   "SensitiveWindow.submit",
+   1
+  ],
+  "51:8:Assign": [
+   "SensitiveWindow.submit",
+   1
+  ],
+  "52:8:Expr": [
+   "SensitiveWindow.submit",
+   1
+  ],
+  "60:8:Assign": [
+   "SensitiveWindow.submit",
+   1
+  ],
+  "61:8:Try": [
+   "SensitiveWindow.submit",
+   1
+  ],
+  "62:12:Assign": [
+   "SensitiveWindow.submit",
+   1
+  ],
+  "63:12:Assign": [
+   "SensitiveWindow.submit",
+   1
+  ],
+  "66:12:Assign": [
+   "SensitiveWindow.submit",
+   1
+  ],
+  "67:8:Expr": [
+   "SensitiveWindow.submit",
+   1
+  ],
+  "68:8:Assign": [
+   "SensitiveWindow.submit",
+   1
+  ],
+  "70:4:FunctionDef": [
+   "SensitiveWindow.finish",
+   1
+  ],
+  "73:8:Assign": [
+   "SensitiveWindow.finish",
+   1
+  ],
+  "74:8:Assign": [
+   "SensitiveWindow.finish",
+   1
+  ],
+  "75:8:Expr": [
+   "SensitiveWindow.finish",
+   1
+  ]
+ },
+ "src/serial_mcp/approval.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:Import": [
+   "",
+   1
+  ],
+  "5:0:Import": [
+   "",
+   1
+  ],
+  "6:0:Import": [
+   "",
+   1
+  ],
+  "7:0:Import": [
+   "",
+   1
+  ],
+  "8:0:ImportFrom": [
+   "",
+   1
+  ],
+  "9:0:ImportFrom": [
+   "",
+   1
+  ],
+  "11:0:ImportFrom": [
+   "",
+   1
+  ],
+  "12:0:ImportFrom": [
+   "",
+   1
+  ],
+  "13:0:ImportFrom": [
+   "",
+   1
+  ],
+  "16:0:FunctionDef": [
+   "principal",
+   1
+  ],
+  "18:4:Import": [
+   "principal",
+   1
+  ],
+  "19:4:Import": [
+   "principal",
+   1
+  ],
+  "21:4:ImportFrom": [
+   "principal",
+   1
+  ],
+  "23:4:Return": [
+   "principal",
+   1
+  ],
+  "26:0:FunctionDef": [
+   "alias_name",
+   1
+  ],
+  "28:4:Import": [
+   "alias_name",
+   1
+  ],
+  "30:4:Expr": [
+   "alias_name",
+   1
+  ],
+  "37:4:Return": [
+   "alias_name",
+   1
+  ],
+  "40:0:FunctionDef": [
+   "settings_for",
+   1
+  ],
+  "42:4:Assign": [
+   "settings_for",
+   1
+  ],
+  "51:4:Assign": [
+   "settings_for",
+   1
+  ],
+  "52:4:Expr": [
+   "settings_for",
+   1
+  ],
+  "62:4:Return": [
+   "settings_for",
+   1
+  ],
+  "65:0:FunctionDef": [
+   "wire_for",
+   1
+  ],
+  "67:4:If": [
+   "wire_for",
+   1
+  ],
+  "68:8:Expr": [
+   "wire_for",
+   1
+  ],
+  "72:8:Assign": [
+   "wire_for",
+   1
+  ],
+  "74:8:Assign": [
+   "wire_for",
+   1
+  ],
+  "75:8:Assign": [
+   "wire_for",
+   1
+  ],
+  "76:8:Assign": [
+   "wire_for",
+   1
+  ],
+  "77:8:Expr": [
+   "wire_for",
+   1
+  ],
+  "84:8:Assign": [
+   "wire_for",
+   1
+  ],
+  "85:4:Expr": [
+   "wire_for",
+   1
+  ],
+  "86:4:Return": [
+   "wire_for",
+   1
+  ],
+  "89:0:FunctionDef": [
+   "check_profile",
+   1
+  ],
+  "91:4:Assign": [
+   "check_profile",
+   1
+  ],
+  "113:4:Expr": [
+   "check_profile",
+   1
+  ],
+  "114:4:Expr": [
+   "check_profile",
+   1
+  ],
+  "115:4:Expr": [
+   "check_profile",
+   1
+  ],
+  "116:4:Expr": [
+   "check_profile",
+   1
+  ],
+  "123:4:Assign": [
+   "check_profile",
+   1
+  ],
+  "124:4:Expr": [
+   "check_profile",
+   1
+  ],
+  "125:4:Expr": [
+   "check_profile",
+   1
+  ],
+  "126:4:Assign": [
+   "check_profile",
+   1
+  ],
+  "127:4:Expr": [
+   "check_profile",
+   1
+  ],
+  "128:4:Assign": [
+   "check_profile",
+   1
+  ],
+  "129:4:For": [
+   "check_profile",
+   1
+  ],
+  "130:8:Expr": [
+   "check_profile",
+   1
+  ],
+  "145:8:Assign": [
+   "check_profile",
+   1
+  ],
+  "146:8:Expr": [
+   "check_profile",
+   1
+  ],
+  "149:8:Expr": [
+   "check_profile",
+   1
+  ],
+  "150:8:If": [
+   "check_profile",
+   1
+  ],
+  "151:12:Expr": [
+   "check_profile",
+   1
+  ],
+  "152:8:If": [
+   "check_profile",
+   1
+  ],
+  "153:12:Expr": [
+   "check_profile",
+   1
+  ],
+  "157:4:If": [
+   "check_profile",
+   1
+  ],
+  "158:8:Expr": [
+   "check_profile",
+   1
+  ],
+  "162:8:Expr": [
+   "check_profile",
+   1
+  ],
+  "163:8:Expr": [
+   "check_profile",
+   1
+  ],
+  "171:8:Assign": [
+   "check_profile",
+   1
+  ],
+  "172:8:Expr": [
+   "check_profile",
+   1
+  ],
+  "179:4:Return": [
+   "check_profile",
+   1
+  ],
+  "182:0:ClassDef": [
+   "Approvals",
+   1
+  ],
+  "185:4:FunctionDef": [
+   "Approvals.__init__",
+   1
+  ],
+  "187:8:Assign": [
+   "Approvals.__init__",
+   1
+  ],
+  "189:4:FunctionDef": [
+   "Approvals.path",
+   1
+  ],
+  "191:8:Assign": [
+   "Approvals.path",
+   1
+  ],
+  "192:8:Expr": [
+   "Approvals.path",
+   1
+  ],
+  "193:8:Return": [
+   "Approvals.path",
+   1
+  ],
+  "195:4:FunctionDef": [
+   "Approvals.read",
+   1
+  ],
+  "197:8:Try": [
+   "Approvals.read",
+   1
+  ],
+  "198:12:Assign": [
+   "Approvals.read",
+   1
+  ],
+  "199:12:Expr": [
+   "Approvals.read",
+   1
+  ],
+  "203:12:Expr": [
+   "Approvals.read",
+   1
+  ],
+  "204:12:Expr": [
+   "Approvals.read",
+   1
+  ],
+  "205:12:Expr": [
+   "Approvals.read",
+   1
+  ],
+  "206:12:Return": [
+   "Approvals.read",
+   1
+  ],
+  "208:12:Raise": [
+   "Approvals.read",
+   1
+  ],
+  "210:4:FunctionDef": [
+   "Approvals.confirm",
+   1
+  ],
+  "212:8:Expr": [
+   "Approvals.confirm",
+   1
+  ],
+  "213:8:Expr": [
+   "Approvals.confirm",
+   1
+  ],
+  "214:8:Assign": [
+   "Approvals.confirm",
+   1
+  ],
+  "215:8:Expr": [
+   "Approvals.confirm",
+   1
+  ],
+  "216:8:Expr": [
+   "Approvals.confirm",
+   1
+  ],
+  "228:4:FunctionDef": [
+   "Approvals.current",
+   1
+  ],
+  "230:8:Assign": [
+   "Approvals.current",
+   1
+  ],
+  "231:8:Expr": [
+   "Approvals.current",
+   1
+  ],
+  "232:8:Return": [
+   "Approvals.current",
+   1
+  ],
+  "234:4:FunctionDef": [
+   "Approvals.allow",
+   1
+  ],
+  "236:8:Assign": [
+   "Approvals.allow",
+   1
+  ],
+  "237:8:Assign": [
+   "Approvals.allow",
+   1
+  ],
+  "238:8:Expr": [
+   "Approvals.allow",
+   1
+  ],
+  "239:8:Assign": [
+   "Approvals.allow",
+   1
+  ],
+  "240:8:Assign": [
+   "Approvals.allow",
+   1
+  ],
+  "251:8:Expr": [
+   "Approvals.allow",
+   1
+  ],
+  "252:8:If": [
+   "Approvals.allow",
+   1
+  ],
+  "254:12:ImportFrom": [
+   "Approvals.allow",
+   1
+  ],
+  "256:12:Assign": [
+   "Approvals.allow",
+   1
+  ],
+  "257:12:Assign": [
+   "Approvals.allow",
+   1
+  ],
+  "258:12:Expr": [
+   "Approvals.allow",
+   1
+  ],
+  "259:12:If": [
+   "Approvals.allow",
+   1
+  ],
+  "260:16:Try": [
+   "Approvals.allow",
+   1
+  ],
+  "261:20:Expr": [
+   "Approvals.allow",
+   1
+  ],
+  "263:20:Raise": [
+   "Approvals.allow",
+   0
+  ],
+  "266:0:FunctionDef": [
+   "credential",
+   1
+  ],
+  "268:4:Import": [
+   "credential",
+   1
+  ],
+  "270:4:Assign": [
+   "credential",
+   1
+  ],
+  "271:4:Return": [
+   "credential",
+   1
+  ],
+  "274:0:FunctionDef": [
+   "main",
+   1
+  ],
+  "276:4:ImportFrom": [
+   "main",
+   1
+  ],
+  "278:4:Assign": [
+   "main",
+   1
+  ],
+  "279:4:Expr": [
+   "main",
+   1
+  ],
+  "292:4:Expr": [
+   "main",
+   1
+  ],
+  "293:4:Expr": [
+   "main",
+   1
+  ],
+  "294:4:Assign": [
+   "main",
+   1
+  ],
+  "295:4:Assign": [
+   "main",
+   1
+  ],
+  "296:4:If": [
+   "main",
+   1
+  ],
+  "297:8:Expr": [
+   "main",
+   1
+  ],
+  "298:8:Return": [
+   "main",
+   1
+  ],
+  "299:4:Expr": [
+   "main",
+   1
+  ],
+  "300:4:If": [
+   "main",
+   1
+  ],
+  "301:8:ImportFrom": [
+   "main",
+   1
+  ],
+  "303:8:Assign": [
+   "main",
+   1
+  ],
+  "304:8:If": [
+   "main",
+   1
+  ],
+  "305:12:Expr": [
+   "main",
+   1
+  ],
+  "306:12:Expr": [
+   "main",
+   1
+  ],
+  "307:12:Return": [
+   "main",
+   1
+  ],
+  "308:8:Expr": [
+   "main",
+   1
+  ],
+  "309:8:With": [
+   "main",
+   1
+  ],
+  "310:12:Assign": [
+   "main",
+   1
+  ],
+  "311:12:Expr": [
+   "main",
+   1
+  ],
+  "312:12:Expr": [
+   "main",
+   1
+  ],
+  "318:12:Expr": [
+   "main",
+   1
+  ],
+  "319:12:Assign": [
+   "main",
+   1
+  ],
+  "320:12:Expr": [
+   "main",
+   1
+  ],
+  "330:8:Return": [
+   "main",
+   1
+  ],
+  "331:4:If": [
+   "main",
+   1
+  ],
+  "332:8:ImportFrom": [
+   "main",
+   1
+  ],
+  "334:8:With": [
+   "main",
+   1
+  ],
+  "335:12:Assign": [
+   "main",
+   1
+  ],
+  "336:12:Assign": [
+   "main",
+   1
+  ],
+  "337:12:Expr": [
+   "main",
+   1
+  ],
+  "338:12:Expr": [
+   "main",
+   1
+  ],
+  "339:12:Assign": [
+   "main",
+   1
+  ],
+  "340:12:Expr": [
+   "main",
+   1
+  ],
+  "341:12:Assign": [
+   "main",
+   1
+  ],
+  "342:12:Expr": [
+   "main",
+   1
+  ],
+  "343:12:Try": [
+   "main",
+   1
+  ],
+  "344:16:Expr": [
+   "main",
+   1
+  ],
+  "350:16:Expr": [
+   "main",
+   1
+  ],
+  "351:8:Return": [
+   "main",
+   1
+  ],
+  "352:4:If": [
+   "main",
+   1
+  ],
+  "353:8:Assign": [
+   "main",
+   1
+  ],
+  "354:8:Expr": [
+   "main",
+   1
+  ],
+  "355:8:Expr": [
+   "main",
+   1
+  ],
+  "356:8:Expr": [
+   "main",
+   1
+  ],
+  "357:8:Expr": [
+   "main",
+   1
+  ],
+  "358:8:Return": [
+   "main",
+   1
+  ],
+  "359:4:If": [
+   "main",
+   1
+  ],
+  "360:8:Import": [
+   "main",
+   1
+  ],
+  "362:8:Assign": [
+   "main",
+   1
+  ],
+  "364:8:Assign": [
+   "main",
+   1
+  ],
+  "365:8:Assign": [
+   "main",
+   1
+  ],
+  "366:8:Expr": [
+   "main",
+   1
+  ],
+  "370:8:Expr": [
+   "main",
+   1
+  ],
+  "380:8:Return": [
+   "main",
+   1
+  ],
+  "381:4:If": [
+   "main",
+   1
+  ],
+  "382:8:Expr": [
+   "main",
+   1
+  ],
+  "383:8:Return": [
+   "main",
+   1
+  ],
+  "384:4:Assign": [
+   "main",
+   1
+  ],
+  "385:4:Expr": [
+   "main",
+   1
+  ],
+  "386:4:Expr": [
+   "main",
+   1
+  ],
+  "387:4:Expr": [
+   "main",
+   1
+  ],
+  "388:4:Expr": [
+   "main",
+   1
+  ],
+  "391:0:If": [
+   "",
+   1
+  ],
+  "392:4:Expr": [
+   "",
+   0
+  ]
+ },
+ "src/serial_mcp/archive.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:Import": [
+   "",
+   1
+  ],
+  "5:0:ImportFrom": [
+   "",
+   1
+  ],
+  "6:0:ImportFrom": [
+   "",
+   1
+  ],
+  "8:0:ImportFrom": [
+   "",
+   1
+  ],
+  "9:0:ImportFrom": [
+   "",
+   1
+  ],
+  "12:0:FunctionDef": [
+   "restore",
+   1
+  ],
+  "14:4:Assign": [
+   "restore",
+   1
+  ],
+  "15:4:Assign": [
+   "restore",
+   1
+  ],
+  "16:4:With": [
+   "restore",
+   1
+  ],
+  "17:8:For": [
+   "restore",
+   1
+  ],
+  "18:12:If": [
+   "restore",
+   1
+  ],
+  "19:16:Continue": [
+   "restore",
+   0
+  ],
+  "20:12:Assign": [
+   "restore",
+   1
+  ],
+  "21:12:Try": [
+   "restore",
+   1
+  ],
+  "22:16:Expr": [
+   "restore",
+   1
+  ],
+  "26:16:Expr": [
+   "restore",
+   1
+  ],
+  "27:16:Assign": [
+   "restore",
+   1
+  ],
+  "29:16:With": [
+   "restore",
+   1
+  ],
+  "30:20:Assign": [
+   "restore",
+   1
+  ],
+  "31:16:Expr": [
+   "restore",
+   1
+  ],
+  "33:16:Continue": [
+   "restore",
+   0
+  ],
+  "34:12:For": [
+   "restore",
+   1
+  ],
+  "35:16:For": [
+   "restore",
+   1
+  ],
+  "36:20:If": [
+   "restore",
+   1
+  ],
+  "37:24:Assign": [
+   "restore",
+   1
+  ],
+  "38:20:If": [
+   "restore",
+   1
+  ],
+  "39:24:Assign": [
+   "restore",
+   1
+  ],
+  "41:24:Assign": [
+   "restore",
+   1
+  ],
+  "42:24:Assign": [
+   "restore",
+   1
+  ],
+  "43:4:Return": [
+   "restore",
+   1
+  ],
+  "46:0:FunctionDef": [
+   "extract",
+   1
+  ],
+  "48:4:Assign": [
+   "extract",
+   1
+  ],
+  "49:4:Assign": [
+   "extract",
+   1
+  ],
+  "50:4:For": [
+   "extract",
+   1
+  ],
+  "51:8:Assign": [
+   "extract",
+   1
+  ],
+  "52:8:If": [
+   "extract",
+   1
+  ],
+  "57:12:Continue": [
+   "extract",
+   1
+  ],
+  "58:8:Assign": [
+   "extract",
+   1
+  ],
+  "59:8:Assign": [
+   "extract",
+   1
+  ],
+  "60:8:If": [
+   "extract",
+   1
+  ],
+  "61:12:Continue": [
+   "extract",
+   1
+  ],
+  "62:8:AugAssign": [
+   "extract",
+   1
+  ],
+  "63:8:Expr": [
+   "extract",
+   1
+  ],
+  "64:8:Assign": [
+   "extract",
+   1
+  ],
+  "65:8:If": [
+   "extract",
+   1
+  ],
+  "66:12:Assign": [
+   "extract",
+   1
+  ],
+  "67:12:Expr": [
+   "extract",
+   1
+  ],
+  "68:12:Assign": [
+   "extract",
+   1
+  ],
+  "69:8:Expr": [
+   "extract",
+   1
+  ],
+  "70:4:Return": [
+   "extract",
+   1
+  ],
+  "73:0:FunctionDef": [
+   "view",
+   1
+  ],
+  "75:4:Assign": [
+   "view",
+   1
+  ],
+  "76:4:Assign": [
+   "view",
+   1
+  ],
+  "79:4:Assign": [
+   "view",
+   1
+  ],
+  "80:4:Expr": [
+   "view",
+   1
+  ],
+  "81:4:Expr": [
+   "view",
+   1
+  ],
+  "82:4:For": [
+   "view",
+   1
+  ],
+  "83:8:Assign": [
+   "view",
+   1
+  ],
+  "84:4:Assign": [
+   "view",
+   1
+  ],
+  "85:4:Assign": [
+   "view",
+   1
+  ],
+  "86:4:Assign": [
+   "view",
+   1
+  ],
+  "87:4:Assign": [
+   "view",
+   1
+  ],
+  "88:4:For": [
+   "view",
+   1
+  ],
+  "89:8:Assign": [
+   "view",
+   1
+  ],
+  "90:8:Assign": [
+   "view",
+   1
+  ],
+  "91:8:If": [
+   "view",
+   1
+  ],
+  "92:12:Expr": [
+   "view",
+   1
+  ],
+  "100:8:If": [
+   "view",
+   1
+  ],
+  "101:12:Expr": [
+   "view",
+   1
+  ],
+  "103:12:Expr": [
+   "view",
+   1
+  ],
+  "104:8:Assign": [
+   "view",
+   1
+  ],
+  "105:8:Expr": [
+   "view",
+   1
+  ],
+  "106:4:Assign": [
+   "view",
+   1
+  ],
+  "107:4:Return": [
+   "view",
+   1
+  ]
+ },
+ "src/serial_mcp/contract.py": {
+  "3:0:ImportFrom": [
+   "",
+   1
+  ],
+  "5:0:ImportFrom": [
+   "",
+   1
+  ],
+  "8:0:Assign": [
+   "",
+   1
+  ],
+  "49:0:Assign": [
+   "",
+   1
+  ],
+  "70:0:For": [
+   "",
+   1
+  ],
+  "87:4:Assign": [
+   "",
+   1
+  ],
+  "90:0:Assign": [
+   "",
+   1
+  ],
+  "91:0:For": [
+   "",
+   1
+  ],
+  "92:4:Assign": [
+   "",
+   1
+  ],
+  "95:0:FunctionDef": [
+   "definitions",
+   1
+  ],
+  "98:4:Return": [
+   "definitions",
+   1
+  ],
+  "113:0:FunctionDef": [
+   "info",
+   1
+  ],
+  "116:4:Assign": [
+   "info",
+   1
+  ],
+  "129:4:Assign": [
+   "info",
+   1
+  ],
+  "130:4:Return": [
+   "info",
+   1
+  ],
+  "147:0:FunctionDef": [
+   "discovery_diff",
+   1
+  ],
+  "149:4:Assign": [
+   "discovery_diff",
+   1
+  ],
+  "150:4:Return": [
+   "discovery_diff",
+   1
+  ],
+  "157:0:FunctionDef": [
+   "negotiate",
+   1
+  ],
+  "159:4:If": [
+   "negotiate",
+   1
+  ],
+  "160:8:Return": [
+   "negotiate",
+   1
+  ],
+  "161:4:If": [
+   "negotiate",
+   1
+  ],
+  "162:8:Return": [
+   "negotiate",
+   1
+  ],
+  "163:4:If": [
+   "negotiate",
+   1
+  ],
+  "164:8:Return": [
+   "negotiate",
+   1
+  ],
+  "165:4:Assign": [
+   "negotiate",
+   1
+  ],
+  "166:4:If": [
+   "negotiate",
+   1
+  ],
+  "167:8:Return": [
+   "negotiate",
+   1
+  ],
+  "168:4:Return": [
+   "negotiate",
+   1
+  ],
+  "171:0:FunctionDef": [
+   "compatible",
+   1
+  ],
+  "174:4:Return": [
+   "compatible",
+   1
+  ],
+  "177:0:FunctionDef": [
+   "validate",
+   1
+  ],
+  "179:4:ImportFrom": [
+   "validate",
+   1
+  ],
+  "181:4:Assign": [
+   "validate",
+   1
+  ],
+  "182:4:Expr": [
+   "validate",
+   1
+  ],
+  "185:4:If": [
+   "validate",
+   1
+  ],
+  "186:8:Expr": [
+   "validate",
+   1
+  ],
+  "187:4:For": [
+   "validate",
+   1
+  ],
+  "188:8:Assign": [
+   "validate",
+   1
+  ],
+  "189:8:If": [
+   "validate",
+   1
+  ],
+  "190:12:Expr": [
+   "validate",
+   0
+  ],
+  "191:8:If": [
+   "validate",
+   1
+  ],
+  "192:12:Expr": [
+   "validate",
+   1
+  ],
+  "193:8:If": [
+   "validate",
+   1
+  ],
+  "194:12:Expr": [
+   "validate",
+   1
+  ],
+  "198:8:If": [
+   "validate",
+   1
+  ],
+  "199:12:Expr": [
+   "validate",
+   1
+  ],
+  "200:8:If": [
+   "validate",
+   1
+  ],
+  "201:12:Expr": [
+   "validate",
+   1
+  ],
+  "202:8:If": [
+   "validate",
+   1
+  ],
+  "203:12:Expr": [
+   "validate",
+   1
+  ],
+  "205:12:Expr": [
+   "validate",
+   1
+  ]
+ },
+ "src/serial_mcp/entry.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:Import": [
+   "",
+   1
+  ],
+  "6:0:ImportFrom": [
+   "",
+   1
+  ],
+  "7:0:ImportFrom": [
+   "",
+   1
+  ],
+  "8:0:ImportFrom": [
+   "",
+   1
+  ],
+  "10:0:ImportFrom": [
+   "",
+   1
+  ],
+  "11:0:ImportFrom": [
+   "",
+   1
+  ],
+  "12:0:ImportFrom": [
+   "",
+   1
+  ],
+  "15:0:FunctionDef": [
+   "create",
+   1
+  ],
+  "18:4:AsyncFunctionDef": [
+   "create.discover",
+   1
+  ],
+  "20:8:Return": [
+   "create.discover",
+   1
+  ],
+  "22:4:AsyncFunctionDef": [
+   "create.invoke",
+   1
+  ],
+  "24:8:Try": [
+   "create.invoke",
+   1
+  ],
+  "25:12:If": [
+   "create.invoke",
+   1
+  ],
+  "26:16:Raise": [
+   "create.invoke",
+   1
+  ],
+  "27:12:Assign": [
+   "create.invoke",
+   1
+  ],
+  "30:12:Assign": [
+   "create.invoke",
+   1
+  ],
+  "31:8:Return": [
+   "create.invoke",
+   1
+  ],
+  "37:4:Return": [
+   "create",
+   1
+  ],
+  "46:0:AsyncFunctionDef": [
+   "serve",
+   1
+  ],
+  "48:4:With": [
+   "serve",
+   1
+  ],
+  "49:8:Assign": [
+   "serve",
+   1
+  ],
+  "50:8:AsyncWith": [
+   "serve",
+   1
+  ],
+  "51:12:Expr": [
+   "serve",
+   1
+  ],
+  "54:0:FunctionDef": [
+   "main",
+   1
+  ],
+  "56:4:Expr": [
+   "main",
+   0
+  ]
+ },
+ "src/serial_mcp/login.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:ImportFrom": [
+   "",
+   1
+  ],
+  "6:0:ImportFrom": [
+   "",
+   1
+  ],
+  "7:0:ImportFrom": [
+   "",
+   1
+  ],
+  "8:0:ImportFrom": [
+   "",
+   1
+  ],
+  "11:0:ClassDef": [
+   "PrivateReply",
+   1
+  ],
+  "14:4:FunctionDef": [
+   "PrivateReply.__init__",
+   1
+  ],
+  "16:8:Assign": [
+   "PrivateReply.__init__",
+   1
+  ],
+  "17:8:Assign": [
+   "PrivateReply.__init__",
+   1
+  ],
+  "19:4:FunctionDef": [
+   "PrivateReply.feed",
+   1
+  ],
+  "21:8:If": [
+   "PrivateReply.feed",
+   1
+  ],
+  "22:12:Assign": [
+   "PrivateReply.feed",
+   1
+  ],
+  "24:12:Expr": [
+   "PrivateReply.feed",
+   1
+  ],
+  "26:4:FunctionDef": [
+   "PrivateReply.clear",
+   1
+  ],
+  "28:8:Expr": [
+   "PrivateReply.clear",
+   1
+  ],
+  "30:4:FunctionDef": [
+   "PrivateReply.verify",
+   1
+  ],
+  "32:8:Expr": [
+   "PrivateReply.verify",
+   1
+  ],
+  "34:8:Assign": [
+   "PrivateReply.verify",
+   1
+  ],
+  "35:8:Expr": [
+   "PrivateReply.verify",
+   1
+  ],
+  "36:8:Return": [
+   "PrivateReply.verify",
+   1
+  ],
+  "39:0:AsyncFunctionDef": [
+   "login",
+   1
+  ],
+  "41:4:ImportFrom": [
+   "login",
+   1
+  ],
+  "43:4:Assign": [
+   "login",
+   1
+  ],
+  "44:4:Expr": [
+   "login",
+   1
+  ],
+  "45:4:Expr": [
+   "login",
+   1
+  ],
+  "46:4:Expr": [
+   "login",
+   1
+  ],
+  "47:4:Assign": [
+   "login",
+   1
+  ],
+  "48:4:Assign": [
+   "login",
+   1
+  ],
+  "49:4:Assign": [
+   "login",
+   1
+  ],
+  "50:4:Expr": [
+   "login",
+   1
+  ],
+  "51:4:Assign": [
+   "login",
+   1
+  ],
+  "52:4:Assign": [
+   "login",
+   1
+  ],
+  "53:4:Expr": [
+   "login",
+   1
+  ],
+  "54:4:Assign": [
+   "login",
+   1
+  ],
+  "56:4:Assign": [
+   "login",
+   1
+  ],
+  "57:4:Assign": [
+   "login",
+   1
+  ],
+  "58:4:Assign": [
+   "login",
+   1
+  ],
+  "59:4:Expr": [
+   "login",
+   1
+  ],
+  "60:4:Expr": [
+   "login",
+   1
+  ],
+  "61:4:Assign": [
+   "login",
+   1
+  ],
+  "63:4:FunctionDef": [
+   "login.check",
+   1
+  ],
+  "65:8:Expr": [
+   "login.check",
+   1
+  ],
+  "66:8:Assign": [
+   "login.check",
+   1
+  ],
+  "67:8:Expr": [
+   "login.check",
+   1
+  ],
+  "71:8:Expr": [
+   "login.check",
+   1
+  ],
+  "72:8:If": [
+   "login.check",
+   1
+  ],
+  "73:12:Raise": [
+   "login.check",
+   1
+  ],
+  "75:4:Try": [
+   "login",
+   1
+  ],
+  "76:8:For": [
+   "login",
+   1
+  ],
+  "77:12:Expr": [
+   "login",
+   1
+  ],
+  "78:12:Assign": [
+   "login",
+   1
+  ],
+  "79:12:Expr": [
+   "login",
+   1
+  ],
+  "82:12:Assign": [
+   "login",
+   1
+  ],
+  "84:12:Expr": [
+   "login",
+   1
+  ],
+  "85:12:Expr": [
+   "login",
+   1
+  ],
+  "86:12:Assign": [
+   "login",
+   1
+  ],
+  "87:12:Assign": [
+   "login",
+   1
+  ],
+  "88:12:Try": [
+   "login",
+   1
+  ],
+  "89:16:Assign": [
+   "login",
+   1
+  ],
+  "92:16:Expr": [
+   "login",
+   1
+  ],
+  "93:16:Expr": [
+   "login",
+   1
+  ],
+  "95:16:Assign": [
+   "login",
+   1
+  ],
+  "96:16:Assign": [
+   "login",
+   1
+  ],
+  "97:16:Delete": [
+   "login",
+   1
+  ],
+  "98:12:Expr": [
+   "login",
+   1
+  ],
+  "99:12:While": [
+   "login",
+   1
+  ],
+  "100:16:Expr": [
+   "login",
+   1
+  ],
+  "101:16:Expr": [
+   "login",
+   1
+  ],
+  "102:16:If": [
+   "login",
+   1
+  ],
+  "103:20:Break": [
+   "login",
+   1
+  ],
+  "104:16:With": [
+   "login",
+   0
+  ],
+  "105:20:Expr": [
+   "login",
+   0
+  ],
+  "106:8:Expr": [
+   "login",
+   1
+  ],
+  "107:8:Assign": [
+   "login",
+   1
+  ],
+  "108:8:Assign": [
+   "login",
+   1
+  ],
+  "110:8:If": [
+   "login",
+   1
+  ],
+  "118:12:Assign": [
+   "login",
+   1
+  ],
+  "120:8:Assign": [
+   "login",
+   1
+  ],
+  "122:8:Expr": [
+   "login",
+   1
+  ],
+  "123:8:Assign": [
+   "login",
+   1
+  ],
+  "124:8:Expr": [
+   "login",
+   1
+  ],
+  "125:8:If": [
+   "login",
+   1
+  ],
+  "126:12:Assign": [
+   "login",
+   1
+  ],
+  "127:8:Expr": [
+   "login",
+   1
+  ],
+  "128:8:Expr": [
+   "login",
+   1
+  ],
+  "129:4:Return": [
+   "login",
+   1
+  ]
+ },
+ "src/serial_mcp/pipe.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:Import": [
+   "",
+   1
+  ],
+  "5:0:Import": [
+   "",
+   1
+  ],
+  "6:0:Import": [
+   "",
+   1
+  ],
+  "7:0:Import": [
+   "",
+   1
+  ],
+  "8:0:Import": [
+   "",
+   1
+  ],
+  "9:0:Import": [
+   "",
+   1
+  ],
+  "10:0:Import": [
+   "",
+   1
+  ],
+  "11:0:ImportFrom": [
+   "",
+   1
+  ],
+  "12:0:ImportFrom": [
+   "",
+   1
+  ],
+  "14:0:Import": [
+   "",
+   1
+  ],
+  "15:0:Import": [
+   "",
+   1
+  ],
+  "16:0:Import": [
+   "",
+   1
+  ],
+  "17:0:Import": [
+   "",
+   1
+  ],
+  "18:0:Import": [
+   "",
+   1
+  ],
+  "19:0:Import": [
+   "",
+   1
+  ],
+  "20:0:Import": [
+   "",
+   1
+  ],
+  "22:0:ImportFrom": [
+   "",
+   1
+  ],
+  "23:0:ImportFrom": [
+   "",
+   1
+  ],
+  "24:0:ImportFrom": [
+   "",
+   1
+  ],
+  "26:0:Assign": [
+   "",
+   1
+  ],
+  "29:0:FunctionDef": [
+   "sid",
+   1
+  ],
+  "31:4:With": [
+   "sid",
+   1
+  ],
+  "32:8:Return": [
+   "sid",
+   1
+  ],
+  "35:0:FunctionDef": [
+   "endpoint",
+   1
+  ],
+  "38:4:Assign": [
+   "endpoint",
+   1
+  ],
+  "39:4:Assign": [
+   "endpoint",
+   1
+  ],
+  "40:4:Return": [
+   "endpoint",
+   1
+  ],
+  "43:0:FunctionDef": [
+   "check_peer",
+   1
+  ],
+  "45:4:With": [
+   "check_peer",
+   1
+  ],
+  "46:8:Expr": [
+   "check_peer",
+   1
+  ],
+  "49:0:FunctionDef": [
+   "packet",
+   1
+  ],
+  "51:4:Assign": [
+   "packet",
+   1
+  ],
+  "52:4:Expr": [
+   "packet",
+   1
+  ],
+  "53:4:Expr": [
+   "packet",
+   1
+  ],
+  "56:0:FunctionDef": [
+   "read_packet",
+   1
+  ],
+  "58:4:Assign": [
+   "read_packet",
+   1
+  ],
+  "59:4:Expr": [
+   "read_packet",
+   1
+  ],
+  "60:4:Assign": [
+   "read_packet",
+   1
+  ],
+  "61:4:Expr": [
+   "read_packet",
+   1
+  ],
+  "62:4:Return": [
+   "read_packet",
+   1
+  ],
+  "65:0:FunctionDef": [
+   "server_handle",
+   1
+  ],
+  "68:4:Assign": [
+   "server_handle",
+   1
+  ],
+  "69:4:Assign": [
+   "server_handle",
+   1
+  ],
+  "70:4:Expr": [
+   "server_handle",
+   1
+  ],
+  "71:4:Assign": [
+   "server_handle",
+   1
+  ],
+  "72:4:Assign": [
+   "server_handle",
+   1
+  ],
+  "73:4:Expr": [
+   "server_handle",
+   1
+  ],
+  "74:4:Assign": [
+   "server_handle",
+   1
+  ],
+  "75:4:Assign": [
+   "server_handle",
+   1
+  ],
+  "76:4:If": [
+   "server_handle",
+   1
+  ],
+  "77:8:AugAssign": [
+   "server_handle",
+   1
+  ],
+  "78:4:Return": [
+   "server_handle",
+   1
+  ],
+  "92:0:FunctionDef": [
+   "handle_request",
+   1
+  ],
+  "94:4:With": [
+   "handle_request",
+   1
+  ],
+  "95:8:Try": [
+   "handle_request",
+   1
+  ],
+  "96:12:Expr": [
+   "handle_request",
+   1
+  ],
+  "97:12:Assign": [
+   "handle_request",
+   1
+  ],
+  "98:12:Expr": [
+   "handle_request",
+   1
+  ],
+  "99:12:Assign": [
+   "handle_request",
+   1
+  ],
+  "100:12:Expr": [
+   "handle_request",
+   1
+  ],
+  "101:12:Expr": [
+   "handle_request",
+   1
+  ],
+  "102:12:Assign": [
+   "handle_request",
+   1
+  ],
+  "105:12:Assign": [
+   "handle_request",
+   1
+  ],
+  "107:12:Assign": [
+   "handle_request",
+   1
+  ],
+  "110:12:Assign": [
+   "handle_request",
+   1
+  ],
+  "111:8:Try": [
+   "handle_request",
+   1
+  ],
+  "112:12:Expr": [
+   "handle_request",
+   1
+  ],
+  "113:12:Expr": [
+   "handle_request",
+   1
+  ],
+  "115:12:Return": [
+   "handle_request",
+   1
+  ],
+  "118:0:FunctionDef": [
+   "accept",
+   1
+  ],
+  "120:4:While": [
+   "accept",
+   1
+  ],
+  "121:8:Try": [
+   "accept",
+   1
+  ],
+  "122:12:Expr": [
+   "accept",
+   1
+  ],
+  "124:12:If": [
+   "accept",
+   1
+  ],
+  "125:16:Raise": [
+   "accept",
+   1
+  ],
+  "126:8:Assign": [
+   "accept",
+   1
+  ],
+  "127:8:Assign": [
+   "accept",
+   1
+  ],
+  "128:8:Expr": [
+   "accept",
+   1
+  ],
+  "131:0:AsyncFunctionDef": [
+   "serve",
+   1
+  ],
+  "133:4:Assign": [
+   "serve",
+   1
+  ],
+  "134:4:Try": [
+   "serve",
+   1
+  ],
+  "135:8:Assign": [
+   "serve",
+   1
+  ],
+  "137:8:If": [
+   "serve",
+   1
+  ],
+  "138:12:Return": [
+   "serve",
+   1
+  ],
+  "139:8:Raise": [
+   "serve",
+   1
+  ],
+  "140:4:Assign": [
+   "serve",
+   1
+  ],
+  "141:4:Assign": [
+   "serve",
+   1
+  ],
+  "142:4:If": [
+   "serve",
+   1
+  ],
+  "143:8:Expr": [
+   "serve",
+   1
+  ],
+  "144:4:Assign": [
+   "serve",
+   1
+  ],
+  "145:4:Assign": [
+   "serve",
+   1
+  ],
+  "146:4:Expr": [
+   "serve",
+   1
+  ],
+  "147:4:While": [
+   "serve",
+   1
+  ],
+  "148:8:Expr": [
+   "serve",
+   1
+  ],
+  "149:8:Expr": [
+   "serve",
+   1
+  ],
+  "151:8:If": [
+   "serve",
+   1
+  ],
+  "152:12:Return": [
+   "serve",
+   1
+  ],
+  "155:0:FunctionDef": [
+   "connect_once",
+   1
+  ],
+  "157:4:Assign": [
+   "connect_once",
+   1
+  ],
+  "166:4:Try": [
+   "connect_once",
+   1
+  ],
+  "167:8:Expr": [
+   "connect_once",
+   1
+  ],
+  "168:8:Expr": [
+   "connect_once",
+   1
+  ],
+  "169:8:Return": [
+   "connect_once",
+   1
+  ],
+  "171:8:Expr": [
+   "connect_once",
+   1
+  ],
+  "172:8:Raise": [
+   "connect_once",
+   1
+  ],
+  "175:0:FunctionDef": [
+   "connect",
+   1
+  ],
+  "177:4:Assign": [
+   "connect",
+   1
+  ],
+  "178:4:Try": [
+   "connect",
+   1
+  ],
+  "179:8:Return": [
+   "connect",
+   1
+  ],
+  "181:8:If": [
+   "connect",
+   1
+  ],
+  "182:12:Raise": [
+   "connect",
+   1
+  ],
+  "183:4:With": [
+   "connect",
+   1
+  ],
+  "186:8:Expr": [
+   "connect",
+   1
+  ],
+  "187:8:Try": [
+   "connect",
+   1
+  ],
+  "188:12:Assign": [
+   "connect",
+   1
+  ],
+  "189:12:Assign": [
+   "connect",
+   1
+  ],
+  "190:12:While": [
+   "connect",
+   1
+  ],
+  "191:16:Try": [
+   "connect",
+   1
+  ],
+  "192:20:Return": [
+   "connect",
+   1
+  ],
+  "194:20:If": [
+   "connect",
+   1
+  ],
+  "195:24:Raise": [
+   "connect",
+   1
+  ],
+  "196:20:If": [
+   "connect",
+   1
+  ],
+  "198:24:Assign": [
+   "connect",
+   1
+  ],
+  "211:20:Expr": [
+   "connect",
+   1
+  ],
+  "212:12:Raise": [
+   "connect",
+   1
+  ],
+  "214:12:Expr": [
+   "connect",
+   1
+  ],
+  "217:0:FunctionDef": [
+   "base_dir",
+   1
+  ],
+  "219:4:Assign": [
+   "base_dir",
+   1
+  ],
+  "220:4:Return": [
+   "base_dir",
+   1
+  ],
+  "223:0:ClassDef": [
+   "Client",
+   1
+  ],
+  "226:4:Assign": [
+   "Client",
+   1
+  ],
+  "228:4:FunctionDef": [
+   "Client.__init__",
+   1
+  ],
+  "230:8:Assign": [
+   "Client.__init__",
+   1
+  ],
+  "231:8:Assign": [
+   "Client.__init__",
+   1
+  ],
+  "232:8:Assign": [
+   "Client.__init__",
+   1
+  ],
+  "233:8:Assign": [
+   "Client.__init__",
+   1
+  ],
+  "234:8:Assign": [
+   "Client.__init__",
+   1
+  ],
+  "236:4:FunctionDef": [
+   "Client._send",
+   1
+  ],
+  "238:8:Assign": [
+   "Client._send",
+   1
+  ],
+  "239:8:With": [
+   "Client._send",
+   1
+  ],
+  "240:12:Expr": [
+   "Client._send",
+   1
+  ],
+  "241:12:Return": [
+   "Client._send",
+   1
+  ],
+  "243:4:FunctionDef": [
+   "Client._heartbeat",
+   1
+  ],
+  "245:8:While": [
+   "Client._heartbeat",
+   1
+  ],
+  "246:12:Try": [
+   "Client._heartbeat",
+   1
+  ],
+  "247:16:Expr": [
+   "Client._heartbeat",
+   1
+  ],
+  "249:16:Return": [
+   "Client._heartbeat",
+   1
+  ],
+  "251:4:FunctionDef": [
+   "Client.call",
+   1
+  ],
+  "253:8:ImportFrom": [
+   "Client.call",
+   1
+  ],
+  "255:8:Assign": [
+   "Client.call",
+   1
+  ],
+  "256:8:Expr": [
+   "Client.call",
+   1
+  ],
+  "257:8:If": [
+   "Client.call",
+   1
+  ],
+  "258:12:Expr": [
+   "Client.call",
+   1
+  ],
+  "259:8:Assign": [
+   "Client.call",
+   1
+  ],
+  "260:8:With": [
+   "Client.call",
+   1
+  ],
+  "261:12:If": [
+   "Client.call",
+   1
+  ],
+  "262:16:Assign": [
+   "Client.call",
+   1
+  ],
+  "263:16:Expr": [
+   "Client.call",
+   1
+  ],
+  "264:8:Return": [
+   "Client.call",
+   1
+  ],
+  "266:4:FunctionDef": [
+   "Client.close",
+   1
+  ],
+  "268:8:If": [
+   "Client.close",
+   1
+  ],
+  "269:12:Return": [
+   "Client.close",
+   1
+  ],
+  "270:8:Expr": [
+   "Client.close",
+   1
+  ],
+  "271:8:If": [
+   "Client.close",
+   1
+  ],
+  "272:12:Expr": [
+   "Client.close",
+   1
+  ],
+  "273:12:Try": [
+   "Client.close",
+   1
+  ],
+  "274:16:Expr": [
+   "Client.close",
+   1
+  ],
+  "276:16:Return": [
+   "Client.close",
+   0
+  ],
+  "278:4:FunctionDef": [
+   "Client.__enter__",
+   1
+  ],
+  "280:8:Return": [
+   "Client.__enter__",
+   1
+  ],
+  "282:4:FunctionDef": [
+   "Client.__exit__",
+   1
+  ],
+  "284:8:Expr": [
+   "Client.__exit__",
+   1
+  ],
+  "287:0:If": [
+   "",
+   1
+  ],
+  "288:4:Expr": [
+   "",
+   0
+  ]
+ },
+ "src/serial_mcp/release.py": {
+  "3:0:ImportFrom": [
+   "",
+   1
+  ],
+  "4:0:ImportFrom": [
+   "",
+   1
+  ],
+  "6:0:ImportFrom": [
+   "",
+   1
+  ],
+  "7:0:ImportFrom": [
+   "",
+   1
+  ],
+  "8:0:ImportFrom": [
+   "",
+   1
+  ],
+  "11:0:FunctionDef": [
+   "check_package",
+   1
+  ],
+  "13:4:Assign": [
+   "check_package",
+   1
+  ],
+  "14:4:Assign": [
+   "check_package",
+   1
+  ],
+  "15:4:Expr": [
+   "check_package",
+   1
+  ],
+  "19:4:Expr": [
+   "check_package",
+   1
+  ],
+  "23:4:Expr": [
+   "check_package",
+   1
+  ],
+  "24:4:Assign": [
+   "check_package",
+   1
+  ],
+  "25:4:Expr": [
+   "check_package",
+   1
+  ],
+  "28:0:FunctionDef": [
+   "check_delivery",
+   1
+  ],
+  "30:4:Import": [
+   "check_delivery",
+   1
+  ],
+  "31:4:ImportFrom": [
+   "check_delivery",
+   1
+  ],
+  "33:4:Assign": [
+   "check_delivery",
+   1
+  ],
+  "34:4:Expr": [
+   "check_delivery",
+   1
+  ],
+  "35:4:Expr": [
+   "check_delivery",
+   1
+  ],
+  "39:4:Expr": [
+   "check_delivery",
+   1
+  ],
+  "43:4:Assign": [
+   "check_delivery",
+   1
+  ],
+  "44:4:Assign": [
+   "check_delivery",
+   1
+  ],
+  "45:4:Expr": [
+   "check_delivery",
+   1
+  ],
+  "49:4:Expr": [
+   "check_delivery",
+   1
+  ],
+  "50:4:Expr": [
+   "check_delivery",
+   1
+  ],
+  "54:4:With": [
+   "check_delivery",
+   1
+  ],
+  "55:8:Assign": [
+   "check_delivery",
+   1
+  ],
+  "56:8:Expr": [
+   "check_delivery",
+   1
+  ],
+  "57:8:Expr": [
+   "check_delivery",
+   1
+  ],
+  "61:8:Expr": [
+   "check_delivery",
+   1
+  ],
+  "68:4:Return": [
+   "check_delivery",
+   1
+  ],
+  "71:0:FunctionDef": [
+   "activate",
+   1
+  ],
+  "73:4:Expr": [
+   "activate",
+   1
+  ],
+  "77:4:Assign": [
+   "activate",
+   1
+  ],
+  "78:4:Expr": [
+   "activate",
+   1
+  ],
+  "80:4:Expr": [
+   "activate",
+   1
+  ],
+  "81:4:Expr": [
+   "activate",
+   1
+  ],
+  "82:4:Assign": [
+   "activate",
+   1
+  ],
+  "83:4:Import": [
+   "activate",
+   1
+  ],
+  "85:4:Assign": [
+   "activate",
+   1
+  ],
+  "86:4:Assign": [
+   "activate",
+   1
+  ],
+  "87:4:Try": [
+   "activate",
+   1
+  ],
+  "88:8:Assign": [
+   "activate",
+   1
+  ],
+  "89:8:Expr": [
+   "activate",
+   1
+  ],
+  "90:8:Expr": [
+   "activate",
+   1
+  ],
+  "91:8:Try": [
+   "activate",
+   1
+  ],
+  "92:12:Expr": [
+   "activate",
+   1
+  ],
+  "93:12:If": [
+   "activate",
+   1
+  ],
+  "94:16:Expr": [
+   "activate",
+   1
+  ],
+  "97:12:If": [
+   "activate",
+   1
+  ],
+  "98:16:Expr": [
+   "activate",
+   1
+  ],
+  "100:16:Expr": [
+   "activate",
+   1
+  ],
+  "101:12:Raise": [
+   "activate",
+   1
+  ],
+  "103:8:Assign": [
+   "activate",
+   1
+  ],
+  "106:0:FunctionDef": [
+   "verify_installed",
+   1
+  ],
+  "108:4:Import": [
+   "verify_installed",
+   1
+  ],
+  "109:4:ImportFrom": [
+   "verify_installed",
+   1
+  ],
+  "111:4:Import": [
+   "verify_installed",
+   1
+  ],
+  "113:4:ImportFrom": [
+   "verify_installed",
+   1
+  ],
+  "114:4:ImportFrom": [
+   "verify_installed",
+   1
+  ],
+  "115:4:ImportFrom": [
+   "verify_installed",
+   1
+  ],
+  "116:4:ImportFrom": [
+   "verify_installed",
+   1
+  ],
+  "118:4:Assign": [
+   "verify_installed",
+   1
+  ],
+  "119:4:Expr": [
+   "verify_installed",
+   1
+  ],
+  "120:4:Expr": [
+   "verify_installed",
+   1
+  ],
+  "121:4:Expr": [
+   "verify_installed",
+   1
+  ],
+  "125:4:Expr": [
+   "verify_installed",
+   1
+  ],
+  "126:4:Expr": [
+   "verify_installed",
+   1
+  ],
+  "131:4:If": [
+   "verify_installed",
+   1
+  ],
+  "132:8:Expr": [
+   "verify_installed",
+   1
+  ],
+  "135:4:For": [
+   "verify_installed",
+   1
+  ],
+  "136:8:Expr": [
+   "verify_installed",
+   1
+  ],
+  "141:4:Expr": [
+   "verify_installed",
+   1
+  ],
+  "142:4:Return": [
+   "verify_installed",
+   1
+  ],
+  "145:0:FunctionDef": [
+   "switch_version",
+   1
+  ],
+  "147:4:Import": [
+   "switch_version",
+   1
+  ],
+  "148:4:ImportFrom": [
+   "switch_version",
+   1
+  ],
+  "149:4:ImportFrom": [
+   "switch_version",
+   1
+  ],
+  "151:4:Import": [
+   "switch_version",
+   1
+  ],
+  "152:4:Import": [
+   "switch_version",
+   1
+  ],
+  "153:4:Import": [
+   "switch_version",
+   1
+  ],
+  "155:4:ImportFrom": [
+   "switch_version",
+   1
+  ],
+  "156:4:ImportFrom": [
+   "switch_version",
+   1
+  ],
+  "158:4:Assign": [
+   "switch_version",
+   1
+  ],
+  "159:4:Assign": [
+   "switch_version",
+   1
+  ],
+  "160:4:Assign": [
+   "switch_version",
+   1
+  ],
+  "161:4:Expr": [
+   "switch_version",
+   1
+  ],
+  "162:4:Assign": [
+   "switch_version",
+   1
+  ],
+  "163:4:With": [
+   "switch_version",
+   1
+  ],
+  "164:8:Expr": [
+   "switch_version",
+   1
+  ],
+  "165:8:Try": [
+   "switch_version",
+   1
+  ],
+  "166:12:Try": [
+   "switch_version",
+   1
+  ],
+  "167:16:Expr": [
+   "switch_version",
+   1
+  ],
+  "169:16:Expr": [
+   "switch_version",
+   1
+  ],
+  "171:16:Raise": [
+   "switch_version",
+   1
+  ],
+  "174:12:FunctionDef": [
+   "switch_version.migrate",
+   1
+  ],
+  "176:16:Import": [
+   "switch_version.migrate",
+   1
+  ],
+  "178:16:Assign": [
+   "switch_version.migrate",
+   1
+  ],
+  "179:16:If": [
+   "switch_version.migrate",
+   1
+  ],
+  "180:20:Expr": [
+   "switch_version.migrate",
+   1
+  ],
+  "183:16:Return": [
+   "switch_version.migrate",
+   1
+  ],
+  "185:12:FunctionDef": [
+   "switch_version.check",
+   1
+  ],
+  "187:16:Return": [
+   "switch_version.check",
+   1
+  ],
+  "189:12:Expr": [
+   "switch_version",
+   1
+  ],
+  "191:12:Expr": [
+   "switch_version",
+   1
+  ],
+  "194:0:FunctionDef": [
+   "main",
+   1
+  ],
+  "196:4:If": [
+   "main",
+   1
+  ],
+  "197:8:Raise": [
+   "main",
+   1
+  ],
+  "198:4:If": [
+   "main",
+   1
+  ],
+  "199:8:Expr": [
+   "main",
+   1
+  ],
+  "200:4:If": [
+   "main",
+   1
+  ],
+  "201:8:Expr": [
+   "main",
+   1
+  ],
+  "203:8:Raise": [
+   "main",
+   1
+  ],
+  "206:0:If": [
+   "",
+   1
+  ],
+  "207:4:Import": [
+   "",
+   0
+  ],
+  "209:4:Expr": [
+   "",
+   0
+  ]
+ },
+ "src/serial_mcp/review.py": {
+  "3:0:ImportFrom": [
+   "",
+   1
+  ],
+  "4:0:ImportFrom": [
+   "",
+   1
+  ],
+  "6:0:ImportFrom": [
+   "",
+   1
+  ],
+  "10:0:ClassDef": [
+   "Reference",
+   1
+  ],
+  "11:4:AnnAssign": [
+   "Reference",
+   1
+  ],
+  "12:4:AnnAssign": [
+   "Reference",
+   1
+  ],
+  "13:4:AnnAssign": [
+   "Reference",
+   1
+  ],
+  "14:4:AnnAssign": [
+   "Reference",
+   1
+  ],
+  "15:4:AnnAssign": [
+   "Reference",
+   1
+  ],
+  "16:4:AnnAssign": [
+   "Reference",
+   1
+  ],
+  "17:4:AnnAssign": [
+   "Reference",
+   1
+  ],
+  "18:4:AnnAssign": [
+   "Reference",
+   1
+  ],
+  "19:4:AnnAssign": [
+   "Reference",
+   1
+  ],
+  "22:0:FunctionDef": [
+   "resolve_range",
+   1
+  ],
+  "24:4:Expr": [
+   "resolve_range",
+   1
+  ],
+  "26:4:Assign": [
+   "resolve_range",
+   1
+  ],
+  "31:4:Assign": [
+   "resolve_range",
+   1
+  ],
+  "32:4:Assign": [
+   "resolve_range",
+   1
+  ],
+  "33:4:For": [
+   "resolve_range",
+   1
+  ],
+  "34:8:Expr": [
+   "resolve_range",
+   1
+  ],
+  "35:8:Assign": [
+   "resolve_range",
+   1
+  ],
+  "36:8:Expr": [
+   "resolve_range",
+   1
+  ],
+  "37:8:Assign": [
+   "resolve_range",
+   1
+  ],
+  "38:4:Expr": [
+   "resolve_range",
+   1
+  ],
+  "39:4:Return": [
+   "resolve_range",
+   1
+  ],
+  "42:0:FunctionDef": [
+   "result",
+   1
+  ],
+  "45:4:If": [
+   "result",
+   1
+  ],
+  "46:8:Return": [
+   "result",
+   1
+  ],
+  "47:4:If": [
+   "result",
+   1
+  ],
+  "48:8:Return": [
+   "result",
+   1
+  ],
+  "49:4:If": [
+   "result",
+   1
+  ],
+  "50:8:Return": [
+   "result",
+   1
+  ],
+  "51:4:If": [
+   "result",
+   1
+  ],
+  "52:8:Return": [
+   "result",
+   1
+  ],
+  "53:4:Return": [
+   "result",
+   1
+  ],
+  "56:0:FunctionDef": [
+   "continuity",
+   1
+  ],
+  "58:4:ImportFrom": [
+   "continuity",
+   1
+  ],
+  "60:4:Assign": [
+   "continuity",
+   1
+  ],
+  "61:4:Expr": [
+   "continuity",
+   1
+  ],
+  "62:4:Assign": [
+   "continuity",
+   1
+  ],
+  "63:4:Assign": [
+   "continuity",
+   1
+  ],
+  "64:4:Assign": [
+   "continuity",
+   1
+  ],
+  "65:4:Assign": [
+   "continuity",
+   1
+  ],
+  "66:4:For": [
+   "continuity",
+   1
+  ],
+  "67:8:Expr": [
+   "continuity",
+   1
+  ],
+  "68:8:Expr": [
+   "continuity",
+   1
+  ],
+  "69:8:Assign": [
+   "continuity",
+   1
+  ],
+  "70:4:Return": [
+   "continuity",
+   1
+  ],
+  "81:0:ClassDef": [
+   "ManualStep",
+   1
+  ],
+  "84:4:FunctionDef": [
+   "ManualStep.__init__",
+   1
+  ],
+  "86:8:Assign": [
+   "ManualStep.__init__",
+   1
+  ],
+  "87:8:Assign": [
+   "ManualStep.__init__",
+   1
+  ],
+  "88:8:Assign": [
+   "ManualStep.__init__",
+   1
+  ],
+  "89:8:Assign": [
+   "ManualStep.__init__",
+   1
+  ],
+  "91:4:FunctionDef": [
+   "ManualStep.assess",
+   1
+  ],
+  "93:8:Expr": [
+   "ManualStep.assess",
+   1
+  ],
+  "94:8:Assign": [
+   "ManualStep.assess",
+   1
+  ],
+  "95:8:If": [
+   "ManualStep.assess",
+   1
+  ],
+  "96:12:Return": [
+   "ManualStep.assess",
+   1
+  ],
+  "97:8:If": [
+   "ManualStep.assess",
+   1
+  ],
+  "98:12:Return": [
+   "ManualStep.assess",
+   1
+  ],
+  "99:8:Return": [
+   "ManualStep.assess",
+   1
+  ],
+  "102:0:FunctionDef": [
+   "recovery",
+   1
+  ],
+  "104:4:Expr": [
+   "recovery",
+   1
+  ],
+  "105:4:Assign": [
+   "recovery",
+   1
+  ],
+  "106:4:Assign": [
+   "recovery",
+   1
+  ],
+  "107:4:Assign": [
+   "recovery",
+   1
+  ],
+  "108:4:For": [
+   "recovery",
+   1
+  ],
+  "109:8:Assign": [
+   "recovery",
+   1
+  ],
+  "110:8:If": [
+   "recovery",
+   1
+  ],
+  "111:12:Expr": [
+   "recovery",
+   1
+  ],
+  "112:4:Return": [
+   "recovery",
+   1
+  ]
+ },
+ "src/serial_mcp/runtime.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:ImportFrom": [
+   "",
+   1
+  ],
+  "5:0:ImportFrom": [
+   "",
+   1
+  ],
+  "8:0:ClassDef": [
+   "Refusal",
+   1
+  ],
+  "12:0:FunctionDef": [
+   "ensure",
+   1
+  ],
+  "15:4:If": [
+   "ensure",
+   1
+  ],
+  "16:8:Raise": [
+   "ensure",
+   1
+  ],
+  "19:0:FunctionDef": [
+   "milliseconds",
+   1
+  ],
+  "22:4:Return": [
+   "milliseconds",
+   1
+  ],
+  "25:0:FunctionDef": [
+   "identity",
+   1
+  ],
+  "28:4:Return": [
+   "identity",
+   1
+  ],
+  "32:0:ClassDef": [
+   "Device",
+   1
+  ],
+  "33:4:AnnAssign": [
+   "Device",
+   1
+  ],
+  "34:4:AnnAssign": [
+   "Device",
+   1
+  ],
+  "35:4:AnnAssign": [
+   "Device",
+   1
+  ],
+  "36:4:AnnAssign": [
+   "Device",
+   1
+  ],
+  "37:4:AnnAssign": [
+   "Device",
+   1
+  ],
+  "38:4:AnnAssign": [
+   "Device",
+   1
+  ],
+  "39:4:AnnAssign": [
+   "Device",
+   1
+  ],
+  "40:4:AnnAssign": [
+   "Device",
+   1
+  ],
+  "43:4:FunctionDef": [
+   "Device.key",
+   1
+  ],
+  "46:8:Return": [
+   "Device.key",
+   1
+  ],
+  "49:0:FunctionDef": [
+   "resolve",
+   1
+  ],
+  "52:4:Expr": [
+   "resolve",
+   1
+  ],
+  "53:4:Assign": [
+   "resolve",
+   1
+  ],
+  "54:4:Expr": [
+   "resolve",
+   1
+  ],
+  "55:4:Expr": [
+   "resolve",
+   1
+  ],
+  "56:4:Assign": [
+   "resolve",
+   1
+  ],
+  "57:4:For": [
+   "resolve",
+   1
+  ],
+  "58:8:Expr": [
+   "resolve",
+   1
+  ],
+  "59:4:Return": [
+   "resolve",
+   1
+  ],
+  "63:0:ClassDef": [
+   "Grant",
+   1
+  ],
+  "64:4:AnnAssign": [
+   "Grant",
+   1
+  ],
+  "65:4:AnnAssign": [
+   "Grant",
+   1
+  ],
+  "66:4:AnnAssign": [
+   "Grant",
+   1
+  ],
+  "70:0:ClassDef": [
+   "Lease",
+   1
+  ],
+  "73:4:AnnAssign": [
+   "Lease",
+   1
+  ],
+  "74:4:AnnAssign": [
+   "Lease",
+   1
+  ],
+  "75:4:AnnAssign": [
+   "Lease",
+   1
+  ],
+  "76:4:AnnAssign": [
+   "Lease",
+   1
+  ],
+  "77:4:AnnAssign": [
+   "Lease",
+   1
+  ],
+  "78:4:AnnAssign": [
+   "Lease",
+   1
+  ],
+  "79:4:AnnAssign": [
+   "Lease",
+   1
+  ],
+  "80:4:AnnAssign": [
+   "Lease",
+   1
+  ],
+  "81:4:AnnAssign": [
+   "Lease",
+   1
+  ],
+  "82:4:AnnAssign": [
+   "Lease",
+   1
+  ],
+  "84:4:FunctionDef": [
+   "Lease.end",
+   1
+  ],
+  "87:8:Assign": [
+   "Lease.end",
+   1
+  ],
+  "88:8:Assign": [
+   "Lease.end",
+   1
+  ],
+  "89:8:Assign": [
+   "Lease.end",
+   1
+  ],
+  "91:4:FunctionDef": [
+   "Lease.refresh",
+   1
+  ],
+  "94:8:If": [
+   "Lease.refresh",
+   1
+  ],
+  "95:12:Return": [
+   "Lease.refresh",
+   1
+  ],
+  "96:8:If": [
+   "Lease.refresh",
+   1
+  ],
+  "97:12:Expr": [
+   "Lease.refresh",
+   1
+  ],
+  "98:8:If": [
+   "Lease.refresh",
+   1
+  ],
+  "99:12:Expr": [
+   "Lease.refresh",
+   1
+  ],
+  "100:8:If": [
+   "Lease.refresh",
+   1
+  ],
+  "101:12:Expr": [
+   "Lease.refresh",
+   1
+  ],
+  "102:8:If": [
+   "Lease.refresh",
+   1
+  ],
+  "103:12:Expr": [
+   "Lease.refresh",
+   1
+  ],
+  "105:4:FunctionDef": [
+   "Lease.freeze",
+   1
+  ],
+  "108:8:If": [
+   "Lease.freeze",
+   1
+  ],
+  "109:12:Assign": [
+   "Lease.freeze",
+   1
+  ],
+  "110:12:Assign": [
+   "Lease.freeze",
+   1
+  ],
+  "111:12:Assign": [
+   "Lease.freeze",
+   1
+  ],
+  "113:4:FunctionDef": [
+   "Lease.check",
+   1
+  ],
+  "116:8:Expr": [
+   "Lease.check",
+   1
+  ],
+  "117:8:Expr": [
+   "Lease.check",
+   1
+  ],
+  "119:4:FunctionDef": [
+   "Lease.renew",
+   1
+  ],
+  "122:8:Expr": [
+   "Lease.renew",
+   1
+  ],
+  "123:8:Assign": [
+   "Lease.renew",
+   1
+  ],
+  "125:4:FunctionDef": [
+   "Lease.resume",
+   1
+  ],
+  "128:8:Expr": [
+   "Lease.resume",
+   1
+  ],
+  "129:8:Expr": [
+   "Lease.resume",
+   1
+  ],
+  "130:8:AugAssign": [
+   "Lease.resume",
+   1
+  ],
+  "131:8:Assign": [
+   "Lease.resume",
+   1
+  ],
+  "132:8:Assign": [
+   "Lease.resume",
+   1
+  ],
+  "133:8:Assign": [
+   "Lease.resume",
+   1
+  ],
+  "134:8:Return": [
+   "Lease.resume",
+   1
+  ],
+  "136:4:FunctionDef": [
+   "Lease.pause",
+   1
+  ],
+  "139:8:Expr": [
+   "Lease.pause",
+   1
+  ],
+  "140:8:Expr": [
+   "Lease.pause",
+   1
+  ],
+  "141:8:Assign": [
+   "Lease.pause",
+   1
+  ],
+  "143:4:FunctionDef": [
+   "Lease.feedback",
+   1
+  ],
+  "146:8:Expr": [
+   "Lease.feedback",
+   1
+  ],
+  "147:8:Expr": [
+   "Lease.feedback",
+   1
+  ],
+  "148:8:Assign": [
+   "Lease.feedback",
+   1
+  ],
+  "152:0:ClassDef": [
+   "Reader",
+   1
+  ],
+  "153:4:AnnAssign": [
+   "Reader",
+   1
+  ],
+  "154:4:AnnAssign": [
+   "Reader",
+   1
+  ],
+  "155:4:AnnAssign": [
+   "Reader",
+   1
+  ],
+  "157:4:FunctionDef": [
+   "Reader.bounds",
+   1
+  ],
+  "160:8:Assign": [
+   "Reader.bounds",
+   1
+  ],
+  "161:8:Assign": [
+   "Reader.bounds",
+   1
+  ],
+  "162:8:Expr": [
+   "Reader.bounds",
+   1
+  ],
+  "163:8:Return": [
+   "Reader.bounds",
+   1
+  ]
+ },
+ "src/serial_mcp/service.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:Import": [
+   "",
+   1
+  ],
+  "5:0:Import": [
+   "",
+   1
+  ],
+  "6:0:ImportFrom": [
+   "",
+   1
+  ],
+  "7:0:ImportFrom": [
+   "",
+   1
+  ],
+  "9:0:ImportFrom": [
+   "",
+   1
+  ],
+  "10:0:ImportFrom": [
+   "",
+   1
+  ],
+  "11:0:ImportFrom": [
+   "",
+   1
+  ],
+  "12:0:ImportFrom": [
+   "",
+   1
+  ],
+  "13:0:ImportFrom": [
+   "",
+   1
+  ],
+  "14:0:ImportFrom": [
+   "",
+   1
+  ],
+  "15:0:ImportFrom": [
+   "",
+   1
+  ],
+  "16:0:ImportFrom": [
+   "",
+   1
+  ],
+  "20:0:ClassDef": [
+   "Task",
+   1
+  ],
+  "21:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "22:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "23:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "24:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "25:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "26:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "27:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "28:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "29:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "30:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "31:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "32:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "33:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "34:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "35:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "36:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "37:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "38:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "39:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "40:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "41:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "42:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "43:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "44:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "45:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "46:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "47:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "48:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "49:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "50:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "51:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "52:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "53:4:AnnAssign": [
+   "Task",
+   1
+  ],
+  "57:0:ClassDef": [
+   "Operation",
+   1
+  ],
+  "58:4:AnnAssign": [
+   "Operation",
+   1
+  ],
+  "59:4:AnnAssign": [
+   "Operation",
+   1
+  ],
+  "60:4:AnnAssign": [
+   "Operation",
+   1
+  ],
+  "61:4:AnnAssign": [
+   "Operation",
+   1
+  ],
+  "62:4:AnnAssign": [
+   "Operation",
+   1
+  ],
+  "63:4:AnnAssign": [
+   "Operation",
+   1
+  ],
+  "64:4:AnnAssign": [
+   "Operation",
+   1
+  ],
+  "65:4:AnnAssign": [
+   "Operation",
+   1
+  ],
+  "66:4:AnnAssign": [
+   "Operation",
+   1
+  ],
+  "67:4:AnnAssign": [
+   "Operation",
+   1
+  ],
+  "68:4:AnnAssign": [
+   "Operation",
+   1
+  ],
+  "71:0:ClassDef": [
+   "Service",
+   1
+  ],
+  "74:4:FunctionDef": [
+   "Service.__init__",
+   1
+  ],
+  "88:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "89:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "90:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "91:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "92:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "93:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "94:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "95:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "96:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "97:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "98:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "99:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "100:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "101:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "102:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "103:8:If": [
+   "Service.__init__",
+   1
+  ],
+  "104:12:Expr": [
+   "Service.__init__",
+   1
+  ],
+  "110:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "111:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "112:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "113:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "114:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "115:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "116:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "117:8:Assign": [
+   "Service.__init__",
+   1
+  ],
+  "119:4:FunctionDef": [
+   "Service.idle_due",
+   1
+  ],
+  "122:8:Assign": [
+   "Service.idle_due",
+   1
+  ],
+  "123:8:Return": [
+   "Service.idle_due",
+   1
+  ],
+  "125:4:FunctionDef": [
+   "Service.disconnect",
+   1
+  ],
+  "127:8:If": [
+   "Service.disconnect",
+   1
+  ],
+  "128:12:Return": [
+   "Service.disconnect",
+   1
+  ],
+  "129:8:Assign": [
+   "Service.disconnect",
+   1
+  ],
+  "130:8:Assign": [
+   "Service.disconnect",
+   1
+  ],
+  "131:8:If": [
+   "Service.disconnect",
+   1
+  ],
+  "132:12:Expr": [
+   "Service.disconnect",
+   1
+  ],
+  "133:8:Expr": [
+   "Service.disconnect",
+   1
+  ],
+  "134:8:Expr": [
+   "Service.disconnect",
+   1
+  ],
+  "135:8:If": [
+   "Service.disconnect",
+   1
+  ],
+  "136:12:Assign": [
+   "Service.disconnect",
+   1
+  ],
+  "137:12:Expr": [
+   "Service.disconnect",
+   1
+  ],
+  "138:8:Expr": [
+   "Service.disconnect",
+   1
+  ],
+  "139:8:Expr": [
+   "Service.disconnect",
+   1
+  ],
+  "141:4:FunctionDef": [
+   "Service._event",
+   1
+  ],
+  "143:8:AugAssign": [
+   "Service._event",
+   1
+  ],
+  "144:8:Assign": [
+   "Service._event",
+   1
+  ],
+  "153:8:If": [
+   "Service._event",
+   1
+  ],
+  "155:12:Expr": [
+   "Service._event",
+   1
+  ],
+  "156:12:AugAssign": [
+   "Service._event",
+   1
+  ],
+  "157:12:While": [
+   "Service._event",
+   1
+  ],
+  "158:16:Assign": [
+   "Service._event",
+   1
+  ],
+  "159:16:AugAssign": [
+   "Service._event",
+   1
+  ],
+  "160:8:If": [
+   "Service._event",
+   1
+  ],
+  "161:12:Expr": [
+   "Service._event",
+   1
+  ],
+  "163:4:FunctionDef": [
+   "Service.redact",
+   1
+  ],
+  "165:8:Assign": [
+   "Service.redact",
+   1
+  ],
+  "166:8:Expr": [
+   "Service.redact",
+   1
+  ],
+  "167:8:Expr": [
+   "Service.redact",
+   1
+  ],
+  "169:4:FunctionDef": [
+   "Service.receive",
+   1
+  ],
+  "172:8:If": [
+   "Service.receive",
+   1
+  ],
+  "173:12:Return": [
+   "Service.receive",
+   1
+  ],
+  "174:8:If": [
+   "Service.receive",
+   1
+  ],
+  "176:12:If": [
+   "Service.receive",
+   1
+  ],
+  "177:16:Expr": [
+   "Service.receive",
+   1
+  ],
+  "178:16:Expr": [
+   "Service.receive",
+   1
+  ],
+  "179:12:Return": [
+   "Service.receive",
+   1
+  ],
+  "180:8:Assign": [
+   "Service.receive",
+   1
+  ],
+  "181:8:Assign": [
+   "Service.receive",
+   1
+  ],
+  "182:8:Assign": [
+   "Service.receive",
+   1
+  ],
+  "183:8:If": [
+   "Service.receive",
+   1
+  ],
+  "184:12:Expr": [
+   "Service.receive",
+   1
+  ],
+  "185:8:For": [
+   "Service.receive",
+   1
+  ],
+  "186:12:If": [
+   "Service.receive",
+   1
+  ],
+  "187:16:If": [
+   "Service.receive",
+   1
+  ],
+  "188:20:Expr": [
+   "Service.receive",
+   1
+  ],
+  "190:20:Assign": [
+   "Service.receive",
+   1
+  ],
+  "191:8:Expr": [
+   "Service.receive",
+   1
+  ],
+  "192:8:Expr": [
+   "Service.receive",
+   1
+  ],
+  "194:4:FunctionDef": [
+   "Service._valid",
+   1
+  ],
+  "196:8:Assign": [
+   "Service._valid",
+   1
+  ],
+  "197:8:Expr": [
+   "Service._valid",
+   1
+  ],
+  "198:8:Return": [
+   "Service._valid",
+   1
+  ],
+  "200:4:FunctionDef": [
+   "Service._close_capture",
+   1
+  ],
+  "202:8:Assign": [
+   "Service._close_capture",
+   1
+  ],
+  "203:8:If": [
+   "Service._close_capture",
+   1
+  ],
+  "204:12:Return": [
+   "Service._close_capture",
+   1
+  ],
+  "205:8:Try": [
+   "Service._close_capture",
+   1
+  ],
+  "206:12:Expr": [
+   "Service._close_capture",
+   1
+  ],
+  "208:12:Assign": [
+   "Service._close_capture",
+   0
+  ],
+  "209:8:Assign": [
+   "Service._close_capture",
+   1
+  ],
+  "210:8:Assign": [
+   "Service._close_capture",
+   1
+  ],
+  "211:8:Assign": [
+   "Service._close_capture",
+   1
+  ],
+  "225:8:Expr": [
+   "Service._close_capture",
+   1
+  ],
+  "226:8:Delete": [
+   "Service._close_capture",
+   1
+  ],
+  "227:8:Return": [
+   "Service._close_capture",
+   1
+  ],
+  "230:4:FunctionDef": [
+   "Service._run_size",
+   1
+  ],
+  "232:8:Try": [
+   "Service._run_size",
+   1
+  ],
+  "233:12:Return": [
+   "Service._run_size",
+   1
+  ],
+  "235:12:Return": [
+   "Service._run_size",
+   1
+  ],
+  "237:4:FunctionDef": [
+   "Service.sweep",
+   1
+  ],
+  "239:8:Assign": [
+   "Service.sweep",
+   1
+  ],
+  "240:8:If": [
+   "Service.sweep",
+   1
+  ],
+  "241:12:Assign": [
+   "Service.sweep",
+   1
+  ],
+  "242:8:For": [
+   "Service.sweep",
+   1
+  ],
+  "243:12:Assign": [
+   "Service.sweep",
+   1
+  ],
+  "244:12:Expr": [
+   "Service.sweep",
+   1
+  ],
+  "245:12:If": [
+   "Service.sweep",
+   1
+  ],
+  "251:16:Expr": [
+   "Service.sweep",
+   1
+  ],
+  "252:16:Continue": [
+   "Service.sweep",
+   1
+  ],
+  "253:12:If": [
+   "Service.sweep",
+   1
+  ],
+  "254:16:If": [
+   "Service.sweep",
+   1
+  ],
+  "255:20:Expr": [
+   "Service.sweep",
+   1
+  ],
+  "256:16:Expr": [
+   "Service.sweep",
+   1
+  ],
+  "257:16:Expr": [
+   "Service.sweep",
+   1
+  ],
+  "258:12:If": [
+   "Service.sweep",
+   1
+  ],
+  "263:16:Try": [
+   "Service.sweep",
+   0
+  ],
+  "264:20:Expr": [
+   "Service.sweep",
+   0
+  ],
+  "266:20:Assign": [
+   "Service.sweep",
+   0
+  ],
+  "267:12:If": [
+   "Service.sweep",
+   1
+  ],
+  "268:16:Expr": [
+   "Service.sweep",
+   1
+  ],
+  "269:16:Expr": [
+   "Service.sweep",
+   1
+  ],
+  "270:12:If": [
+   "Service.sweep",
+   1
+  ],
+  "271:16:Try": [
+   "Service.sweep",
+   1
+  ],
+  "272:20:Expr": [
+   "Service.sweep",
+   1
+  ],
+  "275:20:Assign": [
+   "Service.sweep",
+   1
+  ],
+  "276:20:Assign": [
+   "Service.sweep",
+   1
+  ],
+  "277:20:Continue": [
+   "Service.sweep",
+   1
+  ],
+  "278:16:Expr": [
+   "Service.sweep",
+   1
+  ],
+  "291:16:Delete": [
+   "Service.sweep",
+   1
+  ],
+  "292:16:Expr": [
+   "Service.sweep",
+   1
+  ],
+  "293:16:Delete": [
+   "Service.sweep",
+   1
+  ],
+  "294:16:For": [
+   "Service.sweep",
+   1
+  ],
+  "295:20:If": [
+   "Service.sweep",
+   1
+  ],
+  "296:24:Delete": [
+   "Service.sweep",
+   1
+  ],
+  "298:4:FunctionDef": [
+   "Service.visible",
+   1
+  ],
+  "300:8:Return": [
+   "Service.visible",
+   1
+  ],
+  "326:4:FunctionDef": [
+   "Service._approved",
+   1
+  ],
+  "328:8:Try": [
+   "Service._approved",
+   1
+  ],
+  "329:12:Expr": [
+   "Service._approved",
+   1
+  ],
+  "330:12:Return": [
+   "Service._approved",
+   1
+  ],
+  "332:12:Return": [
+   "Service._approved",
+   1
+  ],
+  "334:4:FunctionDef": [
+   "Service._visible",
+   1
+  ],
+  "336:8:If": [
+   "Service._visible",
+   1
+  ],
+  "337:12:Return": [
+   "Service._visible",
+   1
+  ],
+  "338:8:If": [
+   "Service._visible",
+   1
+  ],
+  "339:12:Return": [
+   "Service._visible",
+   1
+  ],
+  "340:8:Return": [
+   "Service._visible",
+   1
+  ],
+  "342:4:AsyncFunctionDef": [
+   "Service._refresh",
+   1
+  ],
+  "344:8:If": [
+   "Service._refresh",
+   1
+  ],
+  "345:12:Assign": [
+   "Service._refresh",
+   1
+  ],
+  "347:4:AsyncFunctionDef": [
+   "Service._open",
+   1
+  ],
+  "349:8:Expr": [
+   "Service._open",
+   1
+  ],
+  "350:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "351:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "352:8:Expr": [
+   "Service._open",
+   1
+  ],
+  "353:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "354:8:Expr": [
+   "Service._open",
+   1
+  ],
+  "355:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "356:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "357:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "358:8:Expr": [
+   "Service._open",
+   1
+  ],
+  "359:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "360:8:If": [
+   "Service._open",
+   1
+  ],
+  "361:12:Assign": [
+   "Service._open",
+   1
+  ],
+  "362:12:Expr": [
+   "Service._open",
+   1
+  ],
+  "363:12:Assign": [
+   "Service._open",
+   1
+  ],
+  "364:12:Expr": [
+   "Service._open",
+   1
+  ],
+  "365:12:Assign": [
+   "Service._open",
+   1
+  ],
+  "366:12:Assign": [
+   "Service._open",
+   1
+  ],
+  "367:12:Expr": [
+   "Service._open",
+   1
+  ],
+  "368:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "369:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "370:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "373:8:Expr": [
+   "Service._open",
+   1
+  ],
+  "374:8:Try": [
+   "Service._open",
+   1
+  ],
+  "375:12:If": [
+   "Service._open",
+   1
+  ],
+  "377:16:Assign": [
+   "Service._open",
+   1
+  ],
+  "378:16:Assign": [
+   "Service._open",
+   1
+  ],
+  "379:16:Try": [
+   "Service._open",
+   1
+  ],
+  "380:20:Expr": [
+   "Service._open",
+   1
+  ],
+  "382:20:Raise": [
+   "Service._open",
+   1
+  ],
+  "383:16:Expr": [
+   "Service._open",
+   1
+  ],
+  "384:16:Expr": [
+   "Service._open",
+   1
+  ],
+  "389:16:Assign": [
+   "Service._open",
+   1
+  ],
+  "390:16:Expr": [
+   "Service._open",
+   1
+  ],
+  "391:16:Expr": [
+   "Service._open",
+   1
+  ],
+  "392:16:Expr": [
+   "Service._open",
+   1
+  ],
+  "394:16:Expr": [
+   "Service._open",
+   1
+  ],
+  "395:12:Expr": [
+   "Service._open",
+   1
+  ],
+  "398:12:Expr": [
+   "Service._open",
+   1
+  ],
+  "399:12:Assign": [
+   "Service._open",
+   1
+  ],
+  "400:12:If": [
+   "Service._open",
+   1
+  ],
+  "402:16:Assign": [
+   "Service._open",
+   1
+  ],
+  "404:16:FunctionDef": [
+   "Service._open.close_late",
+   1
+  ],
+  "406:20:If": [
+   "Service._open.close_late",
+   1
+  ],
+  "407:24:Expr": [
+   "Service._open.close_late",
+   1
+  ],
+  "408:20:Try": [
+   "Service._open.close_late",
+   1
+  ],
+  "409:24:Expr": [
+   "Service._open.close_late",
+   1
+  ],
+  "411:24:Assign": [
+   "Service._open.close_late",
+   1
+  ],
+  "412:24:Expr": [
+   "Service._open.close_late",
+   1
+  ],
+  "413:24:Assign": [
+   "Service._open.close_late",
+   1
+  ],
+  "414:24:Assign": [
+   "Service._open.close_late",
+   1
+  ],
+  "415:20:Expr": [
+   "Service._open.close_late",
+   1
+  ],
+  "416:20:Expr": [
+   "Service._open.close_late",
+   1
+  ],
+  "418:16:Expr": [
+   "Service._open",
+   1
+  ],
+  "419:16:Raise": [
+   "Service._open",
+   1
+  ],
+  "420:12:Try": [
+   "Service._open",
+   1
+  ],
+  "421:16:Expr": [
+   "Service._open",
+   1
+  ],
+  "423:16:Assign": [
+   "Service._open",
+   1
+  ],
+  "424:16:Expr": [
+   "Service._open",
+   1
+  ],
+  "425:16:Assign": [
+   "Service._open",
+   1
+  ],
+  "426:16:Assign": [
+   "Service._open",
+   1
+  ],
+  "427:12:Raise": [
+   "Service._open",
+   1
+  ],
+  "429:12:If": [
+   "Service._open",
+   1
+  ],
+  "430:16:Expr": [
+   "Service._open",
+   1
+  ],
+  "431:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "432:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "433:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "434:8:Assign": [
+   "Service._open",
+   1
+  ],
+  "435:8:Return": [
+   "Service._open",
+   1
+  ],
+  "437:4:AsyncFunctionDef": [
+   "Service._read",
+   1
+  ],
+  "439:8:Expr": [
+   "Service._read",
+   1
+  ],
+  "440:8:Assign": [
+   "Service._read",
+   1
+  ],
+  "441:8:Expr": [
+   "Service._read",
+   1
+  ],
+  "442:8:Assign": [
+   "Service._read",
+   1
+  ],
+  "443:8:Expr": [
+   "Service._read",
+   1
+  ],
+  "444:8:Assign": [
+   "Service._read",
+   1
+  ],
+  "445:8:If": [
+   "Service._read",
+   1
+  ],
+  "446:12:Expr": [
+   "Service._read",
+   1
+  ],
+  "448:8:Assign": [
+   "Service._read",
+   1
+  ],
+  "449:8:Assign": [
+   "Service._read",
+   1
+  ],
+  "450:8:If": [
+   "Service._read",
+   1
+  ],
+  "451:12:Assign": [
+   "Service._read",
+   1
+  ],
+  "452:12:Expr": [
+   "Service._read",
+   1
+  ],
+  "456:12:If": [
+   "Service._read",
+   1
+  ],
+  "457:16:Expr": [
+   "Service._read",
+   1
+  ],
+  "458:8:Assign": [
+   "Service._read",
+   1
+  ],
+  "465:8:Assign": [
+   "Service._read",
+   1
+  ],
+  "466:8:If": [
+   "Service._read",
+   1
+  ],
+  "467:12:Assign": [
+   "Service._read",
+   1
+  ],
+  "468:12:Expr": [
+   "Service._read",
+   1
+  ],
+  "469:12:Assign": [
+   "Service._read",
+   1
+  ],
+  "470:12:Expr": [
+   "Service._read",
+   1
+  ],
+  "471:12:Return": [
+   "Service._read",
+   1
+  ],
+  "472:8:Assign": [
+   "Service._read",
+   1
+  ],
+  "473:8:Expr": [
+   "Service._read",
+   1
+  ],
+  "474:8:Try": [
+   "Service._read",
+   1
+  ],
+  "475:12:Assign": [
+   "Service._read",
+   1
+  ],
+  "477:12:Assign": [
+   "Service._read",
+   1
+  ],
+  "478:12:Assign": [
+   "Service._read",
+   1
+  ],
+  "479:8:Assign": [
+   "Service._read",
+   1
+  ],
+  "480:8:Return": [
+   "Service._read",
+   1
+  ],
+  "482:4:AsyncFunctionDef": [
+   "Service.call",
+   1
+  ],
+  "484:8:Try": [
+   "Service.call",
+   1
+  ],
+  "485:12:Expr": [
+   "Service.call",
+   1
+  ],
+  "486:12:Assign": [
+   "Service.call",
+   1
+  ],
+  "487:12:If": [
+   "Service.call",
+   1
+  ],
+  "488:16:Expr": [
+   "Service.call",
+   1
+  ],
+  "490:16:Assign": [
+   "Service.call",
+   1
+  ],
+  "491:12:Expr": [
+   "Service.call",
+   1
+  ],
+  "492:12:If": [
+   "Service.call",
+   1
+  ],
+  "493:16:Expr": [
+   "Service.call",
+   1
+  ],
+  "494:12:Assign": [
+   "Service.call",
+   1
+  ],
+  "495:12:Assign": [
+   "Service.call",
+   1
+  ],
+  "497:12:Assign": [
+   "Service.call",
+   1
+  ],
+  "499:12:Assign": [
+   "Service.call",
+   1
+  ],
+  "501:12:Assign": [
+   "Service.call",
+   1
+  ],
+  "502:12:Assign": [
+   "Service.call",
+   1
+  ],
+  "508:8:Expr": [
+   "Service.call",
+   1
+  ],
+  "509:8:If": [
+   "Service.call",
+   1
+  ],
+  "518:12:Assign": [
+   "Service.call",
+   1
+  ],
+  "519:12:If": [
+   "Service.call",
+   1
+  ],
+  "520:16:Expr": [
+   "Service.call",
+   1
+  ],
+  "529:8:Delete": [
+   "Service.call",
+   1
+  ],
+  "530:8:Expr": [
+   "Service.call",
+   1
+  ],
+  "531:8:Return": [
+   "Service.call",
+   1
+  ],
+  "533:4:AsyncFunctionDef": [
+   "Service._dispatch",
+   1
+  ],
+  "535:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "536:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "540:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "541:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "542:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "543:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "544:12:If": [
+   "Service._dispatch",
+   1
+  ],
+  "545:16:For": [
+   "Service._dispatch",
+   1
+  ],
+  "546:20:Try": [
+   "Service._dispatch",
+   1
+  ],
+  "547:24:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "548:24:If": [
+   "Service._dispatch",
+   1
+  ],
+  "549:28:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "551:24:Continue": [
+   "Service._dispatch",
+   1
+  ],
+  "552:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "562:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "563:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "575:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "576:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "577:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "588:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "589:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "590:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "591:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "592:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "593:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "594:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "595:12:If": [
+   "Service._dispatch",
+   1
+  ],
+  "596:16:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "597:16:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "598:16:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "599:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "600:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "601:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "602:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "603:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "604:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "605:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "606:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "607:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "608:12:For": [
+   "Service._dispatch",
+   1
+  ],
+  "609:16:If": [
+   "Service._dispatch",
+   1
+  ],
+  "610:20:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "611:16:If": [
+   "Service._dispatch",
+   1
+  ],
+  "612:20:If": [
+   "Service._dispatch",
+   1
+  ],
+  "613:24:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "615:24:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "616:24:If": [
+   "Service._dispatch",
+   1
+  ],
+  "617:28:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "618:24:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "619:12:If": [
+   "Service._dispatch",
+   1
+  ],
+  "620:16:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "621:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "622:8:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "623:8:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "624:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "625:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "626:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "627:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "628:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "629:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "630:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "631:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "632:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "633:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "634:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "635:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "638:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "639:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "640:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "641:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "642:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "643:12:If": [
+   "Service._dispatch",
+   1
+  ],
+  "644:16:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "650:16:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "651:16:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "652:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "654:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "663:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "664:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "665:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "666:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "667:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "668:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "669:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "670:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "671:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "672:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "673:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "674:8:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "675:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "676:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "677:12:If": [
+   "Service._dispatch",
+   1
+  ],
+  "678:16:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "679:16:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "680:16:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "681:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "688:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "689:12:If": [
+   "Service._dispatch",
+   1
+  ],
+  "690:16:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "691:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "692:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "693:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "694:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "695:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "696:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "697:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "704:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "705:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "706:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "707:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "708:12:If": [
+   "Service._dispatch",
+   1
+  ],
+  "709:16:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "711:16:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "712:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "713:12:If": [
+   "Service._dispatch",
+   1
+  ],
+  "714:16:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "715:16:For": [
+   "Service._dispatch",
+   1
+  ],
+  "716:20:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "717:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "718:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "719:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "720:12:If": [
+   "Service._dispatch",
+   1
+  ],
+  "721:16:Expr": [
+   "Service._dispatch",
+   0
+  ],
+  "722:16:Raise": [
+   "Service._dispatch",
+   0
+  ],
+  "723:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "734:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "735:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "736:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "737:12:If": [
+   "Service._dispatch",
+   1
+  ],
+  "738:16:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "739:16:If": [
+   "Service._dispatch",
+   1
+  ],
+  "740:20:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "741:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "742:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "743:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "744:12:Raise": [
+   "Service._dispatch",
+   1
+  ],
+  "745:8:If": [
+   "Service._dispatch",
+   1
+  ],
+  "746:12:Assign": [
+   "Service._dispatch",
+   1
+  ],
+  "747:12:Expr": [
+   "Service._dispatch",
+   1
+  ],
+  "753:12:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "754:8:Return": [
+   "Service._dispatch",
+   1
+  ],
+  "756:4:AsyncFunctionDef": [
+   "Service._operate",
+   1
+  ],
+  "758:8:Expr": [
+   "Service._operate",
+   1
+  ],
+  "759:8:Assign": [
+   "Service._operate",
+   1
+  ],
+  "760:8:Assign": [
+   "Service._operate",
+   1
+  ],
+  "761:8:Expr": [
+   "Service._operate",
+   1
+  ],
+  "762:8:Assign": [
+   "Service._operate",
+   1
+  ],
+  "763:8:Assign": [
+   "Service._operate",
+   1
+  ],
+  "764:8:Expr": [
+   "Service._operate",
+   1
+  ],
+  "765:8:Assign": [
+   "Service._operate",
+   1
+  ],
+  "766:8:If": [
+   "Service._operate",
+   1
+  ],
+  "767:12:Expr": [
+   "Service._operate",
+   1
+  ],
+  "768:8:Assign": [
+   "Service._operate",
+   1
+  ],
+  "769:8:If": [
+   "Service._operate",
+   1
+  ],
+  "770:12:Expr": [
+   "Service._operate",
+   1
+  ],
+  "771:12:Assign": [
+   "Service._operate",
+   1
+  ],
+  "772:8:If": [
+   "Service._operate",
+   1
+  ],
+  "773:12:Expr": [
+   "Service._operate",
+   1
+  ],
+  "774:8:Expr": [
+   "Service._operate",
+   1
+  ],
+  "775:8:Assign": [
+   "Service._operate",
+   1
+  ],
+  "776:8:If": [
+   "Service._operate",
+   1
+  ],
+  "777:12:Assign": [
+   "Service._operate",
+   1
+  ],
+  "778:12:Expr": [
+   "Service._operate",
+   1
+  ],
+  "789:12:Expr": [
+   "Service._operate",
+   1
+  ],
+  "790:12:Assign": [
+   "Service._operate",
+   1
+  ],
+  "791:12:Assign": [
+   "Service._operate",
+   1
+  ],
+  "792:12:Assign": [
+   "Service._operate",
+   1
+  ],
+  "793:8:Assign": [
+   "Service._operate",
+   1
+  ],
+  "794:8:Assign": [
+   "Service._operate",
+   1
+  ],
+  "797:8:Try": [
+   "Service._operate",
+   1
+  ],
+  "798:12:While": [
+   "Service._operate",
+   1
+  ],
+  "799:16:Assign": [
+   "Service._operate",
+   1
+  ],
+  "800:16:If": [
+   "Service._operate",
+   1
+  ],
+  "801:20:Return": [
+   "Service._operate",
+   1
+  ],
+  "802:16:Expr": [
+   "Service._operate",
+   1
+  ],
+  "803:16:Expr": [
+   "Service._operate",
+   1
+  ],
+  "804:12:AsyncWith": [
+   "Service._operate",
+   1
+  ],
+  "805:16:Return": [
+   "Service._operate",
+   1
+  ],
+  "807:12:Expr": [
+   "Service._operate",
+   1
+  ],
+  "809:4:FunctionDef": [
+   "Service._finish",
+   1
+  ],
+  "811:8:Assign": [
+   "Service._finish",
+   1
+  ],
+  "812:8:Assign": [
+   "Service._finish",
+   1
+  ],
+  "813:8:If": [
+   "Service._finish",
+   1
+  ],
+  "814:12:Assign": [
+   "Service._finish",
+   1
+  ],
+  "815:8:If": [
+   "Service._finish",
+   1
+  ],
+  "816:12:Assign": [
+   "Service._finish",
+   1
+  ],
+  "817:8:Assign": [
+   "Service._finish",
+   1
+  ],
+  "818:8:Assign": [
+   "Service._finish",
+   1
+  ],
+  "819:8:Assign": [
+   "Service._finish",
+   1
+  ],
+  "820:8:Try": [
+   "Service._finish",
+   1
+  ],
+  "821:12:Assign": [
+   "Service._finish",
+   1
+  ],
+  "823:12:Assign": [
+   "Service._finish",
+   1
+  ],
+  "824:8:Assign": [
+   "Service._finish",
+   1
+  ],
+  "825:8:If": [
+   "Service._finish",
+   1
+  ],
+  "826:12:Assign": [
+   "Service._finish",
+   1
+  ],
+  "827:8:If": [
+   "Service._finish",
+   1
+  ],
+  "834:12:Assign": [
+   "Service._finish",
+   1
+  ],
+  "835:8:Assign": [
+   "Service._finish",
+   1
+  ],
+  "836:8:If": [
+   "Service._finish",
+   1
+  ],
+  "838:12:Assign": [
+   "Service._finish",
+   1
+  ],
+  "839:12:Assign": [
+   "Service._finish",
+   1
+  ],
+  "840:8:Expr": [
+   "Service._finish",
+   1
+  ],
+  "841:8:Expr": [
+   "Service._finish",
+   1
+  ],
+  "844:8:Delete": [
+   "Service._finish",
+   1
+  ],
+  "845:8:Return": [
+   "Service._finish",
+   1
+  ],
+  "874:4:AsyncFunctionDef": [
+   "Service._run",
+   1
+  ],
+  "876:8:Assign": [
+   "Service._run",
+   1
+  ],
+  "877:8:Assign": [
+   "Service._run",
+   1
+  ],
+  "878:8:If": [
+   "Service._run",
+   1
+  ],
+  "879:12:Expr": [
+   "Service._run",
+   1
+  ],
+  "880:12:Expr": [
+   "Service._run",
+   1
+  ],
+  "881:8:Assign": [
+   "Service._run",
+   1
+  ],
+  "882:8:Expr": [
+   "Service._run",
+   1
+  ],
+  "883:8:Expr": [
+   "Service._run",
+   1
+  ],
+  "884:8:Assign": [
+   "Service._run",
+   1
+  ],
+  "885:8:Expr": [
+   "Service._run",
+   1
+  ],
+  "886:8:If": [
+   "Service._run",
+   1
+  ],
+  "887:12:Return": [
+   "Service._run",
+   1
+  ],
+  "888:8:Assign": [
+   "Service._run",
+   1
+  ],
+  "889:8:If": [
+   "Service._run",
+   1
+  ],
+  "890:12:If": [
+   "Service._run",
+   1
+  ],
+  "891:16:Expr": [
+   "Service._run",
+   1
+  ],
+  "893:16:Expr": [
+   "Service._run",
+   1
+  ],
+  "894:12:Expr": [
+   "Service._run",
+   1
+  ],
+  "895:12:If": [
+   "Service._run",
+   1
+  ],
+  "896:16:Raise": [
+   "Service._run",
+   1
+  ],
+  "897:12:Expr": [
+   "Service._run",
+   1
+  ],
+  "898:12:Assign": [
+   "Service._run",
+   1
+  ],
+  "899:12:Try": [
+   "Service._run",
+   1
+  ],
+  "900:16:Expr": [
+   "Service._run",
+   1
+  ],
+  "902:16:Assign": [
+   "Service._run",
+   1
+  ],
+  "903:16:Expr": [
+   "Service._run",
+   1
+  ],
+  "904:16:If": [
+   "Service._run",
+   1
+  ],
+  "905:20:Return": [
+   "Service._run",
+   0
+  ],
+  "906:16:If": [
+   "Service._run",
+   1
+  ],
+  "907:20:Assign": [
+   "Service._run",
+   1
+  ],
+  "909:20:FunctionDef": [
+   "Service._run.check",
+   1
+  ],
+  "911:24:Expr": [
+   "Service._run.check",
+   1
+  ],
+  "912:24:Assign": [
+   "Service._run.check",
+   1
+  ],
+  "913:24:Expr": [
+   "Service._run.check",
+   1
+  ],
+  "919:24:Expr": [
+   "Service._run.check",
+   1
+  ],
+  "921:20:FunctionDef": [
+   "Service._run.remaining",
+   1
+  ],
+  "923:24:Return": [
+   "Service._run.remaining",
+   1
+  ],
+  "925:20:Assign": [
+   "Service._run",
+   1
+  ],
+  "926:20:If": [
+   "Service._run",
+   1
+  ],
+  "927:24:Return": [
+   "Service._run",
+   1
+  ],
+  "929:20:Assign": [
+   "Service._run",
+   1
+  ],
+  "931:16:Return": [
+   "Service._run",
+   1
+  ],
+  "933:16:Assign": [
+   "Service._run",
+   1
+  ],
+  "934:16:Assign": [
+   "Service._run",
+   1
+  ],
+  "935:12:Assign": [
+   "Service._run",
+   1
+  ],
+  "936:12:If": [
+   "Service._run",
+   1
+  ],
+  "937:16:AugAssign": [
+   "Service._run",
+   1
+  ],
+  "938:16:Expr": [
+   "Service._run",
+   1
+  ],
+  "939:12:Expr": [
+   "Service._run",
+   1
+  ],
+  "940:12:If": [
+   "Service._run",
+   1
+  ],
+  "941:16:Return": [
+   "Service._run",
+   1
+  ],
+  "942:12:If": [
+   "Service._run",
+   1
+  ],
+  "943:16:Return": [
+   "Service._run",
+   1
+  ],
+  "944:12:If": [
+   "Service._run",
+   1
+  ],
+  "945:16:Return": [
+   "Service._run",
+   1
+  ],
+  "946:8:If": [
+   "Service._run",
+   1
+  ],
+  "947:12:Expr": [
+   "Service._run",
+   1
+  ],
+  "948:12:Assign": [
+   "Service._run",
+   1
+  ],
+  "949:8:If": [
+   "Service._run",
+   1
+  ],
+  "950:12:Expr": [
+   "Service._run",
+   1
+  ],
+  "951:8:Assign": [
+   "Service._run",
+   1
+  ],
+  "952:8:While": [
+   "Service._run",
+   1
+  ],
+  "953:12:Expr": [
+   "Service._run",
+   1
+  ],
+  "955:12:If": [
+   "Service._run",
+   1
+  ],
+  "956:16:Return": [
+   "Service._run",
+   1
+  ],
+  "957:12:If": [
+   "Service._run",
+   1
+  ],
+  "958:16:Return": [
+   "Service._run",
+   1
+  ],
+  "959:12:If": [
+   "Service._run",
+   1
+  ],
+  "960:16:Return": [
+   "Service._run",
+   1
+  ],
+  "961:12:While": [
+   "Service._run",
+   1
+  ],
+  "962:16:Assign": [
+   "Service._run",
+   1
+  ],
+  "963:16:Assign": [
+   "Service._run",
+   1
+  ],
+  "964:16:If": [
+   "Service._run",
+   1
+  ],
+  "965:20:Return": [
+   "Service._run",
+   1
+  ],
+  "966:16:Expr": [
+   "Service._run",
+   1
+  ],
+  "967:16:If": [
+   "Service._run",
+   1
+  ],
+  "968:20:Return": [
+   "Service._run",
+   1
+  ],
+  "969:16:If": [
+   "Service._run",
+   1
+  ],
+  "970:20:Return": [
+   "Service._run",
+   1
+  ],
+  "971:16:If": [
+   "Service._run",
+   1
+  ],
+  "972:20:Return": [
+   "Service._run",
+   1
+  ],
+  "973:16:Assign": [
+   "Service._run",
+   1
+  ],
+  "974:16:If": [
+   "Service._run",
+   1
+  ],
+  "975:20:Return": [
+   "Service._run",
+   1
+  ],
+  "976:16:Try": [
+   "Service._run",
+   1
+  ],
+  "977:20:If": [
+   "Service._run",
+   1
+  ],
+  "978:24:Assign": [
+   "Service._run",
+   1
+  ],
+  "980:24:Assign": [
+   "Service._run",
+   1
+  ],
+  "982:20:Return": [
+   "Service._run",
+   1
+  ],
+  "984:20:Return": [
+   "Service._run",
+   1
+  ],
+  "985:16:If": [
+   "Service._run",
+   1
+  ],
+  "986:20:Return": [
+   "Service._run",
+   1
+  ],
+  "987:16:If": [
+   "Service._run",
+   1
+  ],
+  "988:20:Assign": [
+   "Service._run",
+   1
+  ],
+  "989:20:Expr": [
+   "Service._run",
+   1
+  ],
+  "990:12:Assign": [
+   "Service._run",
+   1
+  ],
+  "991:12:If": [
+   "Service._run",
+   1
+  ],
+  "992:16:Return": [
+   "Service._run",
+   1
+  ],
+  "993:12:Expr": [
+   "Service._run",
+   1
+  ],
+  "994:12:If": [
+   "Service._run",
+   1
+  ],
+  "995:16:Return": [
+   "Service._run",
+   1
+  ],
+  "996:12:Try": [
+   "Service._run",
+   1
+  ],
+  "997:16:Expr": [
+   "Service._run",
+   1
+  ],
+  "1002:16:Continue": [
+   "Service._run",
+   1
+  ]
+ },
+ "src/serial_mcp/storage.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:Import": [
+   "",
+   1
+  ],
+  "5:0:Import": [
+   "",
+   1
+  ],
+  "6:0:Import": [
+   "",
+   1
+  ],
+  "7:0:Import": [
+   "",
+   1
+  ],
+  "8:0:Import": [
+   "",
+   1
+  ],
+  "9:0:Import": [
+   "",
+   1
+  ],
+  "10:0:ImportFrom": [
+   "",
+   1
+  ],
+  "11:0:ImportFrom": [
+   "",
+   1
+  ],
+  "12:0:ImportFrom": [
+   "",
+   1
+  ],
+  "14:0:ImportFrom": [
+   "",
+   1
+  ],
+  "17:0:FunctionDef": [
+   "stamp",
+   1
+  ],
+  "20:4:Return": [
+   "stamp",
+   1
+  ],
+  "23:0:FunctionDef": [
+   "atom",
+   1
+  ],
+  "26:4:Assign": [
+   "atom",
+   1
+  ],
+  "27:4:With": [
+   "atom",
+   1
+  ],
+  "28:8:Expr": [
+   "atom",
+   1
+  ],
+  "29:8:Expr": [
+   "atom",
+   1
+  ],
+  "30:8:Expr": [
+   "atom",
+   1
+  ],
+  "31:4:Expr": [
+   "atom",
+   1
+  ],
+  "34:0:FunctionDef": [
+   "safe_dir",
+   1
+  ],
+  "37:4:Assign": [
+   "safe_dir",
+   1
+  ],
+  "38:4:Expr": [
+   "safe_dir",
+   1
+  ],
+  "42:4:For": [
+   "safe_dir",
+   1
+  ],
+  "43:8:Expr": [
+   "safe_dir",
+   1
+  ],
+  "44:4:Return": [
+   "safe_dir",
+   1
+  ],
+  "47:0:FunctionDef": [
+   "fingerprint",
+   1
+  ],
+  "50:4:Expr": [
+   "fingerprint",
+   1
+  ],
+  "51:4:Expr": [
+   "fingerprint",
+   1
+  ],
+  "52:4:Assign": [
+   "fingerprint",
+   1
+  ],
+  "53:4:Expr": [
+   "fingerprint",
+   1
+  ],
+  "54:4:Return": [
+   "fingerprint",
+   1
+  ],
+  "57:0:FunctionDef": [
+   "locked",
+   1
+  ],
+  "61:4:FunctionDef": [
+   "locked.call",
+   1
+  ],
+  "63:8:With": [
+   "locked.call",
+   1
+  ],
+  "64:12:Return": [
+   "locked.call",
+   1
+  ],
+  "66:4:Return": [
+   "locked",
+   1
+  ],
+  "69:0:FunctionDef": [
+   "interrupted_position",
+   1
+  ],
+  "71:4:Try": [
+   "interrupted_position",
+   1
+  ],
+  "72:8:Assign": [
+   "interrupted_position",
+   1
+  ],
+  "73:8:Expr": [
+   "interrupted_position",
+   1
+  ],
+  "74:8:With": [
+   "interrupted_position",
+   1
+  ],
+  "75:12:Expr": [
+   "interrupted_position",
+   1
+  ],
+  "76:12:Assign": [
+   "interrupted_position",
+   1
+  ],
+  "77:8:Expr": [
+   "interrupted_position",
+   1
+  ],
+  "78:8:Assign": [
+   "interrupted_position",
+   1
+  ],
+  "79:8:Expr": [
+   "interrupted_position",
+   1
+  ],
+  "85:8:Return": [
+   "interrupted_position",
+   1
+  ],
+  "87:8:Return": [
+   "interrupted_position",
+   1
+  ],
+  "90:0:ClassDef": [
+   "Store",
+   1
+  ],
+  "93:4:FunctionDef": [
+   "Store.__init__",
+   1
+  ],
+  "106:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "107:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "108:8:Expr": [
+   "Store.__init__",
+   1
+  ],
+  "109:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "110:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "111:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "112:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "113:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "114:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "115:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "116:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "117:8:If": [
+   "Store.__init__",
+   1
+  ],
+  "118:12:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "119:12:Expr": [
+   "Store.__init__",
+   1
+  ],
+  "120:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "122:8:For": [
+   "Store.__init__",
+   1
+  ],
+  "123:12:If": [
+   "Store.__init__",
+   1
+  ],
+  "124:16:Expr": [
+   "Store.__init__",
+   1
+  ],
+  "125:16:Expr": [
+   "Store.__init__",
+   1
+  ],
+  "126:8:If": [
+   "Store.__init__",
+   1
+  ],
+  "127:12:Expr": [
+   "Store.__init__",
+   1
+  ],
+  "128:8:Assign": [
+   "Store.__init__",
+   1
+  ],
+  "129:8:Expr": [
+   "Store.__init__",
+   1
+  ],
+  "132:4:FunctionDef": [
+   "Store.save",
+   1
+  ],
+  "135:8:Assign": [
+   "Store.save",
+   1
+  ],
+  "136:8:Expr": [
+   "Store.save",
+   1
+  ],
+  "139:4:FunctionDef": [
+   "Store.switch",
+   1
+  ],
+  "141:8:Assign": [
+   "Store.switch",
+   1
+  ],
+  "142:8:Expr": [
+   "Store.switch",
+   1
+  ],
+  "143:8:If": [
+   "Store.switch",
+   1
+  ],
+  "144:12:Expr": [
+   "Store.switch",
+   1
+  ],
+  "145:8:Assign": [
+   "Store.switch",
+   1
+  ],
+  "146:8:Assign": [
+   "Store.switch",
+   1
+  ],
+  "147:8:Expr": [
+   "Store.switch",
+   1
+  ],
+  "150:4:FunctionDef": [
+   "Store.register",
+   1
+  ],
+  "153:8:Expr": [
+   "Store.register",
+   1
+  ],
+  "154:8:Assign": [
+   "Store.register",
+   1
+  ],
+  "162:8:Expr": [
+   "Store.register",
+   1
+  ],
+  "165:4:FunctionDef": [
+   "Store.status",
+   1
+  ],
+  "167:8:Assign": [
+   "Store.status",
+   1
+  ],
+  "168:8:Assign": [
+   "Store.status",
+   1
+  ],
+  "169:8:Assign": [
+   "Store.status",
+   1
+  ],
+  "170:8:Assign": [
+   "Store.status",
+   1
+  ],
+  "171:8:Assign": [
+   "Store.status",
+   1
+  ],
+  "172:8:For": [
+   "Store.status",
+   1
+  ],
+  "173:12:If": [
+   "Store.status",
+   1
+  ],
+  "174:16:Continue": [
+   "Store.status",
+   1
+  ],
+  "175:12:Try": [
+   "Store.status",
+   1
+  ],
+  "176:16:If": [
+   "Store.status",
+   1
+  ],
+  "177:20:Expr": [
+   "Store.status",
+   1
+  ],
+  "178:16:If": [
+   "Store.status",
+   1
+  ],
+  "179:20:Assign": [
+   "Store.status",
+   1
+  ],
+  "181:16:Expr": [
+   "Store.status",
+   0
+  ],
+  "182:8:For": [
+   "Store.status",
+   1
+  ],
+  "183:12:Assign": [
+   "Store.status",
+   1
+  ],
+  "184:12:If": [
+   "Store.status",
+   1
+  ],
+  "191:16:Continue": [
+   "Store.status",
+   1
+  ],
+  "192:12:Assign": [
+   "Store.status",
+   1
+  ],
+  "193:12:Try": [
+   "Store.status",
+   1
+  ],
+  "194:16:Expr": [
+   "Store.status",
+   1
+  ],
+  "198:16:Assign": [
+   "Store.status",
+   1
+  ],
+  "200:16:Expr": [
+   "Store.status",
+   1
+  ],
+  "201:16:Continue": [
+   "Store.status",
+   1
+  ],
+  "202:12:Assign": [
+   "Store.status",
+   1
+  ],
+  "203:12:AugAssign": [
+   "Store.status",
+   1
+  ],
+  "204:12:If": [
+   "Store.status",
+   1
+  ],
+  "205:16:Expr": [
+   "Store.status",
+   1
+  ],
+  "206:12:If": [
+   "Store.status",
+   1
+  ],
+  "207:16:AugAssign": [
+   "Store.status",
+   1
+  ],
+  "208:12:If": [
+   "Store.status",
+   1
+  ],
+  "209:16:Expr": [
+   "Store.status",
+   1
+  ],
+  "210:12:If": [
+   "Store.status",
+   1
+  ],
+  "211:16:AugAssign": [
+   "Store.status",
+   1
+  ],
+  "212:12:Expr": [
+   "Store.status",
+   1
+  ],
+  "234:8:Assign": [
+   "Store.status",
+   1
+  ],
+  "235:8:Return": [
+   "Store.status",
+   1
+  ],
+  "263:4:FunctionDef": [
+   "Store._auto_scope",
+   1
+  ],
+  "265:8:Assign": [
+   "Store._auto_scope",
+   1
+  ],
+  "266:8:Try": [
+   "Store._auto_scope",
+   1
+  ],
+  "267:12:Expr": [
+   "Store._auto_scope",
+   1
+  ],
+  "268:12:Assign": [
+   "Store._auto_scope",
+   1
+  ],
+  "269:12:If": [
+   "Store._auto_scope",
+   1
+  ],
+  "275:16:Return": [
+   "Store._auto_scope",
+   1
+  ],
+  "277:12:Return": [
+   "Store._auto_scope",
+   1
+  ],
+  "278:8:Return": [
+   "Store._auto_scope",
+   1
+  ],
+  "281:4:FunctionDef": [
+   "Store.protect",
+   1
+  ],
+  "283:8:Expr": [
+   "Store.protect",
+   1
+  ],
+  "288:8:Assign": [
+   "Store.protect",
+   1
+  ],
+  "289:8:Assign": [
+   "Store.protect",
+   1
+  ],
+  "290:8:If": [
+   "Store.protect",
+   1
+  ],
+  "291:12:Expr": [
+   "Store.protect",
+   1
+  ],
+  "293:12:Expr": [
+   "Store.protect",
+   1
+  ],
+  "294:8:Assign": [
+   "Store.protect",
+   1
+  ],
+  "295:8:Expr": [
+   "Store.protect",
+   1
+  ],
+  "298:4:FunctionDef": [
+   "Store.charge",
+   1
+  ],
+  "300:8:If": [
+   "Store.charge",
+   1
+  ],
+  "301:12:Assign": [
+   "Store.charge",
+   1
+  ],
+  "302:12:Assign": [
+   "Store.charge",
+   1
+  ],
+  "303:12:Assign": [
+   "Store.charge",
+   1
+  ],
+  "304:8:Expr": [
+   "Store.charge",
+   1
+  ],
+  "305:8:AugAssign": [
+   "Store.charge",
+   1
+  ],
+  "308:4:FunctionDef": [
+   "Store.preflight",
+   1
+  ],
+  "310:8:Assign": [
+   "Store.preflight",
+   1
+  ],
+  "311:8:If": [
+   "Store.preflight",
+   1
+  ],
+  "312:12:Assign": [
+   "Store.preflight",
+   1
+  ],
+  "313:12:If": [
+   "Store.preflight",
+   1
+  ],
+  "314:16:Assign": [
+   "Store.preflight",
+   1
+  ],
+  "323:16:For": [
+   "Store.preflight",
+   1
+  ],
+  "324:20:If": [
+   "Store.preflight",
+   1
+  ],
+  "325:24:Break": [
+   "Store.preflight",
+   0
+  ],
+  "326:20:Expr": [
+   "Store.preflight",
+   1
+  ],
+  "327:20:Assign": [
+   "Store.preflight",
+   1
+  ],
+  "328:20:If": [
+   "Store.preflight",
+   1
+  ],
+  "329:24:Break": [
+   "Store.preflight",
+   1
+  ],
+  "331:8:Expr": [
+   "Store.preflight",
+   1
+  ],
+  "337:8:Expr": [
+   "Store.preflight",
+   1
+  ],
+  "339:8:Return": [
+   "Store.preflight",
+   1
+  ],
+  "342:4:FunctionDef": [
+   "Store.cleanup",
+   1
+  ],
+  "344:8:Assign": [
+   "Store.cleanup",
+   1
+  ],
+  "345:8:Assign": [
+   "Store.cleanup",
+   1
+  ],
+  "346:8:If": [
+   "Store.cleanup",
+   1
+  ],
+  "347:12:Assign": [
+   "Store.cleanup",
+   1
+  ],
+  "349:12:Assign": [
+   "Store.cleanup",
+   1
+  ],
+  "350:12:Return": [
+   "Store.cleanup",
+   1
+  ],
+  "358:8:Assign": [
+   "Store.cleanup",
+   1
+  ],
+  "359:8:If": [
+   "Store.cleanup",
+   1
+  ],
+  "361:12:Expr": [
+   "Store.cleanup",
+   1
+  ],
+  "362:12:Assign": [
+   "Store.cleanup",
+   1
+  ],
+  "363:12:If": [
+   "Store.cleanup",
+   1
+  ],
+  "364:16:Assign": [
+   "Store.cleanup",
+   1
+  ],
+  "365:16:Expr": [
+   "Store.cleanup",
+   1
+  ],
+  "366:16:Assign": [
+   "Store.cleanup",
+   1
+  ],
+  "367:8:Expr": [
+   "Store.cleanup",
+   1
+  ],
+  "368:8:Assign": [
+   "Store.cleanup",
+   1
+  ],
+  "369:8:Expr": [
+   "Store.cleanup",
+   1
+  ],
+  "377:8:Assign": [
+   "Store.cleanup",
+   1
+  ],
+  "378:8:Assign": [
+   "Store.cleanup",
+   1
+  ],
+  "379:8:Return": [
+   "Store.cleanup",
+   1
+  ],
+  "388:4:FunctionDef": [
+   "Store._remove",
+   1
+  ],
+  "390:8:Assign": [
+   "Store._remove",
+   1
+  ],
+  "391:8:Assign": [
+   "Store._remove",
+   1
+  ],
+  "392:8:For": [
+   "Store._remove",
+   1
+  ],
+  "393:12:Assign": [
+   "Store._remove",
+   1
+  ],
+  "394:12:Try": [
+   "Store._remove",
+   1
+  ],
+  "396:16:Expr": [
+   "Store._remove",
+   1
+  ],
+  "400:16:Expr": [
+   "Store._remove",
+   1
+  ],
+  "402:16:Expr": [
+   "Store._remove",
+   1
+  ],
+  "404:16:AugAssign": [
+   "Store._remove",
+   1
+  ],
+  "405:16:Delete": [
+   "Store._remove",
+   1
+  ],
+  "406:8:Expr": [
+   "Store._remove",
+   1
+  ],
+  "407:8:Return": [
+   "Store._remove",
+   1
+  ],
+  "410:0:ClassDef": [
+   "Journal",
+   1
+  ],
+  "413:4:FunctionDef": [
+   "Journal.__init__",
+   1
+  ],
+  "415:8:Expr": [
+   "Journal.__init__",
+   1
+  ],
+  "416:8:Expr": [
+   "Journal.__init__",
+   1
+  ],
+  "417:8:Assign": [
+   "Journal.__init__",
+   1
+  ],
+  "418:8:Assign": [
+   "Journal.__init__",
+   1
+  ],
+  "419:8:Assign": [
+   "Journal.__init__",
+   1
+  ],
+  "420:8:Assign": [
+   "Journal.__init__",
+   1
+  ],
+  "421:8:Assign": [
+   "Journal.__init__",
+   1
+  ],
+  "422:8:Assign": [
+   "Journal.__init__",
+   1
+  ],
+  "423:8:Assign": [
+   "Journal.__init__",
+   1
+  ],
+  "424:8:Assign": [
+   "Journal.__init__",
+   1
+  ],
+  "426:4:FunctionDef": [
+   "Journal.seal",
+   1
+  ],
+  "428:8:If": [
+   "Journal.seal",
+   1
+  ],
+  "429:12:Return": [
+   "Journal.seal",
+   1
+  ],
+  "431:8:Assign": [
+   "Journal.seal",
+   1
+  ],
+  "432:8:Assign": [
+   "Journal.seal",
+   1
+  ],
+  "433:8:Assign": [
+   "Journal.seal",
+   1
+  ],
+  "434:8:If": [
+   "Journal.seal",
+   1
+  ],
+  "435:12:Expr": [
+   "Journal.seal",
+   1
+  ],
+  "436:8:Expr": [
+   "Journal.seal",
+   1
+  ],
+  "437:8:Assign": [
+   "Journal.seal",
+   1
+  ],
+  "438:8:Expr": [
+   "Journal.seal",
+   1
+  ],
+  "440:4:FunctionDef": [
+   "Journal.append",
+   1
+  ],
+  "442:8:If": [
+   "Journal.append",
+   1
+  ],
+  "443:12:Return": [
+   "Journal.append",
+   1
+  ],
+  "444:8:Try": [
+   "Journal.append",
+   1
+  ],
+  "445:12:Assign": [
+   "Journal.append",
+   1
+  ],
+  "446:12:Expr": [
+   "Journal.append",
+   1
+  ],
+  "447:12:If": [
+   "Journal.append",
+   1
+  ],
+  "451:16:Expr": [
+   "Journal.append",
+   1
+  ],
+  "452:12:If": [
+   "Journal.append",
+   1
+  ],
+  "453:16:Expr": [
+   "Journal.append",
+   1
+  ],
+  "454:16:Assign": [
+   "Journal.append",
+   1
+  ],
+  "455:16:Expr": [
+   "Journal.append",
+   1
+  ],
+  "456:16:Assign": [
+   "Journal.append",
+   1
+  ],
+  "457:16:If": [
+   "Journal.append",
+   1
+  ],
+  "458:20:Expr": [
+   "Journal.append",
+   1
+  ],
+  "459:16:Expr": [
+   "Journal.append",
+   1
+  ],
+  "460:16:Assign": [
+   "Journal.append",
+   1
+  ],
+  "461:16:Expr": [
+   "Journal.append",
+   1
+  ],
+  "462:16:Assign": [
+   "Journal.append",
+   1
+  ],
+  "463:16:Assign": [
+   "Journal.append",
+   1
+  ],
+  "464:12:Assign": [
+   "Journal.append",
+   1
+  ],
+  "465:12:Expr": [
+   "Journal.append",
+   1
+  ],
+  "469:12:With": [
+   "Journal.append",
+   1
+  ],
+  "470:16:Expr": [
+   "Journal.append",
+   1
+  ],
+  "471:12:AugAssign": [
+   "Journal.append",
+   1
+  ],
+  "472:12:Assign": [
+   "Journal.append",
+   1
+  ],
+  "475:12:Assign": [
+   "Journal.append",
+   1
+  ],
+  "477:4:FunctionDef": [
+   "Journal.compress",
+   1
+  ],
+  "479:8:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "480:8:Assign": [
+   "Journal.compress",
+   1
+  ],
+  "481:8:Assign": [
+   "Journal.compress",
+   1
+  ],
+  "482:8:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "483:8:Assign": [
+   "Journal.compress",
+   1
+  ],
+  "484:8:With": [
+   "Journal.compress",
+   1
+  ],
+  "485:12:Try": [
+   "Journal.compress",
+   1
+  ],
+  "486:16:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "487:16:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "488:16:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "490:16:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "491:16:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "492:16:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "493:16:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "494:16:Raise": [
+   "Journal.compress",
+   1
+  ],
+  "496:8:Assign": [
+   "Journal.compress",
+   1
+  ],
+  "497:8:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "498:8:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "499:8:Delete": [
+   "Journal.compress",
+   1
+  ],
+  "500:8:Expr": [
+   "Journal.compress",
+   1
+  ],
+  "501:8:Assign": [
+   "Journal.compress",
+   1
+  ],
+  "502:8:Return": [
+   "Journal.compress",
+   1
+  ],
+  "505:0:ClassDef": [
+   "QueuedJournal",
+   1
+  ],
+  "508:4:FunctionDef": [
+   "QueuedJournal.__init__",
+   1
+  ],
+  "510:8:Assign": [
+   "QueuedJournal.__init__",
+   1
+  ],
+  "511:8:Assign": [
+   "QueuedJournal.__init__",
+   1
+  ],
+  "512:8:Assign": [
+   "QueuedJournal.__init__",
+   1
+  ],
+  "513:8:Assign": [
+   "QueuedJournal.__init__",
+   1
+  ],
+  "514:8:Assign": [
+   "QueuedJournal.__init__",
+   1
+  ],
+  "515:8:Assign": [
+   "QueuedJournal.__init__",
+   1
+  ],
+  "516:8:Assign": [
+   "QueuedJournal.__init__",
+   1
+  ],
+  "517:8:Assign": [
+   "QueuedJournal.__init__",
+   1
+  ],
+  "518:8:Expr": [
+   "QueuedJournal.__init__",
+   1
+  ],
+  "521:4:FunctionDef": [
+   "QueuedJournal.files",
+   1
+  ],
+  "523:8:Return": [
+   "QueuedJournal.files",
+   1
+  ],
+  "526:4:FunctionDef": [
+   "QueuedJournal.last",
+   1
+  ],
+  "528:8:Return": [
+   "QueuedJournal.last",
+   1
+  ],
+  "530:4:FunctionDef": [
+   "QueuedJournal.append",
+   1
+  ],
+  "532:8:If": [
+   "QueuedJournal.append",
+   1
+  ],
+  "533:12:Return": [
+   "QueuedJournal.append",
+   1
+  ],
+  "534:8:Try": [
+   "QueuedJournal.append",
+   1
+  ],
+  "535:12:Expr": [
+   "QueuedJournal.append",
+   1
+  ],
+  "536:12:Assign": [
+   "QueuedJournal.append",
+   1
+  ],
+  "538:12:Assign": [
+   "QueuedJournal.append",
+   1
+  ],
+  "540:4:FunctionDef": [
+   "QueuedJournal._work",
+   1
+  ],
+  "542:8:Assign": [
+   "QueuedJournal._work",
+   1
+  ],
+  "543:8:Try": [
+   "QueuedJournal._work",
+   1
+  ],
+  "544:12:While": [
+   "QueuedJournal._work",
+   1
+  ],
+  "545:16:Try": [
+   "QueuedJournal._work",
+   1
+  ],
+  "546:20:Assign": [
+   "QueuedJournal._work",
+   1
+  ],
+  "548:20:Assign": [
+   "QueuedJournal._work",
+   1
+  ],
+  "549:16:With": [
+   "QueuedJournal._work",
+   1
+  ],
+  "550:20:Assign": [
+   "QueuedJournal._work",
+   1
+  ],
+  "551:20:If": [
+   "QueuedJournal._work",
+   1
+  ],
+  "552:24:Expr": [
+   "QueuedJournal._work",
+   1
+  ],
+  "553:20:If": [
+   "QueuedJournal._work",
+   1
+  ],
+  "554:24:Expr": [
+   "QueuedJournal._work",
+   1
+  ],
+  "555:20:If": [
+   "QueuedJournal._work",
+   1
+  ],
+  "556:24:Assign": [
+   "QueuedJournal._work",
+   1
+  ],
+  "557:24:Break": [
+   "QueuedJournal._work",
+   1
+  ],
+  "558:20:If": [
+   "QueuedJournal._work",
+   1
+  ],
+  "559:24:Expr": [
+   "QueuedJournal._work",
+   1
+  ],
+  "560:12:With": [
+   "QueuedJournal._work",
+   1
+  ],
+  "561:16:Assign": [
+   "QueuedJournal._work",
+   1
+  ],
+  "562:16:Assign": [
+   "QueuedJournal._work",
+   1
+  ],
+  "563:16:Expr": [
+   "QueuedJournal._work",
+   1
+  ],
+  "564:16:If": [
+   "QueuedJournal._work",
+   1
+  ],
+  "565:20:Expr": [
+   "QueuedJournal._work",
+   1
+  ],
+  "567:12:Assign": [
+   "QueuedJournal._work",
+   1
+  ],
+  "569:4:FunctionDef": [
+   "QueuedJournal.seal",
+   1
+  ],
+  "571:8:Expr": [
+   "QueuedJournal.seal",
+   1
+  ],
+  "572:8:Expr": [
+   "QueuedJournal.seal",
+   1
+  ],
+  "573:8:If": [
+   "QueuedJournal.seal",
+   1
+  ],
+  "574:12:Assign": [
+   "QueuedJournal.seal",
+   1
+  ]
+ },
+ "src/serial_mcp/stream.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:ImportFrom": [
+   "",
+   1
+  ],
+  "6:0:Import": [
+   "",
+   1
+  ],
+  "8:0:ImportFrom": [
+   "",
+   1
+  ],
+  "10:0:Assign": [
+   "",
+   1
+  ],
+  "13:0:FunctionDef": [
+   "encode",
+   1
+  ],
+  "16:4:Expr": [
+   "encode",
+   1
+  ],
+  "17:4:Expr": [
+   "encode",
+   1
+  ],
+  "18:4:If": [
+   "encode",
+   1
+  ],
+  "19:8:Expr": [
+   "encode",
+   1
+  ],
+  "20:8:Return": [
+   "encode",
+   1
+  ],
+  "21:4:Expr": [
+   "encode",
+   1
+  ],
+  "22:4:If": [
+   "encode",
+   1
+  ],
+  "23:8:Return": [
+   "encode",
+   1
+  ],
+  "24:4:Expr": [
+   "encode",
+   1
+  ],
+  "25:4:Return": [
+   "encode",
+   1
+  ],
+  "28:0:ClassDef": [
+   "Ring",
+   1
+  ],
+  "31:4:FunctionDef": [
+   "Ring.__init__",
+   1
+  ],
+  "34:8:Expr": [
+   "Ring.__init__",
+   1
+  ],
+  "35:8:Assign": [
+   "Ring.__init__",
+   1
+  ],
+  "36:8:Assign": [
+   "Ring.__init__",
+   1
+  ],
+  "37:8:Assign": [
+   "Ring.__init__",
+   1
+  ],
+  "38:8:Assign": [
+   "Ring.__init__",
+   1
+  ],
+  "41:4:FunctionDef": [
+   "Ring.data",
+   1
+  ],
+  "43:8:Assign": [
+   "Ring.data",
+   1
+  ],
+  "44:8:Assign": [
+   "Ring.data",
+   1
+  ],
+  "45:8:For": [
+   "Ring.data",
+   1
+  ],
+  "46:12:Expr": [
+   "Ring.data",
+   1
+  ],
+  "47:12:Assign": [
+   "Ring.data",
+   1
+  ],
+  "48:8:Expr": [
+   "Ring.data",
+   1
+  ],
+  "49:8:Return": [
+   "Ring.data",
+   1
+  ],
+  "51:4:FunctionDef": [
+   "Ring.hidden",
+   1
+  ],
+  "53:8:Return": [
+   "Ring.hidden",
+   1
+  ],
+  "55:4:FunctionDef": [
+   "Ring.hide",
+   1
+  ],
+  "57:8:Expr": [
+   "Ring.hide",
+   1
+  ],
+  "58:8:Assign": [
+   "Ring.hide",
+   1
+  ],
+  "59:8:If": [
+   "Ring.hide",
+   1
+  ],
+  "60:12:Assign": [
+   "Ring.hide",
+   1
+  ],
+  "61:12:Expr": [
+   "Ring.hide",
+   1
+  ],
+  "63:12:Expr": [
+   "Ring.hide",
+   1
+  ],
+  "64:8:Return": [
+   "Ring.hide",
+   1
+  ],
+  "67:4:FunctionDef": [
+   "Ring.tail",
+   1
+  ],
+  "70:8:Return": [
+   "Ring.tail",
+   1
+  ],
+  "72:4:FunctionDef": [
+   "Ring.append",
+   1
+  ],
+  "75:8:Assign": [
+   "Ring.append",
+   1
+  ],
+  "76:8:Expr": [
+   "Ring.append",
+   1
+  ],
+  "77:8:Assign": [
+   "Ring.append",
+   1
+  ],
+  "78:8:If": [
+   "Ring.append",
+   1
+  ],
+  "79:12:Delete": [
+   "Ring.append",
+   1
+  ],
+  "80:12:AugAssign": [
+   "Ring.append",
+   1
+  ],
+  "81:12:Assign": [
+   "Ring.append",
+   1
+  ],
+  "82:8:Return": [
+   "Ring.append",
+   1
+  ],
+  "84:4:FunctionDef": [
+   "Ring.slice",
+   1
+  ],
+  "87:8:Expr": [
+   "Ring.slice",
+   1
+  ],
+  "88:8:Return": [
+   "Ring.slice",
+   1
+  ],
+  "94:0:ClassDef": [
+   "Hit",
+   1
+  ],
+  "95:4:AnnAssign": [
+   "Hit",
+   1
+  ],
+  "96:4:AnnAssign": [
+   "Hit",
+   1
+  ],
+  "97:4:AnnAssign": [
+   "Hit",
+   1
+  ],
+  "98:4:AnnAssign": [
+   "Hit",
+   1
+  ],
+  "99:4:AnnAssign": [
+   "Hit",
+   1
+  ],
+  "102:0:FunctionDef": [
+   "check_rule",
+   1
+  ],
+  "105:4:Expr": [
+   "check_rule",
+   1
+  ],
+  "106:4:Assign": [
+   "check_rule",
+   1
+  ],
+  "107:4:Assign": [
+   "check_rule",
+   1
+  ],
+  "108:4:Expr": [
+   "check_rule",
+   1
+  ],
+  "109:4:For": [
+   "check_rule",
+   1
+  ],
+  "110:8:If": [
+   "check_rule",
+   1
+  ],
+  "111:12:Expr": [
+   "check_rule",
+   1
+  ],
+  "112:4:Expr": [
+   "check_rule",
+   1
+  ],
+  "113:4:If": [
+   "check_rule",
+   1
+  ],
+  "114:8:Expr": [
+   "check_rule",
+   1
+  ],
+  "115:4:If": [
+   "check_rule",
+   1
+  ],
+  "116:8:Assign": [
+   "check_rule",
+   1
+  ],
+  "117:8:Expr": [
+   "check_rule",
+   1
+  ],
+  "118:8:For": [
+   "check_rule",
+   1
+  ],
+  "119:12:Expr": [
+   "check_rule",
+   1
+  ],
+  "120:4:If": [
+   "check_rule",
+   1
+  ],
+  "121:8:Expr": [
+   "check_rule",
+   1
+  ],
+  "123:8:Expr": [
+   "check_rule",
+   1
+  ],
+  "124:8:Expr": [
+   "check_rule",
+   1
+  ],
+  "125:8:If": [
+   "check_rule",
+   1
+  ],
+  "126:12:Expr": [
+   "check_rule",
+   1
+  ],
+  "127:8:If": [
+   "check_rule",
+   1
+  ],
+  "129:12:Expr": [
+   "check_rule",
+   1
+  ],
+  "130:12:Try": [
+   "check_rule",
+   1
+  ],
+  "131:16:Expr": [
+   "check_rule",
+   1
+  ],
+  "133:16:Raise": [
+   "check_rule",
+   1
+  ],
+  "135:12:Expr": [
+   "check_rule",
+   1
+  ],
+  "138:0:FunctionDef": [
+   "text_hit",
+   1
+  ],
+  "140:4:Import": [
+   "text_hit",
+   1
+  ],
+  "143:4:Assign": [
+   "text_hit",
+   1
+  ],
+  "144:4:Assign": [
+   "text_hit",
+   1
+  ],
+  "145:4:Assign": [
+   "text_hit",
+   1
+  ],
+  "146:4:Assign": [
+   "text_hit",
+   1
+  ],
+  "147:4:Assign": [
+   "text_hit",
+   1
+  ],
+  "148:4:If": [
+   "text_hit",
+   1
+  ],
+  "149:8:Assign": [
+   "text_hit",
+   1
+  ],
+  "150:4:If": [
+   "text_hit",
+   1
+  ],
+  "151:8:Assign": [
+   "text_hit",
+   1
+  ],
+  "152:4:If": [
+   "text_hit",
+   1
+  ],
+  "153:8:Assign": [
+   "text_hit",
+   1
+  ],
+  "154:4:If": [
+   "text_hit",
+   1
+  ],
+  "155:8:Assign": [
+   "text_hit",
+   1
+  ],
+  "156:4:Try": [
+   "text_hit",
+   1
+  ],
+  "157:8:Assign": [
+   "text_hit",
+   1
+  ],
+  "159:8:Raise": [
+   "text_hit",
+   1
+  ],
+  "160:4:If": [
+   "text_hit",
+   1
+  ],
+  "161:8:Return": [
+   "text_hit",
+   1
+  ],
+  "162:4:Assign": [
+   "text_hit",
+   1
+  ],
+  "163:4:Assign": [
+   "text_hit",
+   1
+  ],
+  "164:4:If": [
+   "text_hit",
+   1
+  ],
+  "165:8:Return": [
+   "text_hit",
+   1
+  ],
+  "166:4:Return": [
+   "text_hit",
+   1
+  ],
+  "169:0:FunctionDef": [
+   "match",
+   1
+  ],
+  "172:4:Expr": [
+   "match",
+   1
+  ],
+  "173:4:Assign": [
+   "match",
+   1
+  ],
+  "174:4:Assign": [
+   "match",
+   1
+  ],
+  "175:4:If": [
+   "match",
+   1
+  ],
+  "176:8:Return": [
+   "match",
+   1
+  ],
+  "177:4:If": [
+   "match",
+   1
+  ],
+  "178:8:Return": [
+   "match",
+   1
+  ],
+  "179:4:If": [
+   "match",
+   1
+  ],
+  "180:8:Assign": [
+   "match",
+   1
+  ],
+  "181:8:Assign": [
+   "match",
+   1
+  ],
+  "182:8:If": [
+   "match",
+   1
+  ],
+  "183:12:Assign": [
+   "match",
+   1
+  ],
+  "184:12:Return": [
+   "match",
+   1
+  ],
+  "185:8:Assign": [
+   "match",
+   1
+  ],
+  "186:8:Return": [
+   "match",
+   1
+  ],
+  "187:4:If": [
+   "match",
+   1
+  ],
+  "188:8:Return": [
+   "match",
+   1
+  ],
+  "189:4:Return": [
+   "match",
+   1
+  ],
+  "192:0:FunctionDef": [
+   "combine",
+   1
+  ],
+  "194:4:Assign": [
+   "combine",
+   1
+  ],
+  "195:4:If": [
+   "combine",
+   1
+  ],
+  "197:8:Assign": [
+   "combine",
+   1
+  ],
+  "198:8:Assign": [
+   "combine",
+   1
+  ],
+  "199:8:While": [
+   "combine",
+   1
+  ],
+  "200:12:Assign": [
+   "combine",
+   1
+  ],
+  "201:12:Assign": [
+   "combine",
+   1
+  ],
+  "202:12:Assign": [
+   "combine",
+   1
+  ],
+  "203:12:Assign": [
+   "combine",
+   1
+  ],
+  "204:12:If": [
+   "combine",
+   1
+  ],
+  "205:16:Assign": [
+   "combine",
+   1
+  ],
+  "206:16:Return": [
+   "combine",
+   1
+  ],
+  "207:12:If": [
+   "combine",
+   1
+  ],
+  "208:16:Return": [
+   "combine",
+   1
+  ],
+  "209:12:Assign": [
+   "combine",
+   1
+  ],
+  "210:4:If": [
+   "combine",
+   1
+  ],
+  "211:8:Assign": [
+   "combine",
+   1
+  ],
+  "212:8:Assign": [
+   "combine",
+   1
+  ],
+  "213:8:If": [
+   "combine",
+   1
+  ],
+  "214:12:Return": [
+   "combine",
+   1
+  ],
+  "215:8:Assign": [
+   "combine",
+   1
+  ],
+  "216:8:Expr": [
+   "combine",
+   1
+  ],
+  "217:8:Return": [
+   "combine",
+   1
+  ],
+  "218:4:Assign": [
+   "combine",
+   1
+  ],
+  "219:4:Assign": [
+   "combine",
+   1
+  ],
+  "220:4:For": [
+   "combine",
+   1
+  ],
+  "221:8:Assign": [
+   "combine",
+   1
+  ],
+  "222:8:If": [
+   "combine",
+   1
+  ],
+  "223:12:Return": [
+   "combine",
+   1
+  ],
+  "224:8:Expr": [
+   "combine",
+   1
+  ],
+  "225:8:AugAssign": [
+   "combine",
+   1
+  ],
+  "226:4:Return": [
+   "combine",
+   1
+  ],
+  "229:0:ClassDef": [
+   "Budget",
+   1
+  ],
+  "232:4:FunctionDef": [
+   "Budget.__init__",
+   1
+  ],
+  "235:8:Assign": [
+   "Budget.__init__",
+   1
+  ],
+  "236:8:Assign": [
+   "Budget.__init__",
+   1
+  ],
+  "240:8:Expr": [
+   "Budget.__init__",
+   1
+  ],
+  "243:8:Assign": [
+   "Budget.__init__",
+   1
+  ],
+  "244:8:Assign": [
+   "Budget.__init__",
+   1
+  ],
+  "245:8:Assign": [
+   "Budget.__init__",
+   1
+  ],
+  "246:8:Assign": [
+   "Budget.__init__",
+   1
+  ],
+  "248:4:FunctionDef": [
+   "Budget.enter",
+   1
+  ],
+  "251:8:Assign": [
+   "Budget.enter",
+   1
+  ],
+  "252:8:Assign": [
+   "Budget.enter",
+   1
+  ],
+  "253:8:Assign": [
+   "Budget.enter",
+   1
+  ],
+  "255:4:FunctionDef": [
+   "Budget.expired",
+   1
+  ],
+  "258:8:Assign": [
+   "Budget.expired",
+   1
+  ],
+  "259:8:If": [
+   "Budget.expired",
+   1
+  ],
+  "260:12:Return": [
+   "Budget.expired",
+   1
+  ],
+  "261:8:Assign": [
+   "Budget.expired",
+   1
+  ],
+  "262:8:If": [
+   "Budget.expired",
+   1
+  ],
+  "263:12:Expr": [
+   "Budget.expired",
+   1
+  ],
+  "264:8:If": [
+   "Budget.expired",
+   1
+  ],
+  "265:12:Expr": [
+   "Budget.expired",
+   1
+  ],
+  "266:8:Return": [
+   "Budget.expired",
+   1
+  ],
+  "269:0:FunctionDef": [
+   "scoped_hit",
+   1
+  ],
+  "271:4:Assign": [
+   "scoped_hit",
+   1
+  ],
+  "272:4:Assign": [
+   "scoped_hit",
+   1
+  ],
+  "273:4:Assign": [
+   "scoped_hit",
+   1
+  ],
+  "274:4:Assign": [
+   "scoped_hit",
+   1
+  ],
+  "275:4:Assign": [
+   "scoped_hit",
+   1
+  ],
+  "277:4:For": [
+   "scoped_hit",
+   1
+  ],
+  "278:8:If": [
+   "scoped_hit",
+   1
+  ],
+  "279:12:Assign": [
+   "scoped_hit",
+   1
+  ],
+  "280:12:If": [
+   "scoped_hit",
+   1
+  ],
+  "281:16:Return": [
+   "scoped_hit",
+   1
+  ],
+  "282:12:If": [
+   "scoped_hit",
+   1
+  ],
+  "283:16:Assign": [
+   "scoped_hit",
+   1
+  ],
+  "284:8:AugAssign": [
+   "scoped_hit",
+   1
+  ],
+  "285:4:Return": [
+   "scoped_hit",
+   1
+  ]
+ },
+ "src/serial_mcp/transport.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:Import": [
+   "",
+   1
+  ],
+  "5:0:Import": [
+   "",
+   1
+  ],
+  "6:0:Import": [
+   "",
+   1
+  ],
+  "7:0:Import": [
+   "",
+   1
+  ],
+  "8:0:ImportFrom": [
+   "",
+   1
+  ],
+  "9:0:ImportFrom": [
+   "",
+   1
+  ],
+  "11:0:Import": [
+   "",
+   1
+  ],
+  "12:0:ImportFrom": [
+   "",
+   1
+  ],
+  "14:0:ImportFrom": [
+   "",
+   1
+  ],
+  "17:0:FunctionDef": [
+   "windows_ids",
+   1
+  ],
+  "20:4:ImportFrom": [
+   "windows_ids",
+   1
+  ],
+  "22:4:ImportFrom": [
+   "windows_ids",
+   1
+  ],
+  "24:4:ClassDef": [
+   "windows_ids.Property",
+   1
+  ],
+  "25:8:Assign": [
+   "windows_ids.Property",
+   1
+  ],
+  "27:4:Assign": [
+   "windows_ids",
+   1
+  ],
+  "30:4:Assign": [
+   "windows_ids",
+   1
+  ],
+  "31:4:Assign": [
+   "windows_ids",
+   1
+  ],
+  "41:4:Assign": [
+   "windows_ids",
+   1
+  ],
+  "42:4:Assign": [
+   "windows_ids",
+   1
+  ],
+  "43:4:For": [
+   "windows_ids",
+   1
+  ],
+  "44:8:Assign": [
+   "windows_ids",
+   1
+  ],
+  "45:8:Assign": [
+   "windows_ids",
+   1
+  ],
+  "46:8:If": [
+   "windows_ids",
+   1
+  ],
+  "47:12:Continue": [
+   "windows_ids",
+   1
+  ],
+  "48:8:For": [
+   "windows_ids",
+   1
+  ],
+  "49:12:Assign": [
+   "windows_ids",
+   1
+  ],
+  "50:12:Try": [
+   "windows_ids",
+   1
+  ],
+  "51:16:Assign": [
+   "windows_ids",
+   1
+  ],
+  "52:16:Assign": [
+   "windows_ids",
+   1
+  ],
+  "53:16:Assign": [
+   "windows_ids",
+   1
+  ],
+  "54:16:While": [
+   "windows_ids",
+   1
+  ],
+  "55:20:AugAssign": [
+   "windows_ids",
+   1
+  ],
+  "57:20:Assign": [
+   "windows_ids",
+   1
+  ],
+  "60:20:If": [
+   "windows_ids",
+   1
+  ],
+  "61:24:Continue": [
+   "windows_ids",
+   1
+  ],
+  "62:20:Try": [
+   "windows_ids",
+   1
+  ],
+  "63:24:Assign": [
+   "windows_ids",
+   1
+  ],
+  "64:24:Assign": [
+   "windows_ids",
+   1
+  ],
+  "65:24:If": [
+   "windows_ids",
+   1
+  ],
+  "68:28:Continue": [
+   "windows_ids",
+   1
+  ],
+  "70:24:Expr": [
+   "windows_ids",
+   1
+  ],
+  "71:20:Assign": [
+   "windows_ids",
+   1
+  ],
+  "72:20:If": [
+   "windows_ids",
+   1
+  ],
+  "75:24:Continue": [
+   "windows_ids",
+   1
+  ],
+  "76:20:Assign": [
+   "windows_ids",
+   1
+  ],
+  "77:20:Assign": [
+   "windows_ids",
+   1
+  ],
+  "78:20:Assign": [
+   "windows_ids",
+   1
+  ],
+  "79:20:If": [
+   "windows_ids",
+   1
+  ],
+  "92:24:Assign": [
+   "windows_ids",
+   1
+  ],
+  "93:20:Assign": [
+   "windows_ids",
+   1
+  ],
+  "94:20:Expr": [
+   "windows_ids",
+   1
+  ],
+  "95:20:Assign": [
+   "windows_ids",
+   1
+  ],
+  "97:16:Expr": [
+   "windows_ids",
+   1
+  ],
+  "98:4:Return": [
+   "windows_ids",
+   1
+  ],
+  "101:0:FunctionDef": [
+   "inventory",
+   1
+  ],
+  "103:4:If": [
+   "inventory",
+   1
+  ],
+  "104:8:Assign": [
+   "inventory",
+   1
+  ],
+  "105:4:If": [
+   "inventory",
+   1
+  ],
+  "106:8:Assign": [
+   "inventory",
+   1
+  ],
+  "108:4:Try": [
+   "inventory",
+   1
+  ],
+  "109:8:Assign": [
+   "inventory",
+   1
+  ],
+  "110:8:Assign": [
+   "inventory",
+   1
+  ],
+  "112:8:Raise": [
+   "inventory",
+   1
+  ],
+  "113:4:Assign": [
+   "inventory",
+   1
+  ],
+  "114:4:For": [
+   "inventory",
+   1
+  ],
+  "115:8:Assign": [
+   "inventory",
+   1
+  ],
+  "116:8:If": [
+   "inventory",
+   1
+  ],
+  "117:12:Continue": [
+   "inventory",
+   1
+  ],
+  "118:8:Assign": [
+   "inventory",
+   1
+  ],
+  "119:8:Assign": [
+   "inventory",
+   1
+  ],
+  "120:8:If": [
+   "inventory",
+   1
+  ],
+  "121:12:Expr": [
+   "inventory",
+   1
+  ],
+  "122:8:Assign": [
+   "inventory",
+   1
+  ],
+  "123:8:Assign": [
+   "inventory",
+   1
+  ],
+  "124:8:If": [
+   "inventory",
+   1
+  ],
+  "126:12:Assign": [
+   "inventory",
+   1
+  ],
+  "127:8:Assign": [
+   "inventory",
+   1
+  ],
+  "128:8:If": [
+   "inventory",
+   1
+  ],
+  "129:12:Assign": [
+   "inventory",
+   1
+  ],
+  "130:8:Expr": [
+   "inventory",
+   1
+  ],
+  "133:4:Return": [
+   "inventory",
+   1
+  ],
+  "136:0:FunctionDef": [
+   "describe",
+   1
+  ],
+  "138:4:Assign": [
+   "describe",
+   1
+  ],
+  "139:4:Try": [
+   "describe",
+   1
+  ],
+  "140:8:Expr": [
+   "describe",
+   1
+  ],
+  "141:8:Assign": [
+   "describe",
+   1
+  ],
+  "143:8:Assign": [
+   "describe",
+   1
+  ],
+  "144:4:Return": [
+   "describe",
+   1
+  ],
+  "147:0:FunctionDef": [
+   "driver_fault",
+   1
+  ],
+  "150:4:Assign": [
+   "driver_fault",
+   1
+  ],
+  "151:4:If": [
+   "driver_fault",
+   1
+  ],
+  "152:8:Assign": [
+   "driver_fault",
+   1
+  ],
+  "153:8:Assign": [
+   "driver_fault",
+   1
+  ],
+  "154:4:Assign": [
+   "driver_fault",
+   1
+  ],
+  "161:4:Return": [
+   "driver_fault",
+   1
+  ],
+  "164:0:ClassDef": [
+   "SerialPort",
+   1
+  ],
+  "167:4:FunctionDef": [
+   "SerialPort.__init__",
+   1
+  ],
+  "169:8:Assign": [
+   "SerialPort.__init__",
+   1
+  ],
+  "170:8:Assign": [
+   "SerialPort.__init__",
+   1
+  ],
+  "171:8:Assign": [
+   "SerialPort.__init__",
+   1
+  ],
+  "172:8:Assign": [
+   "SerialPort.__init__",
+   1
+  ],
+  "173:8:Assign": [
+   "SerialPort.__init__",
+   1
+  ],
+  "174:8:Assign": [
+   "SerialPort.__init__",
+   1
+  ],
+  "175:8:Assign": [
+   "SerialPort.__init__",
+   1
+  ],
+  "176:8:Assign": [
+   "SerialPort.__init__",
+   1
+  ],
+  "177:8:Assign": [
+   "SerialPort.__init__",
+   1
+  ],
+  "178:8:Assign": [
+   "SerialPort.__init__",
+   1
+  ],
+  "180:4:FunctionDef": [
+   "SerialPort.open",
+   1
+  ],
+  "183:8:Expr": [
+   "SerialPort.open",
+   1
+  ],
+  "184:8:Assign": [
+   "SerialPort.open",
+   1
+  ],
+  "185:8:Assign": [
+   "SerialPort.open",
+   1
+  ],
+  "197:8:Assign": [
+   "SerialPort.open",
+   1
+  ],
+  "198:8:Assign": [
+   "SerialPort.open",
+   1
+  ],
+  "200:8:Assign": [
+   "SerialPort.open",
+   1
+  ],
+  "201:8:Assign": [
+   "SerialPort.open",
+   1
+  ],
+  "202:8:Expr": [
+   "SerialPort.open",
+   1
+  ],
+  "204:4:FunctionDef": [
+   "SerialPort.listen",
+   1
+  ],
+  "206:8:Assign": [
+   "SerialPort.listen",
+   1
+  ],
+  "207:8:Assign": [
+   "SerialPort.listen",
+   1
+  ],
+  "208:8:Expr": [
+   "SerialPort.listen",
+   1
+  ],
+  "209:8:Expr": [
+   "SerialPort.listen",
+   1
+  ],
+  "211:4:FunctionDef": [
+   "SerialPort.ready",
+   1
+  ],
+  "213:8:Return": [
+   "SerialPort.ready",
+   1
+  ],
+  "221:4:FunctionDef": [
+   "SerialPort._reader",
+   1
+  ],
+  "223:8:Expr": [
+   "SerialPort._reader",
+   1
+  ],
+  "224:8:Try": [
+   "SerialPort._reader",
+   1
+  ],
+  "225:12:While": [
+   "SerialPort._reader",
+   1
+  ],
+  "226:16:Assign": [
+   "SerialPort._reader",
+   1
+  ],
+  "227:16:If": [
+   "SerialPort._reader",
+   1
+  ],
+  "228:20:Expr": [
+   "SerialPort._reader",
+   1
+  ],
+  "229:20:Expr": [
+   "SerialPort._reader",
+   1
+  ],
+  "231:12:If": [
+   "SerialPort._reader",
+   1
+  ],
+  "232:16:Assign": [
+   "SerialPort._reader",
+   1
+  ],
+  "233:16:With": [
+   "SerialPort._reader",
+   1
+  ],
+  "234:20:Expr": [
+   "SerialPort._reader",
+   1
+  ],
+  "236:4:FunctionDef": [
+   "SerialPort.drain",
+   1
+  ],
+  "238:8:For": [
+   "SerialPort.drain",
+   1
+  ],
+  "239:12:Try": [
+   "SerialPort.drain",
+   1
+  ],
+  "240:16:Assign": [
+   "SerialPort.drain",
+   1
+  ],
+  "242:16:Break": [
+   "SerialPort.drain",
+   1
+  ],
+  "243:12:Expr": [
+   "SerialPort.drain",
+   1
+  ],
+  "244:8:If": [
+   "SerialPort.drain",
+   1
+  ],
+  "245:12:Expr": [
+   "SerialPort.drain",
+   1
+  ],
+  "247:4:AsyncFunctionDef": [
+   "SerialPort.transmit",
+   1
+  ],
+  "250:8:FunctionDef": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "252:12:Assign": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "253:12:If": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "254:16:Return": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "255:12:Try": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "256:16:Assign": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "257:16:Expr": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "258:16:Expr": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "259:16:If": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "260:20:Return": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "261:16:Expr": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "262:16:Return": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "264:16:Return": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "266:16:Return": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "268:16:Expr": [
+   "SerialPort.transmit.send",
+   1
+  ],
+  "270:8:Expr": [
+   "SerialPort.transmit",
+   1
+  ],
+  "271:8:Expr": [
+   "SerialPort.transmit",
+   1
+  ],
+  "272:8:Assign": [
+   "SerialPort.transmit",
+   1
+  ],
+  "273:8:Assign": [
+   "SerialPort.transmit",
+   1
+  ],
+  "275:8:FunctionDef": [
+   "SerialPort.transmit.consume",
+   1
+  ],
+  "277:12:If": [
+   "SerialPort.transmit.consume",
+   1
+  ],
+  "278:16:Expr": [
+   "SerialPort.transmit.consume",
+   1
+  ],
+  "280:8:Expr": [
+   "SerialPort.transmit",
+   1
+  ],
+  "281:8:Try": [
+   "SerialPort.transmit",
+   1
+  ],
+  "282:12:While": [
+   "SerialPort.transmit",
+   1
+  ],
+  "283:16:Assign": [
+   "SerialPort.transmit",
+   1
+  ],
+  "286:16:If": [
+   "SerialPort.transmit",
+   1
+  ],
+  "287:20:Expr": [
+   "SerialPort.transmit",
+   1
+  ],
+  "289:20:If": [
+   "SerialPort.transmit",
+   1
+  ],
+  "290:24:Assign": [
+   "SerialPort.transmit",
+   1
+  ],
+  "291:24:Expr": [
+   "SerialPort.transmit",
+   1
+  ],
+  "292:24:Return": [
+   "SerialPort.transmit",
+   1
+  ],
+  "293:20:Break": [
+   "SerialPort.transmit",
+   0
+  ],
+  "294:12:Return": [
+   "SerialPort.transmit",
+   1
+  ],
+  "296:12:Expr": [
+   "SerialPort.transmit",
+   0
+  ],
+  "297:12:Assign": [
+   "SerialPort.transmit",
+   0
+  ],
+  "298:12:Expr": [
+   "SerialPort.transmit",
+   0
+  ],
+  "299:12:Raise": [
+   "SerialPort.transmit",
+   0
+  ],
+  "301:4:FunctionDef": [
+   "SerialPort.interrupt",
+   1
+  ],
+  "303:8:Expr": [
+   "SerialPort.interrupt",
+   1
+  ],
+  "304:8:If": [
+   "SerialPort.interrupt",
+   1
+  ],
+  "305:12:With": [
+   "SerialPort.interrupt",
+   1
+  ],
+  "306:16:Expr": [
+   "SerialPort.interrupt",
+   1
+  ],
+  "308:4:FunctionDef": [
+   "SerialPort.close",
+   1
+  ],
+  "310:8:Expr": [
+   "SerialPort.close",
+   1
+  ],
+  "311:8:If": [
+   "SerialPort.close",
+   1
+  ],
+  "312:12:Return": [
+   "SerialPort.close",
+   1
+  ],
+  "313:8:If": [
+   "SerialPort.close",
+   1
+  ],
+  "314:12:With": [
+   "SerialPort.close",
+   1
+  ],
+  "315:16:Expr": [
+   "SerialPort.close",
+   1
+  ],
+  "316:8:If": [
+   "SerialPort.close",
+   1
+  ],
+  "317:12:Expr": [
+   "SerialPort.close",
+   1
+  ],
+  "318:12:If": [
+   "SerialPort.close",
+   1
+  ],
+  "319:16:Raise": [
+   "SerialPort.close",
+   0
+  ],
+  "320:8:If": [
+   "SerialPort.close",
+   1
+  ],
+  "321:12:Expr": [
+   "SerialPort.close",
+   1
+  ],
+  "322:12:Raise": [
+   "SerialPort.close",
+   1
+  ],
+  "323:8:Expr": [
+   "SerialPort.close",
+   1
+  ]
+ },
+ "tools/manage.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:Import": [
+   "",
+   1
+  ],
+  "5:0:Import": [
+   "",
+   1
+  ],
+  "6:0:Import": [
+   "",
+   1
+  ],
+  "7:0:Import": [
+   "",
+   1
+  ],
+  "8:0:Import": [
+   "",
+   1
+  ],
+  "9:0:Import": [
+   "",
+   1
+  ],
+  "10:0:Import": [
+   "",
+   1
+  ],
+  "11:0:ImportFrom": [
+   "",
+   1
+  ],
+  "12:0:ImportFrom": [
+   "",
+   1
+  ],
+  "15:0:FunctionDef": [
+   "run",
+   1
+  ],
+  "17:4:Expr": [
+   "run",
+   1
+  ],
+  "20:0:FunctionDef": [
+   "check",
+   1
+  ],
+  "22:4:If": [
+   "check",
+   1
+  ],
+  "23:8:Raise": [
+   "check",
+   1
+  ],
+  "26:0:FunctionDef": [
+   "digest",
+   1
+  ],
+  "28:4:Return": [
+   "digest",
+   1
+  ],
+  "31:0:FunctionDef": [
+   "folder",
+   1
+  ],
+  "33:4:Expr": [
+   "folder",
+   1
+  ],
+  "34:4:Assign": [
+   "folder",
+   1
+  ],
+  "35:4:Expr": [
+   "folder",
+   1
+  ],
+  "39:4:Return": [
+   "folder",
+   1
+  ],
+  "42:0:FunctionDef": [
+   "python",
+   1
+  ],
+  "44:4:Return": [
+   "python",
+   1
+  ],
+  "47:0:FunctionDef": [
+   "current",
+   1
+  ],
+  "49:4:Return": [
+   "current",
+   1
+  ],
+  "52:0:FunctionDef": [
+   "prepare",
+   1
+  ],
+  "54:4:Assign": [
+   "prepare",
+   1
+  ],
+  "55:4:Assign": [
+   "prepare",
+   1
+  ],
+  "56:4:Assign": [
+   "prepare",
+   1
+  ],
+  "57:4:Assign": [
+   "prepare",
+   1
+  ],
+  "58:4:Assign": [
+   "prepare",
+   1
+  ],
+  "59:4:Expr": [
+   "prepare",
+   1
+  ],
+  "60:4:Expr": [
+   "prepare",
+   1
+  ],
+  "61:4:With": [
+   "prepare",
+   1
+  ],
+  "62:8:Expr": [
+   "prepare",
+   1
+  ],
+  "63:8:Expr": [
+   "prepare",
+   1
+  ],
+  "67:4:Expr": [
+   "prepare",
+   1
+  ],
+  "68:4:If": [
+   "prepare",
+   1
+  ],
+  "69:8:Return": [
+   "prepare",
+   1
+  ],
+  "70:4:If": [
+   "prepare",
+   1
+  ],
+  "71:8:Expr": [
+   "prepare",
+   1
+  ],
+  "72:8:Expr": [
+   "prepare",
+   1
+  ],
+  "73:8:Expr": [
+   "prepare",
+   1
+  ],
+  "74:8:Return": [
+   "prepare",
+   1
+  ],
+  "75:4:Expr": [
+   "prepare",
+   1
+  ],
+  "76:4:Expr": [
+   "prepare",
+   1
+  ],
+  "77:4:Assign": [
+   "prepare",
+   1
+  ],
+  "78:4:Assign": [
+   "prepare",
+   1
+  ],
+  "80:4:If": [
+   "prepare",
+   1
+  ],
+  "81:8:Assign": [
+   "prepare",
+   1
+  ],
+  "86:8:Expr": [
+   "prepare",
+   1
+  ],
+  "100:4:Expr": [
+   "prepare",
+   1
+  ],
+  "101:4:Assign": [
+   "prepare",
+   1
+  ],
+  "102:4:Assign": [
+   "prepare",
+   1
+  ],
+  "103:4:If": [
+   "prepare",
+   1
+  ],
+  "104:8:Expr": [
+   "prepare",
+   1
+  ],
+  "105:4:Expr": [
+   "prepare",
+   1
+  ],
+  "106:4:Expr": [
+   "prepare",
+   1
+  ],
+  "107:4:Expr": [
+   "prepare",
+   1
+  ],
+  "108:4:Expr": [
+   "prepare",
+   1
+  ],
+  "110:4:Assign": [
+   "prepare",
+   1
+  ],
+  "111:4:Expr": [
+   "prepare",
+   1
+  ],
+  "112:4:If": [
+   "prepare",
+   1
+  ],
+  "113:8:Expr": [
+   "prepare",
+   1
+  ],
+  "114:4:Expr": [
+   "prepare",
+   1
+  ],
+  "117:0:FunctionDef": [
+   "main",
+   1
+  ],
+  "119:4:Assign": [
+   "main",
+   1
+  ],
+  "120:4:Expr": [
+   "main",
+   1
+  ],
+  "123:4:Expr": [
+   "main",
+   1
+  ],
+  "124:4:Expr": [
+   "main",
+   1
+  ],
+  "125:4:Expr": [
+   "main",
+   1
+  ],
+  "126:4:Assign": [
+   "main",
+   1
+  ],
+  "127:4:Assign": [
+   "main",
+   1
+  ],
+  "128:4:Assign": [
+   "main",
+   1
+  ],
+  "133:4:Assign": [
+   "main",
+   1
+  ],
+  "134:4:Expr": [
+   "main",
+   1
+  ],
+  "135:4:Assign": [
+   "main",
+   1
+  ],
+  "136:4:If": [
+   "main",
+   1
+  ],
+  "137:8:Expr": [
+   "main",
+   1
+  ],
+  "138:4:If": [
+   "main",
+   1
+  ],
+  "139:8:Assign": [
+   "main",
+   1
+  ],
+  "140:8:Expr": [
+   "main",
+   1
+  ],
+  "141:4:If": [
+   "main",
+   1
+  ],
+  "142:8:Expr": [
+   "main",
+   1
+  ],
+  "144:8:Assign": [
+   "main",
+   1
+  ],
+  "146:8:Assign": [
+   "main",
+   1
+  ],
+  "147:8:Raise": [
+   "main",
+   1
+  ],
+  "150:0:If": [
+   "",
+   1
+  ],
+  "151:4:Expr": [
+   "",
+   0
+  ]
+ },
+ "tools/package.py": {
+  "3:0:Import": [
+   "",
+   1
+  ],
+  "4:0:Import": [
+   "",
+   1
+  ],
+  "5:0:Import": [
+   "",
+   1
+  ],
+  "6:0:ImportFrom": [
+   "",
+   1
+  ],
+  "7:0:ImportFrom": [
+   "",
+   1
+  ],
+  "8:0:ImportFrom": [
+   "",
+   1
+  ],
+  "10:0:ImportFrom": [
+   "",
+   1
+  ],
+  "11:0:ImportFrom": [
+   "",
+   1
+  ],
+  "12:0:ImportFrom": [
+   "",
+   1
+  ],
+  "15:0:FunctionDef": [
+   "package",
+   1
+  ],
+  "17:4:Expr": [
+   "package",
+   1
+  ],
+  "18:4:For": [
+   "package",
+   1
+  ],
+  "34:8:Expr": [
+   "package",
+   1
+  ],
+  "39:4:Assign": [
+   "package",
+   1
+  ],
+  "40:4:With": [
+   "package",
+   1
+  ],
+  "41:8:Assign": [
+   "package",
+   1
+  ],
+  "42:8:Assign": [
+   "package",
+   1
+  ],
+  "43:8:For": [
+   "package",
+   1
+  ],
+  "44:12:Assign": [
+   "package",
+   1
+  ],
+  "45:12:If": [
+   "package",
+   1
+  ],
+  "46:16:Raise": [
+   "package",
+   0
+  ],
+  "47:12:Assign": [
+   "package",
+   1
+  ],
+  "48:8:If": [
+   "package",
+   1
+  ],
+  "49:12:Raise": [
+   "package",
+   1
+  ],
+  "50:4:Assign": [
+   "package",
+   1
+  ],
+  "51:4:Assign": [
+   "package",
+   1
+  ],
+  "66:4:Expr": [
+   "package",
+   1
+  ],
+  "67:4:Expr": [
+   "package",
+   1
+  ],
+  "68:4:Expr": [
+   "package",
+   1
+  ],
+  "71:0:If": [
+   "",
+   1
+  ],
+  "72:4:Expr": [
+   "",
+   0
+  ]
+ }
+}

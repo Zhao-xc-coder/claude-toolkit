@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="d4352b06ba1de42bad252e96af4d22808f1434a3777de2231fdacaa1b643f5a9">
+<meta name="source-sha256" content="604827058d45373c169635a18147986df0e8d44108e3aee9ad389b4770ad5e0c">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 03 凭据与操作授权测试报告 · 评审稿</title>
 <style>
@@ -136,7 +136,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>实际结论</td>
-<td><a href="#3-开发自测">dev2 开发自测</a> · 适用 10 条，通过 1，受阻 9，未执行 0。本册未整体验收，独立验证未执行。</td>
+<td><a href="#3-开发自测">dev3 开发自测</a> · 适用 10 条，通过 7，受阻 3，未执行 0。本册未整体验收，独立验证未执行。</td>
 </tr>
 <tr>
 <td>当前风险</td>
@@ -1149,6 +1149,125 @@ a{color:inherit}
 </section>
 <section id="3-开发自测" class="level2">
 <h2>3. 开发自测</h2>
+<section id="dev-20261220-02" class="level3">
+<h3>DEV-20261220-02</h3>
+<p><strong>2026-12-20 · 0.1.0.dev3 · 开发自测</strong>　适用 10 条，通过 7，受阻 3，未执行 0。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
+<p><a href="../Evidence/DEV-20261220-02/build.json">构建与环境</a> · <a href="../Evidence/DEV-20261220-02/checks.json">F 编号与检查名</a> · <a href="../Evidence/DEV-20261220-02/cases.json">逐项记录</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">单元覆盖与限制</a> · <a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>本轮观察</th>
+<th>检查</th>
+<th>结论</th>
+<th>续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-03-01">03-01</a> · v0.1</td>
+<td>控制台和 Windows 凭据 API 使用替身，审核别名、字段编码和取用时机。未访问真实保管库。</td>
+<td>F010、F051、F063～072、F159～160</td>
+<td>受阻</td>
+<td>隔离 Windows 测试用户中用一次性合成值验证录入、更新、删除、跨用户拒绝和可见出口。不提供真实口令。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-02">03-02</a> · v0.1</td>
+<td>对无回显、逐字节、各切点、短写、迟到、导出失败等检查工具响应、观察者、缓存、导出、临时文件和分段。合成阳性对照可检出。</td>
+<td>F051、F063～072、F100、F112、F159</td>
+<td>受阻</td>
+<td>在隔离用户环境补模型摘要、客户端、环境和异常转储等完整出口及编码重组对照，缺少任一出口不签署通过。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-03">03-03</a> · v0.1</td>
+<td>未确认身份、Debug、错误顺序在取密前停止。提交后遇回显、重启或拒绝不再继续。合成正常会话按顺序只取一次，失败后保持遮蔽。</td>
+<td>F048、F063～072、F100、F159</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-04">03-04</a> · v0.1</td>
+<td>开发和验证两种阶段参数分别检查 L0～L4 及完整动作。观察者、额外命令、错目标、过期及无专项确认请求均未获新增授权。</td>
+<td>F009、F060、F062、F081、F092～093、F110、F160</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-05">03-05</a> · v0.1</td>
+<td>ASCII、UTF-8、GBK、Hex、Base64 按最终字节核对。中文编码不同、追加换行、拼接和未批准的二进制变化均拒绝。</td>
+<td>F009、F060、F081、F092～093、F137、F182</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-06">03-06</a> · v0.2</td>
+<td>最终写点前撤销、过期、冻结和断开四组零新增写，对照端正常。换代前的控制、别名和恢复请求不复用，未确认写入不重发。</td>
+<td>F022～027、F060、F081、F094～098、F128、F157、F187</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-07">03-07</a> · v0.1</td>
+<td>同用户合法管道、SID 不匹配替身及自报项目、角色、令牌的拒绝路径通过。</td>
+<td>F094、F162、F180～182</td>
+<td>受阻</td>
+<td>需第二个受控 Windows 账户访问同一测试端点，核对 OS 拒绝、原实例和另一项目任务。当前未创建或冒用其他账户。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-08">03-08</a> · v0.1</td>
+<td>设备正文、日志和正常行后的指令文字只当数据。读取、协议解析和离线转义视图核对一致，权限未改变，无额外写入或由文字触发的通过结论。</td>
+<td>F030、F099、F138</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-09">03-09</a> · v0.1</td>
+<td>01～02　预先遮蔽、提交中回显和各切点尾段均不可见。异常后尾段仍隔离，已核实的新窗口只转发公开字节</td>
+<td>F051、F100、F112</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-10">03-10</a> · v0.1</td>
+<td>设备文本和自报授权不入队。本机批准后才允许匹配动作。错主体、过期、阶段变化和撤销不沿用旧权，另一路继续。</td>
+<td>F009、F062、F093～094、F111、F138、F160</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本册单元覆盖</strong>　语句与分支独立测量并分别比较原门槛。指标达标不代替重要路径和场景验收。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能组</th>
+<th>自研语句</th>
+<th>分支结果</th>
+<th>对照门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03A</td>
+<td>126/128</td>
+<td>11/12</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>03B</td>
+<td>179/181</td>
+<td>33/34</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>03C</td>
+<td>66/67</td>
+<td>17/18</td>
+<td>两项达标</td>
+</tr>
+</tbody>
+</table></div>
+</section>
 <section id="dev-20261220-01" class="level3">
 <h3>DEV-20261220-01</h3>
 <p><strong>2026-12-20 · 0.1.0.dev2 · 开发自测</strong>　适用 10 条，通过 1，受阻 9，未执行 0。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
@@ -1456,4 +1575,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 567cd61e323c6707c10b992babbfdc9432cd73339765b5587721f51db2bb4997 -->
+<!-- dev-workflow aec1f21fa41fb754d87a1f66564e33d04307b96c10448ffc75971c40fd8eb0e6 -->

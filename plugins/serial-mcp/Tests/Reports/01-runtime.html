@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="21d876c305a7575614dd5ed87794f487d3947a510cb3f3debc376732098ce130">
+<meta name="source-sha256" content="ff85d5cef22a32ea7019bd8dd5982093c9241e46c20c7473efa4bf0712df5ead">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 01 服务、设备与任务测试报告 · 评审稿</title>
 <style>
@@ -136,7 +136,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>实际结论</td>
-<td><a href="#3-开发自测">dev2 开发自测</a> · 适用 13 条，通过 3，受阻 7，未执行 3。本册未整体验收，独立验证未执行。</td>
+<td><a href="#3-开发自测">dev3 开发自测</a> · 适用 13 条，通过 10，受阻 0，未执行 3。本册未整体验收，独立验证未执行。</td>
 </tr>
 <tr>
 <td>当前风险</td>
@@ -1528,6 +1528,158 @@ a{color:inherit}
 </section>
 <section id="3-开发自测" class="level2">
 <h2>3. 开发自测</h2>
+<section id="dev-20261220-02" class="level3">
+<h3>DEV-20261220-02</h3>
+<p><strong>2026-12-20 · 0.1.0.dev3 · 开发自测</strong>　适用 13 条，通过 10，受阻 0，未执行 3。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
+<p><a href="../Evidence/DEV-20261220-02/build.json">构建与环境</a> · <a href="../Evidence/DEV-20261220-02/checks.json">F 编号与检查名</a> · <a href="../Evidence/DEV-20261220-02/cases.json">逐项记录</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">单元覆盖与限制</a> · <a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>本轮观察</th>
+<th>检查</th>
+<th>结论</th>
+<th>续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-01-01">01-01</a> · v0.1</td>
+<td>同一用户的双 stdio 与 Python 协商为同一实例。慢启动超过期限受控退出。关闭入口超过 1.1 s 后，4 s 监听仍收到 N1、N2，到期后后台空闲退出，新实例无旧任务。</td>
+<td>F042、F162～163、F167、F180、F182、F186</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-02">01-02</a> · v0.1</td>
+<td>四接口清单换号、缺失、重复、冲突和角色过滤分别复核。两个别名指向同一接口时，活动期拒绝改绑，释放后按新授权改绑，全程未试发。</td>
+<td>F003、F019、F057～058、F080、F101、F158、F173</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-03">01-03</a> · v0.1</td>
+<td>未枚举真实设备</td>
+<td>—</td>
+<td>未执行</td>
+<td>获准后用两只 VCP 交换编号，核对接口属性及开口记录</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-04">01-04</a> · v0.1</td>
+<td>两条 stdio 争用同一端点仅一条成功。独立模拟后台记录胜者与另一接口的三笔写入，旧释放及旧写均拒绝。打开、监听、就绪和迟到关闭失败保持隔离。</td>
+<td>F001、F003、F058、F082、F126、F157～158、F162、F164、F182、F186</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-05">01-05</a> · v0.1</td>
+<td>甲读 11～12 后续得 13～14，乙一次读完后为空。越界、代写和释放均拒绝，退出不改变控制者状态。受限主体不能查到任务。Windows 跨账户另见 03-07。</td>
+<td>F003、F127、F165、F167、F169、F174、F180、F182</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-06">01-06</a> · v0.1</td>
+<td>未接管外部终端</td>
+<td>—</td>
+<td>未执行</td>
+<td>获准后由 SecureCRT 与服务双向交接，核验句柄释放</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-07">01-07</a> · v0.2</td>
+<td>在单调时钟上复跑有效期和恢复截止前、等于、晚于 1 ms。跨多个续租周期及撤销、失联、断线期间，旧队列无新增写入，恢复换代只成功一次。</td>
+<td>F003～004、F095～098、F102～105、F128、F157、F175</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-08">01-08</a> · v0.2</td>
+<td>人工期限前 1 ms 的反馈只受理一次，等于和超过拒绝。释放后限时监听仍阻止新开口。换目标时旧位置无效，观察者不续租，Shell 过期另行核实。</td>
+<td>F021、F078、F089、F106～108、F114、F165、F176、F180</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-09">01-09</a> · v0.2</td>
+<td>结束自建模拟进程后复用任务号和数值代次。实例及轮次变化，旧执行者无法恢复、写入或释放。写入轨迹仅一次，旧段显示最后完整序号、效果未知和可能缺口。</td>
+<td>F001、F047、F124、F128、F158、F163～164、F187</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-10">01-10</a> · v0.2</td>
+<td>未连接真实聊天和设备</td>
+<td>—</td>
+<td>未执行</td>
+<td>获准后以两聊天、独立执行者重现失联并记录现场</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-11">01-11</a> · v0.1</td>
+<td>01～02　客户端、任务、采集分别阻止退出。全空 999 ms 不退，1000 ms 可退。二次探测复用已有实例，模拟缺管道只启动 1 次，6 s 有界返回</td>
+<td>F042</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-12">01-12</a> · v0.1</td>
+<td>01～02　两种申请顺序仅一个成功，迟到释放不改登记。分配、打开、就绪三处失败均无残留，补偿各一次，另一别名可再申请</td>
+<td>F043～045、F126</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-13">01-13</a> · v0.1</td>
+<td>01～02　甲取 04 和 050607，乙取 04050607。末端空读、起点 3 或 9 和负长度均不推进位置 8</td>
+<td>F109、F146</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本册单元覆盖</strong>　语句与分支独立测量并分别比较原门槛。指标达标不代替重要路径和场景验收。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能组</th>
+<th>自研语句</th>
+<th>分支结果</th>
+<th>对照门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01A</td>
+<td>135/137</td>
+<td>27/28</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>01B</td>
+<td>102/102</td>
+<td>34/34</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>01C</td>
+<td>379/382</td>
+<td>106/114</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>01D</td>
+<td>15/15</td>
+<td>4/4</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>01E</td>
+<td>89/92</td>
+<td>31/32</td>
+<td>两项达标</td>
+</tr>
+</tbody>
+</table></div>
+</section>
 <section id="dev-20261220-01" class="level3">
 <h3>DEV-20261220-01</h3>
 <p><strong>2026-12-20 · 0.1.0.dev2 · 开发自测</strong>　适用 13 条，通过 3，受阻 7，未执行 3。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
@@ -1915,4 +2067,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow d461a443f6f6c0e74f2b9972bd6f754e20c28bfe03c69067f866f007fac5f57d -->
+<!-- dev-workflow 513190b7d54c4eb006953e82aae783b078d21a6f27c24044c43023cf528c14e4 -->
