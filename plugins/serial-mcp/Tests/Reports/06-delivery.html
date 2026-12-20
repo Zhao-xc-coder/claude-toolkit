@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="e14585f73f004ccecf3cf1d745c070bc790f5b61ba7d9dd05df8adcddd4195e3">
+<meta name="source-sha256" content="d3c2be7cc064df2b847672f538a265054f8cc24e313a5912db286ef7a9ada0ab">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 06 安装、兼容与回退测试报告 · 评审稿</title>
 <style>
@@ -1321,6 +1321,37 @@ a{color:inherit}
 </tbody>
 </table></div>
 <p><strong>实装复跑</strong>　两份临时隔离安装均成功。双入口直连使用注入的内存句柄。以 authorization_mode 区分旧后台，批次调用前检查 batch_actions。安装包自测不操作用户设备。</p>
+<section id="本机升级核验" class="level4">
+<h4>本机升级核验</h4>
+<p>2026-12-21 在用户环境对照已推送的 c5cd556 和包来源 991099a 核验。此记录为 DEV-20261221-01 的部署补充，不改变原用例状态。未执行模型对话、实板通信或真实高风险动作。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>核查范围</th>
+<th>操作与观察</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户级安装</td>
+<td>固定管理入口启用 0.1.0.dev5，旧指针保留 0.1.0.dev4。16 个产品源文件逐一比对归档摘要。管理入口和全局配置摘要与升级前相同</td>
+<td>安装版本与归档一致，原有服务配置保留</td>
+</tr>
+<tr>
+<td>两个项目的全局调用</td>
+<td>两个同时运行的临时 Codex 宿主都发现 19 项工具、申请参数 project 和 batch。各调用 serial_info、serial_tasks、serial_storage_status，均返回 ok。两端检查 passive_com、batch_actions、authorization_mode 和 pySerial 后端</td>
+<td>两端均为 dev5。并行时与安装版 Python 客户端共享后台实例。未枚举、打开或读写物理端口</td>
+</tr>
+<tr>
+<td>完整退出启动后台的测试宿主</td>
+<td>在无活动串口任务时关闭第一个测试宿主。另一个会话的 serial_info 仍成功，返回实例号已变化</td>
+<td>可以重新查询，不能推断原任务存续。此观察不代表关闭单个聊天，也未证明活动监听可跨宿主退出延续</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>续测约束</strong>　无人值守期间保持控制运行器和宿主在线。重新进入先复核版本、实例、任务、轮次、批准和上次结果。实例变化时停止沿用旧任务，不盲目重发。若在途任务中断，须按批次中断规则复核现场。用户交互、实物端点、长期持续性和项目阶段验证仍需另外执行。</p>
+</section>
 </section>
 <section id="dev-20261220-03" class="level3">
 <h3>DEV-20261220-03</h3>
@@ -1848,4 +1879,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow d22c63e96d5900dffd421a2559f46e0cbad436169e54dd645e9c315a3b24478e -->
+<!-- dev-workflow 5d835bbffd364d9e35d8eda301ba0489b76398db5e829ce6af1e1e5e18504a44 -->
