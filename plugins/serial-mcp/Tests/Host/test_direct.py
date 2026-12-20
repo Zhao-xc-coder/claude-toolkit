@@ -20,7 +20,14 @@ from serial_mcp.storage import Store, atom
 
 def direct(port="COM5", **changes):
     """@brief 直连清单不含别名和 USB 身份，避免两个入口借用同一授权。"""
-    return {"port": port, "project": "host", "stage": "dev", "role": "listener", "level": 0} | changes
+    return {
+        "port": port,
+        "project": "host",
+        "batch": "run1",
+        "stage": "dev",
+        "role": "listener",
+        "level": 0,
+    } | changes
 
 
 class Recorder(Port):
@@ -135,7 +142,9 @@ def test_access_01_14_03_11(tmp_path, monkeypatch):
         s = create()
 
         async def open_port(port="COM5", **kw):
-            return await s.call("A", "acquire", {"device": port, **kw})
+            return await s.call(
+                "A", "acquire", {"device": port, "project": "host", "batch": "run1", **kw}
+            )
 
         assert (await open_port())["code"] == "approval_required"
         s.access.confirm(direct(settings={"baud": 9600}), 60)
@@ -162,8 +171,10 @@ def test_access_01_14_03_11(tmp_path, monkeypatch):
         assert t.fault == "approval_revoked" and t.id not in s.tasks
         assert (await s.call("A", "release", {"task": second["task"]}))["ok"]
         s = create()
-        assert (await open_port("COM120"))["code"] == "port_confirmation_spent"
-        assert len(trace) == 2
+        again = await open_port("COM120")
+        assert again["ready"] and again["epoch"] != second["epoch"]
+        assert (await s.call("A", "release", {"task": again["task"]}))["ok"]
+        assert len(trace) == 3
         s.access.confirm(
             direct(
                 level=1,
@@ -203,7 +214,11 @@ def test_guards_01_15_03_11(tmp_path):
         assert not (await s.call("A", "bind", {"alias": "COM120", "device": A.name}))["ok"]
 
         async def take(name):
-            return await s.call("A", "acquire", {"device": name})
+            return await s.call(
+                "A",
+                "acquire",
+                {"device": name, **({} if name == "bench" else {"project": "host", "batch": "run1"})},
+            )
 
         d = Recorder(trace)
         s.factory = lambda: d
@@ -258,7 +273,11 @@ def test_reconnect_01_15(tmp_path):
         assert (await s.call("A", "bind", {"alias": "bench", "device": A.name}))["ok"]
 
         async def take(name):
-            return await s.call("A", "acquire", {"device": name})
+            return await s.call(
+                "A",
+                "acquire",
+                {"device": name, **({} if name == "bench" else {"project": "host", "batch": "run1"})},
+            )
 
         first = await take(A.name)
         k = first["task"]
@@ -276,7 +295,7 @@ def test_reconnect_01_15(tmp_path):
         t.driver.lost("disconnected", 1167)
         devices[:] = [replace(A, name="COM917"), Device(A.name, None, None, "", None)]
         assert (await take("COM917"))["code"] == "approval_required"
-        assert (await take(A.name))["code"] == "port_confirmation_spent"
+        assert (await take(A.name))["code"] == "batch_interrupted"
         assert len(trace) == 2 and not t.driver.sent
         new = await take("bench")
         assert new["device"] == "COM917" and new["epoch"] != current["epoch"]

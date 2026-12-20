@@ -106,6 +106,7 @@ def check_profile(record):
         "role",
         "identity",
         "port",
+        "batch",
         "settings",
         "level",
         "observe",
@@ -132,6 +133,16 @@ def check_profile(record):
         ),
         "approval_scope",
     )
+    if "batch" in record:
+        batch = record["batch"]
+        ensure(
+            "port" in record
+            and isinstance(batch, str)
+            and batch.isprintable()
+            and 0 < len(batch) <= 80
+            and batch == batch.strip(),
+            "batch_scope",
+        )
     if "port" in record:
         device = Device(name, None, None, "", None)
     else:
@@ -236,33 +247,80 @@ class Approvals:
         now = time.time()
         file = self.path(target(profile))
         file.parent.mkdir(exist_ok=True, parents=True)
+        revision = uuid4().hex
+        if "batch" in profile:
+            # 先签发新代次的可用标记。写入任一步失败都不能让旧任务恢复许可。
+            marker = file.with_suffix(".used")
+            ensure(not marker.is_symlink(), "unsafe_path")
+            atom(marker, "ready-" + revision)
         atom(
             file,
             profile
             | {
                 "principal": principal(),
                 "format": 1,
-                "revision": uuid4().hex,
+                "revision": revision,
                 "issued": now,
                 "expires": now + seconds,
             },
         )
 
+    def for_port(self, name, args, settings):
+        """@brief 无范围时只创建内存只收权限。显式申请批次时不得回落到其他批准。"""
+        if "project" not in args and "batch" not in args:
+            # 握手线和软件流控可令驱动主动发信号，需另行核准参数。
+            ensure(not any(settings[k] for k in ("dtr", "rts", "flow")), "settings_denied")
+            return {
+                "port": name,
+                "passive": True,
+                "level": 0,
+                "role": "listener",
+                "project": "local",
+                "stage": "receive",
+                "settings": settings,
+            }
+        ensure(args.get("project") and args.get("batch"), "batch_scope")
+        record = self.read(name)
+        ensure(
+            record.get("batch") == args["batch"] and record["project"] == args["project"], "batch_scope"
+        )
+        self.direct(record)
+        return record
+
     def direct(self, record, *, commit=False):
-        """@brief 一个本机批准版本只建立一个直连任务。就绪后才登记，失败可重试。"""
-        # 服务已持有当前端口的预留。每个端口只保留一个消费记录，重启不能复活旧批准。
+        """@brief 批次就绪时登记在途标记，异常或进程退出后保留，防止旧批准自动复用。"""
+        # 服务已持有当前端口的预留。同一批准尚未干净释放时不得重新授权发送。
         marker = self.path(target(record)).with_suffix(".used")
         ensure(not marker.is_symlink(), "unsafe_path")
-        if marker.exists():
-            ensure(
-                marker.read_text(encoding="utf8").strip() != json.dumps(record["revision"]),
-                "port_confirmation_spent",
-            )
+        ensure(
+            marker.is_file()
+            and marker.read_bytes().strip() == json.dumps("ready-" + record["revision"]).encode(),
+            "batch_interrupted",
+        )
         if commit:
             atom(marker, record["revision"])
 
+    def complete(self, task):
+        """@brief 仅正常关闭且结果确定时允许复用相同批次，不清除高风险动作的独立标记。"""
+        record = task.approval
+        if not record or "batch" not in record:
+            return
+        if task.lease.reason != "released" or task.draining or task.uncertain:
+            return
+        try:
+            marker = self.path(target(record)).with_suffix(".used")
+            ensure(not marker.is_symlink(), "unsafe_path")
+            ensure(json.loads(marker.read_bytes()) == record["revision"], "batch_interrupted")
+            atom(marker, "ready-" + record["revision"])
+        except (OSError, Refusal, ValueError):
+            # 标记不完整时不能影响其他任务的回收，也不能声称本轮正常结束。
+            task.fault = "batch_interrupted"
+            task.uncertain = True
+
     def current(self, task):
         """@brief 每次敏感操作前复核完整快照，撤销、替换或过期后旧任务不可复活。"""
+        if task.approval.get("passive") is True:
+            return task.approval
         record = self.read(target(task.approval))
         ensure(record == task.approval, "approval_changed")
         return record
@@ -433,13 +491,21 @@ def main():
         }
     else:
         profile = json.loads(Path(args.value).read_text(encoding="utf-8-sig"))
-    check_profile(profile)
-    print(json.dumps(profile, ensure_ascii=True, indent=2), args.seconds, "秒")
     if "port" in profile:
-        print("直连只认当前端口名，不识别设备。核对接线及 DTR/RTS 影响，仅供一次成功申请。")
+        profile.setdefault("batch", uuid4().hex[:16])
+    check_profile(profile)
+    print(json.dumps(profile, ensure_ascii=False, indent=2), args.seconds, "秒")
+    if "port" in profile:
+        print("批次内可重复开口。直连不识别设备，请核对接线、DTR/RTS 及每个完整动作。")
     ensure(
         input("核实接口、权限、动作和恢复方案后输入端口名或别名确认 ") == target(profile), "unconfirmed"
     )
+    for index, item in enumerate(profile.get("actions", []), start=1):
+        if item["risk"] >= 3:
+            # JSON 声明不能取代人工逐项确认。拒绝任何一项时不签发整批。
+            label = f"L{item['risk']} {target(profile)} {index}"
+            print("仅可尝试一次", label, "完整字节", wire_for(item).hex())
+            ensure(input(f"确认此动作请输入 {label} ") == label, "unconfirmed")
     store.confirm(profile, args.seconds)
 
 

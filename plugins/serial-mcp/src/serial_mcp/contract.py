@@ -11,9 +11,9 @@ TOOLS = {
     "status": ("查看任务、轮次及接收位置", "task", ""),
     "bind": ("绑定空闲的通信接口", "alias device", ""),
     "acquire": (
-        "按 COM 号直连或按已绑定稳定别名申请，需本机批准",
+        "仅传 COM 号自动只收。按批准清单收发须同时指定 project 和 batch，稳定别名沿用独立授权",
         "device",
-        "baud data_bits parity stop_bits flow duration_ms dtr rts",
+        "baud data_bits parity stop_bits flow duration_ms dtr rts project batch",
     ),
     "tasks": ("列出当前入口可见任务", "", "state"),
     "observe": ("从授权区间创建独立的只读位置", "task", "start end"),
@@ -65,6 +65,10 @@ FIELDS = {
     "device": {
         "type": "string",
         "description": "本机端口名，例如 COM5。acquire 也可传已绑定的稳定别名。",
+    },
+    "batch": {
+        "type": "string",
+        "description": "本机批准的直连批次名，须同时提供项目名 project。缺少任一项时拒绝。",
     },
     "backfill": {"type": "boolean"},
     "mode": {"enum": ["continuous", "formal", "fault"]},
@@ -123,11 +127,20 @@ def info(instance, require=(), *, physical=True):
     # 能力表示已安装的驱动路径，不表示设备存在、已授权或通过实板验证。
     supported = (
         (
-            ["physical", "pyserial", "credential_alias", "direct_com", "stable_identity"]
+            [
+                "physical",
+                "pyserial",
+                "credential_alias",
+                "direct_com",
+                "stable_identity",
+                "passive_com",
+                "batch_actions",
+            ]
             if physical
             else ["simulated"]
         )
         + [
+            "authorization_mode",
             "connection_mode",
             "binary",
             "bounded_wait",

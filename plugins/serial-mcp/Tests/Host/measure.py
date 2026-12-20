@@ -9,6 +9,7 @@ import pytest
 
 # 按当前评审表的测试类型归类，故障注入集成项和 Windows IPC 另跑。
 UNITS = {
+    "test_batch": "passive scope confirm privilege interrupted dirty",
     "test_direct": "names local guards listing access",
     "test_windows": "deadline pattern timing",
     "test_segments": "hidden rotation preview budget",

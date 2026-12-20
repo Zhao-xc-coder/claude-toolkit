@@ -288,6 +288,8 @@ class Service:
                     t.draining = True
                     t.uncertain = True
                     continue
+                if self.physical:
+                    self.access.complete(t)
                 self.ended.append(
                     {
                         "task": t.id,
@@ -316,6 +318,15 @@ class Service:
             "epoch": t.epoch,
             "device": t.device.name,
             "connection_mode": ("direct" if "port" in t.approval else "stable")
+            if t.approval
+            else "simulation",
+            "authorization_mode": (
+                "passive"
+                if t.approval.get("passive")
+                else "batch"
+                if "batch" in t.approval
+                else "stable"
+            )
             if t.approval
             else "simulation",
             "params": t.settings,
@@ -389,21 +400,23 @@ class Service:
             ensure(bound, "binding_required" if self.physical else "device_absent")
             d = resolve(bound, self.devices)
         ensure(self._available(d), "busy")
+        ensure(port or not {"project", "batch"}.intersection(a), "batch_scope")
         profile = None
         settings = settings_for(a)
         duration = a.get("duration_ms", 900000)
         ensure(0 < duration <= 3600000, "duration")
         now = self.clock()
         if self.physical:
-            profile = self.access.read(port or name)
             if port:
-                self.access.direct(profile)
+                profile = self.access.for_port(port, a, settings)
             else:
+                profile = self.access.read(name)
                 ensure(resolve(check_profile(profile), self.devices) == d, "approval_scope")
             expected = settings_for(profile.get("settings", {}))
             ensure(all(k not in a or a[k] == v for k, v in expected.items()), "settings_denied")
             settings = expected
-            duration = min(duration, int((profile["expires"] - time.time()) * 1000))
+            if not profile.get("passive"):
+                duration = min(duration, int((profile["expires"] - time.time()) * 1000))
             ensure(duration > 0, "approval_expired")
         grant = Grant(actor, 1)
         lease = Lease(grant, now + min(duration, self.ttl), now + duration, self.ttl, self.grace)
@@ -437,7 +450,7 @@ class Service:
             else:
                 t.driver.open(d, settings)
             ensure(t.driver.ready() and not t.draining, "not_ready")
-            if port:
+            if port and not profile.get("passive"):
                 self.access.direct(profile, commit=True)
         except BaseException:
             # 已启动接收时也可能发现身份变化。清空本次登记，禁止用旧快照写入。
@@ -741,6 +754,8 @@ class Service:
         if name == "release":
             if self.physical and t.writing:
                 t.driver.interrupt()
+            if t.writing:
+                t.uncertain = True
             t.lease.end("released")
             self._event(t, "release")
             t.wake.set()

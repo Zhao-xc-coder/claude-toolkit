@@ -151,7 +151,9 @@ def test_renumber_01_02_04(tmp_path):
         assert (await h.call("info", require=["physical", "pyserial"]))["ok"]
         assert not (await h.call("info", require=["simulated"]))["ok"]
         assert len((await h.call("list", vid=A.vid, pid=A.pid))["devices"]) == 2
-        assert (await h.call("acquire", device=A.name))["code"] == "approval_required"
+        passive = await h.call("acquire", device=A.name)
+        assert passive["authorization_mode"] == "passive"
+        assert (await h.call("release", task=passive["task"]))["ok"]
         assert (await h.call("acquire", device="unbound"))["code"] == "binding_required"
         assert (await h.call("bind", alias="missing", device=A.name))["code"] == "approval_required"
         assert (await h.call("bind", alias="bench", device=B.name))["code"] == "approval_scope"

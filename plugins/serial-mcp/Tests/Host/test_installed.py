@@ -106,8 +106,10 @@ def test_direct_06_10_01_15(tmp_path, monkeypatch):
                     return (await session.call_tool("serial_" + name, kw)).structured_content
 
                 assert (await call("info", require=["direct_com"]))["instance"] == info["instance"]
+                assert (await call("info", require=["batch_actions", "passive_com"]))["ok"]
                 # COM915 和 COM916 的批准仅存在测试根，未绑定任何别名。
-                a = await call("acquire", device="COM915")
+                scope = {"project": "host", "batch": "run1"}
+                a = await call("acquire", device="COM915", **scope)
                 assert a["ready"] and a["connection_mode"] == "direct"
                 assert python.call("acquire", device="com915")["code"] == "busy"
                 assert python.call("observe", task=a["task"])["ok"]
@@ -122,7 +124,7 @@ def test_direct_06_10_01_15(tmp_path, monkeypatch):
                     r["text"] == "READ\r\n" and python.call("read", task=a["task"])["hex"] == r["hex"]
                 )
                 assert (await call("release", task=a["task"]))["ok"]
-                b = python.call("acquire", device="com916")
+                b = python.call("acquire", device="com916", **scope)
                 assert b["ready"] and b["connection_mode"] == "direct"
                 assert (await call("observe", task=b["task"]))["ok"]
                 r = python.call(
@@ -132,6 +134,45 @@ def test_direct_06_10_01_15(tmp_path, monkeypatch):
                 assert (
                     python.call("release", task=b["task"])["ok"] and not (await call("tasks"))["tasks"]
                 )
+                # TC-SM-06-11。单次合成批准，两个正式入口交替，逐轮记录端点原始样本。
+                identifiers = set()
+                epochs = set()
+
+                async def via_python(name, **kw):
+                    return await asyncio.to_thread(python.call, name, **kw)
+
+                for cycle in range(100):
+                    invoke = call if cycle % 2 == 0 else via_python
+                    item = await invoke("acquire", device="COM915", **scope)
+                    assert item["ready"] and item["authorization_mode"] == "batch"
+                    identifiers.add(item["task"])
+                    epochs.add(item["epoch"])
+                    assert (await invoke("mark", task=item["task"]))["start"] == 0
+                    if cycle % 4 < 2:
+                        request = {
+                            "data": "READ",
+                            "ending": "\r\n",
+                            "match": {"kind": "line", "value": "READ"},
+                        }
+                        expected = b"READ\r\n"
+                    else:
+                        request = {
+                            "data": RAW.hex(),
+                            "format": "hex",
+                            "match": {"kind": "length", "value": len(RAW)},
+                        }
+                        expected = RAW
+                    answer = await invoke("exchange", task=item["task"], **request)
+                    assert answer["ok"] and answer["hex"] == expected.hex()
+                    release = await invoke("release", task=item["task"])
+                    assert (
+                        release["ok"]
+                        and not release["retained"]
+                        and release["recovery"] == "no_pending_control"
+                    )
+                assert len(identifiers) == len(epochs) == 100
+                assert not (await call("tasks"))["tasks"]
+                assert not python.call("tasks")["tasks"]
 
     asyncio.run(run())
 
