@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="548" viewBox="0 0 920 548" role="img" aria-labelledby="title"><title id="title">R-03 默认组合的阶段证据和一次复核</title>
+<defs><marker id="a0" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#27615f" d="M0 0 L9 4 L0 8Z"/></marker><marker id="a1" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#9f5113" d="M0 0 L9 4 L0 8Z"/></marker><marker id="a2" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#536f87" d="M0 0 L9 4 L0 8Z"/></marker></defs>
+<rect width="920" height="548" fill="#f5f9fa" rx="14"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="20" y="29" text-anchor="start" font-size="15" font-weight="700" fill="#056a60">M03.3   /   先排除禁止条件，再处理校验异常</text>
+<rect x="20" y="49" width="245" height="72" rx="9" fill="#173d50" stroke="#173d50" stroke-width="1.35"/>
+<text x="142.5" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">S01～02  计划与连接</text>
+<text x="142.5" y="103" text-anchor="middle" font-size="15" font-weight="400" fill="#d6eeee">锁内复核，写前保存请求</text>
+<rect x="337" y="49" width="246" height="72" rx="9" fill="#ffffff" stroke="#94b9bc" stroke-width="1.35"/>
+<text x="460" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">S03～05  提交一次</text>
+<text x="460" y="103" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">写入后紧随厂商校验</text>
+<rect x="655" y="49" width="245" height="72" rx="9" fill="#ffffff" stroke="#94b9bc" stroke-width="1.35"/>
+<text x="777.5" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">证据是否足够</text>
+<text x="777.5" y="103" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">写入成功且无禁止条件</text>
+<path d="M265 85 H336" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="301" y="73" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">有效</text>
+<path d="M583 85 H654" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="619" y="73" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">判读</text>
+<rect x="20" y="200" width="245" height="72" rx="9" fill="#fff0db" stroke="#dca464" stroke-width="1.35"/>
+<text x="142.5" y="231" text-anchor="middle" font-size="17" font-weight="700" fill="#914607">仅记录与清理</text>
+<text x="142.5" y="254" text-anchor="middle" font-size="15" font-weight="400" fill="#914607">不重写、不复位、不恢复</text>
+<rect x="337" y="200" width="246" height="72" rx="9" fill="#e7eff9" stroke="#a1bad2" stroke-width="1.35"/>
+<text x="460" y="231" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">S06  一次只读复核</text>
+<text x="460" y="254" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">只比较冻结计划的有效段</text>
+<rect x="655" y="200" width="245" height="72" rx="9" fill="#ffffff" stroke="#94b9bc" stroke-width="1.35"/>
+<text x="777.5" y="231" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">检查校验结论</text>
+<text x="777.5" y="254" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">排除断开、取消、阶段矛盾</text>
+<path d="M714 121 V155 H143 V199" stroke="#9f5113" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+<text x="430" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#914607">不满足、擦写失败或状态不确定</text>
+<path d="M825 121 V199" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="854" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">满足</text>
+<path d="M655 234 H584" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="619" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">仅校验</text>
+<text x="619" y="256" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">失败</text>
+<path d="M337 234 H266" stroke="#9f5113" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+<text x="301" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#914607">未通过</text>
+<rect x="337" y="342" width="246" height="72" rx="9" fill="#dff3ed" stroke="#63a99f" stroke-width="1.35"/>
+<text x="460" y="373" text-anchor="middle" font-size="17" font-weight="700" fill="#056a60">S07～08  末尾动作</text>
+<text x="460" y="396" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">复位运行或明确暂停</text>
+<path d="M460 272 V341" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="549" y="311" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">全量一致，保留告警</text>
+<path d="M778 272 V378 H584" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="679" y="365" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">首次校验通过</text>
+<path d="M142 272 V485 H262" stroke="#536f87" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+<path d="M460 414 V448" stroke="#536f87" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+<rect x="263" y="449" width="395" height="72" rx="9" fill="#173d50" stroke="#173d50" stroke-width="1.35"/>
+<text x="460.5" y="480" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">S09  清理并分列结论</text>
+<text x="460.5" y="503" text-anchor="middle" font-size="15" font-weight="400" fill="#d6eeee">保留原始证据、次要异常及最后可信状态</text>
+<text x="755" y="484" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">复核前提缺失时走停止分支</text>
+</g></svg>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="47cb07567b5a8f5b0a5e1cc3ff791af226504e26bd995be00dbf063aa3597187">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>05 · 安装与版本管理 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="05-delivery.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#发布与切换">发布与切换</a>
+<a href="#环境发现">环境发现</a>
+<a href="#兼容记录">兼容记录</a>
+<a href="#包与适配边界">包与适配边界</a>
+<a href="#验收观察点">验收观察点</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="05--安装与版本管理" class="level1">
+<h1>05 · 安装与版本管理</h1>
+<p><strong>STM32 Programmer　·　v0.1.0 首版　·　设计稿 0.3　·　评审决策已回写</strong></p>
+<p><a href="../../DESIGN.html">技术设计总览</a>　/　<a href="04-results.html">输出、日志与协同</a>　/　<a href="06-acceptance.html">验收计划与交接</a></p>
+<p><strong>M05　D01、D03、D10、D12 · R-03～R-05、R-09、R-11 ｜ A01、A03、A05、A08～A10、A12</strong>　为人工与自动化提供统一入口。分别记录 Python 工具与厂商程序的路径、版本及能力证据。首版验收 Windows x64。</p>
+<section id="发布与切换" class="level2">
+<h2>发布与切换</h2>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjAiIGhlaWdodD0iMzMyIiB2aWV3Qm94PSIwIDAgOTIwIDMzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj48dGl0bGUgaWQ9InRpdGxlIj5NMDUgICAvICAg54mI5pys5a6J6KOF44CB6aqM6K+B5LiO5YiH5o2iPC90aXRsZT4KPGRlZnM+PG1hcmtlciBpZD0iYTAiIHJlZlg9IjgiIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI5IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBmaWxsPSIjMjc2MTVmIiBkPSJNMCAwIEw5IDQgTDAgOFoiLz48L21hcmtlcj48bWFya2VyIGlkPSJhMSIgcmVmWD0iOCIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGZpbGw9IiM5ZjUxMTMiIGQ9Ik0wIDAgTDkgNCBMMCA4WiIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImEyIiByZWZYPSI4IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZmlsbD0iIzUzNmY4NyIgZD0iTTAgMCBMOSA0IEwwIDhaIi8+PC9tYXJrZXI+PC9kZWZzPgo8cmVjdCB3aWR0aD0iOTIwIiBoZWlnaHQ9IjMzMiIgZmlsbD0iI2Y1ZjlmYSIgcng9IjE0Ii8+CjxnIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIFBpbmdGYW5nIFNDLCBOb3RvIFNhbnMgQ0pLIFNDLCBzYW5zLXNlcmlmIj4KPHRleHQgeD0iMjAiIHk9IjI4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTZhNjAiPk0wNSAgIC8gICDniYjmnKzlronoo4XjgIHpqozor4HkuI7liIfmjaI8L3RleHQ+CjxyZWN0IHg9IjIwIiB5PSI0OSIgd2lkdGg9IjI1MCIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiMxNzNkNTAiIHN0cm9rZT0iIzE3M2Q1MCIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjE0NSIgeT0iODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmYiPumAieWumuWPkeW4g+eJiOacrDwvdGV4dD4KPHRleHQgeD0iMTQ1IiB5PSIxMDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiNkNmVlZWUiPueLrOeri+agh+etviDCtyDmnKzmnLrlronoo4XkvY3nva48L3RleHQ+CjxyZWN0IHg9IjMzNSIgeT0iNDkiIHdpZHRoPSIyNTAiIGhlaWdodD0iNzIiIHJ4PSI5IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiM5NGI5YmMiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI0NjAiIHk9IjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTMzYTRhIj7mo4Dmn6XmlrDnjq/looM8L3RleHQ+Cjx0ZXh0IHg9IjQ2MCIgeT0iMTAzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2M1YjcwIj7kvp3otZbjgIHphY3nva7jgIHor7fmsYLorrDlvZXkuI7plIHnuqblrpo8L3RleHQ+CjxyZWN0IHg9IjY1MCIgeT0iNDkiIHdpZHRoPSIyNTAiIGhlaWdodD0iNzIiIHJ4PSI5IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiM5NGI5YmMiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI3NzUiIHk9IjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTMzYTRhIj7liIfmjaLnu5/kuIDlhaXlj6M8L3RleHQ+Cjx0ZXh0IHg9Ijc3NSIgeT0iMTAzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2M1YjcwIj7kv53nlZnml6fniYjmnKzlkozmnKzmnLrphY3nva48L3RleHQ+CjxwYXRoIGQ9Ik0yNzAgODUgSDMzNCIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+CjxwYXRoIGQ9Ik01ODUgODUgSDY0OSIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+Cjx0ZXh0IHg9IjMwMyIgeT0iNzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTZhNjAiPumalOemuzwvdGV4dD4KPHRleHQgeD0iNjE4IiB5PSI3NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+6YCa6L+HPC90ZXh0Pgo8cGF0aCBkPSJNNzc1IDEyMSBWMjAxIiBzdHJva2U9IiMyNzYxNWYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhMCkiLz4KPHRleHQgeD0iODEwIiB5PSIxNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTZhNjAiPuWIh+aNouWQjjwvdGV4dD4KPHJlY3QgeD0iNjUwIiB5PSIyMDIiIHdpZHRoPSIyNTAiIGhlaWdodD0iNzIiIHJ4PSI5IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiM5NGI5YmMiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI3NzUiIHk9IjIzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEzM2E0YSI+6L+Q6KGM56a757q/6Ieq5qOAPC90ZXh0Pgo8dGV4dCB4PSI3NzUiIHk9IjI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzNjNWI3MCI+5a6a5L2NIENMSSDCtyDmo4Dmn6XniYjmnKzkuI7og73lips8L3RleHQ+CjxwYXRoIGQ9Ik02NTAgMjM4IEg1ODYiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2EwKSIvPgo8dGV4dCB4PSI2MTgiIHk9IjIyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+6YCa6L+HPC90ZXh0Pgo8cmVjdCB4PSIzMzUiIHk9IjIwMiIgd2lkdGg9IjI1MCIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiNkZmYzZWQiIHN0cm9rZT0iIzYzYTk5ZiIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjQ2MCIgeT0iMjMzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7lkK/nlKjmlrDniYjmnKw8L3RleHQ+Cjx0ZXh0IHg9IjQ2MCIgeT0iMjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2M1YjcwIj7orrDlvZXlrp7pmYXniYjmnKzkuI7mnaXmupA8L3RleHQ+CjxyZWN0IHg9IjIwIiB5PSIyMDIiIHdpZHRoPSIyNTAiIGhlaWdodD0iNzIiIHJ4PSI5IiBmaWxsPSIjZmZmMGRiIiBzdHJva2U9IiNkY2E0NjQiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIxNDUiIHk9IjIzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzkxNDYwNyI+5L+d55WZ5Y6f5YWl5Y+jPC90ZXh0Pgo8dGV4dCB4PSIxNDUiIHk9IjI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzkxNDYwNyI+6K+05piO5aSx6LSl546v6IqC5ZKM5oGi5aSN5pa55byPPC90ZXh0Pgo8cGF0aCBkPSJNNDYwIDEyMSBWMTYwIEgxNDUgVjIwMSIgc3Ryb2tlPSIjOWY1MTEzIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTEpIi8+Cjx0ZXh0IHg9IjI4NyIgeT0iMTUxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjOTE0NjA3Ij7lh4blpIflpLHotKU8L3RleHQ+Cjx0ZXh0IHg9IjQ2MCIgeT0iMzA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1LjUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzYzViNzAiPuWIh+aNouWQjuiHquajgOWksei0pe+8jOaBouWkjeWOn+WFpeWPo+OAguWuieijheWSjOiHquajgOS4jei/nuaOpeiuvuWkh+OAgjwvdGV4dD4KPC9nPjwvc3ZnPg==" alt="先在独立候选环境核对依赖，再切换入口，自检失败时回到旧版本" /></p>
+<p>图 9　M05.1 ｜ A12。入口是本机唯一需要切换的指向。源码更新、已安装版本和已运行任务相互隔离。<a href="figures/env.svg">图源</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>归属与内容</th>
+<th>发布边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5_AI_Github/plugins/stm32-programmer/</code></td>
+<td>本工具独立源码、设计、依赖声明、测试及变更记录</td>
+<td>Git 独立版本。拟用标签 stm32-programmer-v0.1.0，不随 dev-workflow 或 Serial MCP 同步升级</td>
+</tr>
+<tr>
+<td>用户安装目录</td>
+<td>每个工具和版本各自的 Python 虚拟环境，稳定入口指向已选版本</td>
+<td>本地安装与 Git 工作区分开。已运行任务持有原路径至退出</td>
+</tr>
+<tr>
+<td>用户配置区</td>
+<td>本机 CLI 位置、版本偏好、项目别名与设备选择</td>
+<td>安装、更新、回退均保留。项目级配置的归属见 <a href="01-plan.html">配置与固件选择</a></td>
+</tr>
+<tr>
+<td>厂商安装目录</td>
+<td>用户已安装的 STM32CubeProgrammer CLI 及厂商依赖</td>
+<td>只读发现与调用，不打包分发 ST 软件，不自动替换已安装版本</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>切换顺序</strong>　查询源码版本和当前安装版本 → 展示差异 → 以选定标签建立候选环境 → 核对依赖、配置兼容、统一入口、厂商帮助和 JSON → 切换后复检。切换前失败保留旧入口，切换后失败恢复旧入口。首次安装失败报告未安装。安装与诊断不枚举或连接设备。实际烧录能力另行验证。</p>
+<p>在同一个虚拟环境内覆盖升级虽然省空间，依赖安装中断却会同时损坏当前可用版本。独立候选环境多占一份磁盘空间，换来可测试的回退路径。安装器只在升级时串行切换入口，不加入常驻后台服务。</p>
+</section>
+<section id="环境发现" class="level2">
+<h2>环境发现</h2>
+<p><strong>M05.2 · 一次选定，全程固定。</strong> 将自动发现与 M01 的参数优先级分开。先处理显式路径和本机偏好，项目可约束兼容版本，不应带入另一台电脑的绝对安装路径。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>查找顺序</th>
+<th>候选来源</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>本次明确给出的 CLI 路径</td>
+<td>校验文件和版本。失效直接报错并给出修正办法</td>
+</tr>
+<tr>
+<td>2</td>
+<td>本机已确认的路径</td>
+<td>路径迁移或程序版本变化时报告差异，返回重新确认候选</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PATH、厂商常用安装位置、STM32Cube 工具组件</td>
+<td>规范化路径、去重，分别读取帮助或版本信息。对照兼容记录，优先已验证组合</td>
+</tr>
+<tr>
+<td>4</td>
+<td>无唯一合适候选</td>
+<td>给出候选路径与版本，交用户或上层明确选择。不按目录枚举先后猜测</td>
+</tr>
+</tbody>
+</table></div>
+<p>R-05 的 doctor 环境诊断可独立运行，检查解释器、包版本、依赖完整性、统一入口、厂商路径和帮助可用性，逐项列出来源与异常。首次选择经确认后，由安装或配置流程单独保存本机路径与版本偏好。未找到 ST 工具时仍能运行独立 CLI、查询版本和报告诊断，相关硬件操作不可用。日常发现只读本机文件和厂商帮助，不打开设备。未找到 CLI 时提供 <a href="https://www.st.com/en/development-tools/stm32cubeprog.html">ST 官方下载入口</a>和缺失项。VS Code 所带工具仅是一个候选来源。普通终端和自动化运行环境无需启动 IDE。</p>
+<p><strong>当前证据</strong>　早期独立安装曾为 2.23.0，设计核对时同一路径的 CLI 帮助显示 2.24.0。每次记录实际路径和版本。单次任务锁定后端，版本或行为发生变化时不能带着旧能力记录继续提交。</p>
+</section>
+<section id="兼容记录" class="level2">
+<h2>兼容记录</h2>
+<p><strong>M05.4 · R-03、R-04、R-09、R-11</strong>　按已验证组合记录能力，不为没有证据的设备或工具版本推断支持。建议将状态分为待验证、已验证和不支持，保留对应样本、验证条件与限制。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>记录维度</th>
+<th>至少包含</th>
+<th>失败或未知时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>配置与工具版本</td>
+<td>可读取的项目和本机配置版本、计划格式、请求记录版本、结果版本、锁目录及会话约定</td>
+<td>回退前验证旧版可读，不覆盖配置，不允许通过切换版本绕过未决请求或会话占用</td>
+</tr>
+<tr>
+<td>目标与布局</td>
+<td>芯片型号、容量、Bank 映射、扇区边界、写入对齐、可读区域、UID 读取条件</td>
+<td>区分未知能力与设备故障。缺布局或实际不一致时停止写入，UID 不可用按 M02 处理</td>
+</tr>
+<tr>
+<td>擦除模式</td>
+<td>后端版本、目标与接口、ELF / HEX / BIN、传统或增量机制、空洞和填充行为、最大影响范围</td>
+<td>无法证明满足项目边界的方式不选用。不得整片擦除兜底，不做共享扇区 RMW</td>
+</tr>
+<tr>
+<td>证据解析</td>
+<td>按版本及本地化输出维护退出码、标准输出、错误输出和阶段标记样本，包括非零退出、截断和冲突</td>
+<td>未知输出保守停止。不能用成功关键词覆盖失败，不将 CLI 能力推断成已通过实板检查</td>
+</tr>
+<tr>
+<td>读取与控制</td>
+<td>读回上限、分块与对齐、末块、无复位连接、暂停保持、继续及复位后的状态</td>
+<td>不支持的请求明确返回能力限制，不切换到影响更大的操作</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://dev.st.com/stm32cube-docs/prog/2.24.0/en/docs/markup/CubeProg_Command_Lines.html">ST 编程与擦除说明</a>区分不同编程方式。首版预留增量写入能力，先在 STM32H533 基准板比较两种方式的尾部与跨洞影响，再选用已验证且符合边界的默认方式。未验证前不能假定任一模式只擦除镜像覆盖的扇区。</p>
+</section>
+<section id="包与适配边界" class="level2">
+<h2>包与适配边界</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>设计项</th>
+<th>首版方案</th>
+<th>取舍与待验证点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 包</td>
+<td>以 pyproject.toml 声明标准包和统一入口 <code>stm32-programmer</code>，执行依赖与测试依赖分组锁定</td>
+<td>确认可支持的解释器范围与干净环境复装结果后再公布兼容版本</td>
+</tr>
+<tr>
+<td>基础能力</td>
+<td>优先使用标准库处理子进程、路径、JSON、日志、时间及摘要</td>
+<td>Windows 锁、取消和进程树回收单独收口，不能让平台判断散入业务逻辑</td>
+</tr>
+<tr>
+<td>配置及镜像</td>
+<td>YAML 为推荐配置格式，限制为普通数据。若采用 PyYAML、pyelftools、IntelHex 等成熟库，分别验证格式边界并锁定版本</td>
+<td>候选库名称属于选型建议，不代表已安装。ELF 数据初值与稀疏 HEX 是比对重点</td>
+</tr>
+<tr>
+<td>测试</td>
+<td>pytest 作为开发依赖候选。使用厂商输出样本和可控替身覆盖主机逻辑</td>
+<td>不让模拟测试替代真实连接、写入和断开后控制状态的验证</td>
+</tr>
+<tr>
+<td>后续分发</td>
+<td>复用同一 CLI 入口与结果模型，保留打包 EXE 及接入 MCP 的可能</td>
+<td>首版无 EXE、无 MCP 服务、无跨平台兼容声明</td>
+</tr>
+</tbody>
+</table></div>
+<section id="m053--厂商后端" class="level3">
+<h3>M05.3 · 厂商后端</h3>
+<p>后端接收操作、目标及连接约束、实际私有副本、已冻结段表与地址、有效和潜在范围、校验方式、末尾动作、读回范围及期限。M05 生成可检查的厂商参数和能力依据，M03 在启动前按 R-01 逐项核对。后端返回分通道的原始证据和逐阶段解析结果，M04 按统一规则归并。仅由 M03 提交写入。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>最低可验证语义</th>
+<th>不支持时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本、枚举、信息</td>
+<td>有来源的候选、系列信息和能力证据</td>
+<td>返回环境或能力错误，不凭空补齐</td>
+</tr>
+<tr>
+<td>连接、控制、读取</td>
+<td>明确连接副作用、读取长度、复位方式和退出时状态</td>
+<td>不自动切换到影响更大的模式</td>
+</tr>
+<tr>
+<td>下载与校验</td>
+<td>提交边界、擦除影响、明确写入、紧随校验和独立读回分开报告。默认成功路径不额外读回整个镜像</td>
+<td>禁止把无效的独立 -v 当成校验成功，禁止切换后端补写</td>
+</tr>
+<tr>
+<td>清理</td>
+<td>可取消本任务，回收自己的子进程，留存输出</td>
+<td>无法确认进程或目标状态时返回缺口，不能重放原请求</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>实现注意</strong>　首版可直接使用一个后端。不要为尚无实物证据的 J-Link、OpenOCD 预建空实现或通用注册服务。升级厂商版本后，以记录的输出样本和基准板复验受影响的步骤。 首版仍使用 STM32CubeProgrammer CLI，不增加厂商 API 后端。回归样本与真实执行记录按 <a href="04-results.html#输出与归档">M04</a>脱敏。</p>
+</section>
+</section>
+<section id="验收观察点" class="level2">
+<h2>验收观察点</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>验证条件</th>
+<th>通过时应观察到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A12</td>
+<td>干净环境首次安装、从任意工作目录调用、安装新版、回退旧版</td>
+<td>同一入口指向指定版本，本机配置内容不变。安装诊断不会调用板卡</td>
+</tr>
+<tr>
+<td>A03、A12</td>
+<td>两套厂商程序共存，配置路径失效，路径含中文、空格及括号</td>
+<td>记录明确来源，无法唯一确认时给出候选，当前任务不会暗中换版本</td>
+</tr>
+<tr>
+<td>A01、A10</td>
+<td>命令行独立运行，无 VS Code、无串口服务、厂商程序缺失</td>
+<td>独立入口可返回结构化环境错误。安装失败与设备未连接可区分</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><a href="../../DESIGN.html">技术设计总览</a>　/　<a href="04-results.html">输出、日志与协同</a>　/　<a href="06-acceptance.html">验收计划与交接</a>　·　<a href="#top">返回页首</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow 0f6e90f61c538796c0118dd2bf7fa6622214291e7166b92225a8f71c4c9d3f1e -->

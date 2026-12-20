@@ -1,0 +1,174 @@
+# 01 · 配置与固件选择
+
+**STM32 Programmer　·　v0.1.0 首版　·　设计稿 0.3　·　评审决策已回写**
+
+[技术设计总览](../../DESIGN.html)　/　[设备选择与互斥](02-device.html)
+
+**M01　D04、D05、D10 · Q-01、Q-02 · R-01、R-04、R-09 ｜ A03～A05、A09、A10、A12**　调用方提供项目、操作和来源。M01 只读解析配置，利用 M05 已记录的能力生成候选计划。M02 锁内核对实际布局，M03 只能执行已冻结且复核一致的计划。
+
+## 计划怎样形成
+
+![Build 与 Artifact 核对来源后，推导有效段、擦除影响和双摘要][plan]
+
+图 3　M01.1～M01.7 ｜ R-01、R-04、R-09。写入前核对来源、地址、范围和摘要。枚举无需固件。只读操作不因没有擦除计划而被要求准备写入副本。[图源](figures/plan.svg)
+
+### M01.1 · 首次识别
+
+1. 从调用方指定的工程根开始。未指定时从工作目录向上查找最近的项目配置，到工作区边界即止。一个目录出现多个候选工程或配置相互冲突时，列出候选并停止，避免跨工程拼接信息。
+2. 首次使用由 AI 读取项目证据。`.ioc` 提供完整料号与引脚，链接脚本提供 Flash 范围，构建预设和构建清单提供输出，启动配置补充复位方式。先给出差异与缺项，用户确认后再保存项目配置。
+3. 用户确认的清单由工程维护。CLI 后续调用只读配置。发现工程改名或路径漂移时，列出差异，不回写配置。无 CubeMX 文件的工程可从用户确认的等价资料建立清单。 同时确认固件可使用的 Flash 范围、是否存在需要保留的数据。不能从链接脚本声明的总容量直接推断整片 Flash 均可擦除。
+
+## 三层配置与本次覆盖
+
+| 来源，由高到低 | 建议内容 | 合并规则 |
+|---|---|---|
+| 显式调用参数 | 本次操作、来源模式、构建编号或固件标识、探针 SN、频率、输出方式、厂商程序位置 | 仅本次有效。可选取已有清单项，不能借路径替换已选目标的语义 |
+| 本机配置 | 工具绝对路径、常用探针序列号、设备别名及本机日志根 | 建议采用工程外的用户配置区，按工程键隔离。D06 暂缓，序列号只用于选择 |
+| 项目配置 | 项目标识、硬件依据、通信参数、固件清单、默认目标、场景及恢复策略 | 建议在工程根维护 programmer.yaml 并随项目版本化。路径以该文件所在目录为基准 |
+| 工具默认值 | 输出模式、有限重试参数、日志目录约定 | 补齐未指定的可选项。缺少必须由项目给出的字段时报错 |
+
+三层持久配置叠加一次调用覆盖。显式指定但解析失败的值直接报错，不能悄悄换用低优先级来源。逐字段记录最终值与来源。路径中的空格、逗号、括号和中文视作路径内容。完整清单按标识选择，禁止逐字段拼出一个未定义的固件。 优先级仅在该字段允许覆盖时生效。
+
+| 数据项 | 语义、单位及有效性 | 冲突时的处理 |
+|---|---|---|
+| project / target | 工程、板型、芯片型号、可核对的设备族及容量。容量统一转为字节 | 目标族或容量冲突则停止。只读到族号时报告其精度，不宣称完整料号已经实测 |
+| transport / reset | 首版拟验基线 SWD。频率单位 kHz，取可用正数档位。记录 NRST 是否接线 | 无 NRST 时采用软件复位。请求硬件复位且接线不符时在发出命令前拒绝 |
+| image / scenario | 固件标识、用途、适用板型、默认项、场景、构建预设、格式、相对路径、来源标识、验证条件和恢复项 | 重名、循环恢复、场景与显式目标冲突均返回字段与来源 |
+| address / length | 地址按字节，长度为正，采用左闭右开范围。换算后检查溢出及实际容量 | 起址缺失、越界、段冲突、空镜像按 5xxx 处理。擦除边界另按 R-04 检查 |
+| environment / output | 工具路径与版本、Text 或 JSON、日志位置 | 工具不可用见 M05。输出与写日志故障见 M04 |
+
+## 配置兼容与场景归属
+
+**M01.5 · R-09**　每层在合并前校验版本、字段类型、单位、允许范围和唯一性。项目键按明确工程根和项目标识确定。工程相对路径以项目配置文件所在目录为基准，本机路径以本机配置目录为基准，显式相对路径以调用目录为基准。解析后在执行计划中使用规范化路径。
+
+| 情形 | 解析和反馈 |
+|---|---|
+| 缺少必需配置版本、版本不支持、重复键、未知字段、同一清单项重复 | 停止并定位到文件、层级和字段。重复键在解析阶段发现，不采用最后一个值。无项目的纯环境诊断可独立运行 |
+| 本机或命令行要求改写镜像身份、起址、摘要、可擦范围或保留区 | 拒绝覆盖这些字段。允许选择已登记的项目项，不拼接新的内容与地址。调整关键字段需重新确认对应配置并产生新计划 |
+| 完整回归包含 Debug 或台架子用例 | 由顶层场景在开始时确定本轮唯一恢复责任方、策略和快照。子用例只上报结果，同轮不得另发恢复。多个同级恢复意图冲突则在切换前停止 |
+| 工具升级或回退 | 先按 [M05 兼容约定](05-delivery.html#兼容记录)核对读取能力。执行中不迁移配置，日志记录配置格式版本与生效来源 |
+
+## 两类入口
+
+**M01.2 · Q-01 · C 已确认**　来源决定证据。先核对项目、芯片、清单、预设或制品编号，再从核验过的副本解析有效段。禁止按文件时间、尺寸或版本字符串猜测来源。
+
+| 默认场景 | 来源 | 下载前的判据 |
+|---|---|---|
+| Codex 修改代码后下载、开发自测 | **Build** | 对应本轮的构建成功，任务编号、清单目标、预设、文件和摘要全部相符 |
+| 重复测试同一份已确认固件 | **Artifact** | 使用已经确认的制品记录和预存摘要，允许复用本轮已固定的副本 |
+| 历史发布版本下载 | **Artifact** | 明确选择已登记清单项及对应版本，按预存摘要复核，无需重新编译 |
+| 恢复正式固件 | **Artifact** | 只接受所属测试任务在测试前固定的正式固件快照及其预存摘要 |
+
+### Build 的构建记录
+
+构建工具或上层流程在构建开始时分配唯一构建任务编号，在成功后生成对应记录。烧录请求携带预期构建编号。M01 比较请求、记录和实物，不能用目录中上一次成功的记录补位。构建任务编号与烧录任务编号分别保存。
+
+| 数据组 | 记录内容 | 核验规则 |
+|---|---|---|
+| 本轮身份 | 构建任务编号、项目、目标芯片、固件项和预设 | 必须与本轮请求及当前清单一致。同名 ELF 不足以区分 Debug 和 Shell |
+| 构建结果 | 完成时间、成功状态、版本、产物路径、字节数、文件 SHA-256 | 构建失败、记录缺失、编号错位、文件或摘要变化立即停止。成功的增量构建允许沿用相同字节与修改时间 |
+| 可选溯源 | Git 提交、工作区是否有未提交修改 | 供定位和复现，不能单独证明固件由本轮构建产生 |
+
+**并发边界**　两个 Chat 优先使用独立构建目录。共用目录时，上层需串行安排构建、产物确认、摘要记录和快照交接。探针锁只保护设备访问，无法避免两个构建过程交叉改写同一文件。构建失败即终止该请求，禁止自动切到 Artifact，也不触发恢复。
+
+### Artifact 的已登记固件
+
+首次登记时确认来源、项目、目标、清单项、版本或可追溯的制品编号、格式、文件位置、地址依据和 SHA-256。BIN 首次登记必须将起始地址与摘要一起确认。后续对照已确认的记录，可直接复用。不得临时以待烧录文件的实测摘要覆盖预存摘要。来源不明时暂停并提示确认。已知摘要不一致时停止并报告，不能以一次确认跳过内容核对。
+
+**自动选择的边界。** Skill 从用例读取目标固件、测试环境和验证方式。AI 在已确认的清单中选择唯一匹配项，M01 再独立校验。若有多个候选，由上层请用户选定。台架、应答设备或人工观察条件未满足时，先报告缺项，不把用例记为通过。
+
+构建任务无场景且未显式选择固件时可取清单默认项。独立下载已有固件仍需明确选择。有场景但找不到唯一目标时，不回退默认项。若显式目标与所选用例不一致，输出候选与原因交调用者处理。文件修改时间不参与决策。
+
+## 快照生命周期
+
+**M01.4 · Q-01、Q-02、R-01**　固件摘要对应文件全部字节。计划摘要将该文件与目标、写入和擦除语义绑定。Flash 校验只比较有效装载字节。三者分别留证。
+
+1. 按来源取得预期摘要，在任务独占路径创建固件私有快照，复算副本 SHA-256。只有与预期相等才发布快照标识。复制中断、空间不足或内容改变时，不交付半成品。
+2. 从同一副本解析格式、地址段和字节数。按下文生成完整计划，将预期摘要保存在独立于快照文件的任务记录中。原目录出现同名新文件不会替换本轮计划。
+3. 仅在前置核对完成并保存预期证据后，交付可执行计划引用。日志保存来源、摘要与状态，不含固件全文。临时副本路径与持久快照引用分别管理。
+
+| 副本 | 创建时间与维护方 | 结束条件 |
+|---|---|---|
+| 单次写入副本 | 每次调用由 M01 创建并交 M03 使用，Build 与 Artifact 一致 | 本次厂商进程退出后可清理。单次任务计划不跨调用复用 |
+| 正式固件恢复快照 | `on_success` 或 `always` 由上层在切换前委托 M01 固定。父任务保留原文件、完整计划、清单版本、快照号和独立预期双摘要 | 子任务不得清理父快照。恢复成功且证据归档后按保留策略清理。异常、跳过或需保留现场时保留并记录原因 |
+| 无恢复计划 | `never` 不要求准备正式固件 | 不影响测试固件自己的写入副本和摘要核对 |
+
+**例**　开测前固定 Application A。测试期间仅构建目录产物变为 B，仍按 A 的计划恢复。若正式固件清单的起始地址、摘要、关键布局或策略已变化，则阻止自动恢复，不能按新参数重建旧计划。A 缺失或不完整时，切换前不写测试固件，切换后不发起恢复。
+
+## LCM 清单核对样例
+
+以下由当前 `6_lcm_app` 工程推导，作为试点输入，未写入任何工程配置。
+
+| 固件标识与预设 | 工程内的 ELF 产物 | 适用场景 |
+|---|---|---|
+| application · Application | `build/Application/lcm.elf` | 日常应用和 Shell，默认目标，优先 ELF。另有同目录 lcm.bin |
+| debug · Debug | `build/Debug/6_lcm_app.elf` | USART6 原始字节回显 |
+| rs485-bench · RS485-Bench | `build/RS485-Bench/6_lcm_app.elf` | 带应答设备的 RS485 台架 |
+| shell · Shell | `build/Shell/6_lcm_app.elf` | 独立 Shell |
+| shell-bench · Shell-Bench | `build/Shell-Bench/6_lcm_app.elf` | Shell 与交互台架 |
+
+相同的文件名不能区分后四个预设。`development` 是工程当前缺省版本字符串，本身无法区分两次构建。若上层要求版本一致性，应给出可比的本次构建标识，并由项目适配层解释串口信息。清单记录预计输出，不能证明这些文件都已构建。
+
+### M01.3 · 不同格式归一成有效段
+
+| 格式 | 地址和有效字节来源 | 评审时要核对的边界 |
+|---|---|---|
+| ELF | 优先使用已确认的 ELF，按可加载段的装载地址和文件实际字节生成有效段 | 与链接脚本、映射和项目清单交叉检查。运行于 RAM、初值位于 Flash 的数据按装载地址纳入。忽略零文件长度区和调试符号 |
+| Intel HEX | 校验数据记录、扩展地址和结束记录，重建稀疏地址段 | 与项目清单和预期地址区间比对。错误记录、地址回绕和冲突重叠报错。空洞不参与内容比较，仍需计算擦除影响 |
+| BIN | 清单或已确认发布记录明确起址，长度为文件实际字节数 | 有对应 ELF 时按同一构建的装载段与已知导出填充规则逐字节比对起址、长度及内容。仅有历史 BIN 时使用确认过的地址与摘要。不得自动填入通用起址 |
+
+仅处理声明支持的内部 Flash。拒绝空镜像、整型回绕、冲突重叠及无来源的起址。记录段起点、长度及对应的文件数据或解码记录。合并同地址同内容的重复覆盖后按地址排序，按唯一有效字节计数。厂商装载行为无法与段表对应时，保持该组合未验证。
+
+## 擦除范围
+
+**M01.6 · R-04 · C 已确认**　先确认哪些空间属于项目，再把可能的全部擦除副作用与该空间比较。容量合法只是第一步。
+
+| 范围 | 产生方式 | 检查 |
+|---|---|---|
+| Write Range · 有效写入范围 | 由 ELF、HEX、BIN 的有效字节逐段生成 | 检查起点、长度、上界和物理映射，额外编程对齐或填充单独列入可能影响范围 |
+| Erase Range · 潜在擦除范围 | 每段映射到实际 Bank 与相交的物理扇区，取并集并去重。再按后端行为扩大至最大可能范围 | 空洞两端不默认连成一个大区间。若厂商会跨洞或整片擦除，则纳入相应范围。不得只按有效长度估算 |
+| Verify Range · 校验范围 | 按已确认的有效段和比较规则生成 | 全部有效字节都应有依据。空洞、邻接区及尾部数据的保持性另行观察，镜像校验通过不能证明这些区域完好 |
+
+1. 识别芯片与实际 Flash 起点、容量、Bank 映射、扇区边界及物理编程对齐。支持不等长扇区。缺少芯片布局资料或实测与计划不一致时，拒绝写入。M02 的锁内核对不能静默改写候选计划。
+2. 简单工程首次确认可用程序 Flash 范围，允许明确声明整片程序区可用，无须强制建立分区表。多分区工程可定义 Bootloader、Application、参数和日志区。检查定义无歧义、无越界，保留范围优先。声明的分区边界不等于实际扇区边界。
+3. 向 [M05](05-delivery.html#兼容记录)取得执行方式的最大影响上界。对写入、扩展编程和潜在擦除范围逐一检查，须完全落在该固件允许范围内，且均不与任何保留区相交。所涉扇区全部可用时允许尾段未填满。无法证明边界、存在共享保留数据或发生冲突时在擦写前停止，报告扇区及冲突区间。
+4. 首版不做共享扇区自动读改写（RMW），不以整片擦除作为失败后的降级动作。保留增量烧录选项，实测前不设为默认。增量编译仅影响构建，增量写入仍须满足同样的范围检查。
+
+![LCM Application 有效范围、覆盖扇区以及最后一个扇区的潜在额外影响][erase]
+
+图 3a　R-04 ｜ A03、A05、A08。基于现有文件计算的条件示例，未对板卡执行擦除。[图源](figures/erase.svg)
+
+**LCM 算例**　[STM32H533 器件头文件](https://github.com/STMicroelectronics/cmsis-device-h5/blob/main/Include/stm32h533xx.h)的普通扇区大小为 0x2000 字节。已核对的 Application ELF 文件为 778,780 字节，含数据的两段为 47,188 和 176 字节，共 47,364 字节，与同次核对的 BIN 一致。按 `[0x08000000, 0x0800B904)` 计算，覆盖扇区 0～5。若只整扇区擦除这六个扇区，影响至 0x0800C000（不含），多出 1,788 字节。此数值不能作为所有写入模式的上限，也不证明该区域有业务数据。
+
+## 完整烧录计划
+
+**M01.7 · R-01 · C 已确认**　恢复计划与测试固件计划分别冻结。来源、文件和装载位置必须能交叉核对，第一次登记错误不能靠重新计算摘要发现。
+
+| 绑定对象 | 进入计划摘要的关键内容 |
+|---|---|
+| 工程与目标 | 项目标识、硬件版本、目标芯片约束、Flash 容量、布局版本、Bank 与扇区映射 |
+| 文件与来源 | 清单标识与关键配置版本、Build 或 Artifact、构建或制品编号、格式、文件大小、固件 SHA-256、稳定快照引用 |
+| 写入与核对 | 起始地址、按地址排序的有效段与长度、校验范围、地址依据和必要的对齐或填充语义 |
+| 擦除与执行 | 所涉扇区集合、允许与保留范围、选定后端与兼容能力版本、擦除方式及最大影响范围、操作与末尾动作 |
+
+**规范化建议**　固定计划格式版本，地址和长度用无符号字节整数，段、区间和扇区按稳定顺序列出，字段顺序固定，用 UTF-8 规范化序列化后计算 SHA-256。计划摘要本身不进入自身输入。预期值由父任务或可信初始记录独立保存，执行时从实际文件和冻结字段复算，不接受现场重新生成的两个预期值。
+
+**运行参数**　注释、任务临时路径、日志位置、Text 或 JSON、合法 SWD 频率和重试间隔不改变关键计划。文件复制到新的私有路径后仍须与原快照引用、格式及内容一致。实际路径由执行层单独核对。首次提交前核对关键配置、文件摘要、计划摘要及最终厂商参数。恢复使用原计划投影和正式快照，新请求号、子任务号及临时路径不改变计划。任何关键冲突均停止，保留原记录。
+
+## 验收观察点
+
+| 编号 | 输入与动作 | 预期证据 |
+|---|---|---|
+| A04 | 四个来源给出不同频率，显式值合法后再改成无效值 | 首轮来源为本次调用，次轮明确报错。原配置字节不变 |
+| A05 | 同名 Shell 与 Debug 镜像并存，指定 Shell。随后模拟本轮编译失败 | 首轮只出现 Shell 的快照与标识。次轮保留旧文件但厂商写入调用为零 |
+| A05 | 三种格式表示相同可装载内容，另给空洞、边界恰好合法与越界一字节样本 | 对有效字节生成可比段表。无效样本停止且未触碰设备 |
+| A10 | 运行时覆盖路径含中文和空格，读取结果来源 | 同一个有效值出现在两种输出中，原始工程与本机配置均未被改写 |
+
+**补充验证**　[A03、A05、A08 的验收路径](06-acceptance.html#评审决策验收)覆盖改地址不改文件、合法降频、跨分区、稀疏段及共享扇区。来源异常不能转入另一模式。
+
+---
+
+[技术设计总览](../../DESIGN.html)　/　[设备选择与互斥](02-device.html)　·　[返回页首](#top)
+
+[plan]: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjAiIGhlaWdodD0iNDY1IiB2aWV3Qm94PSIwIDAgOTIwIDQ2NSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj48dGl0bGUgaWQ9InRpdGxlIj5RLTAxIMK3IOWPjOaooeW8j+WbuuS7tuadpea6kOWSjOS7u+WKoeW/q+eFpzwvdGl0bGU+CjxkZWZzPjxtYXJrZXIgaWQ9ImEwIiByZWZYPSI4IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZmlsbD0iIzI3NjE1ZiIgZD0iTTAgMCBMOSA0IEwwIDhaIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYTEiIHJlZlg9IjgiIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI5IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBmaWxsPSIjOWY1MTEzIiBkPSJNMCAwIEw5IDQgTDAgOFoiLz48L21hcmtlcj48bWFya2VyIGlkPSJhMiIgcmVmWD0iOCIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGZpbGw9IiM1MzZmODciIGQ9Ik0wIDAgTDkgNCBMMCA4WiIvPjwvbWFya2VyPjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjkyMCIgaGVpZ2h0PSI0NjUiIGZpbGw9IiNmNWY5ZmEiIHJ4PSIxNCIvPgo8ZyBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBQaW5nRmFuZyBTQywgTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+Cjx0ZXh0IHg9IjIwIiB5PSIyOSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj5NMDEgICAvICAg5LuO5Lik5Liq5YWl5Y+j55Sf5oiQ5ZCM5LiA56eN5Ya757uT6K6h5YiSPC90ZXh0Pgo8cmVjdCB4PSIyMCIgeT0iNTEiIHdpZHRoPSI0MTAiIGhlaWdodD0iNzIiIHJ4PSI5IiBmaWxsPSIjMTczZDUwIiBzdHJva2U9IiMxNzNkNTAiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIyMjUiIHk9IjgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmIj5CdWlsZCAgwrcgIOacrOasoeaehOW7ujwvdGV4dD4KPHRleHQgeD0iMjI1IiB5PSIxMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiNkNmVlZWUiPuacrOi9ruaIkOWKn+iusOW9leOAgeaehOW7uue8luWPt+OAgemihOiuvuWSjCBTSEEtMjU2PC90ZXh0Pgo8cmVjdCB4PSI0OTAiIHk9IjUxIiB3aWR0aD0iNDEwIiBoZWlnaHQ9IjcyIiByeD0iOSIgZmlsbD0iI2U3ZWZmOSIgc3Ryb2tlPSIjYTFiYWQyIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iNjk1IiB5PSI4MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEzM2E0YSI+QXJ0aWZhY3QgIMK3ICDlt7LmnInlm7rku7Y8L3RleHQ+Cjx0ZXh0IHg9IjY5NSIgeT0iMTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2M1YjcwIj7lt7Lnoa7orqTnmoTmuIXljZXpobnjgIHmnaXmupDlkozpooTlrZggU0hBLTI1NjwvdGV4dD4KPHBhdGggZD0iTTIyNSAxMjMgVjE0OSBIMzgwIFYxNzQiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2EwKSIvPgo8cGF0aCBkPSJNNjk1IDEyMyBWMTQ5IEg1NDAgVjE3NCIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+CjxyZWN0IHg9IjI2NCIgeT0iMTc1IiB3aWR0aD0iMzkyIiBoZWlnaHQ9IjcyIiByeD0iOSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjOTRiOWJjIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iNDYwIiB5PSIyMDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMzNhNGEiPuS6pOWPieaguOWvuemhueebruOAgeWcsOWdgOS4juadpea6kDwvdGV4dD4KPHRleHQgeD0iNDYwIiB5PSIyMjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzYzViNzAiPuadpea6kOW/hemhu+WMuemFjeOAgkJ1aWxkIOWksei0peebtOaOpeWBnOatojwvdGV4dD4KPHBhdGggZD0iTTQ2MCAyNDcgVjI5OSIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+Cjx0ZXh0IHg9IjQ5MCIgeT0iMjc5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7ljLnphY08L3RleHQ+CjxyZWN0IHg9IjI2NCIgeT0iMzAwIiB3aWR0aD0iMzkyIiBoZWlnaHQ9IjcyIiByeD0iOSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjOTRiOWJjIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iNDYwIiB5PSIzMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMzNhNGEiPuWbuuWumuWJr+acrOOAgeacieaViOauteWSjOaTpumZpOaWueW8jzwvdGV4dD4KPHRleHQgeD0iNDYwIiB5PSIzNTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzYzViNzAiPuaguOWvueWPr+eUqOi+ueeVjO+8jOS/neWtmOWbuuS7tuS4juiuoeWIkiBTSEEtMjU2PC90ZXh0Pgo8cmVjdCB4PSIxNSIgeT0iMjk5IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjcyIiByeD0iOSIgZmlsbD0iI2ZmZjBkYiIgc3Ryb2tlPSIjZGNhNDY0IiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iMTIwIiB5PSIzMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM5MTQ2MDciPuWBnOatouW5tuaKpeWRijwvdGV4dD4KPHRleHQgeD0iMTIwIiB5PSIzNTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM5MTQ2MDciPuS4jeaUuemAieWFtuS7luWbuuS7tjwvdGV4dD4KPHBhdGggZD0iTTI2NCAyMTEgSDEyMCBWMjk4IiBzdHJva2U9IiM5ZjUxMTMiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhMSkiLz4KPHRleHQgeD0iMTg0IiB5PSIyMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM5MTQ2MDciPuadpea6kOWtmOeWkeaIluS4jeespjwvdGV4dD4KPHBhdGggZD0iTTI4MCAzNzIgVjQwMSBIMTIwIFYzNzIiIHN0cm9rZT0iIzlmNTExMyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2ExKSIvPgo8dGV4dCB4PSIyMDAiIHk9IjQyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzkxNDYwNyI+5pGY6KaB5oiW6L6555WM5Yay56qBPC90ZXh0Pgo8cmVjdCB4PSI2OTUiIHk9IjI5OSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiNkZmYzZWQiIHN0cm9rZT0iIzYzYTk5ZiIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjgwMCIgeT0iMzMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7kuqTnu5kgTTAyIC8gTTAzPC90ZXh0Pgo8dGV4dCB4PSI4MDAiIHk9IjM1MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzNjNWI3MCI+5YaZ5YmN5aSN566X5bm25qC45a+55a6e5Y+CPC90ZXh0Pgo8cGF0aCBkPSJNNjQ3IDM3MiBWNDAxIEg4MDAgVjM3MiIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+Cjx0ZXh0IHg9IjcyMSIgeT0iNDI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7lpI3moLjpgJrov4c8L3RleHQ+Cjx0ZXh0IHg9IjQ2MCIgeT0iNDUxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2M1YjcwIj7niYjmnKzlrZfnrKbkuLLjgIHmlofku7bml7bpl7Tlkoznm67lvZXkuK3nmoTmnIDmlrDmlofku7blnYfkuI3og73ku6Pmm7/mnKzmrKHmnaXmupDorrDlvZXjgII8L3RleHQ+CjwvZz48L3N2Zz4=
+[erase]: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjAiIGhlaWdodD0iNDAxIiB2aWV3Qm94PSIwIDAgOTIwIDQwMSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj48dGl0bGUgaWQ9InRpdGxlIj5SLTA0IOeOsOacieagt+acrOaMieaZrumAmuaJh+WMuuiuoeeul+eahOmineWkluW9seWTjTwvdGl0bGU+CjxkZWZzPjxtYXJrZXIgaWQ9ImEwIiByZWZYPSI4IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZmlsbD0iIzI3NjE1ZiIgZD0iTTAgMCBMOSA0IEwwIDhaIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYTEiIHJlZlg9IjgiIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI5IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBmaWxsPSIjOWY1MTEzIiBkPSJNMCAwIEw5IDQgTDAgOFoiLz48L21hcmtlcj48bWFya2VyIGlkPSJhMiIgcmVmWD0iOCIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGZpbGw9IiM1MzZmODciIGQ9Ik0wIDAgTDkgNCBMMCA4WiIvPjwvbWFya2VyPjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjkyMCIgaGVpZ2h0PSI0MDEiIGZpbGw9IiNmNWY5ZmEiIHJ4PSIxNCIvPgo8ZyBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBQaW5nRmFuZyBTQywgTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+Cjx0ZXh0IHg9IjIyIiB5PSIyOSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj5NMDEuNiAgIC8gICBMQ00gQXBwbGljYXRpb24g55qE5pyJ5pWI6IyD5Zu05LiO5Y+v6IO95pOm6Zmk6IyD5Zu0PC90ZXh0Pgo8dGV4dCB4PSIyNCIgeT0iNjciIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEzM2E0YSI+MHgwODAwMDAwMDwvdGV4dD4KPHRleHQgeD0iODk4IiB5PSI2NyIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEzM2E0YSI+MHgwODAwQzAwMO+8iOS4jeWQq++8iTwvdGV4dD4KPHJlY3QgeD0iMjQiIHk9IjgxIiB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjU2IiByeD0iMyIgZmlsbD0iI2RmZjNlZCIgc3Ryb2tlPSIjNjNhOTlmIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iOTYiIHk9IjExNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+5omH5Yy6IDA8L3RleHQ+CjxyZWN0IHg9IjE3MCIgeT0iODEiIHdpZHRoPSIxNDQiIGhlaWdodD0iNTYiIHJ4PSIzIiBmaWxsPSIjZGZmM2VkIiBzdHJva2U9IiM2M2E5OWYiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIyNDIiIHk9IjExNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+5omH5Yy6IDE8L3RleHQ+CjxyZWN0IHg9IjMxNiIgeT0iODEiIHdpZHRoPSIxNDQiIGhlaWdodD0iNTYiIHJ4PSIzIiBmaWxsPSIjZGZmM2VkIiBzdHJva2U9IiM2M2E5OWYiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIzODgiIHk9IjExNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+5omH5Yy6IDI8L3RleHQ+CjxyZWN0IHg9IjQ2MiIgeT0iODEiIHdpZHRoPSIxNDQiIGhlaWdodD0iNTYiIHJ4PSIzIiBmaWxsPSIjZGZmM2VkIiBzdHJva2U9IiM2M2E5OWYiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI1MzQiIHk9IjExNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+5omH5Yy6IDM8L3RleHQ+CjxyZWN0IHg9IjYwOCIgeT0iODEiIHdpZHRoPSIxNDQiIGhlaWdodD0iNTYiIHJ4PSIzIiBmaWxsPSIjZGZmM2VkIiBzdHJva2U9IiM2M2E5OWYiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI2ODAiIHk9IjExNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+5omH5Yy6IDQ8L3RleHQ+CjxyZWN0IHg9Ijc1NCIgeT0iODEiIHdpZHRoPSIxNDQiIGhlaWdodD0iNTYiIHJ4PSIzIiBmaWxsPSIjZGZmM2VkIiBzdHJva2U9IiM2M2E5OWYiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8cmVjdCB4PSI4NjciIHk9IjgyIiB3aWR0aD0iMzAiIGhlaWdodD0iNTQiIHJ4PSIxIiBmaWxsPSIjZmZlMWIwIiBzdHJva2U9IiNkY2E0NjQiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI4MDkiIHk9IjExNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+5omH5Yy6IDU8L3RleHQ+Cjx0ZXh0IHg9IjI0IiB5PSIxNjEiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzNjNWI3MCI+6Iul5Y+q5pOm6Zmk6L+Z5YWt5Liq5pmu6YCa5omH5Yy677yM5YWx5b2x5ZONIDQ5LDE1MiDlrZfoioLjgII8L3RleHQ+CjxwYXRoIGQ9Ik03NTQgMTM4IEwyNCAyMDkiIHN0cm9rZT0iIzUzNmY4NyIgc3Ryb2tlLXdpZHRoPSIxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNSIgLz4KPHBhdGggZD0iTTg5OCAxMzggVjIwOSIgc3Ryb2tlPSIjNTM2Zjg3IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA1IiAvPgo8dGV4dCB4PSIyNSIgeT0iMTkwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMzNhNGEiPuaUvuWkp+aJh+WMuiA1PC90ZXh0Pgo8cmVjdCB4PSIyNCIgeT0iMjEwIiB3aWR0aD0iNjg0IiBoZWlnaHQ9IjYxIiByeD0iMyIgZmlsbD0iIzE3M2Q1MCIgc3Ryb2tlPSIjMTczZDUwIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHJlY3QgeD0iNzA5IiB5PSIyMTAiIHdpZHRoPSIxODkiIGhlaWdodD0iNjEiIHJ4PSIzIiBmaWxsPSIjZmZmMGRiIiBzdHJva2U9IiNkY2E0NjQiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIzNjUiIHk9IjI0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+5Zu65Lu25pyJ5pWI6YOo5YiGICDCtyAgNiw0MDQg5a2X6IqCPC90ZXh0Pgo8dGV4dCB4PSI4MDQiIHk9IjI0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzkxNDYwNyI+6aKd5aSWIDEsNzg4IOWtl+iKgjwvdGV4dD4KPHRleHQgeD0iMjQiIHk9IjI5NCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTMzYTRhIj4weDA4MDBBMDAwPC90ZXh0Pgo8dGV4dCB4PSI3MDgiIHk9IjI5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzkxNDYwNyI+MHgwODAwQjkwNDwvdGV4dD4KPHRleHQgeD0iODk4IiB5PSIyOTQiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMzNhNGEiPjB4MDgwMEMwMDA8L3RleHQ+CjxyZWN0IHg9IjI0IiB5PSIzMTMiIHdpZHRoPSI4NzQiIGhlaWdodD0iNjciIHJ4PSI4IiBmaWxsPSIjZTdlZmY5IiBzdHJva2U9IiNhMWJhZDIiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI0NjEiIHk9IjM0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEzM2E0YSI+5pyJ5pWI5q615qCh6aqM6YCa6L+H77yM5LiN6IO96K+B5piO5bC+6YOo5pWw5o2u5pyq6KKr5pOm6Zmk44CCPC90ZXh0Pgo8dGV4dCB4PSI0NjEiIHk9IjM2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzNjNWI3MCI+6Iul5pyA5aSn5b2x5ZON5raJ5Y+K5L+d55WZ5Yy677yM5oiW5ZCO56uv5peg5rOV6K+B5piO5pOm6Zmk6IyD5Zu05ruh6Laz6L6555WM77yM5YiZ5Zyo5o+Q5Lqk5YmN5YGc5q2i44CCPC90ZXh0Pgo8L2c+PC9zdmc+

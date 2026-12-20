@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="465" viewBox="0 0 920 465" role="img" aria-labelledby="title"><title id="title">Q-01 · 双模式固件来源和任务快照</title>
+<defs><marker id="a0" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#27615f" d="M0 0 L9 4 L0 8Z"/></marker><marker id="a1" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#9f5113" d="M0 0 L9 4 L0 8Z"/></marker><marker id="a2" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#536f87" d="M0 0 L9 4 L0 8Z"/></marker></defs>
+<rect width="920" height="465" fill="#f5f9fa" rx="14"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="20" y="29" text-anchor="start" font-size="15" font-weight="700" fill="#056a60">M01   /   从两个入口生成同一种冻结计划</text>
+<rect x="20" y="51" width="410" height="72" rx="9" fill="#173d50" stroke="#173d50" stroke-width="1.35"/>
+<text x="225" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Build  ·  本次构建</text>
+<text x="225" y="105" text-anchor="middle" font-size="15" font-weight="400" fill="#d6eeee">本轮成功记录、构建编号、预设和 SHA-256</text>
+<rect x="490" y="51" width="410" height="72" rx="9" fill="#e7eff9" stroke="#a1bad2" stroke-width="1.35"/>
+<text x="695" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">Artifact  ·  已有固件</text>
+<text x="695" y="105" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">已确认的清单项、来源和预存 SHA-256</text>
+<path d="M225 123 V149 H380 V174" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<path d="M695 123 V149 H540 V174" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<rect x="264" y="175" width="392" height="72" rx="9" fill="#ffffff" stroke="#94b9bc" stroke-width="1.35"/>
+<text x="460" y="206" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">交叉核对项目、地址与来源</text>
+<text x="460" y="229" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">来源必须匹配。Build 失败直接停止</text>
+<path d="M460 247 V299" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="490" y="279" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">匹配</text>
+<rect x="264" y="300" width="392" height="72" rx="9" fill="#ffffff" stroke="#94b9bc" stroke-width="1.35"/>
+<text x="460" y="331" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">固定副本、有效段和擦除方式</text>
+<text x="460" y="354" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">核对可用边界，保存固件与计划 SHA-256</text>
+<rect x="15" y="299" width="210" height="72" rx="9" fill="#fff0db" stroke="#dca464" stroke-width="1.35"/>
+<text x="120" y="330" text-anchor="middle" font-size="17" font-weight="700" fill="#914607">停止并报告</text>
+<text x="120" y="353" text-anchor="middle" font-size="15" font-weight="400" fill="#914607">不改选其他固件</text>
+<path d="M264 211 H120 V298" stroke="#9f5113" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+<text x="184" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#914607">来源存疑或不符</text>
+<path d="M280 372 V401 H120 V372" stroke="#9f5113" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+<text x="200" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#914607">摘要或边界冲突</text>
+<rect x="695" y="299" width="210" height="72" rx="9" fill="#dff3ed" stroke="#63a99f" stroke-width="1.35"/>
+<text x="800" y="330" text-anchor="middle" font-size="17" font-weight="700" fill="#056a60">交给 M02 / M03</text>
+<text x="800" y="353" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">写前复算并核对实参</text>
+<path d="M647 372 V401 H800 V372" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="721" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">复核通过</text>
+<text x="460" y="451" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">版本字符串、文件时间和目录中的最新文件均不能代替本次来源记录。</text>
+</g></svg>

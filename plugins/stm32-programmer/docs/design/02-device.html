@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="fd311814bd9808bbefe088d4844d9bce7c2f05bf16c3a766a3a484cbc06f80fd">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>02 · 设备选择与互斥 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="02-device.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#从枚举到交接">从枚举到交接</a>
+<a href="#多探针选择规则">多探针选择规则</a>
+<a href="#互斥与清理">互斥与清理</a>
+<a href="#连接方式与硬件边界">连接方式与硬件边界</a>
+<a href="#跨任务确认目标">跨任务确认目标</a>
+<a href="#验收观察点">验收观察点</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="02--设备选择与互斥" class="level1">
+<h1>02 · 设备选择与互斥</h1>
+<p><strong>STM32 Programmer　·　v0.1.0 首版　·　设计稿 0.3　·　评审决策已回写</strong></p>
+<p><a href="../../DESIGN.html">技术设计总览</a>　/　<a href="01-plan.html">配置与固件选择</a>　/　<a href="03-program.html">烧录、校验与恢复</a></p>
+<p><strong>M02　D02～D04、D07、D09 · Q-02 · R-02、R-04、R-08 ｜ A02～A04、A07、A09、A11</strong>　一个探针在同一时刻只服务一个设备操作。跨多次操作的测试还需确认会话归属和目标连续性。D06 的设备注册与长期绑定仍暂缓。</p>
+<section id="从枚举到交接" class="level2">
+<h2>从枚举到交接</h2>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjAiIGhlaWdodD0iMzMyIiB2aWV3Qm94PSIwIDAgOTIwIDMzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj48dGl0bGUgaWQ9InRpdGxlIj5NMDIgICAvICAg5ZCM5LiA5o6i6ZKI5ZCM5pe25Y+q5Lqk57uZ5LiA6aG55Lu75YqhPC90aXRsZT4KPGRlZnM+PG1hcmtlciBpZD0iYTAiIHJlZlg9IjgiIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI5IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBmaWxsPSIjMjc2MTVmIiBkPSJNMCAwIEw5IDQgTDAgOFoiLz48L21hcmtlcj48bWFya2VyIGlkPSJhMSIgcmVmWD0iOCIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGZpbGw9IiM5ZjUxMTMiIGQ9Ik0wIDAgTDkgNCBMMCA4WiIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImEyIiByZWZYPSI4IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZmlsbD0iIzUzNmY4NyIgZD0iTTAgMCBMOSA0IEwwIDhaIi8+PC9tYXJrZXI+PC9kZWZzPgo8cmVjdCB3aWR0aD0iOTIwIiBoZWlnaHQ9IjMzMiIgZmlsbD0iI2Y1ZjlmYSIgcng9IjE0Ii8+CjxnIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIFBpbmdGYW5nIFNDLCBOb3RvIFNhbnMgQ0pLIFNDLCBzYW5zLXNlcmlmIj4KPHRleHQgeD0iMjAiIHk9IjI4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTZhNjAiPk0wMiAgIC8gICDlkIzkuIDmjqLpkojlkIzml7blj6rkuqTnu5nkuIDpobnku7vliqE8L3RleHQ+CjxyZWN0IHg9IjIwIiB5PSI0OSIgd2lkdGg9IjI1MCIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiMxNzNkNTAiIHN0cm9rZT0iIzE3M2Q1MCIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjE0NSIgeT0iODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmYiPuWPkeeOsOaOoumSiDwvdGV4dD4KPHRleHQgeD0iMTQ1IiB5PSIxMDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiNkNmVlZWUiPuWIl+WHuueos+WumuW6j+WIl+WPt+S4juWPr+eUqOS/oeaBrzwvdGV4dD4KPHJlY3QgeD0iMzM1IiB5PSI0OSIgd2lkdGg9IjI1MCIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzk0YjliYyIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjQ2MCIgeT0iODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMzNhNGEiPumAieaLqeWUr+S4gOW6j+WIl+WPtzwvdGV4dD4KPHRleHQgeD0iNDYwIiB5PSIxMDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzYzViNzAiPuaYvuW8j+aMh+WumuS8mOWFiO+8jOemgeatouaNouacujwvdGV4dD4KPHJlY3QgeD0iNjUwIiB5PSI0OSIgd2lkdGg9IjI1MCIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzk0YjliYyIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9Ijc3NSIgeT0iODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMzNhNGEiPuafpeS8muivneW5tueUs+ivt+aTjeS9nOmUgTwvdGV4dD4KPHRleHQgeD0iNzc1IiB5PSIxMDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzYzViNzAiPuaMiSBTTiDkupLmlqXvvIzlhbbku5bkvJror53ov5Tlm57lv5k8L3RleHQ+CjxwYXRoIGQ9Ik0yNzAgODUgSDMzNCIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+CjxwYXRoIGQ9Ik01ODUgODUgSDY0OSIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+Cjx0ZXh0IHg9IjMwMyIgeT0iNzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTZhNjAiPuetm+mAiTwvdGV4dD4KPHRleHQgeD0iNjE4IiB5PSI3NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+56Gu5a6aPC90ZXh0Pgo8cGF0aCBkPSJNNzc1IDEyMSBWMjAxIiBzdHJva2U9IiMyNzYxNWYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhMCkiLz4KPHRleHQgeD0iODEwIiB5PSIxNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTZhNjAiPuaIkOWKnzwvdGV4dD4KPHJlY3QgeD0iNjUwIiB5PSIyMDIiIHdpZHRoPSIyNTAiIGhlaWdodD0iNzIiIHJ4PSI5IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiM5NGI5YmMiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI3NzUiIHk9IjIzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEzM2E0YSI+6ZSB5YaF5qC45a+555uu5qCH5LiO5biD5bGAPC90ZXh0Pgo8dGV4dCB4PSI3NzUiIHk9IjI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzNjNWI3MCI+5oGi5aSN5YmN5YaN5qyh5qC45a+56Lqr5Lu95LiO6L+e57ut5oCnPC90ZXh0Pgo8cGF0aCBkPSJNNjUwIDIzOCBINTg2IiBzdHJva2U9IiMyNzYxNWYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhMCkiLz4KPHRleHQgeD0iNjE4IiB5PSIyMjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTZhNjAiPuWMuemFjTwvdGV4dD4KPHJlY3QgeD0iMzM1IiB5PSIyMDIiIHdpZHRoPSIyNTAiIGhlaWdodD0iNzIiIHJ4PSI5IiBmaWxsPSIjZGZmM2VkIiBzdHJva2U9IiM2M2E5OWYiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI0NjAiIHk9IjIzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+5oyB5pyJ5pON5L2c6ZSB5Lqk57uZIE0wMzwvdGV4dD4KPHRleHQgeD0iNDYwIiB5PSIyNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzYzViNzAiPuacrOasoeaUtuWwvumHiuaUvuaTjeS9nOmUgTwvdGV4dD4KPHJlY3QgeD0iMjAiIHk9IjIwMiIgd2lkdGg9IjI1MCIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiNmZmYwZGIiIHN0cm9rZT0iI2RjYTQ2NCIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjE0NSIgeT0iMjMzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjOTE0NjA3Ij7nu4jmraLmnKzmrKHor7fmsYI8L3RleHQ+Cjx0ZXh0IHg9IjE0NSIgeT0iMjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjOTE0NjA3Ij7miqXlkYrml6Dorr7lpIfmiJblgJnpgInkuI3llK/kuIA8L3RleHQ+CjxwYXRoIGQ9Ik00NjAgMTIxIFYxNjAgSDE0NSBWMjAxIiBzdHJva2U9IiM5ZjUxMTMiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhMSkiLz4KPHRleHQgeD0iMjg3IiB5PSIxNTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM5MTQ2MDciPuaXoOazleWUr+S4gOmAieaLqTwvdGV4dD4KPHRleHQgeD0iNDYwIiB5PSIzMDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUuNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzNjNWI3MCI+5pON5L2c6ZSB6YeK5pS+5ZCO77yM5pW06L2u5Lya6K+d5LuN5L+d55WZ44CC5aSW6YOo5o6l566h44CB5Y6f5p2/5Y+Y5YyW5oiW5LqL5Lu257y65aSx5pe256aB5q2i6Ieq5Yqo5oGi5aSN44CCPC90ZXh0Pgo8L2c+PC9zdmc+" alt="枚举与筛选，选择唯一探针后取得跨进程互斥，锁内复核并交接" /></p>
+<p>图 4　M02.1 ｜ A04、A07。发现、占用和连接是三个不同状态。选中序列号后不再按列表次序挑选。<a href="figures/probe.svg">图源</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>所需输入与资源</th>
+<th>输出与副作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>list 枚举</td>
+<td>M05 选出的厂商程序。无需固件</td>
+<td>只枚举，不连接目标内核。本机结果保留可选择的完整 SN，持久记录见 <a href="04-results.html#输出与归档">M04</a></td>
+</tr>
+<tr>
+<td>info 信息</td>
+<td>唯一探针、传输接口。取得短期设备锁</td>
+<td>尝试非复位式读取族号、Flash 容量、电压等。缺失值明确标为未知，区别于数值零</td>
+</tr>
+<tr>
+<td>check 设备诊断</td>
+<td>可选项目预期、选定探针和所需能力。纯环境诊断由 M05 单独提供</td>
+<td>分开报告探针、连接、实测布局、身份读取能力及项目约束。省略项目时不能声称匹配通过</td>
+</tr>
+<tr>
+<td>交给 M03</td>
+<td>冻结计划或独立控制动作、SN、操作锁和核对结果。会话内操作附会话引用</td>
+<td>持锁核对实际芯片、可用容量、Bank 映射与计划。关键条件冲突或缺证时拒绝写入，不自行另选目标</td>
+</tr>
+</tbody>
+</table></div>
+<p>设备查询若只能通过影响运行的方式获取信息，返回能力限制。不能在信息查询失败后自动切到复位连接。SWD 确认的只是调试通道，串口收发不由本步骤证明。</p>
+</section>
+<section id="多探针选择规则" class="level2">
+<h2>多探针选择规则</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>枚举及配置条件</th>
+<th>选择结果</th>
+<th>调用者下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>没有可见探针</td>
+<td>返回设备不可用和厂商原始原因</td>
+<td>检查 USB 数据线、驱动与已占用程序。仅凭列表为空不能断言硬件故障</td>
+</tr>
+<tr>
+<td>一个探针，无指定目标或既有会话约束</td>
+<td>使用该 SN，并在锁内复核</td>
+<td>首次调用才可自动选择。恢复必须使用原 SN</td>
+</tr>
+<tr>
+<td>多个探针，仅一个匹配指定 SN</td>
+<td>只使用匹配项</td>
+<td>后续每次调用都显式传入相同 SN</td>
+</tr>
+<tr>
+<td>指定 SN 不存在，或标识重复、缺失</td>
+<td>禁止改用其他探针</td>
+<td>返回可用候选和可修正字段</td>
+</tr>
+<tr>
+<td>多个探针，无唯一条件</td>
+<td>返回需要选择的结果，不在 JSON 模式阻塞等待键盘</td>
+<td>上层询问或指定 SN 后发起新任务</td>
+</tr>
+<tr>
+<td>探针被其他程序占用</td>
+<td>立即报告占用。仅在有明确证据时标注占用者</td>
+<td>调用者关闭原调试会话后再试，不终止外部进程</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="互斥与清理" class="level2">
+<h2>互斥与清理</h2>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjAiIGhlaWdodD0iNTk2IiB2aWV3Qm94PSIwIDAgOTIwIDU5NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj48dGl0bGUgaWQ9InRpdGxlIj7kvJror53plIHkuI7ljZXmrKHmk43kvZzplIHnmoTmjIHmnInljLrpl7Q8L3RpdGxlPgo8ZGVmcz48bWFya2VyIGlkPSJhMCIgcmVmWD0iOCIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGZpbGw9IiMyNzYxNWYiIGQ9Ik0wIDAgTDkgNCBMMCA4WiIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImExIiByZWZYPSI4IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZmlsbD0iIzlmNTExMyIgZD0iTTAgMCBMOSA0IEwwIDhaIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYTIiIHJlZlg9IjgiIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI5IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBmaWxsPSIjNTM2Zjg3IiBkPSJNMCAwIEw5IDQgTDAgOFoiLz48L21hcmtlcj48L2RlZnM+CjxyZWN0IHdpZHRoPSI5MjAiIGhlaWdodD0iNTk2IiBmaWxsPSIjZjVmOWZhIiByeD0iMTQiLz4KPGcgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgUGluZ0ZhbmcgU0MsIE5vdG8gU2FucyBDSksgU0MsIHNhbnMtc2VyaWYiPgo8cmVjdCB4PSIxMiIgeT0iMTUiIHdpZHRoPSIxOTIiIGhlaWdodD0iNDIiIHJ4PSI5IiBmaWxsPSIjMTczZDUwIiBzdHJva2U9IiMxNzNkNTAiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIxMDgiIHk9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmIj7mtYvor5XmtYHnqIsgQTwvdGV4dD4KPHBhdGggZD0iTTEwOCA1NyBWNTgwIiBzdHJva2U9IiM1MzZmODciIHN0cm9rZS13aWR0aD0iMS4zIiBmaWxsPSJub25lIiBzdHJva2UtZGFzaGFycmF5PSI2IDUiIC8+CjxyZWN0IHg9IjI0Ni42NjY2NjY2NjY2NjY2MyIgeT0iMTUiIHdpZHRoPSIxOTIiIGhlaWdodD0iNDIiIHJ4PSI5IiBmaWxsPSIjZGZmM2VkIiBzdHJva2U9IiM2M2E5OWYiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIzNDIuNjY2NjY2NjY2NjY2NjMiIHk9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7kvJror53kuI7mk43kvZzplIE8L3RleHQ+CjxwYXRoIGQ9Ik0zNDIuNjY2NjY2NjY2NjY2NjMgNTcgVjU4MCIgc3Ryb2tlPSIjNTM2Zjg3IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA1IiAvPgo8cmVjdCB4PSI0ODEuMzMzMzMzMzMzMzMzMjYiIHk9IjE1IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjQyIiByeD0iOSIgZmlsbD0iI2RmZjNlZCIgc3Ryb2tlPSIjNjNhOTlmIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iNTc3LjMzMzMzMzMzMzMzMzMiIHk9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7osIPnlKjmlrkgQjwvdGV4dD4KPHBhdGggZD0iTTU3Ny4zMzMzMzMzMzMzMzMzIDU3IFY1ODAiIHN0cm9rZT0iIzUzNmY4NyIgc3Ryb2tlLXdpZHRoPSIxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNSIgLz4KPHJlY3QgeD0iNzE2IiB5PSIxNSIgd2lkdGg9IjE5MiIgaGVpZ2h0PSI0MiIgcng9IjkiIGZpbGw9IiNkZmYzZWQiIHN0cm9rZT0iIzYzYTk5ZiIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjgxMiIgeT0iNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTZhNjAiPuWOguWVhiBDTEk8L3RleHQ+CjxwYXRoIGQ9Ik04MTIgNTcgVjU4MCIgc3Ryb2tlPSIjNTM2Zjg3IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA1IiAvPgo8cGF0aCBkPSJNMTA4IDEwNiBIMzQyLjY2NjY2NjY2NjY2NjYzIiBzdHJva2U9IiMyNzYxNWYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhMCkiLz4KPHJlY3QgeD0iMTYyLjYzMzMzMzMzMzMzMzMzIiB5PSI3NyIgd2lkdGg9IjEyNS4zOTk5OTk5OTk5OTk5OSIgaGVpZ2h0PSIyMyIgcng9IjIiIGZpbGw9IiNmNWY5ZmEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjIyNS4zMzMzMzMzMzMzMzMzMSIgeT0iOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUuMyIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEzM2E0YSI+MSAg5Y+W5b6X5pys6L2u5Lya6K+d6ZSBPC90ZXh0Pgo8cGF0aCBkPSJNMTA4IDE2NCBIMzQyLjY2NjY2NjY2NjY2NjYzIiBzdHJva2U9IiMyNzYxNWYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhMCkiLz4KPHJlY3QgeD0iMTYyLjYzMzMzMzMzMzMzMzMzIiB5PSIxMzUiIHdpZHRoPSIxMjUuMzk5OTk5OTk5OTk5OTkiIGhlaWdodD0iMjMiIHJ4PSIyIiBmaWxsPSIjZjVmOWZhIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIyMjUuMzMzMzMzMzMzMzMzMzEiIHk9IjE1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNS4zIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTMzYTRhIj4yICDnlLPor7fkuIvovb3mk43kvZzplIE8L3RleHQ+CjxwYXRoIGQ9Ik0xMDggMjIyIEg4MTIiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2EwKSIvPgo8cmVjdCB4PSIzNDguNyIgeT0iMTkzIiB3aWR0aD0iMjIyLjYiIGhlaWdodD0iMjMiIHJ4PSIyIiBmaWxsPSIjZjVmOWZhIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI0NjAiIHk9IjIxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNS4zIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTMzYTRhIj4zICDmoLjlr7nnm67moIfvvIzmiafooYzmtYvor5Xlm7rku7bkuIvovb08L3RleHQ+CjxwYXRoIGQ9Ik0xMDggMjgwIEgzNDIuNjY2NjY2NjY2NjY2NjMiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2EwKSIvPgo8cmVjdCB4PSIxNzAuNzMzMzMzMzMzMzMzMzIiIHk9IjI1MSIgd2lkdGg9IjEwOS4xOTk5OTk5OTk5OTk5OSIgaGVpZ2h0PSIyMyIgcng9IjIiIGZpbGw9IiNmNWY5ZmEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjIyNS4zMzMzMzMzMzMzMzMzMSIgeT0iMjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1LjMiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMzNhNGEiPjQgIOWPqumHiuaUvuaTjeS9nOmUgTwvdGV4dD4KPHBhdGggZD0iTTU3Ny4zMzMzMzMzMzMzMzMzIDMzOCBIMzQyLjY2NjY2NjY2NjY2NjYzIiBzdHJva2U9IiMyNzYxNWYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA1IiBtYXJrZXItZW5kPSJ1cmwoI2EwKSIvPgo8cmVjdCB4PSI0MDUuNCIgeT0iMzA5IiB3aWR0aD0iMTA5LjE5OTk5OTk5OTk5OTk5IiBoZWlnaHQ9IjIzIiByeD0iMiIgZmlsbD0iI2Y1ZjlmYSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iNDU5Ljk5OTk5OTk5OTk5OTk0IiB5PSIzMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUuMyIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEzM2E0YSI+NSAg6K+35rGC5ZCM5LiA5o6i6ZKIPC90ZXh0Pgo8cGF0aCBkPSJNMzQyLjY2NjY2NjY2NjY2NjYzIDM5NiBINTc3LjMzMzMzMzMzMzMzMzMiIHN0cm9rZT0iIzlmNTExMyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2ExKSIvPgo8cmVjdCB4PSIzODEuMDk5OTk5OTk5OTk5OTciIHk9IjM2NyIgd2lkdGg9IjE1Ny43OTk5OTk5OTk5OTk5OCIgaGVpZ2h0PSIyMyIgcng9IjIiIGZpbGw9IiNmNWY5ZmEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjQ1OS45OTk5OTk5OTk5OTk5NCIgeT0iMzg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1LjMiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM5MTQ2MDciPjYgIOS8muivneWNoOeUqO+8jOeri+WNs+i/lOWbnjwvdGV4dD4KPHBhdGggZD0iTTEwOCA0NTQgSDM0Mi42NjY2NjY2NjY2NjY2MyIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+CjxyZWN0IHg9IjE1NC41MzMzMzMzMzMzMzMzIiB5PSI0MjUiIHdpZHRoPSIxNDEuNiIgaGVpZ2h0PSIyMyIgcng9IjIiIGZpbGw9IiNmNWY5ZmEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjIyNS4zMzMzMzMzMzMzMzMzMSIgeT0iNDQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1LjMiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMzNhNGEiPjcgIOaBouWkjeaXtumHjeWPluaTjeS9nOmUgTwvdGV4dD4KPHBhdGggZD0iTTEwOCA1MTIgSDgxMiIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+CjxyZWN0IHg9IjM0MC42IiB5PSI0ODMiIHdpZHRoPSIyMzguNzk5OTk5OTk5OTk5OTgiIGhlaWdodD0iMjMiIHJ4PSIyIiBmaWxsPSIjZjVmOWZhIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI0NjAiIHk9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNS4zIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTMzYTRhIj44ICDouqvku73kuI7ov57nu63mgKfnrKblkIjvvIzmgaLlpI3ljp/lv6vnhac8L3RleHQ+CjxwYXRoIGQ9Ik0xMDggNTcwIEgzNDIuNjY2NjY2NjY2NjY2NjMiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2EwKSIvPgo8cmVjdCB4PSIxMDUuOTMzMzMzMzMzMzMzMzIiIHk9IjU0MSIgd2lkdGg9IjIzOC43OTk5OTk5OTk5OTk5OCIgaGVpZ2h0PSIyMyIgcng9IjIiIGZpbGw9IiNmNWY5ZmEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjIyNS4zMzMzMzMzMzMzMzMzMSIgeT0iNTU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1LjMiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMzNhNGEiPjkgIOWFiOmHiuaUvuaTjeS9nOmUge+8jOaUtuWwvuWQjumHiuaUvuS8muivnTwvdGV4dD4KPC9nPjwvc3ZnPg==" alt="测试流程持有会话锁，多个独立烧录操作分别取得锁，其他任务请求被拒绝" /></p>
+<p>图 5　M02.2 · R-02 ｜ A07、A09。两种锁的持续时间不同。测试期间探针可以断开软件会话，台架占用仍延续到本轮处置结束。<a href="figures/ownership.svg">图源</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>资源与持有者</th>
+<th>持有区间</th>
+<th>仲裁方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>测试会话锁 · 上层执行流程</td>
+<td>自动测试开始、原板识别、下载、串口观察、判定、可选恢复直至证据归档与收尾</td>
+<td>按台架资源及原探针 SN 建立跨进程可检查的占用。关联测试会话编号，其他任务对同一资源立即返回忙。无需始终连接 USB 调试通道</td>
+</tr>
+<tr>
+<td>设备操作锁 · M02</td>
+<td>一次会影响设备的 CLI 调用，包括所有厂商子进程、复核、控制和清理</td>
+<td>所有调用都先检查会话归属，再按规范化 SN 取得操作锁。会话成员也不能并发操作该探针。独立烧录不能绕过其他会话</td>
+</tr>
+<tr>
+<td>串口独占 · 外部观察方</td>
+<td>仅在串口观察窗口内持有</td>
+<td>与探针的 USB 调试通道分别管理，串口观察不要求持续持有烧录操作锁</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>顺序约定</strong>　先在同一互斥区内检查会话归属并登记占用或操作，再取得实际操作权。创建会话时也检查是否已有独立操作。退出按相反次序，归属检查与登记之间不留竞争窗口。不同探针且不共享台架资源时允许并发。纯枚举不得干扰持有方。</p>
+<p>完整台架执行工具后续独立交付。首版由 Codex 或人工配合轻量级会话维护进程协调，M02 提供可核验的同一占用约定。会话不能依赖一条已退出的 CLI 或聊天上下文。没有可靠的跨进程持有者时，报告自动会话不可用，普通独立操作仍可单独发起。</p>
+<p><strong>建议实现</strong>　Windows 首版在本机共用的锁目录中，按规范化的探针 SN 申请操作系统排他文件锁。不同工程、不同 Git 工作区与不同 CLI 版本使用同一命名规则。任务号写入辅助信息，锁的所有权以操作系统为准。会话存活与操作占用分别记录。以项目目录存放锁会让两个工作区各自成功，单靠文件是否存在则会在异常退出后误判。</p>
+<ul>
+<li>申请失败立即退出，不排队。锁不可创建或权限不够时报告环境故障，不能归为占用，更不能跳过锁。</li>
+<li>锁内重新枚举、核对 SN 和目标。写入前发现断开、身份不符或无法确认时中止，重新接入不能沿用上次的目标信息。</li>
+<li>成功、异常、超时、取消都先收尾本次子进程，等待进程退出并收完输出，再释放锁。建议采用 Windows 作业对象约束自有子进程生命周期。父进程崩溃后的残留进程和锁回收须用双进程测试验证。</li>
+<li>状态无法确认时不发送下一条硬件命令，报告清理异常和最后已知状态。保留外部工具原状。除锁外还需处理真实 USB 独占失败，外部 IDE 不会遵守本工具的锁。 执行器异常退出后回收其占用，仍存活的厂商进程必须保持排他或确认已停止。状态不明时保留中断记录，禁止自动补烧或补做恢复。下一调用先核查遗留状态。</li>
+<li>进程间隔离需要核对实际用户权限与锁域，首轮验证覆盖同一 Windows 用户下两个工作区。跨用户并发须另有实测才声明支持。</li>
+</ul>
+</section>
+<section id="连接方式与硬件边界" class="level2">
+<h2>连接方式与硬件边界</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>建议方式</th>
+<th>判定依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅查询、独立读取、单独暂停或继续</td>
+<td>优先 HOTPLUG，避免连接本身重置应用</td>
+<td>记录连接模式和观察前后状态。不支持时返回不支持或未验证</td>
+</tr>
+<tr>
+<td>LCM 下载</td>
+<td>预检通过后，按指定 SN、SWD、NORMAL、SWrst 进入写入流程。目标板独立供电</td>
+<td>NORMAL 的预期行为是复位并暂停。与末尾软件复位运行分别记证。J3 无 NRST，不能自动转硬件复位或复位下连接</td>
+</tr>
+<tr>
+<td>其他板卡显式硬件复位</td>
+<td>仅在板卡声明有 NRST 且后端支持时使用</td>
+<td>当前 J3 无复位脚。失败时不自动尝试硬件复位或复位下连接</td>
+</tr>
+<tr>
+<td>瞬时连接超时</td>
+<td>写入提交前、原连接连续性仍可确认时，允许按 M03 规则限次重连降频</td>
+<td>仍选原 SN，重连后重新核对身份和布局。发生物理断开或确认失去连续性时不能清除事件继续恢复</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>LCM 基准。</strong> 参考 AFP-LCM_V10 第 1 页 J3 与 <a href="https://www.st.com/resource/en/user_manual/um2910-stlinkv3minie-evaluation-board-stmicroelectronics.pdf#page=11">ST UM2910 表 4</a>。J3 上的 SWD 采用四线连接，串口另接两线。目标板独立供电。CN4-12（NRST）留空。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>STLINK-V3MINIE CN4</th>
+<th>AFP-LCM V1.0 J3</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>从目标板取得 3.3 V 参考电压</td>
+</tr>
+<tr>
+<td>5 或 7</td>
+<td>2</td>
+<td>共地</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3</td>
+<td>PA14 / SWCLK</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>PA13 / SWDIO</td>
+</tr>
+<tr>
+<td>13 · T_VCP_RX</td>
+<td>5 · DEBUG_RXD6</td>
+<td>探针输出 → MCU 接收，供串口验证</td>
+</tr>
+<tr>
+<td>14 · T_VCP_TX</td>
+<td>6 · DEBUG_TXD6</td>
+<td>MCU 发送 → 探针输入，供串口验证</td>
+</tr>
+</tbody>
+</table></div>
+<p>VCP 由外部串口工具使用。</p>
+<p>读取到的设备族与预期 <code>0x478</code>、容量 512 KiB 相符时，只能确认这两项匹配。报告区分配置料号 STM32H533VET6 和厂商返回的族名。探针 SN 不能证明同一台探针背后一直是原板。浮动的端口号和探针序号都不能当作持久设备标识。</p>
+<p><strong>连接副作用</strong>　<a href="https://dev.st.com/stm32cube-docs/prog/2.24.0/en/docs/markup/CubeProg_Command_Lines.html">ST 连接参数说明</a>区分正常连接与热连接。独立声明的频率为 kHz。若设备没有返回实际值，记录“未报告”，不能把请求值直接复制为实测值。</p>
+</section>
+<section id="跨任务确认目标" class="level2">
+<h2>跨任务确认目标</h2>
+<p><strong>M02.3 · Q-02、R-02 · C 已确认</strong>　测试会话内临时比较 MCU 身份。输入为会话号、原探针 SN、目标约束、芯片族和容量、可取得的芯片 UID 或等效身份依据、测试固件摘要、正式计划及快照引用。保留一条只在本轮有效的连接事件记录。</p>
+<ol type="1">
+<li>会话开始时自动读取能可靠取得的 UID。若要求串口取证且身份读取可能触发复位，须先建立本轮观察窗口，将该复位与下载结束后的复位分别记录。该能力须按型号和后端验证。UID 只用于本轮比较，退出后清理，持久日志仅留取证方式、时间和比较结论。没有设备注册、长期 UID 名册或额外审批。</li>
+<li>普通下载、枚举、查询、只读校验、复位及无需恢复的测试不强制 UID。需要恢复时，若 UID 确实不可用，可用经过验证、能唯一识别本轮实物的台架身份依据。仅 SN、族号、容量、电压或同一串口均不够。</li>
+<li>若开测前已经无法可靠确认后续恢复对象，先提示并阻止依赖自动恢复的测试切换，不能静默降为 <code>never</code>。如需不恢复的任务，由调用者另行选择。首选依据已取得后不能用较弱依据掩盖不一致。</li>
+<li>上层持续观察原探针连接事件、台架接管和观察中断。正常软件复位及预期的厂商进程退出不使测试会话失效。串口超时只表示观察异常，须独立核对设备。USB 拔插、已检测的调试线断开、换板、外部接管或事件缺口使本轮连续性失效，重插后即使 UID 相同也不自动恢复。</li>
+<li>恢复在原会话内创建独立调用，重新申请原 SN 的操作锁。写入前再次比较 UID 或已选等效依据、目标信息、事件记录、实际布局和双摘要。任何一项失配，禁止写入。若原 SN 被其他请求占用则立即返回忙，不切换探针。</li>
+<li>可选的测试固件内容复核预留，首版默认关闭。它不能替代身份比较。若后续启用，只比较声明运行期间不可变的区域。</li>
+</ol>
+<p><strong>可观测性的限制</strong>　软件锁无法强制第三方调试器遵守会话约定。仅有两次 UID 采样也无法排除中途拆换后又接回。无人值守任务须说明其台架可观察的事件和盲区。观察链失效或证据不足时按禁止恢复处理。<a href="03-program.html#异常处理矩阵">恢复矩阵</a>与<a href="04-results.html#串口证据归属">串口归属</a>分别使用这些结论。</p>
+</section>
+<section id="验收观察点" class="level2">
+<h2>验收观察点</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>验证输入</th>
+<th>必须保留的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A03、A04</td>
+<td>族号一致但容量不同、容量缺失、探针掉线后重插</td>
+<td>分字段注明匹配、冲突或未知。必需信息冲突或不可确认时没有写入动作</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>两个工作区同时选相同 SN，再改成不同 SN</td>
+<td>同 SN 仅一方进入设备调用。另一方忙时无写入，不同设备不被单一全局锁串行化</td>
+</tr>
+<tr>
+<td>A07、A09</td>
+<td>子进程延迟退出、调用者取消、探针被 VS Code 占用</td>
+<td>无并发写入、无自动关闭其他工具。记录占用原因、释放结果和下一任务能否重新获取</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>连接失败但无 NRST</td>
+<td>只尝试允许的 SWD 软件复位策略，保留尝试档位与失败原因</td>
+</tr>
+<tr>
+<td>A07、A09</td>
+<td>测试后原探针拔插，或同型号另一板接入相同探针</td>
+<td>保留断开或换板证据，不自动发起恢复写入。详见<a href="03-program.html#恢复规则">恢复条件</a></td>
+</tr>
+<tr>
+<td>A07、A11</td>
+<td>A 在串口观察中释放操作锁，B 请求相同 SN，另测原会话执行器崩溃</td>
+<td>B 被会话锁拒绝。崩溃后回收本次资源、保留中断证据且不补烧</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><a href="../../DESIGN.html">技术设计总览</a>　/　<a href="01-plan.html">配置与固件选择</a>　/　<a href="03-program.html">烧录、校验与恢复</a>　·　<a href="#top">返回页首</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow f69c02f0e39c6f480cf1b010ce8ee1a63fd692d168358cc2ee38b4fbaca278c0 -->

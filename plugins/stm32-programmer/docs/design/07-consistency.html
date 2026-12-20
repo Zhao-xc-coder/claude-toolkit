@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="f3e1ccb9f6874a6256d2aec21f41f5214f135411cb4283494988800ea8916633">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>07 · 整体一致性复核 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="07-consistency.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#逐项复核">逐项复核</a>
+<a href="#跨模块一致性">跨模块一致性</a>
+<a href="#待验证条件">待验证条件</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="07--整体一致性复核" class="level1">
+<h1>07 · 整体一致性复核</h1>
+<p><strong>STM32 Programmer　·　v0.1.0 首版　·　设计稿 0.3　·　评审决策已回写</strong></p>
+<p><a href="../../DESIGN.html">技术设计总览</a>　/　<a href="06-acceptance.html">验收计划与交接</a>　/　<a href="01-plan.html">配置与固件选择</a></p>
+<p><strong>复核对象　设计稿 0.3　·　2026-12-19　·　B13、Q-01～Q-02、R-01～R-11</strong></p>
+<blockquote>
+<p><strong>设计层复核结论</strong>　11 项意见均有对应的设计规则及验收路径。对照已确认的行为，未发现仍需重选方案的直接冲突。可以继续编制正式用例。当前没有产品测试或板卡放行结论。</p>
+</blockquote>
+<p>本页对照独立的《STM32 Programmer 技术设计评审》0.2 报告与本轮用户确认，检查了总稿、M01～M05、图与验收索引。R-01～R-04 按各次选 C 的答复及默认规则执行，R-05～R-11 按一次性采纳的评审建议执行。详细码值、记录格式和入口拼写属于设计分配，须通过用例核对。</p>
+<p><a href="../../DESIGN.html#评审决策">回到决策基线</a>　·　<a href="06-acceptance.html#评审决策验收">查看回归条件</a>　·　<a href="#待验证条件">尚待取证</a></p>
+<section id="逐项复核" class="level2">
+<h2>逐项复核</h2>
+<p>“已落实”表示文档给出了触发条件、责任方和可观察结果。验收编号反查 <a href="06-acceptance.html#验收索引">A01～A13</a>，具体验证场景见 <a href="06-acceptance.html#评审决策验收">R 项验收表</a>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>原意见</th>
+<th>设计落点与核对结果</th>
+<th>验收与后续证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="key">R-01</b> · 已落实</td>
+<td><a href="01-plan.html#完整烧录计划">M01 完整计划</a>固定 BIN 起址、格式、有效段、布局和双摘要。<a href="03-program.html#写入和校验的分界">M03</a>在写前核对厂商实参。只改地址也阻断</td>
+<td>A04、A05、A08 · 同内容改地址及原文件被覆盖的对照</td>
+</tr>
+<tr>
+<td><b class="key">R-02</b> · 已落实</td>
+<td><a href="02-device.html#跨任务确认目标">M02</a>保留整轮会话和短期操作锁。UID 仅临时核对，不能覆盖断开、接管等事件</td>
+<td>A07、A09、A11 · HIL-009、010，身份与连续性能力待证</td>
+</tr>
+<tr>
+<td><b class="key">R-03</b> · 已落实</td>
+<td><a href="03-program.html#判定优先级">M03 优先级</a>先排除写入异常，只有明确写完且唯一失败点为校验才读回一次。<a href="04-results.html#返回状态与退出码">M04</a>保留首次失败并可带告警成功</td>
+<td>A08～A10 · 以同一退出码的不同阶段样本判读</td>
+</tr>
+<tr>
+<td><b class="key">R-04</b> · 已落实</td>
+<td><a href="01-plan.html#擦除范围">M01 范围</a>与 <a href="05-delivery.html#兼容记录">M05 能力</a>分开描述覆盖扇区和最大影响。不能证明边界时不写</td>
+<td>A03、A05、A08 · HIL-003、004，尾部与空洞待实测</td>
+</tr>
+<tr>
+<td><b class="key">R-05</b> · 已落实</td>
+<td><a href="03-program.html#操作契约">M03 操作表</a>分开 program、flash、verify、check、doctor 和快照管理。无操作仅帮助</td>
+<td>A02、A08、A12 · 用替身核对调用及顺序</td>
+</tr>
+<tr>
+<td><b class="key">R-06</b> · 已落实</td>
+<td><a href="04-results.html#重复请求与中断">M04</a>在可能擦写前登记，丢失回显只查询，恢复有独立请求号</td>
+<td>A09、A10 · 并发、父进程退出、重投和日志轮转</td>
+</tr>
+<tr>
+<td><b class="key">R-07</b> · 已落实</td>
+<td><a href="04-results.html#测试与恢复结果">M04</a>将恢复意图、创建、提交、执行与启动拆开。已建任务被锁阻断也保留编号</td>
+<td>A05、A10、A11 · 原六组与扩展结果</td>
+</tr>
+<tr>
+<td><b class="key">R-08</b> · 已落实</td>
+<td><a href="04-results.html#输出与归档">M04</a>将本机完整 SN 与归档代号分开，状态一致，标识可不同</td>
+<td>A07、A10 · 双探针同后缀并核对全部日志</td>
+</tr>
+<tr>
+<td><b class="key">R-09</b> · 已落实</td>
+<td><a href="01-plan.html#配置兼容与场景归属">M01</a>核对字段和恢复责任层级，<a href="05-delivery.html#兼容记录">M05</a>约束回退兼容</td>
+<td>A04、A05、A12 · 嵌套回归、工作目录变化和旧版</td>
+</tr>
+<tr>
+<td><b class="key">R-10</b> · 已落实</td>
+<td><a href="04-results.html#串口证据归属">M04</a>区分测试与恢复窗口，排除旧缓存、错误复位和错板输出</td>
+<td>A10、A11 · HIL-005，观察时间与板卡归属待证</td>
+</tr>
+<tr>
+<td><b class="key">R-11</b> · 已落实</td>
+<td><a href="03-program.html#读取与独立校验">M03</a>限定读取与文件交付，<a href="04-results.html#错误分类与日志">M04</a>区分独立 read 短读、校验短读、内容差异</td>
+<td>A08～A10 · HIL-006，后端分块与对齐待证</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="跨模块一致性" class="level2">
+<h2>跨模块一致性</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>容易混淆的行为</th>
+<th>0.3 的统一判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D06 暂缓授权与 R-02、R-04</td>
+<td>临时比较本轮实物、检查擦除影响均在操作范围内。无登记、长期 UID 绑定、权限分级或独立审批</td>
+</tr>
+<tr>
+<td><b class="key">Q-01</b> 保留原快照与 R-01 配置漂移</td>
+<td>仅目录生成 B，仍可恢复 A。关键配置、清单地址或布局冲突则禁止自动恢复。合法降频与日志路径变化不改变原计划</td>
+</tr>
+<tr>
+<td>擦除范围与阶段证据（R-04、R-03）</td>
+<td>写前必须能证明最大影响符合边界。写后未观测到独立擦除记录时保留未知。若该证据为必需项则停止，不能借用镜像校验结果</td>
+</tr>
+<tr>
+<td>D07 释放设备与 R-02 整轮占用</td>
+<td>单次操作结束后厂商进程退出并释放操作锁。同轮会话持续至证据与快照处置结束。失去可靠持有者时不承诺连续性</td>
+</tr>
+<tr>
+<td>D09 降频与 R-03、R-06</td>
+<td>提交前可有限重连，提交后无自动重写。一次只读复核不增加写入次数。已失去目标连续性不能靠重连重新取得恢复资格</td>
+</tr>
+<tr>
+<td><b class="key">Q-02</b> 的 always 与故障优先级</td>
+<td>业务断言失败且前提满足可以恢复。取消、目标变化、写入不确定、最终校验失败、复位未确认优先阻断。恢复结果不改写原测试</td>
+</tr>
+<tr>
+<td>D10 输出一致与 R-07、R-08</td>
+<td>两种展示共享业务结论，归档按字段脱敏。子任务未执行不代表未创建，恢复动作成功也不能替代启动证据</td>
+</tr>
+<tr>
+<td>身份采集与串口观察（R-02、R-10）</td>
+<td>要求验证启动时，若读取 UID 可能复位，先建立串口窗口。身份采集期间的输出不能作为下载后或恢复后的启动证据</td>
+</tr>
+<tr>
+<td>D11 与首版独立交付</td>
+<td>CLI 只执行确定的设备动作。调用方管理一轮测试和外部观察，公共执行工具仍后续独立设计。缺少可靠会话机制时不启动依赖该机制的自动测试</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="待验证条件" class="level2">
+<h2>待验证条件</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>证据缺口</th>
+<th>如何关闭</th>
+<th>取得证据前的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>厂商命令与输出</td>
+<td>采集各候选版本退出码、阶段标记和中断样本，证明仅校验失败可被唯一定位</td>
+<td>未知输出一律保守停止</td>
+</tr>
+<tr>
+<td>实际 Flash 布局与写入行为</td>
+<td>在可擦写台架上对照传统和增量方式、稀疏 HEX、非对齐尾部、跨 Bank 及邻接样本</td>
+<td>最大影响不能限定在允许范围内时不写入，不默认增量、不整片兜底</td>
+</tr>
+<tr>
+<td>会话、UID 和断开事件</td>
+<td>核实 UID 读取条件、可选替代依据、会话持有者崩溃和第三方接管的观察能力</td>
+<td>身份或连续性不足则禁止自动恢复。普通独立烧录不强制 UID</td>
+</tr>
+<tr>
+<td>控制与外部证据</td>
+<td>测量无 NRST 软件复位、连接副作用、暂停断开保持、继续运行、串口重枚举和复位窗口</td>
+<td>不将无法观察到的内核状态或应用状态报告为成功</td>
+</tr>
+<tr>
+<td>主机契约</td>
+<td>按 <a href="06-acceptance.html#实现交接">交接顺序</a>评审正式用例，检查稳定请求号、持久记录、文件发布、脱敏和配置回退</td>
+<td>设计阶段不填造通过率、执行次数或覆盖率结果</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复核边界</strong>　静态核对包括版本、图源与嵌入图、页面链接和验收映射。后续实现若无法满足已确认行为，应在对应 R 和 A 编号下记录证据、影响及替代建议，不能直接削减首版范围。</p>
+<hr />
+<p><a href="../../DESIGN.html">技术设计总览</a>　/　<a href="06-acceptance.html">验收计划与交接</a>　/　<a href="01-plan.html">配置与固件选择</a>　·　<a href="#top">返回页首</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow 777e703e0c037593e0c0bc7362412edefcd1ecc5be98a744b19b089bccbaf70a -->

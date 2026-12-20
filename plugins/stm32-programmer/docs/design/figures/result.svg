@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="348" viewBox="0 0 920 348" role="img" aria-labelledby="title"><title id="title">M04   /   同一份证据生成两种输出</title>
+<defs><marker id="a0" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#27615f" d="M0 0 L9 4 L0 8Z"/></marker><marker id="a1" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#9f5113" d="M0 0 L9 4 L0 8Z"/></marker><marker id="a2" refX="8" refY="4" markerWidth="9" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path fill="#536f87" d="M0 0 L9 4 L0 8Z"/></marker></defs>
+<rect width="920" height="348" fill="#f5f9fa" rx="14"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="20" y="28" text-anchor="start" font-size="15" font-weight="700" fill="#056a60">M04   /   同一份证据生成两种输出</text>
+<rect x="20" y="49" width="250" height="72" rx="9" fill="#173d50" stroke="#173d50" stroke-width="1.35"/>
+<text x="145" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">收集本次证据</text>
+<text x="145" y="103" text-anchor="middle" font-size="15" font-weight="400" fill="#d6eeee">请求号 · 阶段 · 退出码 · 告警</text>
+<rect x="335" y="49" width="250" height="72" rx="9" fill="#ffffff" stroke="#94b9bc" stroke-width="1.35"/>
+<text x="460" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">核对必需步骤</text>
+<text x="460" y="103" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">按操作计划判断证据完整性</text>
+<rect x="650" y="49" width="250" height="72" rx="9" fill="#ffffff" stroke="#94b9bc" stroke-width="1.35"/>
+<text x="775" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">计算最终状态</text>
+<text x="775" y="103" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">成功、失败、部分完成、未执行</text>
+<path d="M270 85 H334" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<path d="M585 85 H649" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="303" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">归一</text>
+<text x="618" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">齐全</text>
+<path d="M775 121 V201" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="810" y="167" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">脱敏</text>
+<rect x="650" y="202" width="250" height="72" rx="9" fill="#ffffff" stroke="#94b9bc" stroke-width="1.35"/>
+<text x="775" y="233" text-anchor="middle" font-size="17" font-weight="700" fill="#133a4a">写入任务目录</text>
+<text x="775" y="256" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">归档仅保存脱敏标识</text>
+<path d="M650 238 H586" stroke="#27615f" stroke-width="2" fill="none" marker-end="url(#a0)"/>
+<text x="618" y="227" text-anchor="middle" font-size="15" font-weight="700" fill="#056a60">完成</text>
+<rect x="335" y="202" width="250" height="72" rx="9" fill="#dff3ed" stroke="#63a99f" stroke-width="1.35"/>
+<text x="460" y="233" text-anchor="middle" font-size="17" font-weight="700" fill="#056a60">向调用方返回</text>
+<text x="460" y="256" text-anchor="middle" font-size="15" font-weight="400" fill="#3c5b70">本机输出保留可选 SN</text>
+<rect x="20" y="202" width="250" height="72" rx="9" fill="#fff0db" stroke="#dca464" stroke-width="1.35"/>
+<text x="145" y="233" text-anchor="middle" font-size="17" font-weight="700" fill="#914607">判为异常，保留已知状态</text>
+<text x="145" y="256" text-anchor="middle" font-size="15" font-weight="400" fill="#914607">缺失证据不能推断成功</text>
+<path d="M460 121 V160 H145 V201" stroke="#9f5113" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+<text x="287" y="151" text-anchor="middle" font-size="15" font-weight="700" fill="#914607">缺失或冲突，标记异常</text>
+<path d="M145 274 V297 H775 V275" stroke="#9f5113" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+<text x="460" y="329" text-anchor="middle" font-size="15.5" font-weight="400" fill="#3c5b70">请求重投只查询原记录。两种输出共享业务结论，归档时去除完整 SN 与原始 UID。</text>
+</g></svg>

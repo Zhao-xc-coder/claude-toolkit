@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="d556afe180ffa5262f5d7f51b1b956d6e9a34000644dcc2f1f7001282f19c865">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>STM32 Programmer 技术设计 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="DESIGN.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#评审入口">评审入口</a>
+<a href="#评审决策">评审决策</a>
+<a href="#总体架构">总体架构</a>
+<a href="#默认下载时序">默认下载时序</a>
+<a href="#决策基线">决策基线</a>
+<a href="#依据与实物差异">依据与实物差异</a>
+<a href="#补充决策">补充决策</a>
+<a href="#版本与评审记录">版本与评审记录</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="stm32-programmer-技术设计" class="level1">
+<h1>STM32 Programmer 技术设计</h1>
+<p><strong>目标版本 v0.1.0　·　设计稿 0.3　·　2026-12-19　·　R-01～R-11 已回写</strong></p>
+<p>首版交付独立的 STM32 烧录命令行工具。输入项目、固件目标和操作，输出每个步骤的证据、设备最后已知状态及可供调用者判断的结果。首个验证组合是 Windows 11 x64、STLINK-V3MINIE 与 AFP-LCM V1.0。</p>
+<blockquote>
+<p><strong>复核结论</strong>　11 项评审结论已经落实到设计和验收条件。首版按冻结计划写入。自动恢复还要确认原板、会话连续性和恢复计划，任何一项无法确认就停止。真实擦除范围、厂商输出和复位行为仍需台架取证。</p>
+</blockquote>
+<p><strong>结果边界</strong>　下载成功、Flash 校验通过、复位命令完成、应用实际启动是四个不同结论。前三项由烧录工具分别报告，应用是否启动由调用方取证。写入中断时，工具停止自动操作，不重新擦写。</p>
+<p><a href="#评审决策">本轮 11 项决策</a>　·　<a href="docs/design/07-consistency.html">整体一致性复核</a>　·　<a href="#决策基线">原始决策</a>　·　<a href="#补充决策">补充决策</a>　·　<a href="docs/design/06-acceptance.html">验收计划与交接</a></p>
+<section id="评审入口" class="level2">
+<h2>评审入口</h2>
+<p>先读本轮决策和复核结论，再按下表定位模块。设计页和图可离线阅读。跨页跳转需保持目录结构，页眉可打开同名 Markdown 原稿。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>评审页</th>
+<th>关键问题</th>
+<th>关联决策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M01　<a href="docs/design/01-plan.html">配置与固件选择</a></td>
+<td>同一份 BIN 换了地址怎么办？写入、擦除与校验范围如何确定？</td>
+<td>R-01、R-04、R-09</td>
+</tr>
+<tr>
+<td>M02　<a href="docs/design/02-device.html">设备选择与互斥</a></td>
+<td>如何跨两次 CLI 调用保持原板身份，又不长期占用调试器？</td>
+<td>R-02、R-08</td>
+</tr>
+<tr>
+<td>M03　<a href="docs/design/03-program.html">烧录、校验与恢复</a></td>
+<td>哪些操作可以复核，何时必须停止，哪些请求能启动应用？</td>
+<td>R-01～R-06、R-09、R-11</td>
+</tr>
+<tr>
+<td>M04　<a href="docs/design/04-results.html">输出、日志与协同</a></td>
+<td>请求重放、恢复跳过、证据缺失时如何返回可信结果？</td>
+<td>R-03、R-06～R-11</td>
+</tr>
+<tr>
+<td>M05　<a href="docs/design/05-delivery.html">安装与版本管理</a></td>
+<td>工具版本变动会不会改变实际擦除方式或输出语义？</td>
+<td>R-03～R-05、R-09、R-11</td>
+</tr>
+<tr>
+<td>验收　<a href="docs/design/06-acceptance.html">验收计划与交接</a></td>
+<td>主机与基准板分别验证什么？</td>
+<td>A01～A13、HIL-001～012</td>
+</tr>
+<tr>
+<td>复核　<a href="docs/design/07-consistency.html">整体一致性复核</a></td>
+<td>逐项核对设计、接口与验收，列出仍需取证的能力</td>
+<td>R-01～R-11</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="评审决策" class="level2">
+<h2>评审决策</h2>
+<p>本表以设计稿 0.2 的整体评审报告为来源。R-01～R-04 逐项确认方案 C 和全部默认规则，R-05～R-11 经用户一次确认采用报告建议。后续如调整业务行为，按原编号记录变更。见<a href="docs/design/07-consistency.html#逐项复核">复核与验收对照</a>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>已确认行为</th>
+<th>责任位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="key">R-01</b> · C</td>
+<td>多来源核对地址，冻结完整烧录计划，分别核对固件及计划 SHA-256</td>
+<td><a href="docs/design/01-plan.html#完整烧录计划">M01 双摘要</a></td>
+</tr>
+<tr>
+<td><b class="key">R-02</b> · C</td>
+<td>完整测试会话互斥，每次操作另加锁，临时核对目标身份和连接事件</td>
+<td><a href="docs/design/02-device.html#跨任务确认目标">M02 原板复核</a></td>
+</tr>
+<tr>
+<td><b class="key">R-03</b> · C</td>
+<td>按阶段证据和异常优先级判定，仅校验失败时有条件地只读复核一次</td>
+<td><a href="docs/design/03-program.html#阶段判定">M03 状态与判据</a></td>
+</tr>
+<tr>
+<td><b class="key">R-04</b> · C</td>
+<td>自动推导擦除影响，可选分区，越界或无法证明符合边界时禁止写入</td>
+<td><a href="docs/design/01-plan.html#擦除范围">M01 擦除范围</a></td>
+</tr>
+<tr>
+<td>R-05</td>
+<td>分开默认组合、独立写入、只读检查、环境诊断与快照维护</td>
+<td><a href="docs/design/03-program.html#操作契约">M03 操作契约</a></td>
+</tr>
+<tr>
+<td>R-06</td>
+<td>稳定请求号、写前记录和只查不重放</td>
+<td><a href="docs/design/04-results.html#重复请求与中断">M04 请求记录</a></td>
+</tr>
+<tr>
+<td>R-07</td>
+<td>分开记录恢复意图、子任务创建、写入提交、恢复执行与启动</td>
+<td><a href="docs/design/04-results.html#测试与恢复结果">M04 独立结论</a></td>
+</tr>
+<tr>
+<td>R-08</td>
+<td>本机选择可用完整 SN，持久日志按约定脱敏</td>
+<td><a href="docs/design/04-results.html#输出与归档">M04 结果归档</a></td>
+</tr>
+<tr>
+<td>R-09</td>
+<td>校验配置版本与字段来源，一轮测试只有一个恢复责任方</td>
+<td><a href="docs/design/01-plan.html#配置兼容与场景归属">M01 配置合并</a></td>
+</tr>
+<tr>
+<td>R-10</td>
+<td>为测试和恢复分别建立串口证据窗口，排除旧输出和错板信息</td>
+<td><a href="docs/design/04-results.html#串口证据归属">M04 串口归属</a></td>
+</tr>
+<tr>
+<td>R-11</td>
+<td>明确可读范围、分块及文件交付，细分短读、差异和清理错误</td>
+<td><a href="docs/design/03-program.html#读取与独立校验">M03 读回</a> · <a href="docs/design/04-results.html#错误分类与日志">M04 错误码</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="总体架构" class="level2">
+<h2>总体架构</h2>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjAiIGhlaWdodD0iNTEwIiB2aWV3Qm94PSIwIDAgOTIwIDUxMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj48dGl0bGUgaWQ9InRpdGxlIj5TVE0zMiBQcm9ncmFtbWVyIOeahOiBjOi0o+S4juaVsOaNrua1gTwvdGl0bGU+CjxkZWZzPjxtYXJrZXIgaWQ9ImEwIiByZWZYPSI4IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZmlsbD0iIzI3NjE1ZiIgZD0iTTAgMCBMOSA0IEwwIDhaIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYTEiIHJlZlg9IjgiIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI5IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBmaWxsPSIjOWY1MTEzIiBkPSJNMCAwIEw5IDQgTDAgOFoiLz48L21hcmtlcj48bWFya2VyIGlkPSJhMiIgcmVmWD0iOCIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGZpbGw9IiM1MzZmODciIGQ9Ik0wIDAgTDkgNCBMMCA4WiIvPjwvbWFya2VyPjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjkyMCIgaGVpZ2h0PSI1MTAiIGZpbGw9IiNmNWY5ZmEiIHJ4PSIxNCIvPgo8ZyBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBQaW5nRmFuZyBTQywgTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+CjxyZWN0IHg9IjE2IiB5PSIxNCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiMxNzNkNTAiIHN0cm9rZT0iIzE3M2Q1MCIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjE0NiIgeT0iNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmYiPuivt+axguaWuTwvdGV4dD4KPHRleHQgeD0iMTQ2IiB5PSI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iI2Q2ZWVlZSI+5rWL6K+V5rWB56iL5oyB5pyJ5Lya6K+d6ZSBPC90ZXh0Pgo8cmVjdCB4PSIzNDIiIHk9IjE0IiB3aWR0aD0iMjM4IiBoZWlnaHQ9IjcyIiByeD0iOSIgZmlsbD0iI2U3ZWZmOSIgc3Ryb2tlPSIjYTFiYWQyIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iNDYxIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEzM2E0YSI+6aG555uu5riF5Y2V5LiO5Zu65Lu25p2l5rqQPC90ZXh0Pgo8dGV4dCB4PSI0NjEiIHk9IjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2M1YjcwIj5CdWlsZCDorrDlvZUgLyBBcnRpZmFjdCDnmbvorrA8L3RleHQ+CjxyZWN0IHg9IjY0NiIgeT0iMTQiIHdpZHRoPSIyNTgiIGhlaWdodD0iNzIiIHJ4PSI5IiBmaWxsPSIjZTdlZmY5IiBzdHJva2U9IiNhMWJhZDIiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI3NzUiIHk9IjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTMzYTRhIj5TZXJpYWwgTUNQIOS4jumhueebrumAgumFjeWxgjwvdGV4dD4KPHRleHQgeD0iNzc1IiB5PSI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzNjNWI3MCI+5LuF5Zyo6ZyA6KaB5Liy5Y+j6aqM6K+B5pe25Y+C5LiOPC90ZXh0Pgo8cmVjdCB4PSI5IiB5PSIxNDIiIHdpZHRoPSI5MDIiIGhlaWdodD0iMjMxIiByeD0iMTIiIGZpbGw9IiNlN2YzZjEiIHN0cm9rZT0iIzhkYmFiNCIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+CjxwYXRoIGQ9Ik0xNDYgODYgVjE1NCIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+Cjx0ZXh0IHg9IjIwMiIgeT0iMTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7or7fmsYLkuI7pgInpobk8L3RleHQ+CjxwYXRoIGQ9Ik00NjEgODYgVjEyNSBIMjQyIFYxNTQiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2EwKSIvPgo8dGV4dCB4PSI1MDciIHk9IjExMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+6K+75Y+WPC90ZXh0PgoKPHJlY3QgeD0iMjciIHk9IjE1NSIgd2lkdGg9IjIzOSIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzk0YjliYyIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjE0Ni41IiB5PSIxODYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMzNhNGEiPk0wMSAg6YWN572u5LiO5Zu65Lu2PC90ZXh0Pgo8dGV4dCB4PSIxNDYuNSIgeT0iMjA5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2M1YjcwIj7lhrvnu5PojIPlm7Qgwrcg5paH5Lu25LiO6K6h5YiS5Y+M5pGY6KaBPC90ZXh0Pgo8cmVjdCB4PSIzNDAiIHk9IjE1NSIgd2lkdGg9IjIzNyIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzk0YjliYyIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjQ1OC41IiB5PSIxODYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMzNhNGEiPk0wMiAg6K6+5aSH5LiO5LqS5palPC90ZXh0Pgo8dGV4dCB4PSI0NTguNSIgeT0iMjA5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2M1YjcwIj7mn6XkvJror50gwrcg6ZSB5o6i6ZKIIMK3IOaguOWvueWOn+advzwvdGV4dD4KPHJlY3QgeD0iNjUyIiB5PSIxNTUiIHdpZHRoPSIyNDAiIGhlaWdodD0iNzIiIHJ4PSI5IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiM5NGI5YmMiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI3NzIiIHk9IjE4NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEzM2E0YSI+TTAzICDmiafooYzkuI7moKHpqow8L3RleHQ+Cjx0ZXh0IHg9Ijc3MiIgeT0iMjA5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2M1YjcwIj7lhpnliY3lpI3moLggwrcg5Y2V5qyh5o+Q5LqkPC90ZXh0Pgo8cGF0aCBkPSJNMjY2IDE5MSBIMzM5IiBzdHJva2U9IiMyNzYxNWYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhMCkiLz4KPHRleHQgeD0iMzAzIiB5PSIxODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTZhNjAiPuiuoeWIkjwvdGV4dD4KPHBhdGggZD0iTTU3NyAxOTEgSDY1MSIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+Cjx0ZXh0IHg9IjYxNCIgeT0iMTgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7mk43kvZzplIE8L3RleHQ+CjxyZWN0IHg9IjI3IiB5PSIyNzciIHdpZHRoPSIyMzkiIGhlaWdodD0iNzIiIHJ4PSI5IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiM5NGI5YmMiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIxNDYuNSIgeT0iMzA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTMzYTRhIj5NMDUgIOWuieijheS4jueOr+WigzwvdGV4dD4KPHRleHQgeD0iMTQ2LjUiIHk9IjMzMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzNjNWI3MCI+5biD5bGA5LiO5Y6C5ZWG6IO95Yqb6K6w5b2VPC90ZXh0Pgo8cmVjdCB4PSIzNDAiIHk9IjI3NyIgd2lkdGg9IjIzNyIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzk0YjliYyIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjQ1OC41IiB5PSIzMDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMzNhNGEiPk0wNCAg57uT5p6c5LiO5pel5b+XPC90ZXh0Pgo8dGV4dCB4PSI0NTguNSIgeT0iMzMxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2M1YjcwIj7or7fmsYLljrvph40gwrcg6Zi25q616K+B5o2uIMK3IOiEseaVjzwvdGV4dD4KPHBhdGggZD0iTTE0NyAyNzcgVjIyOCIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+Cjx0ZXh0IHg9IjIwMiIgeT0iMjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7niYjmnKzkuI7og73lips8L3RleHQ+CjxwYXRoIGQ9Ik03NzEgMjI3IFYzMTIgSDU3OCIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+Cjx0ZXh0IHg9IjY3OCIgeT0iMzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7mraXpqqTor4Hmja48L3RleHQ+CjxwYXRoIGQ9Ik00NjAgMjI3IFYyNzYiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2EwKSIvPgo8dGV4dCB4PSI1MTEiIHk9IjI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+6L+e5o6l57uT5p6cPC90ZXh0Pgo8dGV4dCB4PSI2MjgiIHk9IjM1NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj5TVE0zMiBQcm9ncmFtbWVyIOi+ueeVjDwvdGV4dD4KPHJlY3QgeD0iMTYiIHk9IjQxOSIgd2lkdGg9IjI2MCIgaGVpZ2h0PSI3MiIgcng9IjkiIGZpbGw9IiNkZmYzZWQiIHN0cm9rZT0iIzYzYTk5ZiIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjE0NiIgeT0iNDUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7osIPnlKjmlrnliIbliJfmtYvor5XkuI7mgaLlpI08L3RleHQ+Cjx0ZXh0IHg9IjE0NiIgeT0iNDczIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2M1YjcwIj5UZXh0IC8gSlNPTiDCtyDmnKzlnLDml6Xlv5c8L3RleHQ+CjxyZWN0IHg9IjMzOSIgeT0iNDE5IiB3aWR0aD0iMjQxIiBoZWlnaHQ9IjcyIiByeD0iOSIgZmlsbD0iIzE3M2Q1MCIgc3Ryb2tlPSIjMTczZDUwIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iNDU5LjUiIHk9IjQ1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiI+U1RNMzJDdWJlUHJvZ3JhbW1lcjwvdGV4dD4KPHRleHQgeD0iNDU5LjUiIHk9IjQ3MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iI2Q2ZWVlZSI+5pys5py65Y6C5ZWGIENMSTwvdGV4dD4KPHJlY3QgeD0iNjUwIiB5PSI0MTkiIHdpZHRoPSIyNTQiIGhlaWdodD0iNzIiIHJ4PSI5IiBmaWxsPSIjMTczZDUwIiBzdHJva2U9IiMxNzNkNTAiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI3NzciIHk9IjQ1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiI+U1QtTGluayDkuI7nm67moIfmnb88L3RleHQ+Cjx0ZXh0IHg9Ijc3NyIgeT0iNDczIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjZDZlZWVlIj5TV0Qgwrcg54mH5YaFIEZsYXNoPC90ZXh0Pgo8cGF0aCBkPSJNMzkzIDM0OSBWMzk2IEgxNDUgVjQxOCIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+Cjx0ZXh0IHg9IjI0MSIgeT0iMzg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDU2YTYwIj7ov5Tlm548L3RleHQ+CjxwYXRoIGQ9Ik04NTUgMjI3IFYzOTQgSDQ4NCBWNDE4IiBzdHJva2U9IiMyNzYxNWYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhMCkiLz4KPHRleHQgeD0iNjU4IiB5PSIzODYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTZhNjAiPuiwg+eUqOWOguWVhiBDTEk8L3RleHQ+CjxwYXRoIGQ9Ik01ODAgNDU1IEg2NDkiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2EwKSIvPgo8dGV4dCB4PSI2MTUiIHk9IjQ0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+6K+75YaZPC90ZXh0Pgo8cGF0aCBkPSJNODc4IDg2IEg5MTYgVjQ1NyBIOTA1IiBzdHJva2U9IiM1MzZmODciIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA1IiBtYXJrZXItZW5kPSJ1cmwoI2EyKSIvPgo8dGV4dCB4PSI4NDIiIHk9IjEzMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNC41IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjM2M1YjcwIj5WQ1Ag54us56uL6YCa6YGTPC90ZXh0Pgo8L2c+PC9zdmc+" alt="请求、固件、设备锁、厂商 CLI 和串口观察边界" /></p>
+<p>图 1　D01～D05、D07～D12 ｜ R-01～R-11。浅绿色边界内为本工具。上层持有整轮测试会话，M02 负责每次操作的互斥，M03 是唯一提交硬件写入的模块。虚线为独立串口通道。<a href="docs/design/figures/architecture.svg">架构图源</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>控制点</th>
+<th>决策或写入方</th>
+<th>观察方与限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工程、构建与用例</td>
+<td>人工或 Skill 选择任务。构建工具产出固件，测试流程决定是否恢复</td>
+<td>M01 复核本次构建记录或已登记的固件清单，不启动编译，也不修改工程</td>
+</tr>
+<tr>
+<td>快照与计划</td>
+<td>M01 结合来源和 M05 能力生成计划，独立留存两份预期摘要</td>
+<td>单次写入副本与父任务持有的恢复快照分别清理。恢复沿用原计划并复核当前条件</td>
+</tr>
+<tr>
+<td>板卡与探针</td>
+<td>测试流程跨步骤持有会话锁。M02 检查会话归属并取得本次探针操作锁</td>
+<td>暂时退出厂商程序不结束测试会话。外部接管、换板和连续性丢失均阻止恢复</td>
+</tr>
+<tr>
+<td>Flash 与内核控制</td>
+<td>M03 是唯一提交目标写入和复位请求的模块，实际访问由 STM32CubeProgrammer CLI 执行</td>
+<td>对外不开放任意厂商参数透传。读回只服务已明确的读请求与校验</td>
+</tr>
+<tr>
+<td>结果与证据</td>
+<td>M04 按业务请求保存提交边界、阶段和单次结果。上层记录整轮结论</td>
+<td>串口记录由观察者保存。任务号用于追溯，业务请求号用于识别重复投递</td>
+</tr>
+<tr>
+<td>安装与工具路径</td>
+<td>M05 负责本机版本识别和切换，M01 决定本次有效参数</td>
+<td>单次调用锁定路径和版本，执行中不静默更换厂商 CLI</td>
+</tr>
+</tbody>
+</table></div>
+<p>每次 CLI 调用有一个前台任务和有限生命周期的子进程，工具不启动常驻服务。整轮测试由调用方协调。公共执行工具另行设计，在此之前由 Codex 或人工配合可跨进程检查的会话机制执行。仅靠聊天中的口头约定无法提供互斥。</p>
+</section>
+<section id="默认下载时序" class="level2">
+<h2>默认下载时序</h2>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjAiIGhlaWdodD0iNjQzIiB2aWV3Qm94PSIwIDAgOTIwIDY0MyIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj48dGl0bGUgaWQ9InRpdGxlIj7pu5jorqTkuIvovb3nmoTmj5DkuqTovrnnlYzlkozmnKvlsL7liqjkvZw8L3RpdGxlPgo8ZGVmcz48bWFya2VyIGlkPSJhMCIgcmVmWD0iOCIgcmVmWT0iNCIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGZpbGw9IiMyNzYxNWYiIGQ9Ik0wIDAgTDkgNCBMMCA4WiIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImExIiByZWZYPSI4IiByZWZZPSI0IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZmlsbD0iIzlmNTExMyIgZD0iTTAgMCBMOSA0IEwwIDhaIi8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYTIiIHJlZlg9IjgiIHJlZlk9IjQiIG1hcmtlcldpZHRoPSI5IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBmaWxsPSIjNTM2Zjg3IiBkPSJNMCAwIEw5IDQgTDAgOFoiLz48L21hcmtlcj48L2RlZnM+CjxyZWN0IHdpZHRoPSI5MjAiIGhlaWdodD0iNjQzIiBmaWxsPSIjZjVmOWZhIiByeD0iMTQiLz4KPGcgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgUGluZ0ZhbmcgU0MsIE5vdG8gU2FucyBDSksgU0MsIHNhbnMtc2VyaWYiPgo8cmVjdCB4PSIxMiIgeT0iMTUiIHdpZHRoPSIxOTIiIGhlaWdodD0iNDIiIHJ4PSI5IiBmaWxsPSIjMTczZDUwIiBzdHJva2U9IiMxNzNkNTAiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIxMDgiIHk9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmIj7osIPnlKjmlrk8L3RleHQ+CjxwYXRoIGQ9Ik0xMDggNTcgVjYyNyIgc3Ryb2tlPSIjNTM2Zjg3IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA1IiAvPgo8cmVjdCB4PSIyNDYuNjY2NjY2NjY2NjY2NjMiIHk9IjE1IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjQyIiByeD0iOSIgZmlsbD0iI2RmZjNlZCIgc3Ryb2tlPSIjNjNhOTlmIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iMzQyLjY2NjY2NjY2NjY2NjYzIiB5PSI0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+5Liy5Y+j6KeC5a+f5pa5PC90ZXh0Pgo8cGF0aCBkPSJNMzQyLjY2NjY2NjY2NjY2NjYzIDU3IFY2MjciIHN0cm9rZT0iIzUzNmY4NyIgc3Ryb2tlLXdpZHRoPSIxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNSIgLz4KPHJlY3QgeD0iNDgxLjMzMzMzMzMzMzMzMzI2IiB5PSIxNSIgd2lkdGg9IjE5MiIgaGVpZ2h0PSI0MiIgcng9IjkiIGZpbGw9IiNkZmYzZWQiIHN0cm9rZT0iIzYzYTk5ZiIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjU3Ny4zMzMzMzMzMzMzMzMzIiB5PSI0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+54On5b2V5bel5YW3PC90ZXh0Pgo8cGF0aCBkPSJNNTc3LjMzMzMzMzMzMzMzMzMgNTcgVjYyNyIgc3Ryb2tlPSIjNTM2Zjg3IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA1IiAvPgo8cmVjdCB4PSI3MTYiIHk9IjE1IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjQyIiByeD0iOSIgZmlsbD0iI2RmZjNlZCIgc3Ryb2tlPSIjNjNhOTlmIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iODEyIiB5PSI0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzA1NmE2MCI+U1QgQ0xJIC8g55uu5qCH5p2/PC90ZXh0Pgo8cGF0aCBkPSJNODEyIDU3IFY2MjciIHN0cm9rZT0iIzUzNmY4NyIgc3Ryb2tlLXdpZHRoPSIxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNSIgLz4KPHBhdGggZD0iTTEwOCAxMDYgSDM0Mi42NjY2NjY2NjY2NjY2MyIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+CjxyZWN0IHg9IjE1NC41MzMzMzMzMzMzMzMzIiB5PSI3NyIgd2lkdGg9IjE0MS42IiBoZWlnaHQ9IjIzIiByeD0iMiIgZmlsbD0iI2Y1ZjlmYSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iMjI1LjMzMzMzMzMzMzMzMzMxIiB5PSI5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNS4zIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTMzYTRhIj4xICDmjInpnIDlu7rnq4vmjqXmlLbnqpflj6M8L3RleHQ+CjxwYXRoIGQ9Ik0xMDggMTY0IEg1NzcuMzMzMzMzMzMzMzMzMyIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+CjxyZWN0IHg9IjIzMS4zNjY2NjY2NjY2NjY2MiIgeT0iMTM1IiB3aWR0aD0iMjIyLjYiIGhlaWdodD0iMjMiIHJ4PSIyIiBmaWxsPSIjZjVmOWZhIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIzNDIuNjY2NjY2NjY2NjY2NjMiIHk9IjE1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNS4zIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTMzYTRhIj4yICDkuJrliqHor7fmsYLlj7fjgIHkvJror53lj4rlhrvnu5PorqHliJI8L3RleHQ+CjxwYXRoIGQ9Ik01NzcuMzMzMzMzMzMzMzMzMyAyMjIgSDgxMiIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+CjxyZWN0IHg9IjU5MS40NjY2NjY2NjY2NjY3IiB5PSIxOTMiIHdpZHRoPSIyMDYuMzk5OTk5OTk5OTk5OTgiIGhlaWdodD0iMjMiIHJ4PSIyIiBmaWxsPSIjZjVmOWZhIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI2OTQuNjY2NjY2NjY2NjY2NiIgeT0iMjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1LjMiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMzNhNGEiPjMgIOafpemHjeWQjuWKoOaTjeS9nOmUge+8jOaguOWvueebruaghzwvdGV4dD4KPHBhdGggZD0iTTU3Ny4zMzMzMzMzMzMzMzMzIDI4MCBIODEyIiBzdHJva2U9IiMyNzYxNWYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhMCkiLz4KPHJlY3QgeD0iNTc1LjI2NjY2NjY2NjY2NjciIHk9IjI1MSIgd2lkdGg9IjIzOC43OTk5OTk5OTk5OTk5OCIgaGVpZ2h0PSIyMyIgcng9IjIiIGZpbGw9IiNmNWY5ZmEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjY5NC42NjY2NjY2NjY2NjY2IiB5PSIyNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUuMyIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEzM2E0YSI+NCAg5qCh5a+55a6e5Y+C77yM5YaZ5YmN6JC955uY5ZCO5o+Q5Lqk5LiA5qyhPC90ZXh0Pgo8cGF0aCBkPSJNODEyIDMzOCBINTc3LjMzMzMzMzMzMzMzMzMiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtZGFzaGFycmF5PSI2IDUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+CjxyZWN0IHg9IjYxNS43NjY2NjY2NjY2NjY3IiB5PSIzMDkiIHdpZHRoPSIxNTcuNzk5OTk5OTk5OTk5OTgiIGhlaWdodD0iMjMiIHJ4PSIyIiBmaWxsPSIjZjVmOWZhIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI2OTQuNjY2NjY2NjY2NjY2NiIgeT0iMzI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1LjMiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMzNhNGEiPjUgIOWGmeWFpeS4juagoemqjOWIhumhueivgeaNrjwvdGV4dD4KPHBhdGggZD0iTTU3Ny4zMzMzMzMzMzMzMzMzIDM5NiBIODEyIiBzdHJva2U9IiMyNzYxNWYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhMCkiLz4KPHJlY3QgeD0iNTkxLjQ2NjY2NjY2NjY2NjciIHk9IjM2NyIgd2lkdGg9IjIwNi4zOTk5OTk5OTk5OTk5OCIgaGVpZ2h0PSIyMyIgcng9IjIiIGZpbGw9IiNmNWY5ZmEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjY5NC42NjY2NjY2NjY2NjY2IiB5PSIzODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUuMyIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEzM2E0YSI+NiAg5LuF56ym5ZCI5p2h5Lu25pe25Y+q6K+75aSN5qC45LiA5qyhPC90ZXh0Pgo8cGF0aCBkPSJNNTc3LjMzMzMzMzMzMzMzMzMgNDU0IEg4MTIiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2EwKSIvPgo8cmVjdCB4PSI1OTkuNTY2NjY2NjY2NjY2NiIgeT0iNDI1IiB3aWR0aD0iMTkwLjIiIGhlaWdodD0iMjMiIHJ4PSIyIiBmaWxsPSIjZjVmOWZhIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSI2OTQuNjY2NjY2NjY2NjY2NiIgeT0iNDQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1LjMiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMzNhNGEiPjcgIOacgOe7iOagoemqjOmAmui/h+aJjeivt+axguWkjeS9jTwvdGV4dD4KPHBhdGggZD0iTTgxMiA1MTIgSDM0Mi42NjY2NjY2NjY2NjY2MyIgc3Ryb2tlPSIjMjc2MTVmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNSIgbWFya2VyLWVuZD0idXJsKCNhMCkiLz4KPHJlY3QgeD0iNDU3LjkzMzMzMzMzMzMzMzMiIHk9IjQ4MyIgd2lkdGg9IjIzOC43OTk5OTk5OTk5OTk5OCIgaGVpZ2h0PSIyMyIgcng9IjIiIGZpbGw9IiNmNWY5ZmEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+Cjx0ZXh0IHg9IjU3Ny4zMzMzMzMzMzMzMzMzIiB5PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUuMyIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEzM2E0YSI+OCAg5pys6L2u5ZCv5Yqo6L6T5Ye66L+b5YWl54us56uL5o6l5pS256qX5Y+jPC90ZXh0Pgo8cGF0aCBkPSJNNTc3LjMzMzMzMzMzMzMzMzMgNTcwIEgxMDgiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtZGFzaGFycmF5PSI2IDUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+CjxyZWN0IHg9IjIzMS4zNjY2NjY2NjY2NjY2MiIgeT0iNTQxIiB3aWR0aD0iMjIyLjYiIGhlaWdodD0iMjMiIHJ4PSIyIiBmaWxsPSIjZjVmOWZhIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4zNSIvPgo8dGV4dCB4PSIzNDIuNjY2NjY2NjY2NjY2NjMiIHk9IjU1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNS4zIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTMzYTRhIj45ICDph4rmlL7mk43kvZzplIHvvIzov5Tlm57orr7lpIfkvqfnu5Porro8L3RleHQ+CjxwYXRoIGQ9Ik0zNDIuNjY2NjY2NjY2NjY2NjMgNjI4IEgxMDgiIHN0cm9rZT0iIzI3NjE1ZiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtZGFzaGFycmF5PSI2IDUiIG1hcmtlci1lbmQ9InVybCgjYTApIi8+CjxyZWN0IHg9IjE0Ni40MzMzMzMzMzMzMzMzNCIgeT0iNTk5IiB3aWR0aD0iMTU3Ljc5OTk5OTk5OTk5OTk4IiBoZWlnaHQ9IjIzIiByeD0iMiIgZmlsbD0iI2Y1ZjlmYSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHRleHQgeD0iMjI1LjMzMzMzMzMzMzMzMzMxIiB5PSI2MTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUuMyIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEzM2E0YSI+MTAgIOWNleWIl+WQr+WKqOivgeaNruaIlue8uuWPozwvdGV4dD4KPC9nPjwvc3ZnPg==" alt="调用方可提前监听，烧录工具按序写入、校验、复位和返回" /></p>
+<p>图 2　D05、D08～D11 ｜ R-01～R-06、R-10。独立下载无需串口。若要求外部启动验证，观察窗口必须先于首次可能复位的连接建立。启动输出与 CLI 返回先后不固定。<a href="docs/design/figures/sequence.svg">时序图源</a></p>
+<ol type="1">
+<li>指定操作、业务请求号和目标。先查重，确定工具能力、配置与来源，冻结固件副本、地址、范围和两份摘要。有恢复要求的测试先取得会话、确认原板，并在切换前另存正式固件和计划。</li>
+<li>锁定选定探针，复核会话、目标及实际布局。校对将要传给后端的路径、地址、擦除方式和计划。任一关键条件不符就停止。预检和连接可能有不同的运行副作用。</li>
+<li>写前持久记录提交边界，仅提交一次下载并紧随厂商校验。写入不确定时立即停止。只在写完且唯一失败点是校验、其余条件满足时，允许一次完整只读复核。</li>
+<li>最终校验通过才请求默认复位运行。收尾子进程、释放操作锁并报告单次结果。上层另行判断启动、业务及恢复。恢复使用同一会话、新业务请求号和原快照。整轮处置结束才释放会话锁。</li>
+</ol>
+</section>
+<section id="决策基线" class="level2">
+<h2>决策基线</h2>
+<p><strong>等价 PRD</strong>　B13 以本对话逐项确认的 D01～D13 为需求基线，保留各编号与用户选择。Q-01、Q-02 和 R-01～R-11 是同一基线上的补充。D06 的暂缓决定仍有效。临时身份核对仅用于当前会话，擦除检查用于保证写入符合项目布局。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>决策与选择</th>
+<th>已确认的行为和边界</th>
+<th>设计落点与验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01 · B</td>
+<td>独立 CLI 封装，统一调用入口，预留 MCP 接口</td>
+<td><a href="docs/design/04-results.html">输出、日志与协同</a> · A01</td>
+</tr>
+<tr>
+<td>D02 · B</td>
+<td>设备管理和完整烧录流程由工具负责，编译及业务测试归调用方</td>
+<td><a href="docs/design/03-program.html">烧录、校验与恢复</a> · A02</td>
+</tr>
+<tr>
+<td>D03 · B</td>
+<td>面向 STM32，首版只实现 CubeProgrammer CLI 适配，后续可扩展后端</td>
+<td><a href="docs/design/05-delivery.html">安装与版本管理</a> · A03</td>
+</tr>
+<tr>
+<td>D04 · C</td>
+<td>AI 首次分析，用户确认后保存，三层配置与运行时复核</td>
+<td><a href="docs/design/01-plan.html">配置与固件选择</a> · A04</td>
+</tr>
+<tr>
+<td>D05 · C</td>
+<td>AI 按场景从清单选取固件。按 Q-01 固定来源与快照，按 Q-02 有条件地恢复正式固件</td>
+<td><a href="docs/design/01-plan.html">配置与固件选择</a>、<a href="docs/design/03-program.html">烧录、校验与恢复</a> · A05</td>
+</tr>
+<tr>
+<td>D06 · 暂缓</td>
+<td>不纳入设备注册、UID 绑定、设备分类、授权与操作风险分级、独立 Flash 保护策略和烧录配额</td>
+<td><a href="docs/design/06-acceptance.html">验收计划与交接</a> · A06 范围核对</td>
+</tr>
+<tr>
+<td>D07 · B</td>
+<td>自动选单探针，多目标消歧，轻量互斥，忙时提示</td>
+<td><a href="docs/design/02-device.html">设备选择与互斥</a> · A07</td>
+</tr>
+<tr>
+<td>D08 · B</td>
+<td>基础操作独立调用，常用组合默认下载、校验、复位运行</td>
+<td><a href="docs/design/03-program.html">烧录、校验与恢复</a> · A08</td>
+</tr>
+<tr>
+<td>D09 · B</td>
+<td>限次重连、按支持档位降频、分类报错，写入失败不自动重写</td>
+<td><a href="docs/design/03-program.html">烧录、校验与恢复</a> · A09</td>
+</tr>
+<tr>
+<td>D10 · C</td>
+<td>参数优先级、Text 与 JSON 双模式、统一错误分类、任务隔离日志</td>
+<td><a href="docs/design/01-plan.html">配置与固件选择</a>、<a href="docs/design/04-results.html">输出、日志与协同</a> · A10</td>
+</tr>
+<tr>
+<td>D11 · B</td>
+<td>Skill 编排，公共自动化执行工具后续独立设计，串口通信独立</td>
+<td><a href="docs/design/04-results.html">输出、日志与协同</a> · A11</td>
+</tr>
+<tr>
+<td>D12 · B</td>
+<td>标准 Python 包、隔离环境、统一入口、环境发现、独立版本与本机同步，预留 EXE</td>
+<td><a href="docs/design/05-delivery.html">安装与版本管理</a> · A12</td>
+</tr>
+<tr>
+<td>D13 · B</td>
+<td>完整通用 CLI 首版，以当前 LCM 组合实测为验收基准，兼容性逐项取证</td>
+<td><a href="docs/design/06-acceptance.html">验收计划与交接</a> · A13</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>状态说明</strong>　业务规则与评审处置已确认。具体命令拼写、字段名、细分码值和存储形式属于 0.3 接口设计，便于实现和测试共同引用。A06 仅核对范围。参见<a href="docs/design/06-acceptance.html#验收索引">验收索引</a>。本稿未宣称已通过产品测试。</p>
+</section>
+<section id="依据与实物差异" class="level2">
+<h2>依据与实物差异</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>依据</th>
+<th>已知事实</th>
+<th>对本设计的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LCM 工程 6_lcm_app，核对时 HEAD 为 <code>db42f04</code>，同时读取工作区配置</td>
+<td><code>6_lcm_app.ioc</code> 为 STM32H533VET6，PA13/PA14 用于 SWD。链接脚本 <code>STM32H533VETX_FLASH.ld</code> 声明片内 Flash 从 <code>0x08000000</code> 起，共 512 KiB</td>
+<td>片内区间按左闭右开表达为 [0x08000000, 0x08080000)。只用于该工程的容量相容性核对</td>
+</tr>
+<tr>
+<td><code>CMakePresets.json</code>、<code>CMakeLists.txt</code>、<code>.vscode/launch.json</code></td>
+<td>五种预设，Application 输出 lcm.elf 和 lcm.bin，调试启动项使用软件复位，停在 main</td>
+<td>预设名称不等于文件名。CLI 默认运行，不复制调试器停在 main 的行为</td>
+</tr>
+<tr>
+<td>用户提供的 CubeProgrammer 连接截图、AFP-LCM_V10 图纸第 1 页</td>
+<td>STLINK-V3MINIE，SWD，3.31 V，设备族 H533/523，ID 0x478。J3 无 NRST，串口为 USART6</td>
+<td>截图证实当时可读 Flash。设备族 ID 不能区分完整料号，截图电压和频率不是固定验收阈值</td>
+</tr>
+<tr>
+<td>设计稿 0.1 核对的本机厂商 CLI 帮助为 v2.24.0，早期会话曾见 v2.23.0</td>
+<td>同一主机可能并存或升级工具。<code>-v</code> 依附下载，<code>-u</code> 可读回，软件复位和硬件复位有不同条件</td>
+<td>以实际选中的二进制为准。未对封装工具开展任何上板验证</td>
+</tr>
+<tr>
+<td><code>5_AI_Github</code> 核对时 HEAD 为 <code>38bfcc3</code></td>
+<td>既有工作流提供评审模板。设计稿 0.1 建立了本工具目录</td>
+<td>本次更新设计资料，不注册插件、不改公共清单与固件工程</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>外部依据</strong>　<a href="https://dev.st.com/stm32cube-docs/prog/2.24.0/en/docs/markup/CubeProg_Command_Lines.html">ST 官方 MCU 命令说明 2.24.0</a>用于核对连接模式、写入后校验、读取、复位及内核控制。<a href="https://www.st.com/resource/en/user_manual/um2910-stlinkv3minie-evaluation-board-stmicroelectronics.pdf#page=11">UM2910 第 11 页表 4</a>用于核对 CN4 接口。正文已写明本次判断所需事实，联网链接仅供复核。</p>
+</section>
+<section id="补充决策" class="level2">
+<h2>补充决策</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号与来源</th>
+<th>确认结论</th>
+<th>设计与验收位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="key">Q-01</b> · C · 已确认</td>
+<td>修改代码及开发自测用 Build。已确认固件重测、历史发布与恢复用 Artifact。两路均核对清单、SHA-256 和任务私有快照，禁止失败后自动换模式</td>
+<td><a href="docs/design/01-plan.html#两类入口">M01 来源规则</a> · <a href="docs/design/01-plan.html#快照生命周期">快照归属</a> · A04、A05、A10</td>
+</tr>
+<tr>
+<td><b class="key">Q-02</b> · C · 已确认</td>
+<td>按场景采用 <code>never</code>、<code>on_success</code> 或 <code>always</code>。先判断禁止恢复的异常，满足条件才以正式固件快照发起一次独立恢复。分列测试、恢复与启动结果</td>
+<td><a href="docs/design/02-device.html#跨任务确认目标">M02 目标复核</a> · <a href="docs/design/03-program.html#恢复规则">M03 恢复矩阵</a> · <a href="docs/design/04-results.html#测试与恢复结果">M04 结果</a> · A05、A07、A09～A11</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>贯穿示例</strong>　RS485-Bench 开测前已保留 Application A。另一个工作区随后编译出 B。按台架默认策略，测试通过后只恢复 A。若业务断言失败，保留测试现场。若同一用例属于完整自动化回归，且满足所有恢复条件，允许恢复 A，业务失败仍然保留。见<a href="docs/design/06-acceptance.html#补充决策验收">验收场景</a>。</p>
+<p><strong>技术待证</strong>　不同版本输出解析、实际擦除与对齐、临时 UID 读取、断开后暂停保持、连接频率、串口证据和分段读回还需样本或台架验证。无法证实的能力保持未验证，见<a href="docs/design/07-consistency.html#待验证条件">复核记录</a>。</p>
+</section>
+<section id="版本与评审记录" class="level2">
+<h2>版本与评审记录</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>条目</th>
+<th>当前记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求 / 设计 / 产品</td>
+<td>B13 加 Q、R 确认记录 / 设计稿 0.3 / 目标产品 v0.1.0，独立维护</td>
+</tr>
+<tr>
+<td>方法与模板</td>
+<td>prd-to-design v0.1.4，仓库 dev-workflow 评审模板。测试深度参考仓库 test-case-design v0.1.10，正式定级待评审</td>
+</tr>
+<tr>
+<td>0.1 · 2026-12-19</td>
+<td>首次归档 D01–D13、五个模块与验收计划</td>
+</tr>
+<tr>
+<td>0.2 · 2026-12-19</td>
+<td>Q-01、Q-02 已确认并回写。M01～M04、架构与时序、验收映射同步修订。该版 M05 方案未变。产品功能尚未执行验证</td>
+</tr>
+<tr>
+<td>0.3 · 2026-12-19</td>
+<td>R-01～R-11 已回写，更新五个模块、图示和验收映射，新增整体一致性复核页。保留原 0.2 评审编号，未执行产品测试</td>
+</tr>
+<tr>
+<td>评审方式</td>
+<td>按 D、M、Q、R 或 A 编号反馈。每次只回写已确认范围，同时更新关联流程图、接口、验证与变更影响，保留其他项原状态</td>
+</tr>
+<tr>
+<td>下一阶段</td>
+<td>依据<a href="docs/design/06-acceptance.html#实现交接">实现交接</a>编制并评审正式用例，先验证可独立运行的主机逻辑，再验证设备能力</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>离线交付</strong>　主入口为 DESIGN.html。各模块、图源与原稿采用相对链接。评审图内嵌于对应页面，独立打开仍可见。修改图时先更新 docs/design/figures 下的 SVG，再同步同名原稿末尾的图像引用，以仓库 review.py 重新生成并检查。</p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow 9725cd4297e79815ad06a36a75e632fe986fe477991a51c74e42774f372b5143 -->
