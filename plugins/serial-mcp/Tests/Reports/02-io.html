@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="3c4a818531060ace10e29cddea3dd2b0c53f9803695d4c82127d0d57dcf3f28e">
+<meta name="source-sha256" content="07a8389d65f2518c70d4681013075d9c4f367e734bcd3c0601b8264a819209f1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 02 字节收发与匹配测试报告 · 评审稿</title>
 <style>
@@ -103,8 +103,8 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-02-字节收发与匹配测试报告" class="level1">
 <h1>Serial MCP 02 字节收发与匹配测试报告</h1>
-<p><strong>报告 v0.2 · 目标 v0.1.0 · 2026-12-19 · 用例评审通过</strong></p>
-<p><a href="00-overview.html">测试总览</a> · <a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/02-io.html">设计 1.0 · 02</a> · <a href="../../docs/PRD.html#四层验收">四层验收</a></p>
+<p><strong>报告 v0.3 · 目标 0.1.0.dev4 · 2026-12-20 · 原 v0.2 已评审，本册无新增用例</strong></p>
+<p><a href="00-overview.html">测试总览</a> · <a href="../../docs/PRD.html#需求与验收">PRD 1.1</a> · <a href="../../docs/design/02-io.html">设计 1.0 · 02</a> · <a href="../../docs/PRD.html#四层验收">四层验收</a></p>
 <blockquote>
 <p>按外部已知字节、实际写入次数、独立时钟及响应边界复核。既要看匹配内容，也要看未消费的后缀和未发生的重发。</p>
 </blockquote>
@@ -120,7 +120,7 @@ a{color:inherit}
 <tbody>
 <tr>
 <td>需求与设计</td>
-<td><a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/02-io.html">设计 1.0 · 02</a> · D02.5～D02.7 · P3。用户已确认需求与技术设计，沿用原编号，版本见第 2 节。</td>
+<td><a href="../../docs/PRD.html#需求与验收">PRD 1.1</a> · <a href="../../docs/design/02-io.html">设计 1.0 · 02</a> · D02.5～D02.7 · P3。1.0 已评审，通用化按 PRD 1.1 增补，版本见第 2 节。</td>
 </tr>
 <tr>
 <td>验证范围</td>
@@ -136,7 +136,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>实际结论</td>
-<td><a href="#3-开发自测">dev3 开发自测</a> · 适用 12 条，通过 11，受阻 0，未执行 1。本册未整体验收，独立验证未执行。</td>
+<td><a href="#3-开发自测">dev4 开发自测</a> · 适用 12 条，通过 11，受阻 0，未执行 1。本册未整体验收，独立验证未执行。</td>
 </tr>
 <tr>
 <td>当前风险</td>
@@ -148,7 +148,7 @@ a{color:inherit}
 </section>
 <section id="2-测试用例" class="level2">
 <h2>2. 测试用例</h2>
-<p><strong>评审记录</strong>　2026-12-19，v0.1 首稿提交时待评审，未执行。用户已确认 A-07 的十二项原则，本轮据此修订 4 条。<a href="02-io.html#tc-sm-02-06">02-06</a>、<a href="02-io.html#tc-sm-02-07">02-07</a>、<a href="02-io.html#tc-sm-02-10">02-10</a>、<a href="02-io.html#tc-sm-02-11">02-11</a> 升为 v0.2，其余用例沿用 v0.1。2026-12-19 用户整体评审通过本册全部现行用例与覆盖分析。候选参数待实测冻结。开发与自测仅授权无实板部分。用例评审时无已确认缺陷。</p>
+<p><strong>评审记录</strong>　2026-12-19，v0.1 首稿提交时待评审，未执行。用户已确认 A-07 的十二项原则，本轮据此修订 4 条。<a href="02-io.html#tc-sm-02-06">02-06</a>、<a href="02-io.html#tc-sm-02-07">02-07</a>、<a href="02-io.html#tc-sm-02-10">02-10</a>、<a href="02-io.html#tc-sm-02-11">02-11</a> 升为 v0.2，其余用例沿用 v0.1。2026-12-19 用户整体评审通过当时本册的 v0.2 基线用例与覆盖分析。候选参数待实测冻结。开发与自测仅授权无实板部分。用例评审时无已确认缺陷。</p>
 <p><strong>本轮变化</strong>　明确四类起点、有效响应与总预算，新增同刻超时、取消竞争、发送进度不明和授权到期的独立判据。 <a href="00-overview.html#1-优先处理事项">返回四项汇总</a> · <a href="00-overview.html#覆盖口径">覆盖口径</a></p>
 <section id="判据与变更" class="level4">
 <h4>判据与变更</h4>
@@ -1501,6 +1501,145 @@ a{color:inherit}
 </section>
 <section id="3-开发自测" class="level2">
 <h2>3. 开发自测</h2>
+<section id="dev-20261220-03" class="level3">
+<h3>DEV-20261220-03</h3>
+<p><strong>2026-12-20 · 0.1.0.dev4 · 开发自测</strong>　适用 12 条，通过 11，受阻 0，未执行 1。原用例沿用评审基线。v0.3 新增项的通过仅指开发观察符合，仍待评审。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
+<p><a href="../Evidence/DEV-20261220-03/build.json">构建与环境</a> · <a href="../Evidence/DEV-20261220-03/checks.json">G 编号与检查名</a> · <a href="../Evidence/DEV-20261220-03/cases.json">逐项记录</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">单元覆盖与限制</a> · <a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>本轮观察</th>
+<th>检查</th>
+<th>结论</th>
+<th>续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-02-01">02-01</a> · v0.1</td>
+<td>01～03　UTF-8 和 GBK 逐切点检查，中文及两行顺序正确，保留 NEXT。五种结束符逐字节一致，ASCII 拒绝中文。补测　01～03　UTF-8、GBK 逐字节累计，CRLF 和无换行提示位置正确。已有 CRLF 不隐式追加，明确追加 CR 时仅增加 0D。ASCII 拒绝中文，替身无新增写入。</td>
+<td>G065、G153～154、G177</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-02-02">02-02</a> · v0.1</td>
+<td>01～03　七字节向量 Hex 与 Base64 一致，双帧三类终点 7、4、6。非法编码、空长度拒绝，服务 Hex 回读一致。补测　01～03　Hex 与 Base64 各取 0～7 共八个切点，16 次均原样写入并完整回收七字节。两帧终点 7、4、6，逐项复核后缀。非法长度、字符和残缺输入零新增写入。SDK 两种表示与 Python 三种表示相同。</td>
+<td>G065、G135、G155、G176、G189</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-02-03">02-03</a> · v0.1</td>
+<td>以 BOOK、ok、OK 和无换行提示核对命中位置、大小写与正则限制。阻塞受控匹配时独立读者先返回，异常不影响读者。</td>
+<td>G005、G024、G156、G183</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-02-04">02-04</a> · v0.1</td>
+<td>拒绝行可结束通信。顺序不全及相邻消息拆分不满足，冲突保留 OK 与 ERR 两个原始范围，未产生额外写入。</td>
+<td>G005、G157、G183</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-02-05">02-05</a> · v0.1</td>
+<td>未开 VCP</td>
+<td>—</td>
+<td>未执行</td>
+<td>获准后另接对端，按独立源复核双向字节</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-02-06">02-06</a> · v0.2</td>
+<td>旧 OK 位于起点前，未就绪时标记失败。驱动写返回前收到回显、异步行和本次结束行，尾部 NEXT 独立可读。安装版回环与 SDK 取证一致。</td>
+<td>G065、G088、G135、G162、G184、G188、G191</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-02-07">02-07</a> · v0.2</td>
+<td>超时后旧值 41 仅可读回，排队的下一条被拒绝。核实新轮后 51、62 分属两次操作，日志 99 和切入字段的片段均不替代样本，未自动补发。</td>
+<td>G024、G141～142、G184</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-02-08">02-08</a> · v0.1</td>
+<td>断开后跨轮不能拼成 OK。模拟在线 VCP 的接收原文保留 O、K，已确认复位使应用匹配、登录及心跳对作废。仅 login 提示无启动效力。</td>
+<td>G035、G041、G052、G067、G120、G164、G172、G184</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-02-09">02-09</a> · v0.1</td>
+<td>容量 8 字节输入 00～0B。快读完整，慢读按页标缺口，显式补读从压缩段和内存还原。移去分段、遮蔽、写入失败时只保留可核部分。</td>
+<td>G088、G124、G136、G161、G171</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-02-10">02-10</a> · v0.2</td>
+<td>发送 20、首响 40、间隔 10、总计 80 ms 的固定向量检查等号、前后 1 ms、并发排队、墙钟改变和干扰流。同刻总期限优先，按到达时刻裁决。</td>
+<td>G028～034、G058、G079～083、G158～160、G172、G185</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-02-11">02-11</a> · v0.2</td>
+<td>受控六字节动作在写前、确认 2 和 6 字节后取消。短写、未知进度、迟到、冻结和断线不自动补发。纯等待续接保留原预算且零写，取消监听独立封存。</td>
+<td>G002、G028～033、G067、G079～083、G137～140、G162～163、G172、G185、G188</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-02-12">02-12</a> · v0.1</td>
+<td>轮次、方向与半开区间独立核实。遮蔽一个字节、缺失一个字节及重复记录的结果可区分，不把缺口补零或误判为完整。</td>
+<td>G059、G124～125、G135～136、G174</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本册单元覆盖</strong>　语句与分支独立测量并分别比较原门槛。指标达标不代替重要路径和场景验收。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能组</th>
+<th>自研语句</th>
+<th>分支结果</th>
+<th>对照门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02A</td>
+<td>11/11</td>
+<td>4/4</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>02B</td>
+<td>131/131</td>
+<td>60/60</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>02C</td>
+<td>203/205</td>
+<td>66/72</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>02D</td>
+<td>242/248</td>
+<td>93/98</td>
+<td>两项达标</td>
+</tr>
+</tbody>
+</table></div>
+</section>
 <section id="dev-20261220-02" class="level3">
 <h3>DEV-20261220-02</h3>
 <p><strong>2026-12-20 · 0.1.0.dev3 · 开发自测</strong>　适用 12 条，通过 11，受阻 0，未执行 1。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
@@ -2003,4 +2142,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 0c399bfc07c69c926ec376e5fae551bf898130a147554add0528d572f82a33ae -->
+<!-- dev-workflow 4ef8cbee61563f50a3dddb5dd6461daa0ba9646f0a0ccada4dbdd99792ec976f -->

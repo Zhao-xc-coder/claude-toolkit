@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="ab42b90ac314a114f0e917b8f45c4c00b0b227ef8803405aa250a3b2b5d12e99">
+<meta name="source-sha256" content="ffc08377a8da4d9f879eb1da86e543e9778803ec0b1f08f2ac9a3135db3c3a0c">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 04 证据、日志与工作流测试报告 · 评审稿</title>
 <style>
@@ -103,8 +103,8 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-04-证据日志与工作流测试报告" class="level1">
 <h1>Serial MCP 04 证据、日志与工作流测试报告</h1>
-<p><strong>报告 v0.2 · 目标 v0.1.0 · 2026-12-19 · 用例评审通过</strong></p>
-<p><a href="00-overview.html">测试总览</a> · <a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="../../docs/PRD.html#四层验收">四层验收</a></p>
+<p><strong>报告 v0.3 · 目标 0.1.0.dev4 · 2026-12-20 · 原 v0.2 已评审，本册无新增用例</strong></p>
+<p><a href="00-overview.html">测试总览</a> · <a href="../../docs/PRD.html#需求与验收">PRD 1.1</a> · <a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="../../docs/PRD.html#四层验收">四层验收</a></p>
 <blockquote>
 <p>从报告逆向核对构建、数据行和原始范围。存储变更仅用隔离样本目录，按独立文件清单复算占用和回收量。</p>
 </blockquote>
@@ -120,7 +120,7 @@ a{color:inherit}
 <tbody>
 <tr>
 <td>需求与设计</td>
-<td><a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · D02.5、D02.9、D05 · P4、P7。用户已确认需求与技术设计，沿用原编号，版本见第 2 节。</td>
+<td><a href="../../docs/PRD.html#需求与验收">PRD 1.1</a> · <a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · D02.5、D02.9、D05 · P4、P7。1.0 已评审，通用化按 PRD 1.1 增补，版本见第 2 节。</td>
 </tr>
 <tr>
 <td>验证范围</td>
@@ -136,7 +136,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>实际结论</td>
-<td><a href="#3-开发自测">dev3 开发自测</a> · 适用 13 条，通过 11，受阻 1，未执行 1。本册未整体验收，独立验证未执行。</td>
+<td><a href="#3-开发自测">dev4 开发自测</a> · 适用 13 条，通过 11，受阻 1，未执行 1。本册未整体验收，独立验证未执行。</td>
 </tr>
 <tr>
 <td>当前风险</td>
@@ -148,7 +148,7 @@ a{color:inherit}
 </section>
 <section id="2-测试用例" class="level2">
 <h2>2. 测试用例</h2>
-<p><strong>评审记录</strong>　2026-12-19，v0.1 首稿提交时待评审，未执行。用户已确认 A-11 的十二项原则，本轮据此修订 8 条。<a href="04-evidence.html#tc-sm-04-06">04-06</a>、<a href="04-evidence.html#tc-sm-04-07">04-07</a>、<a href="04-evidence.html#tc-sm-04-08">04-08</a>、<a href="04-evidence.html#tc-sm-04-09">04-09</a>、<a href="04-evidence.html#tc-sm-04-10">04-10</a>、<a href="04-evidence.html#tc-sm-04-12">04-12</a>、<a href="04-evidence.html#tc-sm-04-13">04-13</a>、<a href="04-evidence.html#tc-sm-04-14">04-14</a> 升为 v0.2，其余用例沿用 v0.1。2026-12-19 用户整体评审通过本册全部现行用例与覆盖分析。候选参数待实测冻结。开发与自测仅授权无实板部分。用例评审时无已确认缺陷。</p>
+<p><strong>评审记录</strong>　2026-12-19，v0.1 首稿提交时待评审，未执行。用户已确认 A-11 的十二项原则，本轮据此修订 8 条。<a href="04-evidence.html#tc-sm-04-06">04-06</a>、<a href="04-evidence.html#tc-sm-04-07">04-07</a>、<a href="04-evidence.html#tc-sm-04-08">04-08</a>、<a href="04-evidence.html#tc-sm-04-09">04-09</a>、<a href="04-evidence.html#tc-sm-04-10">04-10</a>、<a href="04-evidence.html#tc-sm-04-12">04-12</a>、<a href="04-evidence.html#tc-sm-04-13">04-13</a>、<a href="04-evidence.html#tc-sm-04-14">04-14</a> 升为 v0.2，其余用例沿用 v0.1。2026-12-19 用户整体评审通过当时本册的 v0.2 基线用例与覆盖分析。候选参数待实测冻结。开发与自测仅授权无实板部分。用例评审时无已确认缺陷。</p>
 <p><strong>本轮变化</strong>　将日志目录、轮转、保护、清理和 W07 取证拆成可复核的数据行。正常连续性与人为中断分别成轮。 <a href="00-overview.html#1-优先处理事项">返回四项汇总</a> · <a href="00-overview.html#覆盖口径">覆盖口径</a></p>
 <section id="判据与变更" class="level4">
 <h4>判据与变更</h4>
@@ -1676,6 +1676,165 @@ a{color:inherit}
 </section>
 <section id="3-开发自测" class="level2">
 <h2>3. 开发自测</h2>
+<section id="dev-20261220-03" class="level3">
+<h3>DEV-20261220-03</h3>
+<p><strong>2026-12-20 · 0.1.0.dev4 · 开发自测</strong>　适用 13 条，通过 11，受阻 1，未执行 1。原用例沿用评审基线。v0.3 新增项的通过仅指开发观察符合，仍待评审。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
+<p><a href="../Evidence/DEV-20261220-03/build.json">构建与环境</a> · <a href="../Evidence/DEV-20261220-03/checks.json">G 编号与检查名</a> · <a href="../Evidence/DEV-20261220-03/cases.json">逐项记录</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">单元覆盖与限制</a> · <a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>本轮观察</th>
+<th>检查</th>
+<th>结论</th>
+<th>续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-04-01">04-01</a> · v0.1</td>
+<td>隔离副本整体迁移后按运行键逆查两个版本、启动、两次 TX 和 RX、人工数据行及能力缺项。移去外部归档只保留取回说明。另检查本轮离线成品链接。</td>
+<td>G025、G036、G092、G121～122</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-02">04-02</a> · v0.1</td>
+<td>按授权区间分别验证原文、压缩段、内存、遮蔽、缺失与重复范围。旧轮或异方向的同位置字节未被选作本轮证据。</td>
+<td>G121、G124～125、G150</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-03">04-03</a> · v0.1</td>
+<td>ERR ARGS 按预期与状态变化分别判定。可信超时判失败，无法核时判受阻，失败与未完成行一并保留。</td>
+<td>G060、G093</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-04">04-04</a> · v0.1</td>
+<td>演练运行器拒绝草稿、错阶段和错目标。第一轮故意偏差仍保留，第二轮通过不覆盖原行。缺仪器仅影响对应项，独立区不变。</td>
+<td>G036、G092～093、G122</td>
+<td>通过</td>
+<td>开发专用。独立阶段另用 04-05。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-05">04-05</a> · v0.1</td>
+<td>独立验证专用</td>
+<td>—</td>
+<td>不适用</td>
+<td>由独立验证另行取证</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-06">04-06</a> · v0.2</td>
+<td>两根切换、预览、取消、断开及中断恢复已自动检查。尾部残行不产生虚构的保存位置。</td>
+<td>G085、G130～131、G145、G150、G171、G194</td>
+<td>受阻</td>
+<td>请操作人从直调及两个 Skill 提示实际打开测试目录，核对四个出口、历史根离线和恢复后的容量。只在隔离根演练。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-07">04-07</a> · v0.2</td>
+<td>到限完整写入，下一事件超限前轮转。超大事件、双限同刻、空闲、故障前窗短缺及两个相邻事件分别核对。两种阶段配置注入压缩失败保留原件。</td>
+<td>G026、G085、G088、G126、G129、G131、G146、G174</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-08">04-08</a> · v0.2</td>
+<td>临时根内 100 和 200 字节普通段与保护材料分列。重查身份、跨项目引用、预览过期、授权窗口、可用空间和失败项，未操作用户日志。</td>
+<td>G127～128、G147～148、G166、G178</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-09">04-09</a> · v0.2</td>
+<td>三个容量级别各测前后一个字节与等号。卷余量、预估量、写盘、索引、队列过载及重开分测，最后持久位置、内存范围和未补缺口独立显示。</td>
+<td>G026、G089、G128～131、G149、G151、G172、G174</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-10">04-10</a> · v0.2</td>
+<td>未跑长时串口负载</td>
+<td>—</td>
+<td>未执行</td>
+<td>获准后按 W07 另跑负载、缺口和资源趋势，候选值待冻结</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-11">04-11</a> · v0.1</td>
+<td>01～02　完整键跨段 [1,4) 得 bcd。错阶段、缺构建、重复索引或缺段均拒绝，不回退到最近一次</td>
+<td>G059、G092、G121</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-12">04-12</a> · v0.2</td>
+<td>两根按项目分别 100 和 30 字节，合计 130，可回收 40。重复登记不累加。乙根离线仅知 100，全局未知，甲根空项目为 0。</td>
+<td>G061、G085、G145、G151</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-13">04-13</a> · v0.2</td>
+<td>执行前再次核实资格，受保护或身份已变文件不能直接沿用预览。补测　01～03　到期时可预览。活动、关键、缺陷、用户、正式五类保护逐项排除。待恢复和多重保护逐个解除，未自动删除。根离线、授权变化、未到期、文件缺失、预览失效或身份改变时旧预览均拒绝。重新授权预览后仅回收本次 11 字节样本。</td>
+<td>G127、G147～148、G178</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-14">04-14</a> · v0.2</td>
+<td>缺失、重复、乱序和区间复算。仅唯一且内容一致的原件可补缺，4500 / 1000 为 4.5。</td>
+<td>G006、G094</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本册单元覆盖</strong>　语句与分支独立测量并分别比较原门槛。指标达标不代替重要路径和场景验收。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能组</th>
+<th>自研语句</th>
+<th>分支结果</th>
+<th>对照门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04A</td>
+<td>25/25</td>
+<td>2/2</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>04B</td>
+<td>10/10</td>
+<td>8/8</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>04C</td>
+<td>49/50</td>
+<td>21/22</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>04D</td>
+<td>303/305</td>
+<td>68/70</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>04E</td>
+<td>23/23</td>
+<td>6/6</td>
+<td>两项达标</td>
+</tr>
+</tbody>
+</table></div>
+</section>
 <section id="dev-20261220-02" class="level3">
 <h3>DEV-20261220-02</h3>
 <p><strong>2026-12-20 · 0.1.0.dev3 · 开发自测</strong>　适用 13 条，通过 11，受阻 1，未执行 1。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
@@ -2229,4 +2388,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 5891b51d9c7c290ff542ecc55357098913af1d29638a819f5ae9a0b6d9a40dd6 -->
+<!-- dev-workflow e05fb657e992c708a7503ef0261816e07909f1f397b2e403332f8300d7dbe671 -->

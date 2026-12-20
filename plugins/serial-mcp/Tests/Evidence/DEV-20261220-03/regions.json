@@ -1,0 +1,561 @@
+{
+  "01A": {
+    "regions": [
+      "pipe.endpoint",
+      "pipe.packet",
+      "pipe.accept",
+      "pipe.serve",
+      "pipe.connect_once",
+      "pipe.connect",
+      "pipe.base_dir",
+      "pipe.Client.__init__",
+      "pipe.Client._send",
+      "pipe.Client._heartbeat",
+      "pipe.Client.call",
+      "pipe.Client.close",
+      "pipe.Client.__enter__",
+      "pipe.Client.__exit__",
+      "pipe.<module>",
+      "pipe.Client",
+      "service.Service.idle_due"
+    ],
+    "line": [
+      145,
+      148
+    ],
+    "branch": [
+      27,
+      28
+    ],
+    "statement": [
+      135,
+      137
+    ]
+  },
+  "01B": {
+    "regions": [
+      "runtime.port_name",
+      "runtime.Device.key",
+      "runtime.resolve",
+      "runtime.Device",
+      "service.Service._refresh",
+      "transport.windows_ids",
+      "transport.inventory",
+      "transport.describe",
+      "transport.windows_ids.Property"
+    ],
+    "line": [
+      99,
+      99
+    ],
+    "branch": [
+      40,
+      40
+    ],
+    "statement": [
+      112,
+      112
+    ]
+  },
+  "01C": {
+    "regions": [
+      "runtime.ensure",
+      "runtime.milliseconds",
+      "runtime.identity",
+      "runtime.<module>",
+      "runtime.Refusal",
+      "runtime.Grant",
+      "service.Service.__init__",
+      "service.Service.visible",
+      "service.Service._available",
+      "service.Service._finish_open",
+      "service.Service._open",
+      "service.Service._open.close_late",
+      "service.Service.call",
+      "service.Service._dispatch",
+      "service.<module>",
+      "service.Task",
+      "service.Service",
+      "transport.driver_fault",
+      "transport.SerialPort.__init__",
+      "transport.SerialPort.open",
+      "transport.SerialPort.ready",
+      "transport.SerialPort.close",
+      "transport.<module>",
+      "transport.SerialPort"
+    ],
+    "line": [
+      488,
+      491
+    ],
+    "branch": [
+      118,
+      126
+    ],
+    "statement": [
+      400,
+      403
+    ]
+  },
+  "01D": {
+    "regions": [
+      "runtime.Reader.bounds",
+      "runtime.Reader",
+      "service.Service._visible"
+    ],
+    "line": [
+      9,
+      9
+    ],
+    "branch": [
+      4,
+      4
+    ],
+    "statement": [
+      15,
+      15
+    ]
+  },
+  "01E": {
+    "regions": [
+      "runtime.Lease.end",
+      "runtime.Lease.refresh",
+      "runtime.Lease.freeze",
+      "runtime.Lease.check",
+      "runtime.Lease.renew",
+      "runtime.Lease.resume",
+      "runtime.Lease.pause",
+      "runtime.Lease.feedback",
+      "runtime.Lease",
+      "service.Service._valid",
+      "service.Service.sweep"
+    ],
+    "line": [
+      70,
+      74
+    ],
+    "branch": [
+      31,
+      32
+    ],
+    "statement": [
+      90,
+      93
+    ]
+  },
+  "02A": {
+    "regions": [
+      "stream.encode"
+    ],
+    "line": [
+      10,
+      10
+    ],
+    "branch": [
+      4,
+      4
+    ],
+    "statement": [
+      11,
+      11
+    ]
+  },
+  "02B": {
+    "regions": [
+      "stream.check_rule",
+      "stream.text_hit",
+      "stream.match",
+      "stream.combine",
+      "stream.scoped_hit",
+      "stream.<module>",
+      "stream.Hit"
+    ],
+    "line": [
+      149,
+      149
+    ],
+    "branch": [
+      60,
+      60
+    ],
+    "statement": [
+      131,
+      131
+    ]
+  },
+  "02C": {
+    "regions": [
+      "archive.restore",
+      "archive.extract",
+      "archive.view",
+      "archive.<module>",
+      "service.Service.disconnect",
+      "service.Service.receive",
+      "service.Service._read",
+      "stream.Ring.__init__",
+      "stream.Ring.data",
+      "stream.Ring.hidden",
+      "stream.Ring.hide",
+      "stream.Ring.tail",
+      "stream.Ring.append",
+      "stream.Ring.slice",
+      "stream.Ring",
+      "transport.SerialPort.listen",
+      "transport.SerialPort._reader",
+      "transport.SerialPort.drain"
+    ],
+    "line": [
+      192,
+      195
+    ],
+    "branch": [
+      66,
+      72
+    ],
+    "statement": [
+      203,
+      205
+    ]
+  },
+  "02D": {
+    "regions": [
+      "service.Service._operate",
+      "service.Service._finish",
+      "service.Service._run",
+      "service.Service._run.check",
+      "service.Service._run.remaining",
+      "service.Operation",
+      "stream.Budget.__init__",
+      "stream.Budget.enter",
+      "stream.Budget.expired",
+      "stream.Budget",
+      "transport.SerialPort.transmit",
+      "transport.SerialPort.transmit.send",
+      "transport.SerialPort.transmit.consume",
+      "transport.SerialPort.interrupt"
+    ],
+    "line": [
+      226,
+      235
+    ],
+    "branch": [
+      93,
+      98
+    ],
+    "statement": [
+      242,
+      248
+    ]
+  },
+  "03A": {
+    "regions": [
+      "access.SensitiveWindow.__init__",
+      "access.SensitiveWindow.receive",
+      "access.SensitiveWindow.submit",
+      "access.SensitiveWindow.finish",
+      "access.<module>",
+      "access.Permission",
+      "access.SensitiveWindow",
+      "approval.credential",
+      "login.PrivateReply.__init__",
+      "login.PrivateReply.feed",
+      "login.PrivateReply.clear",
+      "login.PrivateReply.verify",
+      "login.login",
+      "login.login.check",
+      "login.<module>",
+      "login.PrivateReply",
+      "service.Service.redact"
+    ],
+    "line": [
+      129,
+      131
+    ],
+    "branch": [
+      11,
+      12
+    ],
+    "statement": [
+      126,
+      128
+    ]
+  },
+  "03B": {
+    "regions": [
+      "access.Permission.allow",
+      "approval.alias_name",
+      "approval.settings_for",
+      "approval.wire_for",
+      "approval.target",
+      "approval.check_profile",
+      "approval.Approvals.__init__",
+      "approval.Approvals.path",
+      "approval.Approvals.read",
+      "approval.Approvals.confirm",
+      "approval.Approvals.direct",
+      "approval.Approvals.current",
+      "approval.Approvals.allow",
+      "approval.main",
+      "approval.<module>",
+      "approval.Approvals",
+      "service.Service._approved"
+    ],
+    "line": [
+      210,
+      213
+    ],
+    "branch": [
+      47,
+      48
+    ],
+    "statement": [
+      208,
+      210
+    ]
+  },
+  "03C": {
+    "regions": [
+      "approval.principal",
+      "contract.validate",
+      "pipe.sid",
+      "pipe.check_peer",
+      "pipe.read_packet",
+      "pipe.server_handle",
+      "pipe.handle_request"
+    ],
+    "line": [
+      62,
+      63
+    ],
+    "branch": [
+      17,
+      18
+    ],
+    "statement": [
+      66,
+      67
+    ]
+  },
+  "04A": {
+    "regions": [
+      "review.resolve_range",
+      "review.<module>",
+      "review.Reference"
+    ],
+    "line": [
+      32,
+      32
+    ],
+    "branch": [
+      2,
+      2
+    ],
+    "statement": [
+      25,
+      25
+    ]
+  },
+  "04B": {
+    "regions": [
+      "review.result"
+    ],
+    "line": [
+      9,
+      9
+    ],
+    "branch": [
+      8,
+      8
+    ],
+    "statement": [
+      10,
+      10
+    ]
+  },
+  "04C": {
+    "regions": [
+      "service.Service._run_size",
+      "storage.Store.switch",
+      "storage.Store.status"
+    ],
+    "line": [
+      48,
+      50
+    ],
+    "branch": [
+      21,
+      22
+    ],
+    "statement": [
+      49,
+      50
+    ]
+  },
+  "04D": {
+    "regions": [
+      "service.Service._event",
+      "service.Service._close_capture",
+      "storage.stamp",
+      "storage.atom",
+      "storage.safe_dir",
+      "storage.fingerprint",
+      "storage.locked",
+      "storage.locked.call",
+      "storage.interrupted_position",
+      "storage.Store.__init__",
+      "storage.Store.save",
+      "storage.Store.register",
+      "storage.Store._auto_scope",
+      "storage.Store.protect",
+      "storage.Store.charge",
+      "storage.Store.preflight",
+      "storage.Store.cleanup",
+      "storage.Store._remove",
+      "storage.Journal.__init__",
+      "storage.Journal.seal",
+      "storage.Journal.append",
+      "storage.Journal.compress",
+      "storage.QueuedJournal.__init__",
+      "storage.QueuedJournal.files",
+      "storage.QueuedJournal.last",
+      "storage.QueuedJournal.append",
+      "storage.QueuedJournal._work",
+      "storage.QueuedJournal.seal",
+      "storage.<module>",
+      "storage.Store",
+      "storage.Journal",
+      "storage.QueuedJournal"
+    ],
+    "line": [
+      322,
+      325
+    ],
+    "branch": [
+      68,
+      70
+    ],
+    "statement": [
+      303,
+      305
+    ]
+  },
+  "04E": {
+    "regions": [
+      "review.continuity",
+      "review.recovery"
+    ],
+    "line": [
+      21,
+      21
+    ],
+    "branch": [
+      6,
+      6
+    ],
+    "statement": [
+      23,
+      23
+    ]
+  },
+  "05D": {
+    "regions": [
+      "review.ManualStep.__init__",
+      "review.ManualStep.assess",
+      "review.ManualStep"
+    ],
+    "line": [
+      11,
+      11
+    ],
+    "branch": [
+      4,
+      4
+    ],
+    "statement": [
+      14,
+      14
+    ]
+  },
+  "06A": {
+    "regions": [
+      "__init__.<module>",
+      "__main__.<module>",
+      "contract.definitions",
+      "contract.info",
+      "contract.discovery_diff",
+      "contract.<module>",
+      "entry.create",
+      "entry.create.discover",
+      "entry.create.invoke",
+      "entry.serve",
+      "entry.main",
+      "entry.<module>",
+      "manage.run",
+      "manage.check",
+      "manage.digest",
+      "manage.folder",
+      "manage.python",
+      "manage.current",
+      "manage.prepare",
+      "manage.main",
+      "manage.<module>"
+    ],
+    "line": [
+      137,
+      142
+    ],
+    "branch": [
+      23,
+      28
+    ],
+    "statement": [
+      133,
+      138
+    ]
+  },
+  "06B": {
+    "regions": [
+      "contract.negotiate",
+      "contract.compatible",
+      "release.activate",
+      "release.verify_installed",
+      "release.switch_version",
+      "release.switch_version.migrate",
+      "release.switch_version.check",
+      "release.main",
+      "release.<module>"
+    ],
+    "line": [
+      103,
+      105
+    ],
+    "branch": [
+      25,
+      26
+    ],
+    "statement": [
+      101,
+      103
+    ]
+  },
+  "06C": {
+    "regions": [
+      "release.check_package",
+      "release.check_delivery",
+      "package.package",
+      "package.<module>"
+    ],
+    "line": [
+      53,
+      55
+    ],
+    "branch": [
+      8,
+      10
+    ],
+    "statement": [
+      55,
+      57
+    ]
+  }
+}
