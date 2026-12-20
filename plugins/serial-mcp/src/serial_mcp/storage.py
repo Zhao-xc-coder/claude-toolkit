@@ -66,6 +66,27 @@ def locked(method):
     return call
 
 
+def interrupted_position(path, entry):
+    """@brief 只核对同一个中断文件的末尾完整事件。残行、身份不符或无法确认时返回未知。"""
+    try:
+        fp = fingerprint(path)
+        ensure(fp[:2] == entry["id"][:2] and path.suffix == ".jsonl", "changed")
+        with path.open("rb") as source:
+            source.seek(max(0, fp[2] - 1048576))
+            rows = source.read(1048576).split(b"\n")
+        ensure(fingerprint(path) == fp and len(rows) >= 2, "incomplete")
+        last = json.loads(rows[-2])
+        ensure(
+            isinstance(last, dict)
+            and last.get("task") == entry["run"]
+            and type(last.get("seq")) is int,
+            "invalid",
+        )
+        return last["seq"]
+    except (OSError, ValueError, Refusal, RecursionError):
+        return None
+
+
 class Store:
     """索引仅由后台事件循环写入。保护标志不进入工具可写字段。"""
 
@@ -90,6 +111,8 @@ class Store:
         self.segment, self.period, self.allow_cleanup = segment, period, allow_cleanup
         self.clock = clock
         self.previews = {}
+        self.budget_until = 0
+        self.balance = 0
         self.data = {"format": 1, "roots": [], "files": {}}
         if self.index.exists():
             self.data = json.loads(self.index.read_text(encoding="utf-8"))
@@ -109,6 +132,7 @@ class Store:
     def save(self):
         """@brief 状态变更先同步登记，未登记的文件不参加自动清理。"""
         # 没有可恢复索引时由调用者报告证据不完整。
+        self.budget_until = 0
         atom(self.index, self.data)
 
     @locked
@@ -123,12 +147,13 @@ class Store:
         self.save()
 
     @locked
-    def register(self, path, run, reasons, project=""):
+    def register(self, path, run, reasons, project="", category="continuous"):
         """@brief 仅登记本轮刚创建的受管样本，初始保护原因由服务给定。"""
         # 项目正式证据不允许出现在清理范围。
         ensure(path.parent == self.root and path.name.startswith("run-"), "not_managed")
         self.files[str(path)] = {
             "run": run,
+            "category": category,
             "project": project,
             "reasons": sorted(set(reasons)),
             "time": self.clock(),
@@ -188,10 +213,21 @@ class Store:
                 {
                     "path": name,
                     "run": entry["run"],
+                    **(
+                        {
+                            "last_saved": interrupted_position(path, entry),
+                            "possible_gap": True,
+                            "effect": "unknown",
+                            "recovery": "review_before_reacquire",
+                        }
+                        if "interrupted" in reasons
+                        else {}
+                    ),
                     "project": entry.get("project", ""),
                     "size": size,
                     "reasons": reasons,
                     "identity": fp,
+                    "category": entry.get("category", "legacy"),
                 }
             )
         # 未知根不得作为零占用，禁止依赖不完整预览做删除。
@@ -207,13 +243,90 @@ class Store:
             "level": level,
             "details": details,
             "free_bytes": free,
+            "budget_remaining": None if unknown else max(0, self.quota - total),
+            "action": (
+                "check_missing_roots"
+                if unknown
+                else (
+                    "change_root_or_budget"
+                    if level == 3
+                    else "preview_cleanup"
+                    if level == 2
+                    else "monitor"
+                    if level
+                    else "none"
+                )
+            ),
             "cleanup_tool": "serial_storage_cleanup",
         }
 
+    def _auto_scope(self, project):
+        """@brief 只有本机明确给出的项目、根、普通日志和时间窗同时匹配才授予自动清理。"""
+        file = self.home / "auto-cleanup.json"
+        try:
+            ensure(project and file.is_file() and not file.is_symlink(), "auto_disabled")
+            scope = json.loads(file.read_text(encoding="utf8"))
+            if (
+                scope["project"] == project
+                and scope["root"] == str(self.root)
+                and scope["category"] == "continuous"
+                and scope["issued"] <= self.clock() < scope["until"]
+            ):
+                return scope
+        except (OSError, KeyError, ValueError, TypeError, Refusal):
+            return None
+        return None
+
     @locked
-    def preflight(self, expected=0):
+    def protect(self, path, reason, enabled=True):
+        """@brief 独立引用按来源保存。调用者只能改变自己的外部引用，不能解除活动及中断保护。"""
+        ensure(
+            reason.startswith(("reference/", "defect/", "pin/", "critical/"))
+            and len(reason.split("/", 1)[1]) > 0,
+            "protection",
+        )
+        entry = self.files[str(path)]
+        reasons = set(entry["reasons"])
+        if enabled:
+            reasons.add(reason)
+        else:
+            reasons.discard(reason)
+        entry["reasons"] = sorted(reasons)
+        self.save()
+
+    @locked
+    def charge(self, size, project):
+        """@brief 各写线程共享额度。每次写前检查卷余量，按实际新增量扣减，索引变更或一秒后重核全量。"""
+        if time.monotonic() >= self.budget_until or size > self.balance:
+            used = self.preflight(size, project)
+            self.balance = self.quota - used
+            self.budget_until = time.monotonic() + 1
+        ensure(shutil.disk_usage(self.root).free - size >= self.reserve, "low_space")
+        self.balance -= size
+
+    @locked
+    def preflight(self, expected=0, project=""):
         """@brief 对新采集检查容量和卷余量，不能借用保护文件的占用。"""
         s = self.status()
+        if s["level"] == 3 or s["known_bytes"] + expected > self.quota:
+            scope = self._auto_scope(project)
+            if scope and not s["unavailable"]:
+                eligible = [
+                    r
+                    for r in s["details"]
+                    if not r["reasons"]
+                    and r["category"] == "continuous"
+                    and r["project"] == project
+                    and Path(r["path"]).parent == self.root
+                ]
+                # 每件删除前重新核实专项授权，撤销即时停止。无需删除时不扩大范围。
+                for row in eligible:
+                    if self._auto_scope(project) != scope:
+                        break
+                    self._remove([row])
+                    s = self.status()
+                    if s["level"] < 3 and s["known_bytes"] + expected <= self.quota:
+                        break
         # 估算本轮新增量，不推断将来一定有可回收空间。
         ensure(
             s["total_bytes"] is not None
@@ -222,6 +335,8 @@ class Store:
             "budget",
         )
         ensure(s["free_bytes"] is not None and s["free_bytes"] - expected >= self.reserve, "low_space")
+
+        return s["known_bytes"]
 
     @locked
     def cleanup(self, owner, preview_id=None, **filters):
@@ -259,6 +374,19 @@ class Store:
             and old[3] == filters,
             "preview_changed",
         )
+        removed, failed = self._remove(rows)
+        free = self.status()["free_bytes"]
+        return {
+            "removed_bytes": removed,
+            "failed": failed,
+            "skipped": len(s["details"]) - len(rows),
+            "volume_free_delta": free - s["free_bytes"]
+            if None not in (free, s["free_bytes"])
+            else None,
+        }
+
+    def _remove(self, rows):
+        """@brief 在索引锁内逐一验证身份。根外文件永远不随父目录递归删除。"""
         removed = 0
         failed = []
         for row in rows:
@@ -276,7 +404,7 @@ class Store:
                 removed += row["size"]
                 del self.files[str(path)]
         self.save()
-        return {"removed_bytes": removed, "failed": failed, "skipped": len(s["details"]) - len(rows)}
+        return removed, failed
 
 
 class Journal:
@@ -285,7 +413,7 @@ class Journal:
     def __init__(self, store, run, mode, project=""):
         """@brief 创建采集生命周期，空闲时不建空段。"""
         ensure(mode in {"continuous", "formal", "fault"}, "capture_mode")
-        store.preflight()
+        store.preflight(project=project)
         self.store, self.run, self.mode = store, run, mode
         self.project = project
         self.path = None
@@ -315,7 +443,7 @@ class Journal:
             return
         try:
             line = (json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
-            self.store.preflight(len(line))
+            self.store.charge(len(line), self.project)
             if self.path and (
                 self.count + len(line) > self.store.segment
                 or self.store.clock() - self.opened >= self.store.period
@@ -328,7 +456,7 @@ class Journal:
                 reasons = ["active"]
                 if self.mode != "continuous":
                     reasons.append(self.mode)
-                self.store.register(path, self.run, reasons, self.project)
+                self.store.register(path, self.run, reasons, self.project, self.mode)
                 self.path = path
                 self.files.append(path)
                 self.count = 0
@@ -354,8 +482,16 @@ class Journal:
         ensure(fingerprint(path) == entry["id"], "changed")
         raw = path.read_bytes()
         with dest.open("xb") as out:
-            out.write(gzip.compress(raw))
-        ensure(gzip.decompress(dest.read_bytes()) == raw, "compression")
+            try:
+                out.write(gzip.compress(raw))
+                out.flush()
+                ensure(gzip.decompress(dest.read_bytes()) == raw, "compression")
+            except (OSError, ValueError, EOFError, Refusal):
+                out.close()
+                dest.unlink(missing_ok=True)
+                self.store.files[str(path)]["reasons"].append("compression_failed")
+                self.store.save()
+                raise
         # 故障时原始文件仍在；先保留登记再删除原件。
         self.store.files[str(dest)] = {**entry, "id": fingerprint(dest)}
         self.store.save()

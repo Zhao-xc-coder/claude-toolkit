@@ -13,6 +13,16 @@ from .runtime import Device, Refusal, ensure, resolve
 from .storage import atom, safe_dir
 
 
+def principal():
+    """@brief 仅在可信本地进程读取当前 Windows 身份，不接收客户端指定的用户名。"""
+    import win32api
+    import win32security
+
+    from .pipe import sid
+
+    return win32security.ConvertSidToStringSid(sid(win32api.GetCurrentProcess()))
+
+
 def alias_name(name):
     """@brief 限制文件键，拒绝 Windows 保留名和目录穿越。"""
     import os
@@ -96,6 +106,7 @@ def check_profile(record):
         "login",
         "format",
         "revision",
+        "principal",
         "issued",
         "expires",
     }
@@ -189,6 +200,7 @@ class Approvals:
                 record["alias"] == name and record["format"] == 1 and record["revision"],
                 "approval_scope",
             )
+            ensure(record["principal"] == principal(), "principal_mismatch")
             ensure(record["issued"] <= time.time() < record["expires"], "approval_expired")
             check_profile(record)
             return record
@@ -203,7 +215,14 @@ class Approvals:
         self.folder.mkdir(exist_ok=True, parents=True)
         atom(
             self.path(profile["alias"]),
-            profile | {"format": 1, "revision": uuid4().hex, "issued": now, "expires": now + seconds},
+            profile
+            | {
+                "principal": principal(),
+                "format": 1,
+                "revision": uuid4().hex,
+                "issued": now,
+                "expires": now + seconds,
+            },
         )
 
     def current(self, task):
@@ -258,7 +277,17 @@ def main():
 
     parser = argparse.ArgumentParser(description="仅本机确认，配置文件不得包含账号或密码")
     parser.add_argument(
-        "command", choices=["approve", "revoke", "credential", "show", "cleanup", "log-root"]
+        "command",
+        choices=[
+            "approve",
+            "revoke",
+            "credential",
+            "show",
+            "cleanup",
+            "log-root",
+            "auto-cleanup",
+            "stop-cleanup",
+        ],
     )
     parser.add_argument("value", help="批准时为配置文件路径，其他操作为别名")
     parser.add_argument("--seconds", type=int, default=900)
@@ -268,6 +297,37 @@ def main():
         print(json.dumps(store.read(args.value), ensure_ascii=False, indent=2))
         return
     ensure(sys.stdin.isatty() and sys.stdout.isatty(), "interactive_required")
+    if args.command in ("auto-cleanup", "stop-cleanup"):
+        from .pipe import Client
+
+        file = store.folder.parent / "auto-cleanup.json"
+        if args.command == "stop-cleanup":
+            ensure(json.loads(file.read_text(encoding="utf8"))["project"] == args.value, "scope")
+            file.unlink()
+            return
+        ensure(0 < args.seconds <= 86400 and args.value.strip(), "duration")
+        with Client() as client:
+            state = client.call("storage_status", project=args.value)
+            ensure(state["ok"] and not state["unavailable"], "storage_unavailable")
+            print(
+                "仅限本项目、当前根目录、达到容量限制时已到期且无保护的普通日志",
+                args.value,
+                state["directory"],
+                args.seconds,
+            )
+            ensure(input("确认限时自动删除，请输入完整项目名 ") == args.value, "unconfirmed")
+            now = time.time()
+            atom(
+                file,
+                {
+                    "project": args.value,
+                    "root": state["directory"],
+                    "category": "continuous",
+                    "issued": now,
+                    "until": now + args.seconds,
+                },
+            )
+        return
     if args.command == "cleanup":
         from .pipe import Client
 

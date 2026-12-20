@@ -9,6 +9,12 @@ import pytest
 
 # 按当前评审表的测试类型归类，故障注入集成项和 Windows IPC 另跑。
 UNITS = {
+    "test_windows": "deadline pattern timing",
+    "test_segments": "hidden rotation preview budget",
+    "test_install": "release installer package",
+    "test_unit": "service pipe archive wire login manager release contract approval guard startup",
+    "test_rules": "role source switch template",
+    "test_scenarios": "build lookup review",
     "test_runtime": "identity lease deadline readers policy origin mask",
     "test_stream": "split binary text scope boundary",
     "test_service": "isolation",
@@ -46,7 +52,21 @@ def main(out):
     """只输出覆盖原始计数。工具的可执行行不直接充当语句达标证明。"""
     out.mkdir(parents=True, exist_ok=True)
     selection = UnitSelection()
-    meter = coverage.Coverage(data_file=None, branch=True, source=["serial_mcp"])
+    sys.path.insert(0, str(Path.cwd()))
+    if "--statements" in sys.argv:
+        from probes import Statements
+
+        marks = Statements()
+        sys.meta_path.insert(0, marks)
+        rc = pytest.main(["-q", "Tests/Host", "--ignore=Tests/Host/test_pipe.py"], plugins=[selection])
+        if rc:
+            raise SystemExit(rc)
+        assert selection.nodes == json.loads((out / "unit-nodes.json").read_text(encoding="utf8"))
+        (out / "statements.json").write_text(
+            json.dumps(marks.report(), indent=1) + "\n", encoding="utf8", newline="\n"
+        )
+        return
+    meter = coverage.Coverage(data_file=None, branch=True, source=["src/serial_mcp", "tools"])
     meter.start()
     try:
         rc = pytest.main(["-q", "Tests/Host", "--ignore=Tests/Host/test_pipe.py"], plugins=[selection])
@@ -55,7 +75,9 @@ def main(out):
     if rc:
         raise SystemExit(rc)
     meter.json_report(outfile=str(out / "unit-coverage.json"))
-    (out / "unit-nodes.json").write_text(json.dumps(selection.nodes, indent=2) + "\n", encoding="utf-8")
+    (out / "unit-nodes.json").write_text(
+        json.dumps(selection.nodes, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     meter.report()
 
 

@@ -34,30 +34,58 @@ class Ring:
         ensure(size > 0, "capacity")
         self.size = size
         self.start = 0
-        self.data = bytearray()
+        self._buffer = bytearray()
+        self.masks = []
+
+    @property
+    def data(self):
+        """@brief 调试视图只显示公开内容，匹配与导出必须使用原坐标。"""
+        pos = self.start
+        result = bytearray()
+        for lo, hi in self.masks:
+            result.extend(self.slice(pos, lo)[0])
+            pos = hi
+        result.extend(self.slice(pos, self.tail)[0])
+        return result
+
+    def hidden(self, start, end):
+        """@brief 判断遮蔽区间的交集。"""
+        return [(max(start, a), min(end, b)) for a, b in self.masks if a < end and b > start]
+
+    def hide(self, count):
+        """@brief 有长度的业务遮蔽保留原坐标，受保护认证整段只占一个逻辑标记，绝不复制秘密。"""
+        ensure(0 < count <= self.size, "mask_length")
+        a, b = self.append(bytes(count))
+        if self.masks and self.masks[-1][1] == a:
+            a0, _ = self.masks.pop()
+            self.masks.append((a0, b))
+        else:
+            self.masks.append((a, b))
+        return a, b
 
     @property
     def tail(self):
         """@brief 下一字节的绝对位置。"""
         # 相对索引不对调用者暴露。
-        return self.start + len(self.data)
+        return self.start + len(self._buffer)
 
     def append(self, chunk):
         """@brief 追加不可变的接收事件并返回原始范围。"""
         # 先采样位置再轮转，保留最近 size 字节。
         a = self.tail
-        self.data.extend(chunk)
-        excess = len(self.data) - self.size
+        self._buffer.extend(chunk)
+        excess = len(self._buffer) - self.size
         if excess > 0:
-            del self.data[:excess]
+            del self._buffer[:excess]
             self.start += excess
+            self.masks = [(max(a, self.start), b) for a, b in self.masks if b > self.start]
         return a, self.tail
 
     def slice(self, a, b):
         """@brief 读取可用部分和缺失前缀，不推进任何读者。"""
         # 调用者据此选择补读文件或报告缺口。
         ensure(0 <= a <= b <= self.tail, "range")
-        return bytes(self.data[max(a - self.start, 0) : max(b - self.start, 0)]), (
+        return bytes(self._buffer[max(a - self.start, 0) : max(b - self.start, 0)]), (
             [a, min(b, self.start)] if a < self.start else []
         )
 

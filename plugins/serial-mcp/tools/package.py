@@ -50,13 +50,18 @@ def package(out, source):
     payload = wheel.read_bytes()
     meta = {
         "product": __version__,
+        "target": "serial-mcp-v0.1.0",
+        "protocol": 2,
+        "api": 1,
+        "evidence": 1,
+        "lock": sha256(Path("uv.lock").read_bytes()).hexdigest(),
         "source": source,
         "components": dict.fromkeys(["manager", "client", "entry", "service"], __version__),
         "tools": [x["name"] for x in definitions()],
         "dependencies": sha256((out / "requirements.txt").read_bytes()).hexdigest(),
         "checksum": sha256(payload).hexdigest(),
         "files": files,
-        "migration": "protocol 2, separate home, config/evidence 1",
+        "migration": "protocol 2, config/evidence 1, renew local approvals, rollback via previous installed version",
     }
     check_package(meta, payload)
     (out / "package.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf8", newline="\n")

@@ -7,7 +7,7 @@ from . import __version__
 # 名称是兼容性边界。未启用的功能在 info 中单列，不能靠只注册名字表示支持。
 TOOLS = {
     "info": ("查询版本和缺少的能力", "", "require"),
-    "list": ("查询设备，不打开端口", "", "vid pid alias"),
+    "list": ("查询设备，不打开端口", "", "vid pid alias role"),
     "status": ("查看任务、轮次及接收位置", "task", ""),
     "bind": ("绑定空闲的通信接口", "alias device", ""),
     "acquire": ("申请设备控制权", "device", "baud data_bits parity stop_bits flow duration_ms dtr rts"),
@@ -17,7 +17,7 @@ TOOLS = {
     "resume": ("复核失联任务并换代", "task device epoch", "feedback"),
     "release": ("释放控制权，保留未到期的独立监听", "task", ""),
     "mark": ("标记当前已就绪轮次的字节位置，可选限时人工暂停", "task", "pause_ms"),
-    "read": ("读取本读者范围，返回文本及原始十六进制", "task", "start limit epoch encoding"),
+    "read": ("读取本读者范围，返回文本及原始十六进制", "task", "start limit epoch encoding backfill"),
     "send": (
         "发送已批准的完整动作，或仅按凭据别名完成受保护会话，不接收明文凭据",
         "task",
@@ -26,15 +26,19 @@ TOOLS = {
     "wait": (
         "不发送，从标记或当前点等待目标响应",
         "task match",
-        "start epoch encoding first_ms gap_ms total_ms operation",
+        "start epoch encoding first_ms gap_ms total_ms operation continue_from",
     ),
     "exchange": (
         "先安装接收窗口，再发送并匹配，不重发",
         "task data match",
         "format encoding ending write_ms first_ms gap_ms total_ms operation",
     ),
-    "capture": ("限时后台接收并保留日志，返回任务和实际路径", "task duration_ms", "mode"),
-    "export": ("导出已授权的原始片段到受管目录", "task start end epoch", ""),
+    "capture": (
+        "限时后台接收并保留日志，返回任务和实际路径",
+        "task duration_ms",
+        "mode expected_bytes",
+    ),
+    "export": ("导出已授权的原始片段到受管目录", "task start end epoch", "backfill"),
     "storage_status": ("统计日志目录、保护与可回收量", "", "project run root after before"),
     "storage_cleanup": (
         "预览清理。执行另需本机专项授权",
@@ -54,6 +58,7 @@ FIELDS = {
         "type": "string",
         "description": "不自动添加。文本仅允许空、CR、LF、CRLF 或指定模板的单字节结束符。",
     },
+    "backfill": {"type": "boolean"},
     "mode": {"enum": ["continuous", "formal", "fault"]},
     "capture": {"type": "boolean"},
     "feedback": {"type": "boolean"},
@@ -70,6 +75,7 @@ for key in [
     "data_bits",
     "stop_bits",
     "duration_ms",
+    "expected_bytes",
     "pause_ms",
     "after",
     "before",
@@ -109,7 +115,15 @@ def info(instance, require=(), *, physical=True):
     # 能力表示已安装的驱动路径，不表示设备存在、已授权或通过实板验证。
     supported = (
         (["physical", "pyserial", "credential_alias"] if physical else ["simulated"])
-        + ["binary", "bounded_wait", "capture", "leases", "observation"]
+        + [
+            "binary",
+            "bounded_wait",
+            "archive_backfill",
+            "wait_continuation",
+            "capture",
+            "leases",
+            "observation",
+        ]
         + ["serial_" + k for k in TOOLS]
     )
     missing = sorted(set(require) - set(supported))

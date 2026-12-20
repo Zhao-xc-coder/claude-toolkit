@@ -25,6 +25,49 @@ def check_package(manifest, payload):
     ensure(len(names) == len(TOOLS) and set(names) == {"serial_" + n for n in TOOLS}, "tools")
 
 
+def check_delivery(folder, source, lock, expected, *, adapter_protocol=2):
+    """@brief 交付前独立核对本地副本。@param source 来自已核实基线，不能取自待核清单自身。"""
+    import json
+    from zipfile import ZipFile
+
+    meta = json.loads((folder / "package.json").read_text(encoding="utf8"))
+    ensure(meta.get("source") == source and meta.get("product") == expected, "source_conflict")
+    ensure(
+        meta.get("target") == "serial-mcp-v0.1.0" and meta.get("lock") == sha256(lock).hexdigest(),
+        "baseline",
+    )
+    ensure(
+        meta.get("api") == 1 and meta.get("evidence") == 1 and meta.get("protocol") == adapter_protocol,
+        "compatibility",
+    )
+    wheel = folder / ("serial_mcp-" + expected + "-py3-none-any.whl")
+    allowed = {".gitignore", "requirements.txt", "package.json", wheel.name}
+    ensure(
+        all(p.name in allowed and p.is_file() and not p.is_symlink() for p in folder.iterdir()),
+        "unexpected_files",
+    )
+    check_package(meta, wheel.read_bytes())
+    ensure(
+        meta["dependencies"] == sha256((folder / "requirements.txt").read_bytes()).hexdigest(),
+        "dependencies",
+    )
+    with ZipFile(wheel) as package:
+        files = {name: "serial_mcp/" + name for name in meta["files"]}
+        ensure(all(Path(f).name == f and f.endswith(".py") for f in files), "invalid_source")
+        ensure(
+            {x for x in package.namelist() if ".dist-info/" not in x} == set(files.values()),
+            "source_set",
+        )
+        ensure(
+            all(
+                sha256(package.read(path)).hexdigest() == meta["files"][name]
+                for name, path in files.items()
+            ),
+            "file_mismatch",
+        )
+    return meta["checksum"]
+
+
 def activate(service, home, version, selfcheck, migrate, verify):
     """@brief 在受管安装区试切换。@pre 与申请控制使用同一事件循环。@param home 隔离安装根。"""
     ensure(
@@ -148,12 +191,19 @@ def switch_version(root):
             win32event.ReleaseMutex(lock)
 
 
+def main(args):
+    """@brief 子进程仅接受核验和切换两个固定动作，不接受额外参数。"""
+    if len(args) != 2:
+        raise SystemExit(2)
+    if args[0] == "verify":
+        verify_installed(Path(args[1]))
+    elif args[0] == "activate":
+        switch_version(Path(args[1]))
+    else:
+        raise SystemExit(2)
+
+
 if __name__ == "__main__":
     import sys
 
-    if sys.argv[1] == "verify":
-        verify_installed(Path(sys.argv[2]))
-    elif sys.argv[1] == "activate":
-        switch_version(Path(sys.argv[2]))
-    else:
-        raise SystemExit(2)
+    main(sys.argv[1:])

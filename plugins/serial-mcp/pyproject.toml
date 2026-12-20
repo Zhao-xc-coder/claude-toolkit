@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "serial-mcp"
-version = "0.1.0.dev2"
+version = "0.1.0.dev3"
 description = "Windows 本机共享串口工具，pySerial 通信服务"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
@@ -18,7 +18,7 @@ serial-mcp = "serial_mcp.entry:main"
 dev = ["pytest>=9,<10","coverage>=7.10,<8","ruff>=0.14","hatchling==1.32.0"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["Tests/Host"]
 addopts = "-p no:cacheprovider"
 

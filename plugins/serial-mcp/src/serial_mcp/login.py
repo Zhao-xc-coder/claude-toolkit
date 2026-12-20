@@ -56,6 +56,7 @@ async def login(service, t, actor, grant, args):
     t.masked = t.attempted = True
     t.pending[op.id] = op
     t.protected = PrivateReply()
+    service.redact(t, 1)
     service._event(t, "authentication_start", masked=True)
     outcome = "authentication_stopped"
 

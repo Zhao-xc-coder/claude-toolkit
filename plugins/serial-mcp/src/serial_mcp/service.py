@@ -7,6 +7,7 @@ from collections import deque
 from dataclasses import asdict, dataclass, field
 
 from .approval import Approvals, check_profile, settings_for
+from .archive import restore, view
 from .contract import TOOLS, info, validate
 from .login import login
 from .runtime import Device, Grant, Lease, Reader, Refusal, ensure, identity, milliseconds, resolve
@@ -49,6 +50,7 @@ class Task:
     recent: deque = field(default_factory=deque)
     recent_size: int = 0
     waiting_at: int | None = None
+    continuation: object = None
 
 
 @dataclass
@@ -61,6 +63,9 @@ class Operation:
     events: list = field(default_factory=list)
     overflow: bool = False
     encoding: str = "utf-8"
+    progress: int = 0
+    rule: dict | None = None
+    ready_at: int = 0
 
 
 class Service:
@@ -155,6 +160,12 @@ class Service:
         if t.capture:
             t.capture.append(event)
 
+    def redact(self, t, count):
+        """@brief 只提交受保护区间，不把密文或明文交给缓冲、观察者和归档。"""
+        a, b = t.rx.hide(count)
+        self._event(t, "masked", start=a, end=b)
+        t.wake.set()
+
     def receive(self, t, data, received=None):
         """@brief 将一次接收分发给缓冲和记录，结束轮次的迟到数据直接忽略。"""
         # 防止一个已关闭端点的回调污染新连接。
@@ -168,7 +179,10 @@ class Service:
             return
         a, b = t.rx.append(data)
         t.last_rx = self.clock() if received is None else received
-        for op in t.pending.values():
+        waiting = list(t.pending.values())
+        if t.continuation:
+            waiting.append(t.continuation)
+        for op in waiting:
             if hasattr(op, "start"):
                 if len(op.events) < 4096:
                     op.events.append((t.last_rx, b))
@@ -202,6 +216,8 @@ class Service:
             "cleanup_tool": "serial_storage_cleanup",
             "last_saved": journal.last,
             "issue": journal.error,
+            "memory": [t.rx.start, t.rx.tail],
+            "recovery": "check_archive_or_change_root" if journal.error else "none",
             "files": [str(x) for x in journal.files],
             "peak_events": getattr(journal, "peak", 0),
             "run_bytes": self._run_size(journal.files),
@@ -298,6 +314,7 @@ class Service:
             "unsynced": t.unsynced,
             "capture_until": t.until,
             "capture_issue": t.capture.error if t.capture else None,
+            "last_saved": t.capture.last if t.capture else None,
             "masked": t.masked,
             "reason": t.fault,
             "system_error": t.system_error,
@@ -316,12 +333,11 @@ class Service:
 
     def _visible(self, t, actor):
         """@brief 缺省只公开自己的任务，额外观察和恢复由本机显式授权。"""
-        return (
-            not self.physical
-            or t.owner == actor
-            or t.approval.get("observe") is True
-            or (t.lease.state == "frozen" and t.approval.get("resume") is True)
-        )
+        if not self.physical or t.owner == actor:
+            return True
+        if t.approval.get("observe") is True:
+            return True
+        return t.lease.state == "frozen" and t.approval.get("resume") is True
 
     async def _refresh(self):
         """@brief 查询时才枚举，启动、能力协商及空闲维护不访问设备。"""
@@ -418,7 +434,7 @@ class Service:
         self.grants[actor, t.id] = grant
         return self.visible(t, actor)
 
-    def _read(self, actor, t, a, export):
+    async def _read(self, actor, t, a, export):
         """@brief 观察者只在授权区间读取。导出不影响现有游标。"""
         ensure(a.get("epoch", t.epoch) == t.epoch, "stale_epoch")
         r = t.readers.get(actor)
@@ -428,24 +444,31 @@ class Service:
         start, end = r.bounds(a.get("start"), limit, t.rx.tail)
         if export:
             ensure(end == a["end"], "range_denied")
-        chunk, gap = t.rx.slice(start, end)
-        payload = {
+        # 仅显式补读已封存的缺失前缀，不使档案内容进入实时匹配器。
+        archived = None
+        stop = min(end, t.rx.start)
+        if a.get("backfill") and stop > start:
+            archived = await asyncio.to_thread(restore, self.store, t.id, t.epoch, start, stop)
+            ensure(
+                t.readers.get(actor) is r and min(end, t.rx.start) == stop and not t.draining,
+                "reader_changed",
+            )
+            if self.physical:
+                self.access.current(t)
+        payload = view(t.rx, start, end, archived) | {
             "task": t.id,
             "epoch": t.epoch,
             "start": start,
             "end": end,
             "next": end,
-            "missing": gap,
-            "hex": chunk.hex(),
-            "complete": not gap,
-            "data_start": end - len(chunk),
         }
+        chunk = bytes.fromhex(payload["hex"])
         if export:
             folder = safe_dir(self.store.home / "exports")
             folder.mkdir(exist_ok=True)
             dest = folder / (identity() + ".json")
             atom(dest, payload)
-            return {"file": str(dest), "start": start, "end": end, "missing": gap, "complete": not gap}
+            return {k: v for k, v in payload.items() if k not in ("hex", "parts")} | {"file": str(dest)}
         encoding = a.get("encoding", "utf-8")
         ensure(encoding in {"utf-8", "gbk", "ascii"}, "encoding")
         try:
@@ -517,10 +540,20 @@ class Service:
         if name in ("list", "bind", "acquire", "resume"):
             await self._refresh()
         if name == "list":
+            role_keys = set()
+            if "role" in a:
+                for alias, bound in self.bindings.items():
+                    try:
+                        record = self.access.read(alias)
+                        if record["role"] == a["role"] and check_profile(record).key == bound.key:
+                            role_keys.add(bound.key)
+                    except Refusal:
+                        continue
             return {
                 "devices": [
                     describe(d, self.devices)
                     for d in self.devices
+                    if "role" not in a or d.key in role_keys
                     if "alias" not in a
                     or (a["alias"] in self.bindings and self.bindings[a["alias"]].key == d.key)
                     if all(a.get(k, getattr(d, k)) == getattr(d, k) for k in ("vid", "pid"))
@@ -605,7 +638,7 @@ class Service:
             t.readers[actor] = Reader(start, start, end)
             return {"task": t.id, "epoch": t.epoch, "cursor": start}
         if name in {"read", "export"}:
-            return self._read(actor, t, a, name == "export")
+            return await self._read(actor, t, a, name == "export")
         if name == "resume":
             if a.get("feedback"):
                 ensure(
@@ -628,6 +661,7 @@ class Service:
                 and resolve(t.device, self.devices) == t.device
             )
             grant = t.lease.resume(actor, self.clock(), ok)
+            t.continuation = None
             t.owner = actor
             self.grants[actor, t.id] = grant
             t.readers[actor] = Reader(t.rx.tail, t.rx.tail)
@@ -639,6 +673,7 @@ class Service:
             return result | {"storage": self.store.status()}
         grant = self._valid(t, actor)
         if name == "mark":
+            ensure(t.driver.ready(), "not_ready")
             if "pause_ms" in a:
                 ensure(not t.pending and not t.writing, "pending")
                 t.lease.pause(grant, self.clock(), a["pause_ms"])
@@ -661,11 +696,14 @@ class Service:
             ensure(not t.draining, "close_failed")
             return {
                 "control": False,
+                "directory": str(self.store.root),
+                "cleanup_tool": "serial_storage_cleanup",
                 "retained": bool(t.capture or t.pending or t.writing),
                 "recovery": "unknown" if t.uncertain else "no_pending_control",
             }
         if name == "capture":
             ensure(not t.capture and 0 < a["duration_ms"] <= 86_400_000, "capture_state")
+            self.store.preflight(a.get("expected_bytes", 0), (t.approval or {}).get("project", ""))
             mode = a.get("mode", "continuous")
             if self.physical:
                 t.capture = QueuedJournal(self.store, t.id, mode, t.approval["project"])
@@ -702,7 +740,10 @@ class Service:
                     t.driver.interrupt()
             t.wake.set()
             return {"operation": op.id, "cancellation_requested": True}
+        if t.capture and t.capture.error:
+            raise Refusal("capture_incomplete")
         if "credential" in a:
+            t.continuation = None
             ensure(
                 self.physical
                 and name == "send"
@@ -731,6 +772,25 @@ class Service:
         if self.physical and "start" in a:
             ensure(name == "wait" and "epoch" in a, "epoch_required")
         ensure(a.get("epoch", t.epoch) == t.epoch, "stale_epoch")
+        op.rule = rule
+        if "continue_from" in a:
+            previous = t.continuation
+            ensure(
+                previous
+                and previous.id == a["continue_from"]
+                and previous.grant == grant
+                and previous.rule == rule
+                and previous.encoding == enc
+                and not t.pending
+                and op.id != previous.id
+                and set(a) <= {"task", "epoch", "operation", "encoding", "match", "continue_from"},
+                "continuation_denied",
+            )
+            ensure(not previous.budget.expired(self.clock()), "budget_exhausted")
+            budget = op.budget = previous.budget
+            op.start, op.events, op.progress = previous.start, previous.events, previous.progress
+            op.overflow, op.ready_at = previous.overflow, previous.ready_at
+        t.continuation = None
         t.pending[op.id] = op
         # 按同一事件循环中的受理次序放行。仅轮询锁状态会使后到请求越过先到者。
         # 取消和超时可独立退出队列，读取无需等待写入。
@@ -761,6 +821,17 @@ class Service:
             decoded = chunk.decode(op.encoding)
         except UnicodeError:
             decoded = None
+        masks = t.rx.hidden(start, end)
+        if masks:
+            chunk, decoded = b"", None
+        if (
+            code == "cancelled"
+            and wire is None
+            and op.ready_at is not None
+            and hasattr(op, "start")
+            and op.budget.phase
+        ):
+            t.continuation = op
         unknown = written is None or bool(written) and code != "ok"
         if unknown:
             # 迟到无关联号的应答不可被下一条命令消费。核实后须重新开轮。
@@ -789,13 +860,14 @@ class Service:
             "start": start,
             "end": end,
             "missing": gap,
+            "masked": masks,
             "hex": chunk.hex(),
             "next": end,
             "text": decoded,
             "branch": hit.branch if hit else -1,
             "parts": hit.parts if hit else (),
             "match_start": start + hit.start if hit and hit.start >= 0 else None,
-            "evidence": "incomplete" if gap or (t.capture and t.capture.error) else "buffer",
+            "evidence": "incomplete" if gap or masks or (t.capture and t.capture.error) else "buffer",
             "recovery": "reopen_after_check" if t.unsynced else "none",
         }
 
@@ -806,7 +878,7 @@ class Service:
         if self.physical:
             t.driver.drain()
             ensure(t.driver.ready(), "disconnected")
-        start = a.get("start", t.rx.tail)
+        start = getattr(op, "start", a.get("start", t.rx.tail))
         ensure(0 <= start <= t.rx.tail, "range")
         ensure(not t.unsynced, "resync_required")
         op.start = start
@@ -871,21 +943,24 @@ class Service:
                 return self._finish(t, op, wire, written, "short_write", now)
             if budget.expired(now) or rule is None or op.cancelled is not None:
                 return self._finish(t, op, wire, written, "ok", now)
-        budget.enter("first", now)
-        if start < t.rx.tail and not op.events:
+        if "continue_from" not in a:
+            budget.enter("first", now)
+            op.ready_at = now
+        if start < t.rx.tail and not op.events and "continue_from" not in a:
             op.events.append((now, t.rx.tail))
-        progress = 0
         enc = a.get("encoding", "utf-8")
         while True:
             t.wake.clear()
             # 使用已记录的到达时刻，不能让事件循环晚唤醒颠倒成功和超时。
             if t.draining:
                 return self._finish(t, op, wire, written, "disconnected", self.clock())
+            if t.capture and t.capture.error:
+                return self._finish(t, op, wire, written, "capture_incomplete", self.clock())
             if op.overflow:
                 return self._finish(t, op, wire, written, "event_overflow", self.clock())
             while op.events:
                 at, tail = op.events.pop(0)
-                when = max(at, now)
+                when = max(at, op.ready_at)
                 if budget.expired(when) or (op.cancelled is not None and op.cancelled <= when):
                     return self._finish(t, op, wire, written, "cancelled", when)
                 t.lease.refresh(when)
@@ -893,19 +968,24 @@ class Service:
                     return self._finish(t, op, wire, written, "control_lost", when)
                 if tail - start > MAX_WINDOW:
                     return self._finish(t, op, wire, written, "search_limit", when)
+                if t.rx.hidden(start, tail):
+                    return self._finish(t, op, wire, written, "redacted", when)
                 data, gap = t.rx.slice(start, tail)
                 if gap:
                     return self._finish(t, op, wire, written, "gap", when)
                 try:
-                    hit = match(data, rule, enc)
+                    if rule["kind"] == "regex" or "items" in rule:
+                        hit = await asyncio.to_thread(match, data, rule, enc)
+                    else:
+                        hit = match(data, rule, enc)
                 except Refusal as problem:
                     return self._finish(t, op, wire, written, str(problem), when)
                 except UnicodeError:
                     return self._finish(t, op, wire, written, "invalid_response", when)
                 if hit.end >= 0:
                     return self._finish(t, op, wire, written, "ok", when, hit)
-                if hit.progress > progress:
-                    progress = hit.progress
+                if hit.progress > op.progress:
+                    op.progress = hit.progress
                     budget.enter("gap", when)
             current = self.clock()
             if budget.expired(current) or op.cancelled is not None:

@@ -51,7 +51,8 @@ class ShellSession:
 
     def accept(self, data, *, confirmed_reset=False):
         """复位或认证过期作废未完成的匹配和心跳对，单凭登录提示不能证明下载。"""
-        if confirmed_reset or b"ERR SESSION_EXPIRED" in data or b"login:" in data:
+        combined = self.partial + data
+        if confirmed_reset or b"ERR SESSION_EXPIRED" in combined or b"login:" in combined:
             self.partial = b""
             self.pair.clear()
             self.active = False
@@ -98,3 +99,32 @@ def diag_pair(first, second):
             return None
         counters.append(int(line[1]))
     return heartbeat(*counters, first["times"], second["times"])
+
+
+def startup_gate(
+    events, *, ready=1, download=True, verify=True, reset=True, clock=True, continuous=True, deadline=22
+):
+    """外部流程提供独立动作记录。夹具按时刻 2、7、12 表示预检、最终复位、结果到达。"""
+    if not (
+        download and verify and reset and clock and startup(ready, 2, 7, 12, events, True, continuous)
+    ):
+        return "受阻"
+    return (
+        "通过"
+        if startup(ready, 2, 7, 12, [(t, v) for t, v in events if t < deadline], True, continuous)
+        else "超时"
+    )
+
+
+def identify(manifest, image, login, commands, body):
+    """角色指令必须与已评审清单一致。异步行不参与固件字段比对。"""
+    from hashlib import sha256
+
+    if login != "OK\r\nlcm> " or set(commands) != {"help", "version", "diag", "logout"}:
+        return "受阻"
+    if not manifest or not all(manifest.get(k) for k in ("preset", "commit", "worktree", "build")):
+        return "受阻"
+    if manifest.get("hash") != sha256(image).hexdigest():
+        return "受阻"
+    line = "".join(row for row in body.splitlines(keepends=True) if not row.startswith("# "))
+    return version(line, manifest["build"])

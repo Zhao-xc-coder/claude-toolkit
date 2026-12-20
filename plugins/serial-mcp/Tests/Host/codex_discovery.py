@@ -1,4 +1,4 @@
-"""隔离的 Codex 本机工具发现，不发起会话、模型请求或串口访问。"""
+"""隔离的 Codex 本机工具发现，默认只做发现。可选模拟调用使用一次性上下文，不发起模型请求或串口访问。"""
 
 import json
 import os
@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-def discover(manager, base):
+def discover(manager, base, simulated=False):
     """@brief 在空白 CODEX_HOME 用本机 app-server 列出已安装的固定入口。"""
     codex = shutil.which("codex.exe")
     if not codex or not manager.is_file():
@@ -20,10 +20,15 @@ def discover(manager, base):
         "[mcp_servers.serial_review]\ncommand = "
         + json.dumps(sys.executable)
         + "\nargs = "
-        + json.dumps(["-I", str(manager), "run"])
+        + json.dumps(["-m", "hostsim"] if simulated else ["-I", str(manager), "run"])
         + "\n[mcp_servers.serial_review.env]\nSERIAL_MCP_HOME = "
         + json.dumps(str(base / "local"))
-        + '\nSERIAL_MCP_IDLE_MS = "1100"\n',
+        + '\nSERIAL_MCP_IDLE_MS = "1100"\n'
+        + (
+            "PYTHONPATH = " + json.dumps(str(Path(__file__).resolve().parent)) + "\n"
+            if simulated
+            else ""
+        ),
         encoding="utf8",
     )
     env = {
@@ -100,6 +105,54 @@ def discover(manager, base):
 
             if names != sorted(x["name"] for x in definitions()):
                 raise RuntimeError("discovery mismatch")
+            if simulated:
+                # 只建空白临时上下文，没有模型轮次，所有调用都由测试明确列出。
+                thread = rpc(
+                    {
+                        "id": 30,
+                        "method": "thread/start",
+                        "params": {"ephemeral": True, "cwd": str(base)},
+                    }
+                )
+
+                def tool(i, name, **kw):
+                    reply = rpc(
+                        {
+                            "id": i,
+                            "method": "mcpServer/tool/call",
+                            "params": {
+                                "threadId": thread["thread"]["id"],
+                                "server": "serial_review",
+                                "tool": "serial_" + name,
+                                "arguments": kw,
+                            },
+                        }
+                    )
+                    return reply.get("structuredContent") or json.loads(reply["content"][0]["text"])
+
+                meta = tool(31, "info")
+                if meta.get("physical") is not False or meta.get("backend") != "simulation":
+                    raise RuntimeError("simulation required")
+                assert len(tool(32, "list")["devices"]) == 2 and not tool(33, "tasks")["tasks"]
+                task = tool(34, "acquire", device="SIM-A", duration_ms=2500)["task"]
+                rec = tool(35, "capture", task=task, duration_ms=900)
+                assert rec["ready"] and tool(36, "status", task=task)["capture_until"] == rec["until"]
+                assert tool(37, "release", task=task)["retained"]
+                time.sleep(1.1)
+                assert not tool(38, "tasks")["tasks"]
+                task = tool(39, "acquire", device="SIM-A", duration_ms=6000)["task"]
+                target = {"kind": "line", "value": "PONG"}
+                reply = tool(40, "exchange", task=task, data="PING", match=target)
+                assert reply["text"] == "PONG\r\n" and reply["written"] == 4
+                rec = tool(41, "capture", task=task, duration_ms=3000)
+                timed = tool(42, "wait", task=task, match=target, total_ms=60, first_ms=1000)
+                assert (
+                    timed["code"] == "total_timeout"
+                    and tool(43, "status", task=task)["capture_until"] == rec["until"]
+                )
+                assert tool(44, "cancel", task=task, capture=True)["last_saved"]
+                assert tool(45, "release", task=task)["ok"]
+                print("simulated calls 15", flush=True)
         finally:
             child.stdin.close()
             try:
@@ -110,4 +163,4 @@ def discover(manager, base):
 
 if __name__ == "__main__":
     with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
-        discover(Path(sys.argv[1]).resolve(), Path(folder))
+        discover(Path(sys.argv[1]).resolve(), Path(folder), "--simulated" in sys.argv)

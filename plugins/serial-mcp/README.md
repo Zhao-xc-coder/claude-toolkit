@@ -1,10 +1,10 @@
 # Serial MCP · Windows 通用串口
 
-**0.1.0.dev2 开发版** 默认使用 pySerial 3.5 枚举和独占打开 Windows COM 口，支持文本、二进制、连续监听与受控发送。ST-LINK 的 USB 虚拟串口（VCP）属于真实设备通信路径。`loop://` 和模拟设备只供 `Tests/Host` 自测，产品没有模拟开关，安装包不带测试设备。
+**0.1.0.dev3 开发版** 默认使用 pySerial 3.5 枚举和独占打开 Windows COM 口，支持文本、二进制、连续监听与受控发送。ST-LINK 的 USB 虚拟串口（VCP）属于真实设备通信路径。`loop://` 和模拟设备只供 `Tests/Host` 自测，产品没有模拟开关，安装包不带测试设备。
 
 [需求](docs/PRD.html) · [技术设计](docs/DESIGN.html) · [用例 v0.2 与开发自测](Tests/Reports/00-overview.html) · [开发记录 Markdown](Tests/Reports/00-overview.md)
 
-当前完成主机自测。物理串口、接线、实板收发、Windows 真实凭据和长期负载尚待验证。不得从驱动存在、命令回执或主机回环推断实板通过。
+本轮执行主机开发自测，范围和未闭环项见最新报告。物理串口、接线、实板收发、Windows 真实凭据和长期负载尚待验证。不得从驱动存在、命令回执或主机回环推断实板通过。
 
 ## 先检查当前真正使用的版本
 
@@ -19,17 +19,21 @@
 ```powershell
 uv sync --locked --python 3.13
 $python = ".\.venv\Scripts\python.exe"
-& $python tools\package.py dist\0.1.0.dev2 (git rev-parse HEAD)
-$manifest = "dist\0.1.0.dev2\package.json"
+& $python tools\package.py dist\0.1.0.dev3 (git rev-parse HEAD)
+$manifest = "dist\0.1.0.dev3\package.json"
 & $python tools\manage.py plan $manifest
 & $python tools\manage.py install $manifest
-& $python tools\manage.py activate 0.1.0.dev2
+& $python tools\manage.py activate 0.1.0.dev3
 & $python tools\manage.py show
 ```
 
 - 默认安装目录为 `%LOCALAPPDATA%\serial-mcp`。候选使用 `versions\<版本>`，固定启动器为 `bin\manage.py`。`--home` 可用于隔离验证。安装只准备候选，启用时检查程序、组件版本、索引格式和后台占用。后台仍运行时先释放并等待空闲退出，再切换。相同清单可重复核验，禁止覆盖同版本不同内容。失败的未完成候选需核实路径并移出版本目录再重试。
 - 离线安装加 `--offline`，需可用的 Python、uv 和完整的锁定依赖缓存，或在清单旁准备 `wheelhouse`。缺包时中止。已有上一个兼容安装时可用 `tools\manage.py rollback` 回切。保留外部日志、授权和历史索引。dev1 未使用本启动器，不能假定能直接回退到 dev1。
 - 用户自行确认注册时，MCP 采用 stdio。命令为本机 Python 3.13 的绝对路径，依次传入 `-I`、展开后的固定 `bin\manage.py` 绝对路径和 `run`。不要指向工作区、测试脚本或临时虚拟环境。此插件不自动更改 Codex、其他插件和公共清单。
+
+### 与旧安装配合
+
+dev3 对应候选目标 `serial-mcp-v0.1.0`，尚未发布。固定启动器、入口、Python 客户端和后台按同批清单核验。dev-workflow v0.3.12 及项目适配层独立维护。dev2 和 dev3 的工具 API 为 1，内部协议为 2，配置和证据格式均为 1。新版授权增加当前 Windows 用户校验，旧授权需重新确认。切换和回退均应先停止任务并复查本地授权。使用新功能前查询 `archive_backfill` 和 `wait_continuation`，缺能力时暂停对应步骤。不同提交不得沿用同一交付号。核对副本时将可信提交、依赖锁原文和目标版本交给 `serial_mcp.release.check_delivery`，勿从待验清单反取可信输入。
 
 ## 从发现到释放
 
@@ -78,6 +82,8 @@ $manifest = "dist\0.1.0.dev2\package.json"
 
 断线或插拔后，先核实旧轮末端与未知副作用。重新发现并申请产生新任务及轮次，同一接口改号可重新匹配，禁止自动重发。板卡软件复位即使未导致 VCP 断开，项目也须另划应用启动边界。提前监听、构建核对、Shell 提示、两次 diag、拨码比对和 LED 实物观察归项目适配层。
 
+被取消的纯等待可用 `serial_wait.continue_from` 提交原操作号，沿用原条件、编码、授权、轮次、进度和剩余期限，不重发且只保留最近可续的一次。明确要求历史补读时，`serial_read` 和 `serial_export` 可传 `backfill=true`。按 `parts`、`masked` 和缺口复核位置，不把历史内容送入本轮匹配。
+
 ## 日志与清理
 
 `serial_info.log_root` 和 `serial_capture.directory` 显示实际目录。默认数据根为 `%LOCALAPPDATA%\serial-mcp\local`，可在启动前用 `SERIAL_MCP_HOME` 指定本机独立绝对目录。`logs` 存分段，`exports` 存人工导出，`approvals`、`bindings.json` 和 `storage-index.json` 为本机状态。`admin log-root <已存在目录>` 在下次冷启动生效并保留旧索引。
@@ -86,13 +92,16 @@ $manifest = "dist\0.1.0.dev2\package.json"
 
 MCP 清理默认只预览。人工执行用 `admin cleanup <项目名>` 或 `admin cleanup all`，核对预览后输入本次完整标识。清单变动或过期须重新预览。导出副本及项目归档另行管理。正式报告仅引用已脱敏的证据及本轮版本，不提交现场原始日志和本机路径。
 
+`serial_capture.expected_bytes` 用于采集前估算。异常退出后查询 `serial_storage_status` 的中断条目，`last_saved` 仅表示同文件末尾可复核的完整事件，未知值不得补零。`possible_gap` 要求先复核现场。外部引用须先登记保护。自动清理默认关闭，仅本机终端可用 `admin auto-cleanup <项目名> --seconds 900` 确认当前根下该项目已过保留期、无保护的普通日志。使用 `admin stop-cleanup <项目名>` 撤销。清理仅在预算不足时触发，不能借此删除正式证据。
+
 ## 开发自测
 
 ```powershell
-uv run --locked python -m pytest -q --ignore Tests/Host/test_pipe.py --ignore Tests/Host/test_multi.py --ignore Tests/Host/test_installed.py
+uv run --locked python -m pytest -q --ignore Tests/Host/test_pipe.py --ignore Tests/Host/test_multi.py --ignore Tests/Host/test_installed.py --ignore Tests/Host/test_process.py
 uv run --locked python Tests/Host/measure.py "$env:TEMP\serial-unit-new"
+uv run --locked python Tests/Host/measure.py "$env:TEMP\serial-unit-new" --statements
 $env:RUN_WINDOWS_IPC = "1"
 uv run --locked python -m pytest -q Tests/Host/test_pipe.py Tests/Host/test_multi.py Tests/Host/test_installed.py
 ```
 
-安装包取证时，在独立候选环境另装测试依赖，仅复制 `Tests/Host` 到临时目录并将其放入 `PYTHONPATH`，排除源码路径再运行后面三份脚本。`Tests/Host/codex_discovery.py` 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。`Tests/Host/lcm_fixture.py` 只存协议样本。实板操作须另获用户确认。
+安装包取证时，在独立候选环境另装测试依赖，仅复制 `Tests/Host` 到临时目录并将其放入 `PYTHONPATH`，排除源码路径再运行后面三份脚本。另测 `test_process.py` 时将 `QA_OLD_PYTHON` 指向隔离的 dev2 解释器，并用 dev3 解释器运行，测试将中断自己创建的模拟子进程。`Tests/Host/codex_discovery.py` 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。`Tests/Host/lcm_fixture.py` 只存协议样本。实板操作须另获用户确认。

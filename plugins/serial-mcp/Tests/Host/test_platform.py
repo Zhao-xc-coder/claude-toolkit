@@ -56,6 +56,23 @@ def test_native_01_02(monkeypatch):
     monkeypatch.setattr(ctypes, "WinDLL", lambda dll: SimpleNamespace(SetupDiGetDevicePropertyW=prop))
     assert windows_ids() == {A.name: (A.instance, str(cid))}
     assert closed == [20, 10]
+    for key, bad in [
+        ("SetupDiClassGuidsFromName", False),
+        ("SetupDiOpenDevRegKey", 0),
+        ("RegQueryValueEx", 1),
+        ("SetupDiGetDeviceInstanceId", False),
+    ]:
+        with monkeypatch.context() as m:
+            m.setattr(api, key, lambda *args, bad=bad: bad)
+            assert not windows_ids()
+    monkeypatch.setattr(
+        ctypes, "WinDLL", lambda dll: SimpleNamespace(SetupDiGetDevicePropertyW=lambda *args: False)
+    )
+    assert windows_ids() == {A.name: (A.instance, "")}
+    from serial_mcp import transport
+
+    monkeypatch.setattr(transport.list_ports, "comports", list)
+    assert not transport.inventory(attributes=dict)
 
 
 def test_permissions_03_04_05_06(tmp_path):
