@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="b10c3593d1f2ca56defae4731f6a0a067962d614bc4f355cd0d60b1151217e07">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>Serial MCP 06 安装、兼容与回退测试报告 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="06-delivery.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#1-范围与结论">1. 范围与结论</a>
+<a href="#2-测试用例">2. 测试用例</a>
+<a href="#3-开发自测">3. 开发自测</a>
+<a href="#4-独立验证">4. 独立验证</a>
+<a href="#5-问题与复测">5. 问题与复测</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="serial-mcp-06-安装兼容与回退测试报告" class="level1">
+<h1>Serial MCP 06 安装、兼容与回退测试报告</h1>
+<p><strong>报告 v0.2 · 目标 v0.1.0 · 2026-12-19 · 用例评审通过</strong></p>
+<p><a href="00-overview.html">测试总览</a> · <a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/06-delivery.html">设计 1.0 · 06</a> · <a href="../../docs/PRD.html#四层验收">四层验收</a></p>
+<blockquote>
+<p>使用隔离的两个候选包与已知协议能力表，核实实际连接对象、配置及证据可读性。版本字符串不能代替兼容性证据。</p>
+</blockquote>
+<section id="1-范围与结论" class="level2">
+<h2>1. 范围与结论</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>基线</th>
+<th>本轮说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求与设计</td>
+<td><a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/06-delivery.html">设计 1.0 · 06</a> · D03.1、D03.2、D05 · P1、P5。用户已确认需求与技术设计，沿用原编号，版本见第 2 节。</td>
+</tr>
+<tr>
+<td>验证范围</td>
+<td><b class="key">R-12</b> / A-12。共 9 条，3 条单元、6 条集成、0 条实板功能。</td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>安装与工具发现为增强级，协商及回退为关键级，发布资料一致性为基础级。首版定级依据见下表。</td>
+</tr>
+<tr>
+<td>评审与覆盖</td>
+<td>设计完整 1/1，已评审覆盖 1/1。9 条均已评审通过。<a href="00-overview.html#覆盖口径">覆盖口径</a>。</td>
+</tr>
+<tr>
+<td>实际结论</td>
+<td><a href="#3-开发自测">开发自测</a> · 适用 9 条，通过 2，受阻 7，未执行 0。无本册整体验收结论。独立验证未执行。</td>
+</tr>
+<tr>
+<td>当前风险</td>
+<td>当前仅有模拟环境的开发证据。联调前按依赖清单核准实际版本、环境和授权。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复现实验</strong>　先记录 Windows、Python、SDK、Codex、dev-workflow、客户端、后台及适配层的实际版本和已知兼容范围。分离登记产品、工具接口、MCP、内部管道、配置和证据版本。隔离安装区、模拟后端与离线依赖集必须可复建，不改日常用户配置。首版无历史发行包时用标明差异的兼容样包，说明证据局限，不能声称已有真实跨发行版历史。</p>
+</section>
+<section id="2-测试用例" class="level2">
+<h2>2. 测试用例</h2>
+<p><strong>评审记录</strong>　2026-12-19，v0.1 首稿提交时待评审，未执行。用户已确认 A-07 的直调取消和总预算规则，本轮据此修订 1 条。<a href="06-delivery.html#tc-sm-06-02">06-02</a> 升为 v0.2，其余用例沿用 v0.1。2026-12-19 用户整体评审通过本册全部现行用例与覆盖分析。候选参数待实测冻结。开发与自测仅授权无实板部分。用例评审时无已确认缺陷。</p>
+<p><strong>本轮变化</strong>　补充 Codex 直调时的操作边界，确认一次查询超时不会终止获准的独立采集。 <a href="00-overview.html#1-优先处理事项">返回四项汇总</a> · <a href="00-overview.html#覆盖口径">覆盖口径</a></p>
+<section id="判据与变更" class="level4">
+<h4>判据与变更</h4>
+<p><strong>已确认</strong>　直调与 Python 使用<a href="02-io.html#判据与变更">同一计时和终态规则</a>。<a href="01-runtime.html#判据与变更">独立监听</a>按自己的授权期限运行。以显式配置制造取消和超时，默认时长仍待 T08 实测。</p>
+</section>
+<section id="功能与覆盖" class="level4">
+<h4>功能与覆盖</h4>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>需求与设计</th>
+<th>功能与验收场景</th>
+<th>深度与依据</th>
+<th>用例编号与版本</th>
+<th>覆盖与评审</th>
+<th>缺口及依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="key">R-12</b> / A-12 · D03.1～D03.2</td>
+<td>06A 安装与工具发现</td>
+<td>增强级。入口或依赖漂移会使调用不可复现</td>
+<td>v0.2 · <a href="06-delivery.html#tc-sm-06-02">06-02</a>。v0.1 · <a href="06-delivery.html#tc-sm-06-01">06-01</a>、<a href="06-delivery.html#tc-sm-06-08">06-08</a></td>
+<td>设计完整，用例评审通过</td>
+<td>判据已列，实测待取证</td>
+</tr>
+<tr>
+<td><b class="key">R-12</b> / A-12 · D03.1～D03.2</td>
+<td>06B 协商及回退</td>
+<td>关键级。强切或迁移失败可能破坏活动任务和历史</td>
+<td>v0.1 · <a href="06-delivery.html#tc-sm-06-03">TC-SM-06-03</a>、<a href="06-delivery.html#tc-sm-06-04">TC-SM-06-04</a>、<a href="06-delivery.html#tc-sm-06-05">TC-SM-06-05</a>、<a href="06-delivery.html#tc-sm-06-06">TC-SM-06-06</a></td>
+<td>设计完整，用例评审通过</td>
+<td>判据已列，实测待取证</td>
+</tr>
+<tr>
+<td><b class="key">R-12</b> / A-12 · D03.1～D03.2</td>
+<td>06C 发布资料一致性</td>
+<td>基础级。版本错标会增加复现成本</td>
+<td>v0.1 · <a href="06-delivery.html#tc-sm-06-07">TC-SM-06-07</a>、<a href="06-delivery.html#tc-sm-06-09">TC-SM-06-09</a></td>
+<td>设计完整，用例评审通过</td>
+<td>判据已列，实测待取证</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>单元统计计划</strong>　对自研逻辑逐功能核对。表中门槛来自 test-case-design 0.1.10。当前无实现计数，不能用整册平均值判定。共享部分见<a href="02-io.html#共享驱动与回归">共享驱动与回归</a>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能与等级</th>
+<th>统计范围</th>
+<th>语句下限</th>
+<th>分支下限</th>
+<th>主机用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06A 安装与工具发现 · 增强级</td>
+<td>版本读取、清单和能力声明</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="06-delivery.html#tc-sm-06-08">TC-SM-06-08</a></td>
+</tr>
+<tr>
+<td>06B 协商及回退 · 关键级</td>
+<td>能力判定、切换状态与迁移恢复</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="06-delivery.html#tc-sm-06-03">TC-SM-06-03</a></td>
+</tr>
+<tr>
+<td>06C 发布资料一致性 · 基础级</td>
+<td>版本规则与包清单校验</td>
+<td>≥80%</td>
+<td>≥70%</td>
+<td><a href="06-delivery.html#tc-sm-06-09">TC-SM-06-09</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>代码与排除</strong>　实现后将上述逻辑映射到文件、函数、配置与计数器。系统安装动作和外部软件行为由集成或实板证据验证。相关自研判断、转换、故障处理和补偿逻辑仍计入。第三方库与测试代码按统一口径排除。纯人工发布核对若无自研实现，不产生代码分母，须以文件清单复核。</p>
+</section>
+<section id="重要路径清单" class="level4">
+<h4>重要路径清单</h4>
+<p>P 与 TC-SM 采用相同尾号。下表列首个触发及核心断言，完整通过条件包括所链用例中的所有操作、异常及恢复要求。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>路径编号与功能</th>
+<th>触发条件</th>
+<th>核心断言与禁止项</th>
+<th>适用阶段与用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-06-01 · 在隔离环境复现安装和无硬件发现</td>
+<td>两套空环境按锁复装，先预览变更，再从固定入口启动</td>
+<td>版本集合可复现。入口与 Git、worktree 脱离，配置和服务版本分区，未隐式开口</td>
+<td>两阶段 · <a href="06-delivery.html#tc-sm-06-01">TC-SM-06-01</a></td>
+</tr>
+<tr>
+<td>P-06-02 · Codex 独立调试、限时监听及取消</td>
+<td>查询设备，启动限定时间监听，返回后另查任务，再等待自然期满</td>
+<td>长任务及时交回标识，可查进度。到期归档并让出端口</td>
+<td>两阶段 · <a href="06-delivery.html#tc-sm-06-02">TC-SM-06-02</a></td>
+</tr>
+<tr>
+<td>P-06-03 · 跨版本必要能力判定</td>
+<td>输入 O/O 与 N/N 的完整声明，O 客户端读 N 的新增可选项</td>
+<td>同版可用，旧客户端忽略兼容新增项后原语义不变</td>
+<td>两阶段 · <a href="06-delivery.html#tc-sm-06-03">TC-SM-06-03</a></td>
+</tr>
+<tr>
+<td>P-06-04 · 新旧入口、服务和适配层交叉</td>
+<td>对两个方向分别用 Codex 入口和 Python 适配层发兼容查询及依赖新字段的查询</td>
+<td>兼容能力继续，缺必要能力的调用有明确原因且不落到端口，不按工作流版本号整批拒绝</td>
+<td>两阶段 · <a href="06-delivery.html#tc-sm-06-04">TC-SM-06-04</a></td>
+</tr>
+<tr>
+<td>P-06-05 · 有任务时准备升级及切换竞争</td>
+<td>活动期间准备候选并请求切换</td>
+<td>只准备不强切，给出延后原因，候选不争用真实端口</td>
+<td>两阶段 · <a href="06-delivery.html#tc-sm-06-05">TC-SM-06-05</a></td>
+</tr>
+<tr>
+<td>P-06-06 · 自检失败、迁移中断与回退</td>
+<td>分轮使候选自检失败、配置副本迁移失败、切换后发现失败</td>
+<td>失败阶段可辨，可回旧入口和可读配置，不破坏原证据与索引</td>
+<td>两阶段 · <a href="06-delivery.html#tc-sm-06-06">TC-SM-06-06</a></td>
+</tr>
+<tr>
+<td>P-06-07 · 候选包与发布清单一致</td>
+<td>核对 serial-mcp-v0.1.0 目标、提交、包、依赖锁、校验资料、安装迁移说明和兼容表</td>
+<td>同批组件一致，版本可追到已验证提交。工作流和适配层独立，0.x 不兼容项和回退说明可查</td>
+<td>两阶段 · <a href="06-delivery.html#tc-sm-06-07">TC-SM-06-07</a></td>
+</tr>
+<tr>
+<td>P-06-08 · 工具发现清单与声明一致</td>
+<td>送完整集合、乱序集合、同名重复替掉另一项、延期项混入</td>
+<td>前两组等价，后两组列出具体差异，数量相同也不能掩盖缺项</td>
+<td>两阶段 · <a href="06-delivery.html#tc-sm-06-08">TC-SM-06-08</a></td>
+</tr>
+<tr>
+<td>P-06-09 · 版本清单的独立校对</td>
+<td>同批号相同、客户端修订号不同、适配层独立升级三组比较</td>
+<td>同批一致通过清单检查，同批偏差可见。独立组件按兼容性核对</td>
+<td>两阶段 · <a href="06-delivery.html#tc-sm-06-09">TC-SM-06-09</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="tc-sm-06-01" class="level3">
+<h3>TC-SM-06-01</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>在隔离环境复现安装和无硬件发现</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-12 / A-12 · D03.1～D03.2 · M01、M02。<a href="../../docs/design/06-delivery.html">设计 1.0 · 06</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>06A 安装与工具发现 · 增强级。入口或依赖漂移会使调用不可复现</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-06-01 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>隔离复装与缺能力交叉核对真实连接。关联 T10、Q01、Q10、Q11。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>隔离 Windows 用户和模拟后端，准备同一候选 Wheel、锁文件和离线依赖集。禁止访问实际端口</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>两套空环境按锁复装，先预览变更，再从固定入口启动</td>
+<td>比对 Python 3.13、SDK 2.x 的实际小版本、pySerial、客户端、入口路径和包清单</td>
+<td>版本集合可复现。入口与 Git、worktree 脱离，配置和服务版本分区，未隐式开口</td>
+</tr>
+<tr>
+<td>02</td>
+<td>使用真实 Codex 的 stdio 和独立 Python 客户端发现工具，各查询能力与模拟列表</td>
+<td>检查双方发现集、协商协议、任务及后端打开计数</td>
+<td>首版 19 项与获批清单相符，延期项不可调用。产品、工具、内部协议、配置和证据版本可查，无物理访问</td>
+</tr>
+<tr>
+<td>03</td>
+<td>移去一项必要依赖再做离线复装</td>
+<td>查失败原因、活动入口和旧配置</td>
+<td>明确缺失项，不误报安装完成，不污染旧环境</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　退出测试入口并比对原用户配置与系统依赖无变化。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="06-delivery.html#tc-sm-06-02">下一条 02</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-06-02" class="level3">
+<h3>TC-SM-06-02</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>Codex 独立调试、限时监听及取消</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-12 / A-12 · D03.1～D03.2 · F01、M01。<a href="../../docs/design/06-delivery.html">设计 1.0 · 06</a> · <a href="#判据与变更">A-07 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>06A 安装与工具发现 · 增强级。入口或依赖漂移会使调用不可复现</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-06-02 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>隔离复装与缺能力交叉核对真实连接。关联 T10、Q06。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 人机协同 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>真实 Codex 直连候选包的受控模拟后端，不依赖 LCM 运行器。授权测试查询和有界监听</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-07 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>查询设备，启动限定时间监听，返回后另查任务，再等待自然期满</td>
+<td>查调用耗时、任务号、起点、到期状态和句柄</td>
+<td>长任务及时交回标识，可查进度。到期归档并让出端口</td>
+</tr>
+<tr>
+<td>02</td>
+<td>新申请执行一条授权交互，另给大段非匹配数据令其超时，再单独取消等待</td>
+<td>对照真实工具调用、结束原因、发送量和摘要</td>
+<td>只执行获准动作。超时与取消分别显示，错误及证据入口没有因摘要截短而丢失</td>
+</tr>
+<tr>
+<td>03</td>
+<td>保留获准的接收任务，让查询达到总期限，再单独取消一个等待，最后取消指定监听</td>
+<td>从 Codex 入口核对操作标识、终止原因、任务列表、日志位置及实际接收序号</td>
+<td>查询和等待分别结束，独立监听保持连续。指定监听取消后才封存本段，其他任务不受影响，原超时结果仍可查</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　释放直调任务，核对实际返回的证据入口和停止状态。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="06-delivery.html#tc-sm-06-03">下一条 03</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-06-03" class="level3">
+<h3>TC-SM-06-03</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>跨版本必要能力判定</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-12 / A-12 · D03.1～D03.2 · M14。<a href="../../docs/design/06-delivery.html">设计 1.0 · 06</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>06B 协商及回退 · 关键级。强切或迁移失败可能破坏活动任务和历史</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-06-03 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>制造协议缺项、切换竞态和迁移失败，保护在用服务。关联 Q01、Q06。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>新旧客户端、配置索引与历史证据。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="06-delivery.html#tc-sm-06-04">06-04</a>、<a href="06-delivery.html#tc-sm-06-05">06-05</a>、<a href="06-delivery.html#tc-sm-06-06">06-06</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>测试表独立定义旧版 O 和新版 N 的必填字段、可选字段和协议范围，使用隔离解析器</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>输入 O/O 与 N/N 的完整声明，O 客户端读 N 的新增可选项</td>
+<td>核对版本与业务含义</td>
+<td>同版可用，旧客户端忽略兼容新增项后原语义不变</td>
+</tr>
+<tr>
+<td>02</td>
+<td>N 客户端要求 O 缺少的必要范围字段，再输入同版本号但语义不兼容声明</td>
+<td>对照拒绝原因、缺项和仍可用的功能</td>
+<td>依赖步骤均被阻止，不填默认值假装有证据，独立主机逻辑仍可运行</td>
+</tr>
+<tr>
+<td>03</td>
+<td>输入无交集管道版本和无法解释的历史证据版本</td>
+<td>分别核对连接与读取决定</td>
+<td>拒绝相关操作，列出兼容读取途径，不静默改写</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　复位兼容表，列出每组受影响的步骤。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="06-delivery.html#tc-sm-06-04">下一条 04</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-06-04" class="level3">
+<h3>TC-SM-06-04</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>新旧入口、服务和适配层交叉</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-12 / A-12 · D03.1～D03.2 · M14、F02、F03。<a href="../../docs/design/06-delivery.html">设计 1.0 · 06</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>06B 协商及回退 · 关键级。强切或迁移失败可能破坏活动任务和历史</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-06-04 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>制造协议缺项、切换竞态和迁移失败，保护在用服务。关联 T10、Q01、Q06。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>新旧客户端、配置索引与历史证据。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="06-delivery.html#tc-sm-06-03">06-03</a>、<a href="06-delivery.html#tc-sm-06-05">06-05</a>、<a href="06-delivery.html#tc-sm-06-06">06-06</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>两套已知版本及实际差异表，模拟串口。已有长任务，旧客户端配新服务和新客户端配旧服务分别测试</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>对两个方向分别用 Codex 入口和 Python 适配层发兼容查询及依赖新字段的查询</td>
+<td>比较握手、字段消费、两执行阶段预检查与实际后端接入</td>
+<td>兼容能力继续，缺必要能力的调用有明确原因且不落到端口，不按工作流版本号整批拒绝</td>
+</tr>
+<tr>
+<td>02</td>
+<td>让入口和服务内部协议范围互斥，重连正在运行的服务</td>
+<td>查实例、管道、在途任务和采集序号</td>
+<td>无第二有效服务，无强切或旧任务中断，范围不符的入口受阻</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　结束交叉验证，核对原任务最后序号和服务数量。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="06-delivery.html#tc-sm-06-05">下一条 05</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-06-05" class="level3">
+<h3>TC-SM-06-05</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>有任务时准备升级及切换竞争</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-12 / A-12 · D03.1～D03.2 · M13、M02。<a href="../../docs/design/06-delivery.html">设计 1.0 · 06</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>06B 协商及回退 · 关键级。强切或迁移失败可能破坏活动任务和历史</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-06-05 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>制造协议缺项、切换竞态和迁移失败，保护在用服务。关联 T11、Q11。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>新旧客户端、配置索引与历史证据。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="06-delivery.html#tc-sm-06-03">06-03</a>、<a href="06-delivery.html#tc-sm-06-04">06-04</a>、<a href="06-delivery.html#tc-sm-06-06">06-06</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>旧服务有可追踪序号，候选自检只用隔离替身。按组分别保留客户端、任务、人工等待或独立监听</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>活动期间准备候选并请求切换</td>
+<td>核对固定入口、原实例、剩余等待、连续序号及自检访问</td>
+<td>只准备不强切，给出延后原因，候选不争用真实端口</td>
+</tr>
+<tr>
+<td>02</td>
+<td>移除活动负载，在最后检查与切换交界再注入新申请</td>
+<td>核对接纳时刻、所属实例和是否原子切换</td>
+<td>已接纳任务受保护，切换窗口的请求被明确处理，无丢任务或双主</td>
+</tr>
+<tr>
+<td>03</td>
+<td>清空后完成获准切换并重新发现</td>
+<td>比对备份、入口、配置、旧索引和模拟查询</td>
+<td>新版本可用且原配置证据可查，无旧任务误恢复</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　记录实际启用版本并恢复隔离快照。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="06-delivery.html#tc-sm-06-06">下一条 06</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-06-06" class="level3">
+<h3>TC-SM-06-06</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>自检失败、迁移中断与回退</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-12 / A-12 · D03.1～D03.2 · M13。<a href="../../docs/design/06-delivery.html">设计 1.0 · 06</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>06B 协商及回退 · 关键级。强切或迁移失败可能破坏活动任务和历史</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-06-06 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>制造协议缺项、切换竞态和迁移失败，保护在用服务。关联 T11、Q11。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>新旧客户端、配置索引与历史证据。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="06-delivery.html#tc-sm-06-03">06-03</a>、<a href="06-delivery.html#tc-sm-06-04">06-04</a>、<a href="06-delivery.html#tc-sm-06-05">06-05</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>旧配置、绑定、历史根索引及脱敏证据各有独立快照。准备新格式只读样本和隔离备份</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>分轮使候选自检失败、配置副本迁移失败、切换后发现失败</td>
+<td>对照原件、当前入口、旧服务可用性和报错</td>
+<td>失败阶段可辨，可回旧入口和可读配置，不破坏原证据与索引</td>
+</tr>
+<tr>
+<td>02</td>
+<td>迁移中终止隔离进程，重启验证再按预案回退</td>
+<td>核对打开句柄、原绑定、任务中断与续测点</td>
+<td>旧句柄不复用，半成品不当活动配置，旧任务缺口保留</td>
+</tr>
+<tr>
+<td>03</td>
+<td>旧读者取历史原件并尝试读取仅新版能读的样本</td>
+<td>逐文件核对内容与读取提示</td>
+<td>旧件仍可复核，新件说明限制和对应读取路径，无覆盖或假成功</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　回到旧版，复核快照和失败轨迹，保留需新版读取的提示。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="06-delivery.html#tc-sm-06-07">下一条 07</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-06-07" class="level3">
+<h3>TC-SM-06-07</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>候选包与发布清单一致</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-12 / A-12 · D03.1～D03.2 · M01。<a href="../../docs/design/06-delivery.html">设计 1.0 · 06</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>06C 发布资料一致性 · 基础级。版本错标会增加复现成本</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-06-07 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>对照候选包、独立提交及版本表。关联 Q10、Q11、Q12。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 人机协同 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>准备本地候选资料、预期提交、版本表和脱敏文件清单。只在副本核对，不创建标签、不发布</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>核对 serial-mcp-v0.1.0 目标、提交、包、依赖锁、校验资料、安装迁移说明和兼容表</td>
+<td>比较服务、入口、客户端、管理工具及工作流各自版本</td>
+<td>同批组件一致，版本可追到已验证提交。工作流和适配层独立，0.x 不兼容项和回退说明可查</td>
+</tr>
+<tr>
+<td>02</td>
+<td>副本中替换提交号、删依赖记录或混入本机绑定，分别检查</td>
+<td>对照独立文件清单、版本和归属</td>
+<td>各错误均列明，停止交付该副本。公共清单由整合方处理，安装不依赖工作流同步脚本</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　列出冲突及负责整合方，不更改共享文件。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="06-delivery.html#tc-sm-06-08">下一条 08</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-06-08" class="level3">
+<h3>TC-SM-06-08</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>工具发现清单与声明一致</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-12 / A-12 · D03.1～D03.2 · M01。<a href="../../docs/design/06-delivery.html">设计 1.0 · 06</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>06A 安装与工具发现 · 增强级。入口或依赖漂移会使调用不可复现</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-06-08 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>隔离复装与缺能力交叉核对真实连接。关联 Q01。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>独立的 19 项版本清单，模拟注册集和内部能力声明</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>送完整集合、乱序集合、同名重复替掉另一项、延期项混入</td>
+<td>比较名称集合、基数、重复项和暴露范围</td>
+<td>前两组等价，后两组列出具体差异，数量相同也不能掩盖缺项</td>
+</tr>
+<tr>
+<td>02</td>
+<td>声明缺必要能力，分别给依赖与不依赖请求</td>
+<td>对照能力报告和被允许的集合</td>
+<td>仅影响依赖项，不伪造缺失能力</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　保留差异集合与缺失项。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="06-delivery.html#tc-sm-06-09">下一条 09</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-06-09" class="level3">
+<h3>TC-SM-06-09</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>版本清单的独立校对</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-12 / A-12 · D03.1～D03.2 · D05 实板场景。<a href="../../docs/design/06-delivery.html">设计 1.0 · 06</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>06C 发布资料一致性 · 基础级。版本错标会增加复现成本</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-06-09 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>对照候选包、独立提交及版本表。关联 Q10、Q11。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>用隔离清单模拟同批产品与独立适配层版本。由发布资料核对逻辑读取，不访问远端</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>同批号相同、客户端修订号不同、适配层独立升级三组比较</td>
+<td>对照产品标识和已知兼容范围</td>
+<td>同批一致通过清单检查，同批偏差可见。独立组件按兼容性核对</td>
+</tr>
+<tr>
+<td>02</td>
+<td>输入缺失校验资料、同标识不同提交及缺迁移说明的破坏性变更</td>
+<td>查缺项、冲突和放行建议</td>
+<td>明确列出缺项或冲突，不能标为资料齐备。若最终采用纯人工核对，转由本册 07 取证并说明无自研分母</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　保留版本差异表。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="#top">返回页首</a> · <a href="00-overview.html">总览</a></p>
+</section>
+</section>
+<section id="3-开发自测" class="level2">
+<h2>3. 开发自测</h2>
+<section id="dev-20261219-02" class="level3">
+<h3>DEV-20261219-02</h3>
+<p><strong>2026-12-19 · 0.1.0.dev1 · 自动补测</strong>　适用 9 条，通过 2，受阻 7，未执行 0。同一构建复跑，未更改预期。独立验证仍未执行。D 编号对应<a href="../Evidence/DEV-20261219-02/checks.json">本轮 92 个节点</a>。下方保留首轮输入、偏差和缺项，未补齐项按<a href="../Evidence/DEV-20261219-02/cases.json">本轮用例表</a>续测。<a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号与版本</th>
+<th>本轮增加的观察</th>
+<th>记录</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-06-01">06-01</a> · v0.1</td>
+<td>同一已安装 Wheel 接受 SDK 与 Python 入口的字节表示。未使用真实 Codex 注册环境。</td>
+<td><a href="../Evidence/DEV-20261219-02/checks.json">D01、D90、D92</a></td>
+<td>受阻</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-02">06-02</a> · v0.2</td>
+<td>双 stdio 会话已复核超时、按操作号取消、捕获保留、单独封存和释放，尚缺真实 Codex 聊天取证。</td>
+<td><a href="../Evidence/DEV-20261219-02/checks.json">D61、D89、D90、D91</a></td>
+<td>受阻</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>覆盖更新</strong>　<a href="../Evidence/DEV-20261219-02/unit-nodes.json">同一构建 48 个单元节点</a>重新计量。可执行行仅作定位，语句和功能门槛仍待核。<a href="../Evidence/DEV-20261219-02/unit-coverage.json">原始计数</a> · <a href="../Evidence/DEV-20261219-02/regions.json">区域归属</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>可执行行</th>
+<th>分支结果</th>
+<th>本阶段完整行为路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06A</td>
+<td>21/51</td>
+<td>4/8</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>06B</td>
+<td>18/41</td>
+<td>8/12</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>06C</td>
+<td>7/7</td>
+<td>0/0</td>
+<td>0/2</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="dev-20261219-01" class="level3">
+<h3>DEV-20261219-01</h3>
+<p><strong>安装和兼容 · 0.1.0.dev1 · 2026-12-19</strong>　适用 9 条，通过 2，受阻 7，未执行 0，本轮最终回归无失败。按 design-to-code 自动执行，未进行人工现场操作。<a href="../Evidence/DEV-20261219-01/build.json">构建与散列</a> · <a href="00-overview.html#主机开发自测">全轮结果</a> · <a href="../Evidence/DEV-20261219-01/cases.json">用例与记录映射</a></p>
+<p>entry.py、contract.py、release.py。Wheel 离线安装与版本逻辑自测。候选激活只在临时副本切换指针，尚未注册 Codex、发布、升级或迁移用户数据。</p>
+<p>每行编号同时对应本册 TC-SM 和同尾号的 P 路径。点编号核对步骤、用例版本与预期。C 编号对应<a href="../Evidence/DEV-20261219-01/checks.json">断言记录</a>中的文件和参数化节点，输入与切点可按 Tests/Host 同名函数复核。仅列已实际核对的行为，未列变体一律不推定通过。受阻表示已有局部检查，仍缺整条判定所需的执行、环境或证据。复跑须保留本轮记录并以新编号追加。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>类型与判定</th>
+<th>观测与偏差</th>
+<th>记录</th>
+<th>缺口与续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-06-01">06-01</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>独立环境离线安装 Wheel，37 个包一致。无源码路径，官方 SDK stdio 发现 19 项，与 Python 共用实例并交换 PING</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C01、C87</a></td>
+<td>补第二次复装及安装器异常修复矩阵</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-02">06-02</a> · v0.2</td>
+<td>集成 · 受阻</td>
+<td>SDK 子进程已调用模拟设备。监听和取消另在受控入口验证</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C61、C86、C87</a></td>
+<td>需真实 Codex 注册及聊天验证，未改用户配置</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-03">06-03</a> · v0.1</td>
+<td>单元 · 通过</td>
+<td>01～03　协议 1 和 2 各自兼容，新增可选字段可忽略，要求缺少范围能力、API 不兼容、协议无交集分别拒绝，证据不兼容提示换读取器</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C02、C03、C04、C05、C06、C07、C34</a></td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-04">06-04</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>以合成新旧声明交叉判断能力和协议</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C02、C03、C04、C05、C06、C07、C34</a></td>
+<td>需两套实际可运行版本及项目适配层</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-05">06-05</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>任务存活时禁止切换，空闲可更新隔离副本指针</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C37</a></td>
+<td>补并发入口和真实版本目录切换</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-06">06-06</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>迁移或候选验证失败保留旧版，正常切换用独立状态副本</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C37</a></td>
+<td>补进程中止、配置格式与历史证据实际回读</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-07">06-07</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>构建、安装及包内 12 个源码文件与源树逐字节一致。保留校验值，未发布</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C36、C87</a></td>
+<td>需正式发布材料、版本标签及人工核对</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-08">06-08</a> · v0.1</td>
+<td>单元 · 通过</td>
+<td>01～02　19 项相同或乱序可用。重复替代和多余项明确列差，缺 physical 不影响模拟调用。VID/PID 边界 65536 拒绝，过滤缺陷已在开发侧修正</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C01、C09、C34</a></td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-06-09">06-09</a> · v0.1</td>
+<td>单元 · 受阻</td>
+<td>同批四组件、来源、校验、迁移及工具集分别核验。替换组件版本或缺字段均拒绝</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C36</a></td>
+<td>补同标识不同提交与独立升级兼容矩阵</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>单元覆盖与路径</strong>　下表列本轮单元子集的可执行行及分支结果命中数和总数。语句口径未核定，不能签署达标。路径列仅按本阶段适用用例的完整行为记录计数。<a href="../Evidence/DEV-20261219-01/regions.json">函数归属</a> · <a href="../Evidence/DEV-20261219-01/unit-coverage.json">原始分支与未覆盖区</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">统计口径</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>开发侧计数与限制</th>
+<th>已完整核对路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06A</td>
+<td>行 21/51，分支 4/8 · 分支不足</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>06B</td>
+<td>行 18/41，分支 8/12 · 分支不足</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>06C</td>
+<td>行 7/7，分支 0/0 · 门槛待核</td>
+<td>0/2</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<section id="4-独立验证" class="level2">
+<h2>4. 独立验证</h2>
+<p><strong>未执行</strong>　code-to-test 独立复核期望及适用范围，另行取证。适用 9 条。未产生执行轮次、被测构建、原始计数或实测结论。</p>
+<p>执行时以阶段、运行编号、日期、环境、工具配置及被测版本追加记录。按用例版本和步骤列实测值、偏差、证据与判定，逐功能附语句与分支原始计数、重要路径、共享驱动回归、未跑原因及续测条件。注明新执行或仅复核历史。复测和回归保留原始记录。</p>
+</section>
+<section id="5-问题与复测" class="level2">
+<h2>5. 问题与复测</h2>
+<p><strong>DEV-02 · <a href="#tc-sm-06-08">06-08</a></strong>　补测中按数字传入 VID 1、PID 2，预期返回 A，实际拒绝且缺 devices 字段。原因是契约回退到字符串。改为 0～65535 整数，重测有效值返回 A，字符串及 65536 拒绝，PID 3 返回空集。以 test_queries_06_08、工具发现及 SDK 核对为回归。另一次 SDK 断言误用了 isError，改用 is_error 后通过，该项属测试脚本修正。</p>
+<p>开发侧已修正，早期失败保留上述现象摘要，未保留完整故障转储。独立复测与关闭待办。待确认事项、缺少的实物前提和故障注入样本不登记为产品故障。确认后按<a href="00-overview.html#判定与复测">判定与复测</a>在本册关联原始失败行、回归断言、修复前后对照、必要回归、偶发性验证和关闭依据。</p>
+<p><a href="#top">返回页首</a> · <a href="00-overview.html">测试总览</a> · <a href="01-runtime.html">01 服务、设备与任务</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow 9be96f37f8215ffe156afabd329102c8b1ebae48f82e5b95423e7a82677ff980 -->

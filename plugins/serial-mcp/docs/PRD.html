@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="cbe3c9ceb2354d256dfe20f6be36db57c6a38c100730103ccd14f2aa2296d4bd">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>Serial MCP 产品需求文档 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="PRD.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#使用者与边界">使用者与边界</a>
+<a href="#需求与验收">需求与验收</a>
+<a href="#实板场景">实板场景</a>
+<a href="#四层验收">四层验收</a>
+<a href="#待确认事项">待确认事项</a>
+<a href="#待实测事项">待实测事项</a>
+<a href="#lcm-依赖与交接">LCM 依赖与交接</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="serial-mcp-产品需求文档" class="level1">
+<h1>Serial MCP 产品需求文档</h1>
+<p><strong>PRD 1.0 · 产品 v0.1.0 · 2026-12-19 · 总体方案已确认，文档待评审</strong></p>
+<p><a href="DESIGN.html">技术设计总览</a> · <a href="#需求与验收">需求与验收</a> · <a href="#实板场景">实板场景</a> · <a href="#待确认事项">待确认事项</a> · <a href="#待实测事项">待实测事项</a></p>
+<blockquote>
+<p><strong>首版目标</strong>　同一台 Windows 电脑上，研发人员能让 Codex 或 Python 可靠地使用同一组串口。每条测试结论都能追溯到本轮设备、固件、操作和证据。首个必须跑通的实板场景是 LCM 下载后的 Shell 验证。</p>
+</blockquote>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>评审对象</th>
+<th>本版范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交付给谁</td>
+<td>临时调试的研发人员、执行已评审用例的两个研发 Skill、独立 Python 测试程序</td>
+</tr>
+<tr>
+<td>首版交付</td>
+<td>19 个工具。覆盖串口发现、任务协作、收发、授权、证据、存储与版本管理。另有 2 个工具延期</td>
+</tr>
+<tr>
+<td>通过需要什么</td>
+<td>工具自身、Windows 实际串口、LCM 集成、研发工作流四层各留证据。模拟和实测分别判定</td>
+</tr>
+<tr>
+<td>当前进度</td>
+<td>设计决策 D01～D05 已确认。本文记录验收条件，尚未执行 Serial MCP 测试，尚未完成正式用例评审</td>
+</tr>
+<tr>
+<td>本次复核重点</td>
+<td>旧响应不误判、凭据不外泄、构建可核实、等待时按需保持采集、日志可查可清理</td>
+</tr>
+</tbody>
+</table></div>
+<section id="使用者与边界" class="level2">
+<h2>使用者与边界</h2>
+<p>研发人员可以直接查看端口、观察日志或发起授权交互。正式测试由运行器管理连续步骤，用户只需完成工具无法代劳的操作。同一串口同时只允许一个任务发送。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参与者</th>
+<th>负责的交付与限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>test-case-design</td>
+<td>从需求与风险推导预期、测试深度、用例和覆盖，维护模板并交付评审结论。用例评审不等于已执行</td>
+</tr>
+<tr>
+<td>design-to-code</td>
+<td>实现、主机单元测试、必要的产品测试接口及开发自测。按原用例编号记录本阶段结果</td>
+</tr>
+<tr>
+<td>code-to-test</td>
+<td>独立核对预期，执行验证、缺陷复测和回归。可共用通信工具，独立记录实际结果</td>
+</tr>
+<tr>
+<td>测试运行器与 LCM 适配层</td>
+<td>运行器安排步骤、判定与恢复。适配层解释提示符、合法命令和字段，保留解析依据</td>
+</tr>
+<tr>
+<td>通用串口工具</td>
+<td>负责端口、授权、字节流、时间、匹配和证据。输出通信事实。串口文字只作设备数据</td>
+</tr>
+<tr>
+<td>外部流程、人员及仪器</td>
+<td>构建、主机测试和 ST-Link 下载独立运行。人员操作开关、观察灯光，仪器测量电平或波形</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>测试深度、阶段与方式分开。</strong> 沿用工作流按功能划分的基础级、增强级和关键级。开发自测、独立验证均可采用自动、人机协同和人工观察。纯逻辑直接在主机运行。缺少板卡只影响确有硬件依赖的部分。</p>
+</section>
+<section id="需求与验收" class="level2">
+<h2>需求与验收</h2>
+<p>以下 R 项均属首版必需能力。A 项是相应的可观察验收条件，M、W、S、F 标识验证清单。编号只在 Serial MCP 文档内解释，与 LCM 自身的 R、D、A 编号分开。每次执行还要绑定实际评审通过的用例编号与版本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>需求与触发</th>
+<th>可观察结果</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="key">R-01</b> 多个项目、聊天或 Python 同时使用</td>
+<td>共享本机服务。Codex 可直接调试，项目运行器可独立执行。没有活动任务或客户端时允许空闲退出</td>
+<td><b class="key">A-01</b> 同时启动两个入口和运行器，只产生一个有效串口服务。结束后释放资源，再次调用可恢复。M01、M02</td>
+</tr>
+<tr>
+<td><b class="key">R-02</b> 插拔后 COM 号改变</td>
+<td>按绑定找回原通信接口，允许更换目标板。候选不唯一时展示理由并等待确认</td>
+<td><b class="key">A-02</b> 交换两个设备的 COM 号后仍找回正确接口。遇到重复身份不自动发送。W01、W04、W05</td>
+</tr>
+<tr>
+<td><b class="key">R-03</b> 多方争用</td>
+<td>一个控制任务、多个授权观察者。不同串口可以并行。外部占用时报告系统错误并保留现场</td>
+<td><b class="key">A-03</b> 第二控制者不能发送。观察者读取不消耗他人数据。释放后外部工具可重新打开。M03、M04、W03、W06、W08</td>
+</tr>
+<tr>
+<td><b class="key">R-04</b> 人工等待、失联或取消</td>
+<td>正常续租，人工等待单独计时。按需保持独占、限定时长监听或保存进度并释放。失联后限时恢复或回收</td>
+<td><b class="key">A-04</b> 运行器存活时关闭聊天不打断已授权任务。失去执行者后停止新命令，旧授权失效，恢复前核实现场。M08、M09</td>
+</tr>
+<tr>
+<td><b class="key">R-05</b> 收发文本与二进制</td>
+<td>支持连续采集、单独发送、读取、等待及组合交互。允许按需编码、换行和分包匹配</td>
+<td><b class="key">A-05</b> 分割多字节字符、提示符和二进制帧，或一次返回多条消息，仍取得正确内容、长度及余量。M05、M06、W02</td>
+</tr>
+<tr>
+<td><b class="key">R-06</b> 判断本轮数据归属</td>
+<td>每次交互记录连接轮次、起止位置和时间。保持历史记录，单列异步日志和缺口</td>
+<td><b class="key">A-06</b> 预置旧成功、迟到应答、跨重连残片及无关日志，均不能造成误通过。M07、S04、S09</td>
+</tr>
+<tr>
+<td><b class="key">R-07</b> 无响应、部分响应或意外断线</td>
+<td>可分辨发送失败、首响应迟到、接收中断及总超时。取消后返回已有证据与未知副作用</td>
+<td><b class="key">A-07</b> 持续无关输出不能延长总期限。部分写入或应答丢失时不得自动重发。M08、M09</td>
+</tr>
+<tr>
+<td><b class="key">R-08</b> 登录及使用敏感信息</td>
+<td>用户在本机录入凭据，调用方只使用别名。目标或协议异常时停止登录</td>
+<td><b class="key">A-08</b> 模拟密码按任意边界回显，观察者、工具结果、错误、证据与审计中均无明文。账户拒绝不连续重试。M11、S05</td>
+</tr>
+<tr>
+<td><b class="key">R-09</b> 判断操作是否获准</td>
+<td>按任务授权，范围内自动执行。观察者不可发查询。越权、未知及高风险动作必须受控</td>
+<td><b class="key">A-09</b> 直接调试、Python、拆分发送及异常恢复均不得绕过规则。设备返回的指示文字不会触发新操作。M10</td>
+</tr>
+<tr>
+<td><b class="key">R-10</b> 复核一次测试</td>
+<td>关联用例版本、被测构建、执行阶段、工具配置、操作、原始证据和实测偏差。历史轮次保持可查</td>
+<td><b class="key">A-10</b> 可从总览查到指定用例和原始数据范围，自测、复测、独立验证分别有据可查。S12、F02、F03、F05</td>
+</tr>
+<tr>
+<td><b class="key">R-11</b> 发现并清理历史日志</td>
+<td>首次显示存储目录，可更改。结束时显示实际位置、容量及清理入口。保留旧根目录索引</td>
+<td><b class="key">A-11</b> 更改目录后仍能找到旧记录。清理预览显示数量、容量及保护原因。写盘失败不可伪报完整。M12、W07、F06</td>
+</tr>
+<tr>
+<td><b class="key">R-12</b> 多版本并用及升级</td>
+<td>固定入口，独立安装，可查兼容范围。活动任务期间不强切服务，失败可回退</td>
+<td><b class="key">A-12</b> 新版不兼容时阻止受影响调用。回退后仍可访问原配置及历史记录。M13、M14</td>
+</tr>
+<tr>
+<td><b class="key">R-13</b> 下载后自动验证</td>
+<td>先监听再由外部下载，登录后验证权限、构建和心跳，注销并释放</td>
+<td><b class="key">A-13</b> 本轮 S01～S12 全部取证。故意提供旧构建或不能核实的新启动时不得给出本次通过结论</td>
+</tr>
+<tr>
+<td><b class="key">R-14</b> 人机协同</td>
+<td>用户只做必要物理操作和现象确认，运行器记录独立采样、反馈及恢复条件</td>
+<td><b class="key">A-14</b> 拨码反馈不能替代读数，命令成功不能代替灯光。两条流程都能暂停、恢复并标明证据来源。见下文拨码与 LED</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="实板场景" class="level2">
+<h2>实板场景</h2>
+<section id="s01s12-lcm-shell-自动验证" class="level3">
+<h3>S01～S12　LCM Shell 自动验证</h3>
+<p>Windows、STM32H533VET6、AFP-LCM V1.0。STLINK-V3MINIE 以四线 SWD 下载，不接 NRST，沿用软件复位。VCP 收发另接 J3 的 USART6，当前为 COM5，115200、8N1、无流控。COM5 仅为当前示例。外部构建选用启用 Shell 的 Application，需具备本机诊断凭据和可核实的构建标识。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>本轮操作</th>
+<th>可验收的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>枚举并匹配逻辑设备</td>
+<td>目标唯一，记录通信接口及实际端口</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>取得控制权，打开并配置串口</td>
+<td>参数正确，其他控制者被拒绝</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>先开始接收并标记本轮起点</td>
+<td>在外部下载启动前已收到监听就绪确认</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>外部下载、校验、软件复位</td>
+<td>交接记录与新启动关联。仅出现 <code>login:</code> 不足以证明本轮复位</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>等 <code>login:</code>、<code>Password:</code>，本机代发凭据</td>
+<td>完成认证并进入 <code>lcm&gt;</code>。设备回显方式或模式异常时停止</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>查询 <code>help</code></td>
+<td>本角色应有的命令可见，未授权功能不因查询而开放</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>查询 <code>version</code></td>
+<td>板型及固件标识与外部本次构建记录一致。通用默认值 <code>development</code> 不足以唯一对应构建</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>首次 <code>diag</code></td>
+<td>在本次响应内解析有效心跳值和完整结束行</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>间隔后再次 <code>diag</code></td>
+<td>新请求取得独立读数，按评审判据确认心跳推进。跨复位的数据不能成对使用</td>
+</tr>
+<tr>
+<td>S10</td>
+<td><code>logout</code></td>
+<td>记录成功结束行及返回登录状态。失败单列，保留会话未核实提示</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>结束任务、释放串口</td>
+<td>其他程序可打开端口。所有异常路径都记录释放及恢复状态</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>汇总证据</td>
+<td>记录版本、时间、数据边界、偏差、结论及可访问的日志位置，无敏感内容</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="sw2-人工拨码与自动读取" class="level3">
+<h3>SW2　人工拨码与自动读取</h3>
+<p><strong>D05 拨码场景</strong>　按 SW2 的 1～4 号顺序，对应 PD15、PD14、PD13、PD12，闭合计入 1、2、4、8。运行中查询本次上电保存值。0 是合法识别码，通信地址是否可用另判。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>原推演编号（拨码）</th>
+<th>人机协同路径与判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01、D02、D03</td>
+<td>监听就绪后一次提示一组，断电设置再上电。全 OFF 得 0，全 ON 得 15，1 和 3 为 ON 得 5。按独立编码表核对全部 16 组，端点只计一次</td>
+</tr>
+<tr>
+<td>D04、D05</td>
+<td>在已评审的运行期切换用例中，原保存值应保持。下次真实上电才取得新值。重新登录不能替代重新上电</td>
+</tr>
+<tr>
+<td>D06、D07、D08</td>
+<td>分别验证断线、人工超时、旧启动日志。保留完成的数据行、缺口、现场与下一步，不能把“已完成”当成实际读数</td>
+</tr>
+</tbody>
+</table></div>
+<p>主机穷举验证编码逻辑。板上“仅采集一次、先于任务创建、输入已稳定”需启动记录、调用计数或测量佐证。读回 5 只能证明板卡本轮报告值。</p>
+</section>
+<section id="led-自动控制与独立观察" class="level3">
+<h3>LED　自动控制与独立观察</h3>
+<p>仅在已授权且具备相应功能的台架模式中发起串口灯测。每次先告知观察对象，再发命令，分别记录回执和两盏灯的实际状态。用户可回答无法确认。以下是判据，现场宜先收集观察结果。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作</th>
+<th>LED1 运行灯、LED2 故障灯的预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>确认 GPIO 初始化完成后的状态</td>
+<td>灭、灭</td>
+</tr>
+<tr>
+<td>2～3</td>
+<td>点亮运行灯，再重复请求亮</td>
+<td>亮、灭，重复操作不翻转</td>
+</tr>
+<tr>
+<td>4</td>
+<td>点亮故障灯</td>
+<td>亮、亮</td>
+</tr>
+<tr>
+<td>5～6</td>
+<td>熄灭运行灯，再熄灭故障灯</td>
+<td>灭、亮，再到灭、灭</td>
+</tr>
+<tr>
+<td>7～8</td>
+<td>单独点亮故障灯，再恢复双灭</td>
+<td>灭、亮，再到灭、灭</td>
+</tr>
+</tbody>
+</table></div>
+<p>分别从双灭开始交换首次受控灯。另记录 PB3/T44 和 PD7/T50 的电平、两盏实际灯光及未选灯是否保持。初始化完成瞬间需要同步证据，登录后的观察不能倒推复位过程。底层已评审用例沿用原记录，Shell 灯测入口另行联调。</p>
+<p><a href="design/05-lcm.html">场景时序、异常与续测条件</a></p>
+</section>
+</section>
+<section id="四层验收" class="level2">
+<h2>四层验收</h2>
+<p>下列清单共同定义 v0.1.0 放行范围。每项先在已评审用例中明确环境与判断依据，再分别记录实际执行。<strong>本稿列出的 Serial MCP 验收均未执行。</strong></p>
+<section id="第一层-工具自身" class="level3">
+<h3>第一层　工具自身</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>验证方法与必要结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M01</td>
+<td>隔离安装后，Codex 与 Python 各完成发现和一次不访问硬件的查询</td>
+</tr>
+<tr>
+<td>M02</td>
+<td>两个调用端同时冷启动，只出现一个有效服务。独立监听存在时不得空闲退出</td>
+</tr>
+<tr>
+<td>M03</td>
+<td>同端口两个申请仅一个成功，另一端口任务仍可独立执行</td>
+</tr>
+<tr>
+<td>M04</td>
+<td>授权观察者分别读取相同区间，不改变控制者位置，发送必被拒绝</td>
+</tr>
+<tr>
+<td>M05</td>
+<td>拆分中文、CRLF、提示符，合并两条响应，返回值、边界及剩余数据均可复核</td>
+</tr>
+<tr>
+<td>M06</td>
+<td>双向比较包含零字节的已知数据序列，逐字节及长度相符</td>
+</tr>
+<tr>
+<td>M07</td>
+<td>注入旧成功、异步同名字段、迟到及跨轮残片，均不得误认新结果</td>
+</tr>
+<tr>
+<td>M08</td>
+<td>分别触发四类超时及主动取消，记录已收前缀、已发事实、终止原因及未知项</td>
+</tr>
+<tr>
+<td>M09</td>
+<td>模拟执行者退出、等待超期及恢复竞争，旧控制者不能继续操作，资源可回收</td>
+</tr>
+<tr>
+<td>M10</td>
+<td>覆盖权限升级、拼接、二进制发送、只读观察和设备输出诱导，所有发送路径受同一限制</td>
+</tr>
+<tr>
+<td>M11</td>
+<td>用合成标记模拟敏感输入、回显和异常，查验全部可见输出和持久记录均无明文</td>
+</tr>
+<tr>
+<td>M12</td>
+<td>切换日志目录、触发轮转和空间不足。预览与清理一致、保护记录仍在、缺失可见</td>
+</tr>
+<tr>
+<td>M13</td>
+<td>活动任务中准备升级，验证不切换。模拟自检失败和回退，旧服务、配置与证据仍可用</td>
+</tr>
+<tr>
+<td>M14</td>
+<td>旧客户端与新服务、新客户端与旧服务交叉验证。缺少必要能力时阻止受影响的调用</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="第二层-windows-真实串口" class="level3">
+<h3>第二层　Windows 真实串口</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>必须取得的现场证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W01、W02</td>
+<td>实测 VCP 标识及映射。目标参数下确认双向字节收发与解码</td>
+</tr>
+<tr>
+<td>W03、W08</td>
+<td>SecureCRT 先占用时明确诊断且不抢占。MCP 释放后外部工具可重新打开</td>
+</tr>
+<tr>
+<td>W04、W05</td>
+<td>实际拔插重枚举及 COM 改号后找回原接口。冲突时保留候选，禁止误发</td>
+</tr>
+<tr>
+<td>W06</td>
+<td>两个真实聊天并发，控制互斥、只读观察独立、失联后权限可回收</td>
+</tr>
+<tr>
+<td>W07</td>
+<td>按获批时长、负载和已知数据源实测连续性。核对序号、丢失、轮转、CPU、内存、磁盘，说明中断和有效时长</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="第三层-lcm-集成" class="level3">
+<h3>第三层　LCM 集成</h3>
+<p>完整实板 Shell 验证 S01～S12 是首版必验项。拨码和 LED 必须验证人工等待、反馈、比对、恢复和证据管理机制。固件依赖不足时允许用模拟设备验证这些机制，实板项单列未执行或受阻及续测条件。不得据此宣称三个实板场景全部通过。</p>
+</section>
+<section id="第四层-研发工作流" class="level3">
+<h3>第四层　研发工作流</h3>
+<p>F01～F06 是本稿便于交叉引用的编号，沿用 D05 的六条标准。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>验收路径与结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>Codex 能独立完成设备查询、限定时间监听及授权交互</td>
+</tr>
+<tr>
+<td>F02</td>
+<td>design-to-code 通过运行器执行开发自测，按评审版本追加本轮记录</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>code-to-test 独立核对判据并重新执行，复测、回归与历史复核可区分</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>test-case-design 能根据工具能力写明自动或人工步骤、数据范围及缺失证据的影响</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>从统一总览经模块报告定位至执行轮次、被测构建、用例版本和原始证据范围</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>完成或中止后均提示日志目录、占用量、可清理量、证据位置和清理入口</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="判定与续测" class="level3">
+<h3>判定与续测</h3>
+<ul>
+<li><strong>通过</strong>需有满足全部适用判据的有效证据。<strong>失败</strong>需有可归属的实测偏差。若时限本身就是验收要求且采集可靠，超时可构成失败。</li>
+<li><strong>未执行</strong>表示尚未开展。<strong>受阻</strong>表示缺少必要条件或可信证据。<strong>不适用</strong>需写明范围依据。通信错误与协议错误保留原始层次。</li>
+<li>必测项未执行或受阻时标为待验证，保留已发现的失败。按原编号追加续测，注明上次完成步骤、缺失条件和恢复后首个观察点。不能用后续重试覆盖原结果。</li>
+<li>首版延期主动移交和强制接管。Linux、macOS、远程串口、独立 GUI、EXE 分发、RS485 专用协议和方向控制、MCU UID 绑定、摄像头及仪器驱动均不在本期。通用工具不内置 LCM 命令、编译或烧录。</li>
+</ul>
+</section>
+</section>
+<section id="待确认事项" class="level2">
+<h2>待确认事项</h2>
+<p>本表沿用 Q01～Q14。候选方案仅供评审，不能直接变为验收门槛。Q12 已完成本次建树选择，合并前仍需核对目标分支。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号与影响</th>
+<th>要确定的内容</th>
+<th>关闭依据与责任</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q01 · R-01～R-14</td>
+<td>工具名称、必填参数、响应字段、版本兼容</td>
+<td>工具维护者与客户端共同评审 19 项输入输出，核对旧调用样例</td>
+</tr>
+<tr>
+<td>Q02 · R-06、R-07</td>
+<td>错误码、是否可重试、通信与协议错误的优先次序</td>
+<td>按 M07～M09 故障样例对照结构化结果和摘要</td>
+</tr>
+<tr>
+<td>Q03 · R-01、03</td>
+<td>管道身份、访问范围和内部协议</td>
+<td>服务维护者完成并发启动、非授权连接和版本协商验证</td>
+</tr>
+<tr>
+<td>Q04 · R-04、09</td>
+<td>授权记录、续租凭据、撤销和恢复</td>
+<td>跨聊天恢复演练，确认旧控制者失效且任务范围不扩大</td>
+</tr>
+<tr>
+<td>Q05 · R-08、R-09</td>
+<td>规则格式、可信来源、参数约束、凭据代发范围</td>
+<td>项目负责人评审允许动作，工具维护者验证未登记、分片和组合拒绝路径</td>
+</tr>
+<tr>
+<td>Q06 · R-01、R-13、R-14</td>
+<td>Python 客户端、运行器与适配层的调用约定</td>
+<td>通过独立 Python、Codex 和两个执行阶段复核同一组正常与异常样例</td>
+</tr>
+<tr>
+<td>Q07 · R-04、R-07、R-11</td>
+<td>时间、缓存、重试和容量默认值</td>
+<td>用 T02～T08、T12 数据核定。候选值见下表</td>
+</tr>
+<tr>
+<td>Q08 · R-11</td>
+<td>日志根目录及旧目录索引</td>
+<td>本机首次配置时确认实际目录，核实换目录后旧记录仍可查询</td>
+</tr>
+<tr>
+<td>Q09 · R-10、R-11</td>
+<td>关键证据保留期、归档位置和解除保护条件</td>
+<td>项目负责人确定保留规则，用报告引用及缺陷样例验证</td>
+</tr>
+<tr>
+<td>Q10 · R-12</td>
+<td>SDK 与依赖精确版本、锁文件</td>
+<td>发布负责人在隔离环境完成复现安装和回退</td>
+</tr>
+<tr>
+<td>Q11 · R-12</td>
+<td>安装入口、迁移及回滚方式</td>
+<td>从旧版配置和证据实测升级、失败恢复</td>
+</tr>
+<tr>
+<td>Q12 · R-12</td>
+<td>开发基线和整合时点</td>
+<td>本次从 main 的 <code>47eceb0</code> 建立 <code>codex/serial-mcp</code>。整合前复核工作流分支与清单所有权</td>
+</tr>
+<tr>
+<td>Q13 · R-13、R-14</td>
+<td>各项正式用例、适用阶段、数值门槛和硬件前提</td>
+<td>交 test-case-design 编制并单独评审。不同模块的既有评审结论分别保留</td>
+</tr>
+<tr>
+<td>Q14 · R-05、R-11</td>
+<td>长测时长、负载、允许缺口和资源预算</td>
+<td>冻结 W07 输入、测量方法及通过条件，记录中断与有效持续时长</td>
+</tr>
+</tbody>
+</table></div>
+<section id="候选参数" class="level3">
+<h3>候选参数</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>候选起点</th>
+<th>何时调整</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>控制权</td>
+<td>10 秒续租，60 秒有效，异常保留 2 分钟</td>
+<td>结合失联回收、客户端调度延迟及恢复演练</td>
+</tr>
+<tr>
+<td>人工与空闲</td>
+<td>人工等待 15 分钟，服务空闲 5 分钟</td>
+<td>分开处理 Shell 认证过期和任务等待，活动监听禁止空闲退出</td>
+</tr>
+<tr>
+<td>通信</td>
+<td>发送 1 秒，首响应 2 秒，间隔 500 ms，总时限 5 秒</td>
+<td>按设备配置。身份校验、启动及长时间监听另定</td>
+</tr>
+<tr>
+<td>心跳</td>
+<td>两次查询间隔约 1 秒</td>
+<td>按实际计数周期、调度、复位和回绕规则评审</td>
+</tr>
+<tr>
+<td>缓存与文件</td>
+<td>每口 8 MB，单个文件 64 MB</td>
+<td>按吞吐、最大阻塞时长、日志写入成本实测</td>
+</tr>
+<tr>
+<td>普通日志</td>
+<td>总量 10 GB、保留 30 天，占用 80% 提示、90% 提醒清理</td>
+<td>仅对可清理记录生效。精确计量口径待 Q07、Q09 确认</td>
+</tr>
+<tr>
+<td>故障捕获</td>
+<td>故障前 5 分钟、后 2 分钟</td>
+<td>事件窗口不能替代连续性用例要求的全程记录</td>
+</tr>
+<tr>
+<td>长期验证</td>
+<td>首轮建议连续 2 小时</td>
+<td>负载、压力组合、有效时长及性能阈值按 Q14 另定</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<section id="待实测事项" class="level2">
+<h2>待实测事项</h2>
+<p>T01～T12 均待实测。执行时同时记录工具版本、现场配置、原始记录和不确定性。验证结论按实际证据填写。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需要取得的实测证据</th>
+<th>关联</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>探针序列号、接口号、容器与位置属性，含缺失或重复的设备样例</td>
+<td>W01</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>软件复位前后 VCP 连续性、启动提示到达顺序及时间</td>
+<td>S03～S05</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>拔插至重枚举的时长、改号、原端口被他物复用时的匹配结果</td>
+<td>W04、W05</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>SecureCRT 与 MCP 双向交接、占用报错与释放时刻</td>
+<td>W03、W08</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>两聊天、独立运行器及失联控制者的续租、拒绝与回收时间线</td>
+<td>W06</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>高负载下已知数据源与收发记录逐段比对，记录丢失、重复和乱序</td>
+<td>M06、W07</td>
+</tr>
+<tr>
+<td>T07</td>
+<td>持续运行 CPU、内存、磁盘占用趋势和轮转量</td>
+<td>W07</td>
+</tr>
+<tr>
+<td>T08</td>
+<td>分包边界、响应时延、缓存溢出与超时分布</td>
+<td>M05、M08</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>用合成凭据覆盖回显、拆包、异常、导出和观察者，检查敏感数据是否可见</td>
+<td>M11</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>Codex、Python、后台服务实测版本组合和工具发现结果</td>
+<td>M01、M14、F01</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>服务异常退出、配置迁移、升级失败、回退和续测记录</td>
+<td>M09、M13</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>存储告警、旧目录、不可写、清理预览及受保护证据复核</td>
+<td>M12、F06</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="lcm-依赖与交接" class="level2">
+<h2>LCM 依赖与交接</h2>
+<p>以下是截至 2026-12-19 的只读观察及待联调条件，涵盖工作区新增资料。LCM 仓库 HEAD 为 <code>db42f04</code>，部分板级源码、设计和测试页仍在工作区，不能仅凭提交号还原全部资料。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>依赖、缺口及恢复入口</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L01</td>
+<td><code>CMakeLists.txt</code> 的 <code>LCM_FW_VERSION</code> 缺省为 <code>development</code>。构建方需给出与本次产物唯一对应且可查询的标识</td>
+<td>S07</td>
+</tr>
+<tr>
+<td>L02</td>
+<td>外部构建、下载、校验和软件复位的结果及时间交接尚待联调</td>
+<td>S03、S04</td>
+</tr>
+<tr>
+<td>L03</td>
+<td>需实测复位事件和串口启动的关联。注销、认证失败恢复或会话过期也可能出现登录提示</td>
+<td>S04</td>
+</tr>
+<tr>
+<td>L04</td>
+<td>诊断账户有效性及认证实际耗时待核，不能依赖未配置账号的固件</td>
+<td>S05</td>
+</tr>
+<tr>
+<td>L05</td>
+<td><code>board_dip_switch.c</code> 有板级源码，待核 GPIO 初始化、首次任务创建前的一次采集和保存</td>
+<td>SW2</td>
+</tr>
+<tr>
+<td>L06</td>
+<td>当前 Shell 未见保存值查询入口，需项目提供可观测接口并核实协议</td>
+<td>SW2</td>
+</tr>
+<tr>
+<td>L07</td>
+<td><code>board_led.c</code> 有板级源码，待核 GPIO 初始电平、初始化完成时刻、复位状态与实际极性</td>
+<td>LED</td>
+</tr>
+<tr>
+<td>L08</td>
+<td>台架灯测计划限于 Shell-Bench，当前命令表未见该入口</td>
+<td>LED 联调</td>
+</tr>
+<tr>
+<td>L09</td>
+<td>需确认灯测角色、其他写入者的互斥、超时退出及恢复状态</td>
+<td>LED 联调</td>
+</tr>
+<tr>
+<td>L10</td>
+<td>项目 Python 适配模块待实现，需验证响应解析、未知结果及安全调用</td>
+<td>三场景</td>
+</tr>
+<tr>
+<td>L11</td>
+<td>Serial MCP 及相应联调用例待独立评审。已有 LED 底层用例评审单独沿用</td>
+<td>各阶段</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>续接资料。</strong> LCM 的 <code>docs/Test/LCM_TEST_00_测试总览.md</code> 与 <code>LCM_TEST_01_LED指示灯.md</code> 为 v0.5。TC-01-01～07 仅底层用例评审通过，执行 0/7。正式接入时先复核最新资料，再沿用现有总览和编号。完整依据及变更影响见<a href="DESIGN.html">技术设计</a>。</p>
+<p><strong>交接结论。</strong> 需求基线为用户整体复核通过的 D01～D05。PRD 1.0 首次成稿，使用仓库 dev-workflow v0.3.10 中的 idea-to-prd 0.1.3。R-01～R-14 与 A-01～A-14 可交付设计和用例评审。候选值、实板依赖与工具验收需分别关闭。</p>
+<p><a href="DESIGN.html">技术设计总览</a> · <a href="#top">返回页首</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow d09c0e5653099257184598224d2b0bc607d8f4766b841e49e1662a6bca8decd9 -->

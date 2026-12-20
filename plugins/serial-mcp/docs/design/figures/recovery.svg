@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="818" viewBox="0 0 1060 818" role="img" aria-labelledby="ttl">
+<title id="ttl">控制执行者失联后，旧控制权何时失效</title>
+<defs>
+<marker id="ok" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#087364"/></marker>
+<marker id="warn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#9b541c"/></marker>
+</defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="1" y="1" width="1058" height="816" rx="16" fill="#f4f9f8" stroke="#cfe2df" stroke-width="1.4"/>
+<rect x="25" y="22" width="98" height="36" rx="7" fill="#143443" stroke="#143443" stroke-width="1.4"/>
+<text x="74" y="47" text-anchor="middle" fill="white" font-size="19" font-weight="700">01 B</text>
+<text x="143" y="48" text-anchor="start" fill="#143443" font-size="24" font-weight="700">控制执行者失联后，旧控制权何时失效</text>
+<rect x="20" y="78" width="224" height="53" rx="9" fill="#143443" stroke="#143443" stroke-width="1.4"/>
+<text x="132" y="113" text-anchor="middle" fill="white" font-size="21" font-weight="700">运行器 A</text>
+<path d="M132 132 V798" fill="none" stroke="#a7c4c3" stroke-width="2.2" stroke-linejoin="round"  stroke-dasharray="5 5"/>
+<rect x="285" y="78" width="224" height="53" rx="9" fill="#087364" stroke="#087364" stroke-width="1.4"/>
+<text x="397" y="113" text-anchor="middle" fill="white" font-size="21" font-weight="700">共享服务</text>
+<path d="M397 132 V798" fill="none" stroke="#a7c4c3" stroke-width="2.2" stroke-linejoin="round"  stroke-dasharray="5 5"/>
+<rect x="550" y="78" width="224" height="53" rx="9" fill="#143443" stroke="#143443" stroke-width="1.4"/>
+<text x="662" y="113" text-anchor="middle" fill="white" font-size="21" font-weight="700">观察者</text>
+<path d="M662 132 V798" fill="none" stroke="#a7c4c3" stroke-width="2.2" stroke-linejoin="round"  stroke-dasharray="5 5"/>
+<rect x="815" y="78" width="224" height="53" rx="9" fill="#143443" stroke="#143443" stroke-width="1.4"/>
+<text x="927" y="113" text-anchor="middle" fill="white" font-size="21" font-weight="700">恢复者 B</text>
+<path d="M927 132 V798" fill="none" stroke="#a7c4c3" stroke-width="2.2" stroke-linejoin="round"  stroke-dasharray="5 5"/>
+<path d="M132 186 H397" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="185.5" y="149" width="158" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="264.5" y="173" text-anchor="middle" fill="#143443" font-size="20" font-weight="500">申请任务并续租</text>
+<path d="M397 258 H662" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="450.5" y="221" width="158" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="529.5" y="245" text-anchor="middle" fill="#143443" font-size="20" font-weight="500">只读授权及位置</text>
+<path d="M132 330 H397" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="195.5" y="293" width="138" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="264.5" y="317" text-anchor="middle" fill="#143443" font-size="20" font-weight="500">进入人工等待</text>
+<rect x="49" y="369" width="962" height="53" rx="8" fill="#e2f3f0" stroke="#c5e0da" stroke-width="1.4"/>
+<text x="530" y="403" text-anchor="middle" fill="#143443" font-size="20" font-weight="600">等待期间服务持续接收。观察者读日志不会为控制者续租。</text>
+<rect x="49" y="441" width="962" height="53" rx="8" fill="#fff3e2" stroke="#e6d1b5" stroke-width="1.4"/>
+<text x="530" y="475" text-anchor="middle" fill="#9b541c" font-size="20" font-weight="600">执行者失联且租约到期　·　锁定发送，撤销旧权限，进入有限恢复窗口</text>
+<path d="M927 546 H397" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)" stroke-dasharray="7 4"/>
+<rect x="503" y="509" width="318" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="662" y="533" text-anchor="middle" fill="#143443" font-size="20" font-weight="500">申请恢复并核对任务、设备与授权</text>
+<path d="M397 618 H927" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="533" y="581" width="258" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="662" y="605" text-anchor="middle" fill="#143443" font-size="20" font-weight="500">核实现场后交付新的控制权</text>
+<path d="M397 690 H132" fill="none" stroke="#9b541c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#warn)" stroke-dasharray="7 4"/>
+<rect x="185.5" y="653" width="158" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="264.5" y="677" text-anchor="middle" fill="#9b541c" font-size="20" font-weight="500">拒绝旧授权写入</text>
+<rect x="49" y="729" width="962" height="53" rx="8" fill="#e2f3f0" stroke="#c5e0da" stroke-width="1.4"/>
+<text x="530" y="763" text-anchor="middle" fill="#143443" font-size="20" font-weight="600">若未及时恢复，归档中断位置并释放端口。续测前重新核实。</text>
+</g></svg>

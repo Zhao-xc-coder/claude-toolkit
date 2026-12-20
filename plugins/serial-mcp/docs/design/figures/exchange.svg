@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="746" viewBox="0 0 1060 746" role="img" aria-labelledby="ttl">
+<title id="ttl">请求与响应的边界由什么确定</title>
+<defs>
+<marker id="ok" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#087364"/></marker>
+<marker id="warn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#9b541c"/></marker>
+</defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="1" y="1" width="1058" height="744" rx="16" fill="#f4f9f8" stroke="#cfe2df" stroke-width="1.4"/>
+<rect x="25" y="22" width="98" height="36" rx="7" fill="#143443" stroke="#143443" stroke-width="1.4"/>
+<text x="74" y="47" text-anchor="middle" fill="white" font-size="19" font-weight="700">02 B</text>
+<text x="143" y="48" text-anchor="start" fill="#143443" font-size="24" font-weight="700">请求与响应的边界由什么确定</text>
+<rect x="20" y="78" width="224" height="53" rx="9" fill="#143443" stroke="#143443" stroke-width="1.4"/>
+<text x="132" y="113" text-anchor="middle" fill="white" font-size="21" font-weight="700">项目适配层</text>
+<path d="M132 132 V726" fill="none" stroke="#a7c4c3" stroke-width="2.2" stroke-linejoin="round"  stroke-dasharray="5 5"/>
+<rect x="285" y="78" width="224" height="53" rx="9" fill="#087364" stroke="#087364" stroke-width="1.4"/>
+<text x="397" y="113" text-anchor="middle" fill="white" font-size="21" font-weight="700">MCP 服务</text>
+<path d="M397 132 V726" fill="none" stroke="#a7c4c3" stroke-width="2.2" stroke-linejoin="round"  stroke-dasharray="5 5"/>
+<rect x="550" y="78" width="224" height="53" rx="9" fill="#143443" stroke="#143443" stroke-width="1.4"/>
+<text x="662" y="113" text-anchor="middle" fill="white" font-size="21" font-weight="700">物理接口</text>
+<path d="M662 132 V726" fill="none" stroke="#a7c4c3" stroke-width="2.2" stroke-linejoin="round"  stroke-dasharray="5 5"/>
+<rect x="815" y="78" width="224" height="53" rx="9" fill="#143443" stroke="#143443" stroke-width="1.4"/>
+<text x="927" y="113" text-anchor="middle" fill="white" font-size="21" font-weight="700">板端 Shell</text>
+<path d="M927 132 V726" fill="none" stroke="#a7c4c3" stroke-width="2.2" stroke-linejoin="round"  stroke-dasharray="5 5"/>
+<path d="M132 186 H397" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="195.5" y="149" width="138" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="264.5" y="173" text-anchor="middle" fill="#143443" font-size="20" font-weight="500">请求一次交互</text>
+<rect x="49" y="225" width="962" height="53" rx="8" fill="#e2f3f0" stroke="#c5e0da" stroke-width="1.4"/>
+<text x="530" y="259" text-anchor="middle" fill="#143443" font-size="20" font-weight="600">控制权检查通过后，服务先安装匹配条件并记录本轮接收起点。</text>
+<path d="M397 330 H662" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="470.5" y="293" width="118" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="529.5" y="317" text-anchor="middle" fill="#143443" font-size="20" font-weight="500">写入并计时</text>
+<path d="M662 402 H927" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="745.5" y="365" width="98" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="794.5" y="389" text-anchor="middle" fill="#143443" font-size="20" font-weight="500">发送命令</text>
+<path d="M927 474 H397" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)" stroke-dasharray="7 4"/>
+<rect x="473" y="437" width="378" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="662" y="461" text-anchor="middle" fill="#143443" font-size="20" font-weight="500">回显、字段、结束行和提示符可分批到达</text>
+<path d="M397 546 H132" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)" stroke-dasharray="7 4"/>
+<rect x="185.5" y="509" width="158" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="264.5" y="533" text-anchor="middle" fill="#143443" font-size="20" font-weight="500">返回命中与范围</text>
+<rect x="49" y="585" width="962" height="53" rx="8" fill="#fff3e2" stroke="#e6d1b5" stroke-width="1.4"/>
+<text x="530" y="619" text-anchor="middle" fill="#9b541c" font-size="20" font-weight="600">协议层核实后，下一次请求建立独立起点。超时则保留原范围并转入待同步。</text>
+<path d="M927 690 H397" fill="none" stroke="#9b541c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#warn)" stroke-dasharray="7 4"/>
+<rect x="503" y="653" width="318" height="32" rx="4" fill="#f4f9f8" stroke="#f4f9f8" stroke-width="1.4"/>
+<text x="662" y="677" text-anchor="middle" fill="#9b541c" font-size="20" font-weight="500">迟到或身份不明的响应仅留作证据</text>
+</g></svg>

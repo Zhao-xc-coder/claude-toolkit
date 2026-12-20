@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="f79db75d1cf892f5a7acc162d90b8851ca2c76d34f6fc823fe438a7bc6424d37">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>02　收发与匹配 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="02-io.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#唯一接收点">唯一接收点</a>
+<a href="#工具语义">工具语义</a>
+<a href="#一次请求如何归属">一次请求如何归属</a>
+<a href="#匹配与超时">匹配与超时</a>
+<a href="#结果交接与验证">结果交接与验证</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="02-收发与匹配" class="level1">
+<h1>02　收发与匹配</h1>
+<p><strong>Serial MCP · 技术设计 1.0 · v0.1.0 · 2026-12-19 · D02.5～D02.7</strong></p>
+<p><a href="../DESIGN.html">技术总览</a>　/　<a href="../PRD.html#需求与验收">需求与验收</a>　/　<a href="../PRD.html#待确认事项">待确认事项</a></p>
+<p><strong>适用范围</strong>　R-05～R-07、R-10，对应 A-05～A-07、A-10。沿用总体方案。下文接口细节为评审稿，候选值与未实测行为保留原状态。</p>
+<section id="唯一接收点" class="level2">
+<h2>唯一接收点</h2>
+<p><img src="figures/receive.svg" alt="接收线程标记字节范围，向缓存和脱敏证据分发，匹配器从各自位置读取，缺口显式上报" /></p>
+<p><strong>图 02-A · D02.5 / M05～M07。</strong> 每个已打开接口由一个接收线程持续取得字节，事件循环维护任务与等待条件。慢观察者不能阻塞收包。原始读取只发生一次，回看、匹配和导出各有独立位置。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>语义与生命周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务与连接</td>
+<td>运行编号关联测试，任务编号关联租约，连接轮次关联句柄。一次任务可有多个轮次。同一轮次也可能有多次板端启动</td>
+</tr>
+<tr>
+<td>顺序与范围</td>
+<td>建议每轮记录统一事件序号，收、发方向各有递增字节位置。用起点包含、终点不含的范围定位，避免一批收包内多条消息互相覆盖</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>显示用带时区的接收时间。期限及耗时用单调时钟，单位建议为 ms。主机接收时刻不等于板端发送时刻</td>
+</tr>
+<tr>
+<td>缺失与遮蔽</td>
+<td>环形缓存覆盖、驱动报错、写盘失败、主动脱敏、返回截短分别标记。只在原证据完整时允许补读。不能重建的空洞不补零、不静默拼接</td>
+</tr>
+<tr>
+<td>质量</td>
+<td>返回完整性、归属可信度和证据可用性。未检测到缺口不自动证明线上无丢字节。需要端到端证明时用可独立核对的数据源</td>
+</tr>
+</tbody>
+</table></div>
+<p>内存保留最近区间。读者落后时返回被覆盖的范围和最早可读位置。落盘与接收间采用有界交接，压力超限要通知该任务。若证据完整性无法保证，暂停依赖完整记录的判断。</p>
+</section>
+<section id="工具语义" class="level2">
+<h2>工具语义</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>输入与起点</th>
+<th>输出和边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>serial_mark</code></td>
+<td>指定当前任务与连接。先确认监听就绪</td>
+<td>即时返回轮次、位置、时刻，供人工操作或外部下载前使用。断线后仅可复查历史</td>
+</tr>
+<tr>
+<td><code>serial_read</code></td>
+<td>本读者授权范围、起点及最大返回量</td>
+<td>只读已有数据，附下一位置和缺口。一个读者不能推进其他读者</td>
+</tr>
+<tr>
+<td><code>serial_wait</code></td>
+<td>匹配条件、截止时间、可选标记或续读位置</td>
+<td>不发送。从指定有效起点检索并继续接收。建议缺省从调用时新位置开始。超时可保留匹配进度</td>
+</tr>
+<tr>
+<td><code>serial_send</code></td>
+<td>控制权、批准的负载或受限的本机凭据引用、编码、结束符</td>
+<td>只报告本地写入是否完成和已知字节数。未知部分保留未知，不宣称设备已执行</td>
+</tr>
+<tr>
+<td><code>serial_exchange</code></td>
+<td>控制权、发送内容、匹配条件、超时及返回范围</td>
+<td>同一次调用中建立接收边界并发送，等待结束或异常，返回证据范围。短写或取消不自动重发</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="一次请求如何归属" class="level2">
+<h2>一次请求如何归属</h2>
+<p><img src="figures/exchange.svg" alt="命令发出之前建立接收位置并开始监听，解析完本次结果后才允许后一条请求" /></p>
+<p><strong>图 02-B · D02.7 / M07、S08～S09。</strong> 先让匹配器就绪，再发数据。回显可能早于写调用返回。即使请求发送时出现新字节，也必须按协议确认它是否属于本次请求。</p>
+<ol type="1">
+<li>服务在同一端口串行处理控制动作。校验当前租约、授权代次、设备与输入。在写入前记录接收起点并安装匹配条件，保持连续接收。</li>
+<li>保存请求与发送进度。接收位置只排除已进入旧范围的字节，不能排除缓存在设备或驱动里的迟到数据。本机请求编号也不能自动成为设备回传的关联号。</li>
+<li>按规则跨包匹配，保留原回显、响应、已知异步日志及无法分类的片段。完整结束标志出现后截取最小有效范围，保留之后的字节供其他读取。</li>
+<li>无请求号的 Shell 同时仅允许一条未决命令。若第一次 <code>diag</code> 超时，设置会话待同步，先保留迟到内容，不许直接将它用于第二次采样。由项目适配模块按已验证的观察规则重新同步。无法排除混淆时中止该项，保留待恢复位置。</li>
+<li>断线结束当前交互。软件复位即使未断开 VCP，也要重置项目会话和启动边界。异步消息侵入字段且无法唯一拆分时返回归属不确定。</li>
+</ol>
+</section>
+<section id="匹配与超时" class="level2">
+<h2>匹配与超时</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>能力与限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文本</td>
+<td>按项目选择 ASCII、UTF-8、GBK 等。增量解码，处理跨批次字符及 CR、LF、CRLF、自定义或无结束符。回显分离只作用于显示或协议解析</td>
+</tr>
+<tr>
+<td>文本条件</td>
+<td>包含、指定范围完全相等、独立整行、受限正则、尾部提示符。明确大小写和结束符。提示符可能没有换行，普通片段结尾不能直接当作整行</td>
+</tr>
+<tr>
+<td>二进制</td>
+<td>Python 使用字节，MCP 参数可选十六进制或 Base64。保留零字节，不自动加换行。支持指定序列、固定长度及结束字节，复杂帧长、CRC、地址归项目</td>
+</tr>
+<tr>
+<td>ANY</td>
+<td>匹配任一候选后返回具体命中项。如认证拒绝可提前终止等待，不能把错误命中当成业务成功</td>
+</tr>
+<tr>
+<td>SEQUENCE</td>
+<td>在同一有效窗口按序连续推进匹配状态，记录各阶段范围。命令回显、结果行、结束行与提示符按实际角色配置</td>
+</tr>
+<tr>
+<td>ALL</td>
+<td>明确限定消息范围，同一范围内全部条件齐备才成立。不得从不同消息各取一个字段拼成成功</td>
+</tr>
+<tr>
+<td>静默与冲突</td>
+<td>静默间隔仅在协议允许时充当辅助结束条件。成功与错误模式冲突时保留双方证据，不猜测结果。限制正则耗时及检索量，细则待 Q01、Q07</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>时限</th>
+<th>开始与结束</th>
+<th>到期行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发送</td>
+<td>开始写入到确认写入完成</td>
+<td>报告已知进度、未知尾段以及副作用可能性</td>
+</tr>
+<tr>
+<td>首响应</td>
+<td>发起接收等待，或有发送时按约定的发送边界计时</td>
+<td>区分无数据、仅回显和无关数据。候选响应到达与有效响应命中分别记时</td>
+</tr>
+<tr>
+<td>接收间隔</td>
+<td>已收到部分目标内容后，跟踪下一段有效进展</td>
+<td>保留前缀和匹配阶段，单列接收停顿</td>
+</tr>
+<tr>
+<td>操作总时限</td>
+<td>从操作被接纳起覆盖发送与接收，不随日志或重试滚动</td>
+<td>终止本次等待。需要继续时明确使用剩余预算或发起一项新操作</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>重试。</strong> 等待可在原预算内沿用位置和进度。MCP 不自动重发。项目适配层确认允许重复和同步条件，测试流程另开采样或重试记录。认证失败、写后失联及有副作用的动作均不能盲目重复。后续成功不改写首次时限失败。</p>
+</section>
+<section id="结果交接与验证" class="level2">
+<h2>结果交接与验证</h2>
+<p>通用结果按操作终态、命中条件、任务与设备、连接与序号范围、实际收发长度、文本或字节视图、时间、缺口、证据引用、异常和恢复提示组成。建议同时返回可读摘要和机器可读字段，大数据分段取回。字段名、错误码和兼容规则见 Q01、Q02、Q06。</p>
+<p>例如设备完整返回 <code>ERR ARGS</code> 并重新显示提示符，通信层可报告收到完整回复，协议层记录参数错误。若该用例要求拒绝非法参数，还要检查禁止的副作用，才能判定测试结果。</p>
+<p><strong>验证。</strong> M05 对每个可能切分位置重放文本，M06 用含 <code>00</code> 的双向数据核对内容与长度，M07 注入旧行及迟到响应，M08 验证取消和总时限。W02、W07 补足真实驱动、负载及连续采集证据。</p>
+<hr />
+<p><a href="01-runtime.html">上一章 · 服务与任务</a>　·　<a href="03-access.html">下一章 · 凭据与授权</a>　·　<a href="#top">返回页首</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow 15f7830990c6e1ddec5e34d8a79c6256b0a7f73717d5283ce68ab46c58f4dda0 -->

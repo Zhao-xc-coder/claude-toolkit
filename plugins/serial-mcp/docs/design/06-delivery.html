@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="9decfcc73ef3f70eb85499977a3630d53b2170491ca41434a56b7be9915789b0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>06　安装与升级 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="06-delivery.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#仓库与职责">仓库与职责</a>
+<a href="#技术组成">技术组成</a>
+<a href="#安装与回退">安装与回退</a>
+<a href="#版本与发布">版本与发布</a>
+<a href="#兼容性验证">兼容性验证</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="06-安装与升级" class="level1">
+<h1>06　安装与升级</h1>
+<p><strong>Serial MCP · 技术设计 1.0 · v0.1.0 · 2026-12-19 · D03.1、D03.2、D05</strong></p>
+<p><a href="../DESIGN.html">技术总览</a>　/　<a href="../PRD.html#需求与验收">需求与验收</a>　/　<a href="../PRD.html#待确认事项">待确认事项</a></p>
+<p><strong>适用范围</strong>　R-01、R-10～R-12，对应 M01、M02、M13、M14、F01～F06。沿用总体方案。下文接口细节为评审稿，候选值与未实测行为保留原状态。</p>
+<section id="仓库与职责" class="level2">
+<h2>仓库与职责</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>范围</th>
+<th>维护者与变更约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5_AI_Github/plugins/serial-mcp/</code></td>
+<td>串口插件独立维护服务、客户端、工具自身测试、示例、说明、内部清单和变更记录。当前只交付 docs</td>
+</tr>
+<tr>
+<td><code>plugins/dev-workflow/</code></td>
+<td>工作流一方维护 Skill、报告模板、同步和生成工具。串口一方提交接口和证据字段需求，不并行改同一文件</td>
+</tr>
+<tr>
+<td>根 README、<code>.claude-plugin/marketplace.json</code>、根忽略规则与公共 docs</td>
+<td>工作流一方按实际合并顺序统一整合。先核对未提交变更和其他插件版本，避免使用旧清单覆盖新条目</td>
+</tr>
+<tr>
+<td><code>6_lcm_app/Tests/Bench/lcm_shell/</code></td>
+<td>LCM 项目维护设备协议和项目测试入口。正式用例和证据归 LCM。通用插件不携带本机配置或板端账号</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Q12 当前基线。</strong> 本次文档采用 <code>codex/serial-mcp</code> 独立分支及 Git worktree，起点为 main 的 <code>47eceb0</code>。核对时工作流分支为 <code>38bfcc3</code>，对应 <code>dev-workflow-v0.3.10</code>，包含主线尚无的工作流工具。文档生成可从该版本只读调用 <code>review.py</code> 与同目录模板，配合 Pandoc 3。首次合并时再核对分支差异及公共清单，每方只交付各自目录。不要把本机 worktree 路径写入安装资料。</p>
+</section>
+<section id="技术组成" class="level2">
+<h2>技术组成</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>已选技术与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 3.13、官方 MCP Python SDK 2.x</td>
+<td>stdio 服务入口与通用客户端。产品版、SDK 版与协商的 MCP 协议版本分别记录</td>
+</tr>
+<tr>
+<td>pySerial、Windows SetupAPI</td>
+<td>前者负责串口与常规枚举，后者按需补设备属性。线程独占物理接收，asyncio 协调任务和条件等待</td>
+</tr>
+<tr>
+<td>Windows 命名管道、凭据管理器</td>
+<td>同机入口复用共享服务，本机身份及会话权限分别核实。凭据由服务代发</td>
+</tr>
+<tr>
+<td>TOML、JSON、JSON Lines</td>
+<td>分离配置、结构化结果和分段事件，必要时保留二进制文件</td>
+</tr>
+<tr>
+<td>uv、Wheel、pytest</td>
+<td>依赖隔离及锁定、安装包、模拟与回归测试。具体依赖版本和离线依赖集待 Q10</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="安装与回退" class="level2">
+<h2>安装与回退</h2>
+<p><img src="figures/upgrade.svg" alt="候选版本先隔离安装并自检，活动任务结束后切换固定入口，失败保留旧版本和配置" /></p>
+<p><strong>图 06-A · D03.2 / M13、M14。</strong> 准备候选版本和启用版本是两个动作。旧任务结束前保留旧服务，入口协商失败时不能私自启动并行服务。最终安装及迁移工具待 Q11。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>安装区域</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%LOCALAPPDATA%\serial-mcp\bin\</code></td>
+<td>固定启动入口。Codex 用户级注册一次，不指向 Git 或临时 worktree。Claude Code 通过对应插件配置接入</td>
+</tr>
+<tr>
+<td><code>versions\</code></td>
+<td>每一产品版本独立环境和发布包。Python 项目安装兼容的公共客户端，不污染系统依赖</td>
+</tr>
+<tr>
+<td><code>config\</code>、<code>state\</code></td>
+<td>本机参数、设备绑定和必要任务状态。秘密保存在凭据管理器。进程重启后不沿用旧句柄</td>
+</tr>
+<tr>
+<td><code>storage-index\</code></td>
+<td>管理各项目现行及历史存储根目录。升级不得覆盖外置证据、旧目录索引或凭据</td>
+</tr>
+</tbody>
+</table></div>
+<ol type="1">
+<li>在独立环境依据锁文件复现安装，检查 Python、已注册入口、客户端、系统权限和当前配置。先预览变更，禁止安装时隐式访问真实设备。</li>
+<li>候选版本执行无硬件自检，使用隔离的模拟后端，不能与活动后台争抢真实端口。现有客户端、任务、人工等待或监听仍需旧服务时，延后切换并明确告知原因。</li>
+<li>建议在进入切换窗口时阻止新的任务申请，重新确认活动任务为空，备份旧配置和索引。迁移在副本上核实，切换固定入口，再验证工具发现、版本、模拟查询及历史读取。</li>
+<li>失败则恢复旧入口与可读配置，保留失败记录。历史证据原样保留。旧读者无法解释新格式时说明限制并提供对应版本的读取途径，不覆盖或静默改写原记录。</li>
+</ol>
+</section>
+<section id="版本与发布" class="level2">
+<h2>版本与发布</h2>
+<ul>
+<li>产品按 <code>serial-mcp-v主.次.修订</code> 独立固定，例如首版目标 <code>serial-mcp-v0.1.0</code>。服务、轻量入口、Python 客户端和管理工具首版同批发布。工作流与 LCM 适配层各自保持版本。</li>
+<li>修复递增修订号，兼容新增递增次版本。稳定版不兼容变更递增主版本。0.x 阶段也必须明确列出不兼容项、迁移和回退条件。</li>
+<li>产品、工具接口、内部管道协议、配置格式、证据格式分别标识。新增可选字段保持旧语义。改变必填参数或既有判定语义时，明确不兼容范围。</li>
+<li>发布路径为开发验证、候选包、锁定本地版本、实板联调、核对放行条件，获准后再发布 GitHub Releases。标签指向已验证的准确提交，保留旧标签。安装包、依赖清单、必要的离线依赖、使用与迁移说明、兼容性表和完整性校验资料随包交付。首版不要求公共 PyPI。</li>
+</ul>
+</section>
+<section id="兼容性验证" class="level2">
+<h2>兼容性验证</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>边界</th>
+<th>要验证的组合与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex 与 stdio</td>
+<td>真实客户端发现工具、直调、超时与取消，摘要不截掉错误或证据位置。长采集返回任务供查询</td>
+</tr>
+<tr>
+<td>入口与后台</td>
+<td>相同及不同协议版本、旧服务在用时新入口到达。无兼容范围则拒绝相关动作，原任务不动</td>
+</tr>
+<tr>
+<td>Python 与适配模块</td>
+<td>旧客户端配新服务、新客户端配旧服务。新增可选值可忽略，缺少必要字段则阻止该用例并报告缺口</td>
+</tr>
+<tr>
+<td>两个执行阶段</td>
+<td>按 <code>serial_info</code> 检查所需能力，不硬绑某个工作流组合版本。主机逻辑仍可执行。工作流现有 <code>sync.py</code> 不承担 MCP 安装</td>
+</tr>
+<tr>
+<td>配置与历史证据</td>
+<td>用旧现场配置及已脱敏样例验证迁移、失败回退和只读重放，记录可读、需迁移或不兼容</td>
+</tr>
+</tbody>
+</table></div>
+<p>每次候选版保留实际验证过的 Windows、Python、SDK、Codex、dev-workflow、Python 客户端和 LCM 适配层版本，附验证范围及证据。当前无兼容性实测结果。</p>
+<hr />
+<p><a href="05-lcm.html">上一章 · LCM 联调</a>　·　<a href="../PRD.html#四层验收">验收清单</a>　·　<a href="#top">返回页首</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow eca3ccf93b2b3e55bc34ed319bb50b2f334ac72508098e772a3cbf98051d2013 -->

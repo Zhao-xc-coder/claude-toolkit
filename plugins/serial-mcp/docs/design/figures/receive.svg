@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="360" viewBox="0 0 1060 360" role="img" aria-labelledby="ttl">
+<title id="ttl">一份原始输入，多个独立读取位置</title>
+<defs>
+<marker id="ok" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#087364"/></marker>
+<marker id="warn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#9b541c"/></marker>
+</defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="1" y="1" width="1058" height="358" rx="16" fill="#f4f9f8" stroke="#cfe2df" stroke-width="1.4"/>
+<rect x="25" y="22" width="98" height="36" rx="7" fill="#143443" stroke="#143443" stroke-width="1.4"/>
+<text x="74" y="47" text-anchor="middle" fill="white" font-size="19" font-weight="700">02 A</text>
+<text x="143" y="48" text-anchor="start" fill="#143443" font-size="24" font-weight="700">一份原始输入，多个独立读取位置</text>
+<rect x="24" y="86" width="232" height="146" rx="12" fill="#fff" stroke="#c7dedc" stroke-width="1.4"/>
+<text x="140" y="119" text-anchor="middle" fill="#143443" font-size="22" font-weight="700">01  持续接收</text>
+<path d="M43 136 h194" fill="none" stroke="#c7dedc" stroke-width="2.2" stroke-linejoin="round" />
+<text x="140" y="170" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">按字节保留分包</text>
+<text x="140" y="203" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">单一物理读取者</text>
+<path d="M257 158 h25" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="284" y="86" width="232" height="146" rx="12" fill="#fff" stroke="#c7dedc" stroke-width="1.4"/>
+<text x="400" y="119" text-anchor="middle" fill="#143443" font-size="22" font-weight="700">02  标记与保护</text>
+<path d="M303 136 h194" fill="none" stroke="#c7dedc" stroke-width="2.2" stroke-linejoin="round" />
+<text x="400" y="170" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">轮次、位置、时间</text>
+<text x="400" y="203" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">隔离敏感区间</text>
+<path d="M517 158 h25" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="544" y="86" width="232" height="146" rx="12" fill="#fff" stroke="#c7dedc" stroke-width="1.4"/>
+<text x="660" y="119" text-anchor="middle" fill="#143443" font-size="22" font-weight="700">03  分别记录</text>
+<path d="M563 136 h194" fill="none" stroke="#c7dedc" stroke-width="2.2" stroke-linejoin="round" />
+<text x="660" y="170" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">内存保留近期范围</text>
+<text x="660" y="203" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">证据记录本轮范围</text>
+<path d="M777 158 h25" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="804" y="86" width="232" height="146" rx="12" fill="#def2ec" stroke="#c7dedc" stroke-width="1.4"/>
+<text x="920" y="119" text-anchor="middle" fill="#087364" font-size="22" font-weight="700">04  按需读取</text>
+<path d="M823 136 h194" fill="none" stroke="#c7dedc" stroke-width="2.2" stroke-linejoin="round" />
+<text x="920" y="170" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">匹配器和观察者</text>
+<text x="920" y="203" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">各自推进读取位置</text>
+<path d="M660 233 v29" fill="none" stroke="#9b541c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#warn)"/>
+<rect x="24" y="264" width="1012" height="72" rx="10" fill="#fff5e8" stroke="#e5c69f" stroke-width="1.4"/>
+<text x="47" y="309" text-anchor="start" fill="#9b541c" font-size="21" font-weight="700">缓存或写盘缺口</text>
+<text x="262" y="309" text-anchor="start" fill="#77451d" font-size="20" font-weight="400">先标出损失范围。只有完整证据可供补读，跨缺口不推断成功。</text>
+</g></svg>

@@ -1,0 +1,1772 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="58e91dea97d3660247d985680794c71f42abad399deaf299feb0349a1b482608">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>Serial MCP 01 服务、设备与任务测试报告 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="01-runtime.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#1-范围与结论">1. 范围与结论</a>
+<a href="#2-测试用例">2. 测试用例</a>
+<a href="#3-开发自测">3. 开发自测</a>
+<a href="#4-独立验证">4. 独立验证</a>
+<a href="#5-问题与复测">5. 问题与复测</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="serial-mcp-01-服务设备与任务测试报告" class="level1">
+<h1>Serial MCP 01 服务、设备与任务测试报告</h1>
+<p><strong>报告 v0.2 · 目标 v0.1.0 · 2026-12-19 · 用例评审通过</strong></p>
+<p><a href="00-overview.html">测试总览</a> · <a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a> · <a href="../../docs/PRD.html#四层验收">四层验收</a></p>
+<blockquote>
+<p>用登记过的接口 A、B 和独立的打开记录区分设备。端口名、聊天窗口与任务编号都不能单独代表所有权。</p>
+</blockquote>
+<section id="1-范围与结论" class="level2">
+<h2>1. 范围与结论</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>基线</th>
+<th>本轮说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求与设计</td>
+<td><a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a> · D02.1～D02.4 · P2。用户已确认需求与技术设计，沿用原编号，版本见第 2 节。</td>
+</tr>
+<tr>
+<td>验证范围</td>
+<td><b class="key">R-01</b> / A-01、R-02 / A-02、R-03 / A-03、R-04 / A-04。共 13 条，5 条单元、5 条集成、3 条实板功能。</td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>服务启动与退出为增强级，通信接口身份为关键级，控制与端口独占为关键级，观察隔离为增强级，续租、暂停和恢复为关键级。首版定级依据见下表。</td>
+</tr>
+<tr>
+<td>评审与覆盖</td>
+<td>设计完整 4/4，已评审覆盖 4/4。13 条均已评审通过。<a href="00-overview.html#覆盖口径">覆盖口径</a>。</td>
+</tr>
+<tr>
+<td>实际结论</td>
+<td><a href="#3-开发自测">开发自测</a> · 适用 13 条，通过 3，受阻 7，未执行 3。无本册整体验收结论。独立验证未执行。</td>
+</tr>
+<tr>
+<td>当前风险</td>
+<td>期限行为已确定。Q04 的授权载体与 Q07 默认值仍需 Windows T05、T11 验证。未实测回收时延。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>工位与时序</strong>　A、B 由工位清单独立编号。实物测试先拍录探针标签、接口、线序和原端口分配，在隔离回环上用不同数据标记。外部占用、真实插拔、两个聊天均需现场留证。断开前后分开记录监听就绪、控制权、轮次和最后可信发送。定时器测试使用虚拟事件顺序，另在 Windows 上实测调度偏差。禁止因操作系统错误自行关闭外部会话。</p>
+</section>
+<section id="2-测试用例" class="level2">
+<h2>2. 测试用例</h2>
+<p><strong>评审记录</strong>　2026-12-19，v0.1 首稿提交时待评审，未执行。用户已确认 A-04 的十项原则，本轮据此修订 4 条。<a href="01-runtime.html#tc-sm-01-07">01-07</a>、<a href="01-runtime.html#tc-sm-01-08">01-08</a>、<a href="01-runtime.html#tc-sm-01-09">01-09</a>、<a href="01-runtime.html#tc-sm-01-10">01-10</a> 升为 v0.2，其余用例沿用 v0.1。2026-12-19 用户整体评审通过本册全部现行用例与覆盖分析。候选参数待实测冻结。开发与自测仅授权无实板部分。用例评审时无已确认缺陷。</p>
+<p><strong>本轮变化</strong>　把到期、取消、异常保留和重新授予控制权分别核对，补齐同刻竞争和旧控制者复活的反例。 <a href="00-overview.html#1-优先处理事项">返回四项汇总</a> · <a href="00-overview.html#覆盖口径">覆盖口径</a></p>
+<section id="判据与变更" class="level4">
+<h4>判据与变更</h4>
+<p><strong>已确认的十项行为</strong></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>项次</th>
+<th>判定方法</th>
+<th>用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1～3 续租与截止</td>
+<td>由直调入口或独立运行器核对任务仍有效后定时续租。共享服务不自续，观察者不得续控制权。服务端单调时钟以原子检查并更新成功时刻为准。截止前有效，等于截止即失效，无宽限。</td>
+<td><a href="#tc-sm-01-07">01-07</a>、<a href="#tc-sm-01-10">01-10</a></td>
+</tr>
+<tr>
+<td>4～5 失联保留</td>
+<td>到期即冻结。确认执行者异常退出可提前冻结。保留窗从实际失效时刻起算，不等清理线程。允许原范围内接收、保存、观察和查询。禁止发送、自动注销、执行恢复命令、放行旧队列或让其他普通任务占口。</td>
+<td><a href="#tc-sm-01-07">01-07</a>、<a href="#tc-sm-01-09">01-09</a></td>
+</tr>
+<tr>
+<td>6～7 代次和写前检查</td>
+<td>正常续租不改代次。重新授予控制权时更新令牌与代次，任务号可保留。每个控制操作和最终写入前核对任务、执行者、令牌、授权范围、代次与期限。服务重启旧权全部失效。</td>
+<td><a href="#tc-sm-01-07">01-07</a>、<a href="03-access.html#tc-sm-03-06">03-06</a></td>
+</tr>
+<tr>
+<td>8 未知后果</td>
+<td>尚未开始的写入作废，已开始则记录已知进度和未知尾段。驱动已接受的字节可能继续发出。响应已完整则保留原结果，不撤销、不盲发。</td>
+<td><a href="02-io.html#tc-sm-02-11">02-11</a>、<a href="#tc-sm-01-09">01-09</a></td>
+</tr>
+<tr>
+<td>9～10 人工及硬期限</td>
+<td>人工等待、租约与 Shell 认证分别计时。任务或授权到期截短原权限。人工超时、主动释放、显式撤权不另获失联保留窗。独立监听只在自身批准范围内继续。</td>
+<td><a href="#tc-sm-01-08">01-08</a>、<a href="05-lcm.html#tc-sm-05-05">05-05</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>时间基准</strong>　最近一次续租成功于 t，有效期 E，正常截止 t＋E。失联冻结时刻为 F，保留时长 G。可恢复区间从 F 起，至 F＋G、任务硬截止、授权截止中最早者之前。正常的有效控制不可接管。已释放或保留窗结束后重新申请，不能用旧请求复活任务。</p>
+<p><strong>候选配置 · 待 Windows 实测</strong>　续租周期 10 s，有效期 60 s，异常保留 120 s，人工等待 15 min，无任务、无监听且无客户端时空闲退出 5 min。记录后台调度、入口延迟、冻结、归档、释放与复开时间。按 T05、T11 数据另行冻结。测试中 E、G 和最小步长 δ 均由夹具指定。</p>
+<p><strong>讨论编号对照</strong>　以下编号对应 A-04 讨论中的 14 个场景。括号内为本册或关联册步骤，沿用 TC-SM 编号。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>A-04 场景</th>
+<th>对应用例和步骤</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 到期前续租、02 同刻拒绝、03 过期拒写、04 过期队列作废</td>
+<td><a href="#tc-sm-01-07">01-07</a>（01、04）</td>
+</tr>
+<tr>
+<td>05 窗内恢复、06 窗末失效、07 两方竞争</td>
+<td><a href="#tc-sm-01-07">01-07</a>（02、03、05）</td>
+</tr>
+<tr>
+<td>08 旧控制者拒写、09 迟到释放无效</td>
+<td><a href="03-access.html#tc-sm-03-06">03-06</a>（03）、<a href="#tc-sm-01-04">01-04</a>（02）</td>
+</tr>
+<tr>
+<td>10 关聊天、11 执行者失联、12 人工超时</td>
+<td><a href="#tc-sm-01-10">01-10</a>（01～04）、<a href="#tc-sm-01-08">01-08</a>（01、04）</td>
+</tr>
+<tr>
+<td>13 写中失权、14 服务重启</td>
+<td><a href="02-io.html#tc-sm-02-11">02-11</a>（06）、<a href="#tc-sm-01-09">01-09</a>（01、02）</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="功能与覆盖" class="level4">
+<h4>功能与覆盖</h4>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>需求与设计</th>
+<th>功能与验收场景</th>
+<th>深度与依据</th>
+<th>用例编号与版本</th>
+<th>覆盖与评审</th>
+<th>缺口及依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="key">R-01</b> / A-01 · D02.1～D02.2</td>
+<td>01A 服务启动与退出</td>
+<td>增强级。并发可能多开或漏采</td>
+<td>v0.1 · <a href="01-runtime.html#tc-sm-01-01">TC-SM-01-01</a>、<a href="01-runtime.html#tc-sm-01-11">TC-SM-01-11</a></td>
+<td>设计完整，用例评审通过</td>
+<td>判据已列，实测待取证</td>
+</tr>
+<tr>
+<td><b class="key">R-02</b> / A-02 · D02.4</td>
+<td>01B 通信接口身份</td>
+<td>关键级。改号后可能向另一设备发送</td>
+<td>v0.1 · <a href="01-runtime.html#tc-sm-01-02">TC-SM-01-02</a>、<a href="01-runtime.html#tc-sm-01-03">TC-SM-01-03</a></td>
+<td>设计完整，用例评审通过</td>
+<td>判据已列，实测待取证</td>
+</tr>
+<tr>
+<td><b class="key">R-03</b> / A-03 · D02.3</td>
+<td>01C 控制与端口独占</td>
+<td>关键级。双写可能改变现场</td>
+<td>v0.1 · <a href="01-runtime.html#tc-sm-01-04">TC-SM-01-04</a>、<a href="01-runtime.html#tc-sm-01-06">TC-SM-01-06</a>、<a href="01-runtime.html#tc-sm-01-12">TC-SM-01-12</a></td>
+<td>设计完整，用例评审通过</td>
+<td>判据已列，实测待取证</td>
+</tr>
+<tr>
+<td><b class="key">R-03</b> / A-03 · D02.3</td>
+<td>01D 观察隔离</td>
+<td>增强级。读者相互推进会漏证据</td>
+<td>v0.1 · <a href="01-runtime.html#tc-sm-01-05">TC-SM-01-05</a>、<a href="01-runtime.html#tc-sm-01-13">TC-SM-01-13</a></td>
+<td>设计完整，用例评审通过</td>
+<td>判据已列，实测待取证</td>
+</tr>
+<tr>
+<td><b class="key">R-04</b> / A-04 · D02.3</td>
+<td>01E 续租、暂停和恢复</td>
+<td>关键级。过期动作可能重放</td>
+<td>v0.2 · <a href="01-runtime.html#tc-sm-01-07">01-07</a>、<a href="01-runtime.html#tc-sm-01-08">01-08</a>、<a href="01-runtime.html#tc-sm-01-09">01-09</a>、<a href="01-runtime.html#tc-sm-01-10">01-10</a></td>
+<td>设计完整，用例评审通过</td>
+<td>期限行为已确定。Q04 的授权载体与 Q07 默认值仍需 Windows T05、T11 验证。未实测回收时延。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>单元统计计划</strong>　对自研逻辑逐功能核对。表中门槛来自 test-case-design 0.1.10。当前无实现计数，不能用整册平均值判定。共享部分见<a href="02-io.html#共享驱动与回归">共享驱动与回归</a>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能与等级</th>
+<th>统计范围</th>
+<th>语句下限</th>
+<th>分支下限</th>
+<th>主机用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01A 服务启动与退出 · 增强级</td>
+<td>启动仲裁、会话生命周期</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="01-runtime.html#tc-sm-01-11">TC-SM-01-11</a></td>
+</tr>
+<tr>
+<td>01B 通信接口身份 · 关键级</td>
+<td>候选归一、绑定与重连</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="01-runtime.html#tc-sm-01-02">TC-SM-01-02</a></td>
+</tr>
+<tr>
+<td>01C 控制与端口独占 · 关键级</td>
+<td>申请、队列、开关口与释放补偿</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="01-runtime.html#tc-sm-01-12">TC-SM-01-12</a></td>
+</tr>
+<tr>
+<td>01D 观察隔离 · 增强级</td>
+<td>可见范围与读者位置</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="01-runtime.html#tc-sm-01-13">TC-SM-01-13</a></td>
+</tr>
+<tr>
+<td>01E 续租、暂停和恢复 · 关键级</td>
+<td>定时状态机、授权代次与撤销</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="01-runtime.html#tc-sm-01-07">TC-SM-01-07</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>代码与排除</strong>　实现后将上述逻辑映射到文件、函数、配置与计数器。串口物理打开、Windows 枚举与占用由集成或实板证据验证。相关自研判断、转换、故障处理和补偿逻辑仍计入。第三方库与测试代码按统一口径排除。</p>
+</section>
+<section id="重要路径清单" class="level4">
+<h4>重要路径清单</h4>
+<p>P 与 TC-SM 采用相同尾号。下表列首个触发及核心断言，完整通过条件包括所链用例中的所有操作、异常及恢复要求。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>路径编号与功能</th>
+<th>触发条件</th>
+<th>核心断言与禁止项</th>
+<th>适用阶段与用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-01-01 · 并发冷启动和最后一个使用者退出</td>
+<td>同时发起能力与状态查询，再延迟一次后台就绪</td>
+<td>只有一个有效服务，查询不打开端口。延迟超出配置期限时明确返回，禁止另起竞争服务</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-01">TC-SM-01-01</a></td>
+</tr>
+<tr>
+<td>P-01-02 · 候选缺失、冲突和别名绑定</td>
+<td>按角色、VID/PID 过滤，再换显示名和端口号</td>
+<td>只匹配 A 的指定接口。空清单返回无候选，枚举不试发</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-02">TC-SM-01-02</a></td>
+</tr>
+<tr>
+<td>P-01-03 · 两只 VCP 互换端口并恢复</td>
+<td>逐只插入并枚举，绑定 A，记录两接口当前 COM</td>
+<td>逻辑名唯一指向 A，SN、VID/PID、接口、实例、容器、位置可追溯或标未知</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-03">TC-SM-01-03</a></td>
+</tr>
+<tr>
+<td>P-01-04 · 别名抢占、异口并行与迟到释放</td>
+<td>同步申请并让每个获准者写自己的唯一标识</td>
+<td>每接口最多一个控制者，A 仅胜者写入。B 独立完成，输家按期限退出或获明确拒绝</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-04">TC-SM-01-04</a></td>
+</tr>
+<tr>
+<td>P-01-05 · 多个观察者不消费他人的数据</td>
+<td>甲读 11～12 后停，乙一次取 11～14，再分别续读</td>
+<td>甲续得 13～14，乙无重复，控制者仍可取得 10～15。越界数据不可见</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-05">TC-SM-01-05</a></td>
+</tr>
+<tr>
+<td>P-01-06 · SecureCRT 双向交接</td>
+<td>SecureCRT 先打开，MCP 查状态并有限期申请</td>
+<td>未尝试打开前未知可保留。申请失败不抢占、不关闭外部会话，保留系统错误</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-06">TC-SM-01-06</a></td>
+</tr>
+<tr>
+<td>P-01-07 · 续租期限和恢复竞争</td>
+<td>虚拟时钟以 0 为续租成功时刻，分别在 E−δ、E、E＋δ 申请续租和单独写入</td>
+<td>仅第一组允许。恰好到期及之后均拒绝，写入为零。成功续租从当次成功时刻加 E，不累加余额、不换代</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-07">TC-SM-01-07</a></td>
+</tr>
+<tr>
+<td>P-01-08 · 等待人工时三种占用策略</td>
+<td>保留独占，跨续租周期分别在人工期限前一刻、恰好到期和到期后反馈</td>
+<td>仅第一组可以受理，核实现场后从步骤 3 继续且只执行一次。后两组超时，不额外给失联恢复窗</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-08">TC-SM-01-08</a></td>
+</tr>
+<tr>
+<td>P-01-09 · 服务中断后不重放未知动作</td>
+<td>结束隔离后台，保留旧入口。重启时模拟相同任务号和数值代次</td>
+<td>旧令牌全失效。标明中断与可能缺口，动作结果未知，不能自动重放</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-09">TC-SM-01-09</a></td>
+</tr>
+<tr>
+<td>P-01-10 · 两个真实聊天与独立执行者失联</td>
+<td>甲启动独立运行器，乙争用后改观察，关闭甲聊天</td>
+<td>乙不能写入或消费控制读数。运行器仍活时任务按原授权继续</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-10">TC-SM-01-10</a></td>
+</tr>
+<tr>
+<td>P-01-11 · 服务存活条件的独立判断</td>
+<td>逐组推进至空闲截止之后，再在截止前新增客户端</td>
+<td>前三组退出次数为零，全空且达到期限才可退出，新到连接使旧定时失效</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-11">TC-SM-01-11</a></td>
+</tr>
+<tr>
+<td>P-01-12 · 控制登记与失败补偿</td>
+<td>按两个相反顺序申请，再给过时释放</td>
+<td>先成功者唯一，迟到操作不改变当前所有者</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-12">TC-SM-01-12</a></td>
+</tr>
+<tr>
+<td>P-01-13 · 读者范围的端点和空读取</td>
+<td>甲从 4 限取 1 个再取 3 个，乙从 4 请求 9 个</td>
+<td>甲依次得 4、5～7，乙最多见 4～7，二者互不推进</td>
+<td>两阶段 · <a href="01-runtime.html#tc-sm-01-13">TC-SM-01-13</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="tc-sm-01-01" class="level3">
+<h3>TC-SM-01-01</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>并发冷启动和最后一个使用者退出</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-01 / A-01 · D02.1～D02.2 · M02。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01A 服务启动与退出 · 增强级。并发可能多开或漏采</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-01 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>冷启动与延迟就绪区分重复服务和正常等待。关联 Q03、Q07。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>同一 Windows 用户，无活动服务。两条 stdio 连接和独立 Python 运行器在屏障前等待。可观测服务标识、管道和句柄</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>同时发起能力与状态查询，再延迟一次后台就绪</td>
+<td>比对各入口收到的实例、服务启动及就绪时间、物理打开次数</td>
+<td>只有一个有效服务，查询不打开端口。延迟超出配置期限时明确返回，禁止另起竞争服务</td>
+</tr>
+<tr>
+<td>02</td>
+<td>启动定时独立监听，关闭三入口并越过空闲时限</td>
+<td>记录独立源每秒递增的序号、任务状态和实例</td>
+<td>监听期内原服务存活、序号连续。重接入口仍能查到原任务</td>
+</tr>
+<tr>
+<td>03</td>
+<td>监听结束后断开最后客户端，等待已配置的空闲退出，再查能力</td>
+<td>查退出事件、管道归属和新实例</td>
+<td>启用空闲退出时资源回收。再次连接可用，不恢复旧控制权</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　结束最后监听，退出各入口，检查无遗留测试进程。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-02">下一条 02</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-02" class="level3">
+<h3>TC-SM-01-02</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>候选缺失、冲突和别名绑定</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-02 / A-02 · D02.4 · M03。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01B 通信接口身份 · 关键级。改号后可能向另一设备发送</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-02 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>置换端口或制造身份冲突，未经核实停止发送。关联 Q03。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>枚举、凭据门禁及启动取证。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="01-runtime.html#tc-sm-01-03">01-03</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>替身清单含 A、B 两个同型号不同序列号的复合设备，各有两个接口。预置绑定 A 的第二接口</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>按角色、VID/PID 过滤，再换显示名和端口号</td>
+<td>对比预置接口号、序列号、实例、容器及打开记录</td>
+<td>只匹配 A 的指定接口。空清单返回无候选，枚举不试发</td>
+</tr>
+<tr>
+<td>02</td>
+<td>分别去除序列号、复制序列号、置入矛盾容器、仅保留相同位置</td>
+<td>每组独立记录候选、缺失字段、选择原因、写入计数</td>
+<td>证据不足或冲突时暂停等待确认，不按位置或旧 COM 自动发数据</td>
+</tr>
+<tr>
+<td>03</td>
+<td>给 A 建第二别名，在任务存活时改指 B，再试未授权重绑</td>
+<td>比对旧新映射、实际打开对象与授权记录</td>
+<td>展示变更及冲突，在途任务不跟随。未授权修改无效</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　恢复初始清单与本地绑定，确认无探测写入。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-03">下一条 03</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-03" class="level3">
+<h3>TC-SM-01-03</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>两只 VCP 互换端口并恢复</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-02 / A-02 · D02.4 · W01、W04、W05。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01B 通信接口身份 · 关键级。改号后可能向另一设备发送</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-03 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>置换端口或制造身份冲突，未经核实停止发送。关联 T01、T03。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>枚举、凭据门禁及启动取证。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="01-runtime.html#tc-sm-01-02">01-02</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 实板功能 · 人机协同 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>隔离工位登记两只已标记探针及受控回环，允许调整测试端口分配，并准备受控替换样本。手工记录物理标签和 Windows 属性</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>逐只插入并枚举，绑定 A，记录两接口当前 COM</td>
+<td>对照系统属性、插拔顺序与人工标签，保留缺失字段</td>
+<td>逻辑名唯一指向 A，SN、VID/PID、接口、实例、容器、位置可追溯或标未知</td>
+</tr>
+<tr>
+<td>02</td>
+<td>收包中拔 A，让 B 使用原号，A 改号重入</td>
+<td>从拔出至各自重枚举计时，对照两端独立收发计数及轮次</td>
+<td>原交互中止，B 无目标写入。核实 A 后重开并重配，另起轮次，禁止补发</td>
+</tr>
+<tr>
+<td>03</td>
+<td>替换探针或接入标识冲突样本，另验同探针换同型板</td>
+<td>记录待选理由及复核动作，查看第一条实际发送</td>
+<td>换探针或歧义需确认。换板无需 MCU UID，工位、会话及构建仍须复核。无冲突实物时该子项单列待验证</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　释放两端，按原记录恢复测试端口及绑定，复查外部可用。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-04">下一条 04</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-04" class="level3">
+<h3>TC-SM-01-04</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>别名抢占、异口并行与迟到释放</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-03 / A-03 · D02.3 · M03、M09。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01C 控制与端口独占 · 关键级。双写可能改变现场</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-04 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>在申请及释放交错点插入失败，双写或残留立即停测。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>同口别名、异口并行与外部交接。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="01-runtime.html#tc-sm-01-06">01-06</a>、<a href="01-runtime.html#tc-sm-01-12">01-12</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>A 有两个别名，B 空闲。两端同时申请 A，第三端申请 B，等待期限已设</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>同步申请并让每个获准者写自己的唯一标识</td>
+<td>取 A/B 后端句柄峰值、写入轨迹及输家错误</td>
+<td>每接口最多一个控制者，A 仅胜者写入。B 独立完成，输家按期限退出或获明确拒绝</td>
+</tr>
+<tr>
+<td>02</td>
+<td>释放 A 后新任务接手，重放原释放并尝试旧控制写</td>
+<td>比对新旧连接代次和 B 的持续序号</td>
+<td>迟到释放不关新连接，旧写被拒，新 A 及 B 可继续</td>
+</tr>
+<tr>
+<td>03</td>
+<td>依次注入打开失败、配置失败、接收未启动</td>
+<td>按故障点核对资源、就绪状态和随后的新申请</td>
+<td>失败无控制权和残留锁，保留实际错误，故障撤除后可重新申请</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　释放胜者、新任务和 B，核对打开关闭平衡。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-05">下一条 05</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-05" class="level3">
+<h3>TC-SM-01-05</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>多个观察者不消费他人的数据</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-03 / A-03 · D02.3 · M04、M10。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01D 观察隔离 · 增强级。读者相互推进会漏证据</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-05 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>快慢读者和退出时序可检出共享游标。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>控制者已收序号 10～15，两观察者获准看 11～14，另有未授权用户。初始位置有快照</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>甲读 11～12 后停，乙一次取 11～14，再分别续读</td>
+<td>比对每人返回序号、下一位置与控制者读回</td>
+<td>甲续得 13～14，乙无重复，控制者仍可取得 10～15。越界数据不可见</td>
+</tr>
+<tr>
+<td>02</td>
+<td>甲请求发 help、清数据、续控制权、取消及释放，乙退出</td>
+<td>查物理发送、剩余期限、缓存和控制任务状态</td>
+<td>拒绝越权，无新增写入、延时或缓存变化，乙退出不影响甲</td>
+</tr>
+<tr>
+<td>03</td>
+<td>无权用户查任务和状态，授权者按状态筛选</td>
+<td>对比预置授权表及返回字段</td>
+<td>仅可见授权范围，不暴露控制凭据、他人详情或受限内容</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　退出读者，控制者继续读至 15 后释放。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-06">下一条 06</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-06" class="level3">
+<h3>TC-SM-01-06</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>SecureCRT 双向交接</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-03 / A-03 · D02.3 · W03、W08。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01C 控制与端口独占 · 关键级。双写可能改变现场</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-06 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>在申请及释放交错点插入失败，双写或残留立即停测。关联 T04。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>同口别名、异口并行与外部交接。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="01-runtime.html#tc-sm-01-04">01-04</a>、<a href="01-runtime.html#tc-sm-01-12">01-12</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 实板功能 · 人机协同 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>Windows 测试 VCP，SecureCRT 关闭自动发送与重连，现场人员许可占用切换</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>SecureCRT 先打开，MCP 查状态并有限期申请</td>
+<td>比对系统打开错误、时间及原会话接收情况</td>
+<td>未尝试打开前未知可保留。申请失败不抢占、不关闭外部会话，保留系统错误</td>
+</tr>
+<tr>
+<td>02</td>
+<td>外部主动关闭后 MCP 申请，释放前后分别用外部打开</td>
+<td>记录双方成功时刻、句柄及监听列表</td>
+<td>独占时外部不能打开。无独立监听时释放后可开，服务不遗留占用</td>
+</tr>
+<tr>
+<td>03</td>
+<td>另用不可打开的失效端口复验</td>
+<td>比对实际系统原因和摘要</td>
+<td>原因可区分或标未知，不武断归因 SecureCRT</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　结束测试连接，并将端口交还原操作者。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-07">下一条 07</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-07" class="level3">
+<h3>TC-SM-01-07</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>续租期限和恢复竞争</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-04 / A-04 · D02.3 · M09。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a> · <a href="#判据与变更">A-04 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01E 续租、暂停和恢复 · 关键级。过期动作可能重放</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-07 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>在续租及写前暂停执行者，无法核实状态则冻结后续动作。关联 Q04、Q07。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>失联、取消、跨聊天恢复和重新授权。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="01-runtime.html#tc-sm-01-08">01-08</a>、<a href="01-runtime.html#tc-sm-01-09">01-09</a>、<a href="01-runtime.html#tc-sm-01-10">01-10</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>服务端单调时钟替身，E 为有效期，G 为保留时长，F 为失效时刻，δ 为最小步长。默认硬期限晚于窗口，各组独立重置。</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-04 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>虚拟时钟以 0 为续租成功时刻，分别在 E−δ、E、E＋δ 申请续租和单独写入</td>
+<td>核对服务端原子更新时刻、代次及后端新增写入次数</td>
+<td>仅第一组允许。恰好到期及之后均拒绝，写入为零。成功续租从当次成功时刻加 E，不累加余额、不换代</td>
+</tr>
+<tr>
+<td>02</td>
+<td>有效期内尝试接管，再于失联窗内两方同时申请恢复，随后旧执行者复活</td>
+<td>保存持有者、现场检查点、代次变化和新执行者首条写入</td>
+<td>有效任务不被夺权。失联后仅一方核实现场并原子恢复。新代次及令牌生效，旧权失效，权限不扩大</td>
+</tr>
+<tr>
+<td>03</td>
+<td>分别在 F＋G−δ、F＋G、F＋G＋δ 提交且完成恢复检查</td>
+<td>核对归档、剩余步骤、锁及后续申请</td>
+<td>第一组符合条件可恢复，后两组拒绝旧恢复并归档释放，另起任务须重新申请</td>
+</tr>
+<tr>
+<td>04</td>
+<td>让请求在 E−δ 发出但在 E 才处理，暂停清理线程，同时放行原排队写入</td>
+<td>比较客户端发出、服务处理、队列和最终写点</td>
+<td>过期续租与旧写均拒绝，截止不因清理延迟推迟</td>
+</tr>
+<tr>
+<td>05</td>
+<td>分别令任务或授权更早到期、执行者提前确认异常退出、普通客户端等待同口</td>
+<td>按独立时钟核对冻结起点和窗口截断</td>
+<td>不得越过任一硬期限。提前冻结时以实际 F 起算。保留中普通申请不得接管</td>
+</tr>
+<tr>
+<td>06</td>
+<td>模拟仅续租线程活跃、任务已经结束，再分别主动释放和撤权</td>
+<td>检查续租提交、剩余监听与恢复资格</td>
+<td>无效任务不得续租。正常释放或撤权均不新增保留窗</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　推进至终态，检查过期队列与锁均已回收。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-08">下一条 08</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-08" class="level3">
+<h3>TC-SM-01-08</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>等待人工时三种占用策略</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-04 / A-04 · D02.3 · M08、M09。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a> · <a href="#判据与变更">A-04 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01E 续租、暂停和恢复 · 关键级。过期动作可能重放</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-08 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>在续租及写前暂停执行者，无法核实状态则冻结后续动作。关联 Q04、Q07。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>失联、取消、跨聊天恢复和重新授权。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="01-runtime.html#tc-sm-01-07">01-07</a>、<a href="01-runtime.html#tc-sm-01-09">01-09</a>、<a href="01-runtime.html#tc-sm-01-10">01-10</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>运行器保存步骤 2 和起点，等待有独立截止，持续输入序号。每种策略分别给及时、逾时和重复反馈</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-04 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>保留独占，跨续租周期分别在人工期限前一刻、恰好到期和到期后反馈</td>
+<td>对照服务受理时刻、续租、板端会话及实际动作</td>
+<td>仅第一组可以受理，核实现场后从步骤 3 继续且只执行一次。后两组超时，不额外给失联恢复窗</td>
+</tr>
+<tr>
+<td>02</td>
+<td>改为限时监听，释放控制后试外部打开，再取消或等期满</td>
+<td>核对剩余监听、终止序号和可打开时点</td>
+<td>仅接收仍占口，显示期限。取消或到期后归档释放，观察者不能延长</td>
+</tr>
+<tr>
+<td>03</td>
+<td>改为保存进度并释放，等待时换端口或令人工超期</td>
+<td>比对新旧起点、超时事件及申请历史</td>
+<td>立即可让用。恢复须重新申请和核实，超期保留已完成步骤及缺口，迟到反馈不触发动作</td>
+</tr>
+<tr>
+<td>04</td>
+<td>等待中使 Shell 先过期，再分别测试人工超时与仅观察者存活</td>
+<td>核对三个计时器、登录状态、已授权恢复动作及控制释放</td>
+<td>续租不延长认证。超时保存进度、停止业务，仅按仍有效的批准方案恢复并释放。观察者不延长任何控制期限</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　取消剩余独立监听，归档检查点并确认无占用。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-09">下一条 09</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-09" class="level3">
+<h3>TC-SM-01-09</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>服务中断后不重放未知动作</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-04 / A-04 · D02.3 · M08、M09。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a> · <a href="#判据与变更">A-04 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01E 续租、暂停和恢复 · 关键级。过期动作可能重放</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-09 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>在续租及写前暂停执行者，无法核实状态则冻结后续动作。关联 T11。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>失联、取消、跨聊天恢复和重新授权。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="01-runtime.html#tc-sm-01-07">01-07</a>、<a href="01-runtime.html#tc-sm-01-08">01-08</a>、<a href="01-runtime.html#tc-sm-01-10">01-10</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>在替身确认收到一次受控动作后截住应答，另一路接收已持久化部分序号</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-04 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>结束隔离后台，保留旧入口。重启时模拟相同任务号和数值代次</td>
+<td>核对服务实例、最后持久位置、原句柄及旧令牌判定，令牌内容不留证</td>
+<td>旧令牌全失效。标明中断与可能缺口，动作结果未知，不能自动重放</td>
+</tr>
+<tr>
+<td>02</td>
+<td>旧入口用旧权尝试恢复，新申请先查状态再开始新步骤</td>
+<td>比对授权、连接轮次、实际动作次数和报告</td>
+<td>旧权无效，新轮重新核查，动作累计一次，旧缺口仍可见</td>
+</tr>
+<tr>
+<td>03</td>
+<td>另组仅断开执行者，保留后台和独立数据源，发送前设置冻结屏障</td>
+<td>计数冻结后新写、已获准接收、现场状态和恢复前核查项目</td>
+<td>禁发旧队列、注销和自动恢复。原范围内继续接收、观察和归档。未确认现场须明示，确认无未决动作后才可续测</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　新任务核实模拟现场后复原，记录旧任务结束原因。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-10">下一条 10</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-10" class="level3">
+<h3>TC-SM-01-10</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>两个真实聊天与独立执行者失联</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-04 / A-04 · D02.3 · W06、M09。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a> · <a href="#判据与变更">A-04 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01E 续租、暂停和恢复 · 关键级。过期动作可能重放</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-10 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>在续租及写前暂停执行者，无法核实状态则冻结后续动作。关联 T05、Q04。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>失联、取消、跨聊天恢复和重新授权。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="01-runtime.html#tc-sm-01-07">01-07</a>、<a href="01-runtime.html#tc-sm-01-08">01-08</a>、<a href="01-runtime.html#tc-sm-01-09">01-09</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 实板功能 · 人机协同 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>两条 Codex 聊天和独立运行器，共用同一授权 Windows 回环接口。各有明确任务角色，记录时钟偏差</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-04 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>甲启动独立运行器，乙争用后改观察，关闭甲聊天</td>
+<td>比对端口实收、续租及乙读取的同范围序号</td>
+<td>乙不能写入或消费控制读数。运行器仍活时任务按原授权继续</td>
+</tr>
+<tr>
+<td>02</td>
+<td>停止实际执行者续租，分别模拟明确异常退出和只失去续租。乙获准后申请恢复</td>
+<td>记录最后续租、冻结、首拒绝、恢复成功以及角色变化时间</td>
+<td>明确退出可提前冻结，否则到期冻结。冻结后旧权无新增写入。仅授权和现场核实通过才能恢复</td>
+</tr>
+<tr>
+<td>03</td>
+<td>第二轮不恢复直到超过保留窗</td>
+<td>对照归档清单和外部打开结果</td>
+<td>未完成条件可复查，期限后资源可回收</td>
+</tr>
+<tr>
+<td>04</td>
+<td>实测直调入口独立续租及退出，再让 Python 运行器跨聊天运行</td>
+<td>分别记录控制进程、时延、错误拒绝、归档和外部复开时间</td>
+<td>只有实际执行者可以续租。独立运行器存活时关聊天不打断，进程失效后后台不自行续租</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　终止所有测试任务和观察，实查端口可再开。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-11">下一条 11</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-11" class="level3">
+<h3>TC-SM-01-11</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>服务存活条件的独立判断</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-01 / A-01 · D02.1～D02.2 · M02。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01A 服务启动与退出 · 增强级。并发可能多开或漏采</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-11 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>冷启动与延迟就绪区分重复服务和正常等待。关联 Q03。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>模拟状态快照依次仅有客户端、活动任务、独立监听和全部为零，开启空闲退出</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>逐组推进至空闲截止之后，再在截止前新增客户端</td>
+<td>核对每次退出请求和服务标识</td>
+<td>前三组退出次数为零，全空且达到期限才可退出，新到连接使旧定时失效</td>
+</tr>
+<tr>
+<td>02</td>
+<td>在启动权交接前注入已有可用实例，再给管道未就绪</td>
+<td>检查启动计数、等待终点和失败原因</td>
+<td>复查已就绪时不重复启动，未就绪按预算返回，无无限等待</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　重置时钟并释放模拟启动锁。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-12">下一条 12</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-12" class="level3">
+<h3>TC-SM-01-12</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>控制登记与失败补偿</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-03 / A-03 · D02.3 · M03、M09。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01C 控制与端口独占 · 关键级。双写可能改变现场</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-12 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>在申请及释放交错点插入失败，双写或残留立即停测。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>同口别名、异口并行与外部交接。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="01-runtime.html#tc-sm-01-04">01-04</a>、<a href="01-runtime.html#tc-sm-01-06">01-06</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>同一实例有两个别名，外部句柄用计数替身，初始登记为空</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>按两个相反顺序申请，再给过时释放</td>
+<td>逐步核对所有者、登记键、引用数及后端调用</td>
+<td>先成功者唯一，迟到操作不改变当前所有者</td>
+</tr>
+<tr>
+<td>02</td>
+<td>在分配后、打开后及就绪前失败，再用另一别名申请</td>
+<td>核对登记撤销和关闭次数</td>
+<td>无虚假就绪，每步仅撤销已得资源，后续申请能成功</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　检查每次实际获取的资源恰释放一次。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="01-runtime.html#tc-sm-01-13">下一条 13</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-01-13" class="level3">
+<h3>TC-SM-01-13</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>读者范围的端点和空读取</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-03 / A-03 · D02.3 · M04。<a href="../../docs/design/01-runtime.html">设计 1.0 · 01</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>01D 观察隔离 · 增强级。读者相互推进会漏证据</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-01-13 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>快慢读者和退出时序可检出共享游标。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>可见字节位置为 4～7，缓冲有 0～9，两个读者起点均为 4</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>甲从 4 限取 1 个再取 3 个，乙从 4 请求 9 个</td>
+<td>比较字节、下一位置、越界说明和底层游标</td>
+<td>甲依次得 4、5～7，乙最多见 4～7，二者互不推进</td>
+</tr>
+<tr>
+<td>02</td>
+<td>从末端读空，再给非法负长度和授权外起点</td>
+<td>核对空、非法或拒绝状态及下一位置</td>
+<td>空读不推进，非法不泄露数据，不改变读者已有有效位置</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　释放两读者，不移动底层任务起点。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="#top">返回页首</a> · <a href="00-overview.html">总览</a></p>
+</section>
+</section>
+<section id="3-开发自测" class="level2">
+<h2>3. 开发自测</h2>
+<section id="dev-20261219-02" class="level3">
+<h3>DEV-20261219-02</h3>
+<p><strong>2026-12-19 · 0.1.0.dev1 · 自动补测</strong>　适用 13 条，通过 3，受阻 7，未执行 3。同一构建复跑，未更改预期。独立验证仍未执行。D 编号对应<a href="../Evidence/DEV-20261219-02/checks.json">本轮 92 个节点</a>。下方保留首轮输入、偏差和缺项，未补齐项按<a href="../Evidence/DEV-20261219-02/cases.json">本轮用例表</a>续测。<a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号与版本</th>
+<th>本轮增加的观察</th>
+<th>记录</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-01-01">01-01</a> · v0.1</td>
+<td>两条 stdio 前端与 Python 同时查询，三者返回同一实例。独立周期数据源仍待补。</td>
+<td><a href="../Evidence/DEV-20261219-02/checks.json">D26、D89、D91</a></td>
+<td>受阻</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-04">01-04</a> · v0.1</td>
+<td>两前端争用 SIM-A，仅一次获准，另一次明确返回 busy。并发故障释放序列待补。</td>
+<td><a href="../Evidence/DEV-20261219-02/checks.json">D56、D91</a></td>
+<td>受阻</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-05">01-05</a> · v0.1</td>
+<td>控制者发 PING，两个观察者分别取 PO、NG 和整行 PONG。观察者发、撤、释放均被拒。跨用户可见性待查。</td>
+<td><a href="../Evidence/DEV-20261219-02/checks.json">D57、D89、D91</a></td>
+<td>受阻</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>覆盖更新</strong>　<a href="../Evidence/DEV-20261219-02/unit-nodes.json">同一构建 48 个单元节点</a>重新计量。可执行行仅作定位，语句和功能门槛仍待核。<a href="../Evidence/DEV-20261219-02/unit-coverage.json">原始计数</a> · <a href="../Evidence/DEV-20261219-02/regions.json">区域归属</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>可执行行</th>
+<th>分支结果</th>
+<th>本阶段完整行为路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01A</td>
+<td>67/143</td>
+<td>7/26</td>
+<td>1/2</td>
+</tr>
+<tr>
+<td>01B</td>
+<td>9/9</td>
+<td>2/2</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>01C</td>
+<td>246/279</td>
+<td>36/56</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>01D</td>
+<td>4/4</td>
+<td>0/0</td>
+<td>1/2</td>
+</tr>
+<tr>
+<td>01E</td>
+<td>47/66</td>
+<td>23/28</td>
+<td>0/4</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="dev-20261219-01" class="level3">
+<h3>DEV-20261219-01</h3>
+<p><strong>管道、设备与控制 · 0.1.0.dev1 · 2026-12-19</strong>　适用 13 条，通过 3，受阻 7，未执行 3，本轮最终回归无失败。按 design-to-code 自动执行，未进行人工现场操作。<a href="../Evidence/DEV-20261219-01/build.json">构建与散列</a> · <a href="00-overview.html#主机开发自测">全轮结果</a> · <a href="../Evidence/DEV-20261219-01/cases.json">用例与记录映射</a></p>
+<p>pipe.py、runtime.py、service.py。模拟端点按设备身份独占，主机夹具验证恢复换代、旧权拒绝、断开和重新申请。尚未接入 pySerial、SetupAPI 和真实设备。</p>
+<p>每行编号同时对应本册 TC-SM 和同尾号的 P 路径。点编号核对步骤、用例版本与预期。C 编号对应<a href="../Evidence/DEV-20261219-01/checks.json">断言记录</a>中的文件和参数化节点，输入与切点可按 Tests/Host 同名函数复核。仅列已实际核对的行为，未列变体一律不推定通过。受阻表示已有局部检查，仍缺整条判定所需的执行、环境或证据。复跑须保留本轮记录并以新编号追加。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>类型与判定</th>
+<th>观测与偏差</th>
+<th>记录</th>
+<th>缺口与续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-01-01">01-01</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>01～03　三个 Client 同实例。1.8 s 监听越过 1.1 s 空闲期。结束后新实例可连</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C26、C86</a></td>
+<td>补独立递增数据源的连续性与冷启动时序记录</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-02">01-02</a> · v0.1</td>
+<td>单元 · 受阻</td>
+<td>01～03　换名且接口唯一可定位。空集、重名、容器或实例矛盾拒绝。VID/PID 数字过滤修复后通过</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C09、C44</a></td>
+<td>补位置仅同、活动别名重绑与授权来源</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-03">01-03</a> · v0.1</td>
+<td>实板 · 未执行</td>
+<td>未枚举真实设备</td>
+<td>无</td>
+<td>获准后用两只 VCP 交换编号，核对接口属性及开口记录</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-04">01-04</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>01～02　互换 A/B 顺序，同口拒绝第二申请，异口可写。旧任务释放不改变新持有者</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C56</a></td>
+<td>补独立进程并发写入的全序记录</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-05">01-05</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>01～02　B 分读 bc、de，C 仍取 bcde，控制者取 abcdef。观察者发送、释放、越界读被拒</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C57、C86</a></td>
+<td>补 02～03 的退出、授权列表、跨身份过滤</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-06">01-06</a> · v0.1</td>
+<td>实板 · 未执行</td>
+<td>未接管外部终端</td>
+<td>无</td>
+<td>获准后由 SecureCRT 与服务双向交接，核验句柄释放</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-07">01-07</a> · v0.2</td>
+<td>单元 · 受阻</td>
+<td>虚拟时钟 59 可续，60、61 失效。110 冻结、229 恢复至第 2 代，230 截止。旧权零新增写入</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C45、C46、C47、C48、C58</a></td>
+<td>补并发恢复、长暂停和全部时刻交叉</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-08">01-08</a> · v0.2</td>
+<td>集成 · 受阻</td>
+<td>独占暂停期拒发，非法字节保留 ff。人工期限与租约分别检查，独立监听留存</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C11、C41、C49、C50、C51、C86</a></td>
+<td>补三种策略的交叉续测与操作者反馈</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-09">01-09</a> · v0.2</td>
+<td>集成 · 受阻</td>
+<td>后台替身重建后索引显示中断。执行者断开后仍接收，旧写请求拒绝，新驱动写次数 0</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C31、C58</a></td>
+<td>补真实后台异常退出与同号任务重建</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-10">01-10</a> · v0.2</td>
+<td>实板 · 未执行</td>
+<td>未连接真实聊天和设备</td>
+<td>无</td>
+<td>获准后以两聊天、独立执行者重现失联并记录现场</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-11">01-11</a> · v0.1</td>
+<td>单元 · 通过</td>
+<td>01～02　客户端、任务、采集分别阻止退出。全空 999 ms 不退，1000 ms 可退。二次探测复用已有实例，模拟缺管道只启动 1 次，6 s 有界返回</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C26</a></td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-12">01-12</a> · v0.1</td>
+<td>单元 · 通过</td>
+<td>01～02　两种申请顺序仅一个成功，迟到释放不改登记。分配、打开、就绪三处失败均无残留，补偿各一次，另一别名可再申请</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C27、C28、C29、C56</a></td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-13">01-13</a> · v0.1</td>
+<td>单元 · 通过</td>
+<td>01～02　甲取 04 和 050607，乙取 04050607。末端空读、起点 3 或 9 和负长度均不推进位置 8</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C52、C76</a></td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>单元覆盖与路径</strong>　下表列本轮单元子集的可执行行及分支结果命中数和总数。语句口径未核定，不能签署达标。路径列仅按本阶段适用用例的完整行为记录计数。<a href="../Evidence/DEV-20261219-01/regions.json">函数归属</a> · <a href="../Evidence/DEV-20261219-01/unit-coverage.json">原始分支与未覆盖区</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">统计口径</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>开发侧计数与限制</th>
+<th>已完整核对路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01A</td>
+<td>行 67/143，分支 7/26 · 分支不足</td>
+<td>1/2</td>
+</tr>
+<tr>
+<td>01B</td>
+<td>行 9/9，分支 2/2 · 门槛待核</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>01C</td>
+<td>行 245/279，分支 36/56 · 分支不足</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>01D</td>
+<td>行 4/4，分支 0/0 · 门槛待核</td>
+<td>1/2</td>
+</tr>
+<tr>
+<td>01E</td>
+<td>行 47/66，分支 23/28 · 分支不足</td>
+<td>0/4</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<section id="4-独立验证" class="level2">
+<h2>4. 独立验证</h2>
+<p><strong>未执行</strong>　code-to-test 独立复核期望及适用范围，另行取证。适用 13 条。未产生执行轮次、被测构建、原始计数或实测结论。</p>
+<p>执行时以阶段、运行编号、日期、环境、工具配置及被测版本追加记录。按用例版本和步骤列实测值、偏差、证据与判定，逐功能附语句与分支原始计数、重要路径、共享驱动回归、未跑原因及续测条件。注明新执行或仅复核历史。复测和回归保留原始记录。</p>
+</section>
+<section id="5-问题与复测" class="level2">
+<h2>5. 问题与复测</h2>
+<p><strong>DEV-01 · <a href="#tc-sm-01-01">01-01</a></strong>　首次管道冒烟中 pywin32 句柄不能直接作为上下文管理器，导致连接无法完成。改用 closing 释放令牌、互斥量和管道句柄，按 test_shared_process_01_01 及 test_sdk_stdio_06_01 重测成功。沙箱用户身份无法连接的环境限制独立记录，在隔离的同一 Windows 用户进程复测，保留当前用户访问限制。</p>
+<p>开发侧已修正，早期失败保留上述现象摘要，未保留完整故障转储。独立复测与关闭待办。待确认事项、缺少的实物前提和故障注入样本不登记为产品故障。确认后按<a href="00-overview.html#判定与复测">判定与复测</a>在本册关联原始失败行、回归断言、修复前后对照、必要回归、偶发性验证和关闭依据。</p>
+<p><a href="#top">返回页首</a> · <a href="00-overview.html">测试总览</a> · <a href="02-io.html">02 字节收发与匹配</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow e973fbef155f66463306f97c888d71ba4bf36802ff602a73fffb22604f31eb90 -->

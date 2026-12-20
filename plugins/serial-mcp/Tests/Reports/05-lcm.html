@@ -1,0 +1,1712 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="7fa1b143c02f7d082e965cc236cf34331cae79a901df10710d1aa090cc005fe5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>Serial MCP 05 LCM 场景联调测试报告 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="05-lcm.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#1-范围与结论">1. 范围与结论</a>
+<a href="#2-测试用例">2. 测试用例</a>
+<a href="#3-开发自测">3. 开发自测</a>
+<a href="#4-独立验证">4. 独立验证</a>
+<a href="#5-问题与复测">5. 问题与复测</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="serial-mcp-05-lcm-场景联调测试报告" class="level1">
+<h1>Serial MCP 05 LCM 场景联调测试报告</h1>
+<p><strong>报告 v0.2 · 目标 v0.1.0 · 2026-12-19 · 用例评审通过</strong></p>
+<p><a href="00-overview.html">测试总览</a> · <a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/05-lcm.html">设计 1.0 · 05</a> · <a href="../../docs/PRD.html#四层验收">四层验收</a></p>
+<blockquote>
+<p>Shell 是首版实板必验。拨码和灯测分别登记协同机制及板端证据。模拟结果只能说明流程行为。</p>
+</blockquote>
+<section id="1-范围与结论" class="level2">
+<h2>1. 范围与结论</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>基线</th>
+<th>本轮说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求与设计</td>
+<td><a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/05-lcm.html">设计 1.0 · 05</a> · D01、D02、D02.1、D05 · P6、P7。用户已确认需求与技术设计，沿用原编号，版本见第 2 节。</td>
+</tr>
+<tr>
+<td>验证范围</td>
+<td><b class="key">R-13</b> / A-13、R-14 / A-14。共 11 条，4 条单元、4 条集成、3 条实板功能（含 2 条条件扩展）。</td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>构建、启动和会话为关键级，心跳与恢复为关键级，拨码采集与人工反馈为增强级，双灯观察和复原为关键级。首版定级依据见下表。</td>
+</tr>
+<tr>
+<td>评审与覆盖</td>
+<td>设计完整 1/2，已评审覆盖 1/2。11 条均已评审通过。<a href="00-overview.html#覆盖口径">覆盖口径</a>。</td>
+</tr>
+<tr>
+<td>实际结论</td>
+<td><a href="#3-开发自测">开发自测</a> · 适用 11 条，通过 2，受阻 6，未执行 3。无本册整体验收结论。独立验证未执行。</td>
+</tr>
+<tr>
+<td>当前风险</td>
+<td><b class="key">A-13</b> 行为已确认。专用启动信息、外部事件时钟、唯一构建及诊断账户待联调。正式启动时限、采样有效区间和容差待 T02、T08、Q13 实板验证。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>实板前提</strong>　Windows、AFP-LCM V1.0、STM32H533VET6。STLINK-V3MINIE 以四线 SWD 连接，不接 NRST，下载与软件复位由外部流程完成。VCP 单独接 J3 的 USART6，核对 TX/RX 和参考地。COM5 只是既有工位示例。先复核实际端口、供电、台架许可、接线和恢复责任。诊断登录使用已核实的 Application 与本机别名。按外部清单核对预设、源码与未提交改动、产物、板型、唯一构建标识及时间。串口工具不编译、不下载。未获许可不得操作实物。</p>
+<p><strong>取证边界</strong>　S01～S12 必须在同一实板验证轮完成。当前固件心跳周期为 100 ms。采样间隔和容差见本册候选表。Shell 约五分钟无输入可能失效，不能靠续租延长认证。拨码和灯测的模拟协同必测，实板扩展另记。SW2 位置 1～4 分别为 PD15～PD12，闭合权重 1、2、4、8。LED1 运行灯、LED2 故障灯均为绿色。仪器记录型号、校准、通道、量程与阈值（V）、触发点、采样率、时间偏差（ms）、电平极性及观察人，按已批准板级资料选择，不猜阈值。</p>
+<p><strong>拨码编号</strong>　PRD 中拨码推演 D01～D03 对应 <a href="#tc-sm-05-06">05-06</a> 和 <a href="#tc-sm-05-07">05-07</a>，D04～D05 对应 <a href="#tc-sm-05-08">05-08</a>，D06～D08 对应 <a href="#tc-sm-05-07">05-07</a> 异常行。SW-00～SW-15 专指输入组合。</p>
+<p><strong>原项目衔接</strong>　LCM 的 <code>docs/Test/</code> 总览与 LED 报告沿用原编号。设计快照中 TC-01-01～07 已评审，执行 0/7。此处 TC-SM 仅覆盖串口联调和协同。实测前复核最新板级资料，不为底层用例强加 Shell 入口。</p>
+</section>
+<section id="2-测试用例" class="level2">
+<h2>2. 测试用例</h2>
+<p><strong>评审记录</strong>　2026-12-19，v0.1 首稿提交时待评审，未执行。用户已确认 A-13 的启动、构建、心跳与收尾规则，本轮据此修订 5 条。<a href="05-lcm.html#tc-sm-05-01">05-01</a>、<a href="05-lcm.html#tc-sm-05-02">05-02</a>、<a href="05-lcm.html#tc-sm-05-03">05-03</a>、<a href="05-lcm.html#tc-sm-05-04">05-04</a>、<a href="05-lcm.html#tc-sm-05-05">05-05</a> 升为 v0.2，其余用例沿用 v0.1。2026-12-19 用户整体评审通过本册全部现行用例与覆盖分析。候选参数待实测冻结。开发与自测仅授权无实板部分。用例评审时无已确认缺陷。</p>
+<p><strong>本轮变化</strong>　将原启动关联和计数推进要求细化到最终复位、专用启动行、独立构建清单和同次启动的两条心跳。保留 S01～S12 步骤号。 <a href="00-overview.html#1-优先处理事项">返回四项汇总</a> · <a href="00-overview.html#覆盖口径">覆盖口径</a></p>
+<section id="判据与变更" class="level4">
+<h4>判据与变更</h4>
+<p><strong>已确认的行为</strong></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>判断</th>
+<th>必须同时取得的证据</th>
+<th>反例与判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本次启动</td>
+<td>首次可能复位的连接前已监听并标记。下载与校验成功，能界定最终软件复位动作，并在其后收到本次应用专用启动信息及新 <code>login:</code>。</td>
+<td>预检复位、旧提示、注销或超时后登录均不算。启动信息可早于烧录结果返回，按动作时间与接收顺序归属。缺口、时钟无法对齐、多次无解释启动均不能通过。</td>
+</tr>
+<tr>
+<td>构建归属</td>
+<td>构建方为每次新构建分配唯一 <code>LCM_FW_VERSION</code>，清单绑定预设、提交、工作区改动、产物标识及文件校验值。重复下载同一产物沿用原编号。核对本次下载产物和本次 <code>version</code> 的 board、hw、fw。</td>
+<td>确证任一不符为失败。<code>development</code> 或无清单时归属受阻。缺字段、冲突、错误结束行保留协议异常。单独的版本名、Git 提交或新启动不能证明构建一致。</td>
+</tr>
+<tr>
+<td>有效采样</td>
+<td>同一启动和认证会话，单命令串行。每条 <code>diag</code> 有独立请求、回显、唯一有效心跳、完整结束行、提示符与时间范围。首条完整结束后再等待采样间隔。</td>
+<td>重启、断线、重登录、未决命令、缺口、迟到或重复引用使该对无效。恢复同步后另开采样记录，原超时保留。</td>
+</tr>
+<tr>
+<td>计数推进</td>
+<td>心跳为 32 位无符号量，0～4 294 967 295。按模 2³² 的前向差计算。用实际间隔和计数周期核对增长范围。</td>
+<td>无推进且观测条件充分为失败。回绕还要证明同一启动，不能仅凭模差排除复位。正式周期精度另测。</td>
+</tr>
+<tr>
+<td>收尾</td>
+<td>同轮完整 S01～S12 的构建、时序、诊断、注销和释放证据均满足。</td>
+<td>先核实授权，失效时不得补发注销或恢复指令。异常、退出和现场未复原情况各自保留。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现有条件</strong>　专用启动行只随应用初始化发出一次，格式由 LCM 协议确定，<code>LCM BOOT</code> 是示例。Boot ID 预留，首版不强制。原固件若只有 <code>login:</code>，仅可用于联调，S04 启动归属待核。凭据发送前先核实工位、模式及本次交接，禁止用登录后的 <code>version</code> 倒推发密前的信任。</p>
+</section>
+<section id="候选参数与采样方法" class="level4">
+<h4>候选参数与采样方法</h4>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>量</th>
+<th>候选起点，待实板验证</th>
+<th>记录方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>启动等待</td>
+<td>从最终软件复位动作开始计 5 s</td>
+<td>记录复位前后、专用行首末、登录提示及外部结果返回时间。单列认证耗时与异常，不能把通用首响应预算当作启动门槛。</td>
+</tr>
+<tr>
+<td>两次诊断</td>
+<td>首次完整响应结束后等 1000 ms 再发第二次，取值间隔候选 0.8～1.5 s</td>
+<td>单调时钟分别记录请求开始与对应心跳行接收完成。保留完整响应的结束时刻、排队及调度延迟。</td>
+</tr>
+<tr>
+<td>计数容差</td>
+<td>按当前固件 100 ms 周期，候选理论增量上下各 2 个计数</td>
+<td>在正常和高负载下分别测量，保留全部原始计数与时间。只因超候选范围的样本列异常待核，不直接定产品失败。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本稿建议的取值区间算法，待整体评审</strong>　对每次读取，以发起实际写入为最早可能取值时刻，以收到目标心跳行末为最晚可能时刻。两次取值间隔的下界为第二次最早减第一次最晚，上界为第二次最晚减第一次最早。将可确定的测量误差向外计入。不能确认间隔有效时，该对不得放行。按上下界分别除以周期，再向两侧扩展冻结容差，保留区间内整数。精确间隔 0.8、1.0、1.2、1.5 s 的候选对照分别为 6～10、8～12、10～14、13～17。主机用这些固定向量检验计算，实板按获批版本判断。</p>
+<p><strong>执行交接</strong>　通用工具提供收发事实和事件范围，LCM 适配层识别启动与协议，运行器依据外部清单和已评审版本判定。启动时间或增量分布不足以冻结时保留待验证，禁止降低必验要求。</p>
+</section>
+<section id="功能与覆盖" class="level4">
+<h4>功能与覆盖</h4>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>需求与设计</th>
+<th>功能与验收场景</th>
+<th>深度与依据</th>
+<th>用例编号与版本</th>
+<th>覆盖与评审</th>
+<th>缺口及依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="key">R-13</b> / A-13 · D02、D05</td>
+<td>05A 构建、启动和会话</td>
+<td>关键级。把旧应用误认成新固件</td>
+<td>v0.2 · <a href="05-lcm.html#tc-sm-05-01">05-01</a>、<a href="05-lcm.html#tc-sm-05-02">05-02</a>、<a href="05-lcm.html#tc-sm-05-03">05-03</a></td>
+<td>部分覆盖，用例评审通过</td>
+<td><b class="key">A-13</b> 行为已确认。专用启动信息、外部事件时钟、唯一构建及诊断账户待联调。正式启动时限、采样有效区间和容差待 T02、T08、Q13 实板验证。</td>
+</tr>
+<tr>
+<td><b class="key">R-13</b> / A-13 · D02、D05</td>
+<td>05B 心跳与恢复</td>
+<td>关键级。错误配对会掩盖停机</td>
+<td>v0.2 · <a href="05-lcm.html#tc-sm-05-04">05-04</a>、<a href="05-lcm.html#tc-sm-05-05">05-05</a></td>
+<td>部分覆盖，用例评审通过</td>
+<td><b class="key">A-13</b> 行为已确认。专用启动信息、外部事件时钟、唯一构建及诊断账户待联调。正式启动时限、采样有效区间和容差待 T02、T08、Q13 实板验证。</td>
+</tr>
+<tr>
+<td><b class="key">R-14</b> / A-14 · D02.3、D05</td>
+<td>05C 拨码采集与人工反馈</td>
+<td>增强级。反馈代替读数会误判设置</td>
+<td>v0.1 · <a href="05-lcm.html#tc-sm-05-06">TC-SM-05-06</a>、<a href="05-lcm.html#tc-sm-05-07">TC-SM-05-07</a>、<a href="05-lcm.html#tc-sm-05-08">TC-SM-05-08</a></td>
+<td>设计完整，用例评审通过</td>
+<td>判据已列，实测待取证</td>
+</tr>
+<tr>
+<td><b class="key">R-14</b> / A-14 · D02.3、D05</td>
+<td>05D 双灯观察和复原</td>
+<td>关键级。错误输出或未恢复可能被忽略</td>
+<td>v0.1 · <a href="05-lcm.html#tc-sm-05-09">TC-SM-05-09</a>、<a href="05-lcm.html#tc-sm-05-10">TC-SM-05-10</a>、<a href="05-lcm.html#tc-sm-05-11">TC-SM-05-11</a></td>
+<td>设计完整，用例评审通过</td>
+<td>判据已列，实测待取证</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>单元统计计划</strong>　对自研逻辑逐功能核对。表中门槛来自 test-case-design 0.1.10。当前无实现计数，不能用整册平均值判定。共享部分见<a href="02-io.html#共享驱动与回归">共享驱动与回归</a>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能与等级</th>
+<th>统计范围</th>
+<th>语句下限</th>
+<th>分支下限</th>
+<th>主机用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05A 构建、启动和会话 · 关键级</td>
+<td>交接、角色、构建字段及状态机</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="05-lcm.html#tc-sm-05-03">TC-SM-05-03</a></td>
+</tr>
+<tr>
+<td>05B 心跳与恢复 · 关键级</td>
+<td>诊断解析、时序与收尾</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="05-lcm.html#tc-sm-05-04">TC-SM-05-04</a></td>
+</tr>
+<tr>
+<td>05C 拨码采集与人工反馈 · 增强级</td>
+<td>操作检查点、独立期望与启动关联</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="05-lcm.html#tc-sm-05-06">TC-SM-05-06</a></td>
+</tr>
+<tr>
+<td>05D 双灯观察和复原 · 关键级</td>
+<td>台架状态、观察比对及恢复限制</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="05-lcm.html#tc-sm-05-11">TC-SM-05-11</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>代码与排除</strong>　实现后将上述逻辑映射到文件、函数、配置与计数器。板端 GPIO、固件与实际光学状态由集成或实板证据验证。相关自研判断、转换、故障处理和补偿逻辑仍计入。第三方库与测试代码按统一口径排除。</p>
+</section>
+<section id="重要路径清单" class="level4">
+<h4>重要路径清单</h4>
+<p>P 与 TC-SM 采用相同尾号。下表列首个触发及核心断言，完整通过条件包括所链用例中的所有操作、异常及恢复要求。S、SW、E 为本册场景步骤或数据行标识。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>路径编号与功能</th>
+<th>触发条件</th>
+<th>核心断言与禁止项</th>
+<th>适用阶段与用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-05-01 · 本次 Application 下载后的完整 Shell 验证</td>
+<td>S01 枚举并解析工位绑定</td>
+<td>唯一目标且记录实际 COM，歧义即停</td>
+<td>两阶段 · <a href="05-lcm.html#tc-sm-05-01">TC-SM-05-01</a></td>
+</tr>
+<tr>
+<td>P-05-02 · 外部交接失败与伪启动</td>
+<td>延迟监听就绪，随后分别使下载、校验或最终复位失败。另以同一清单重复下载</td>
+<td>未就绪不放行依赖监听的流程。外部失败不能借旧应用补齐。同一镜像重下载沿用构建号但仍需独立启动证据</td>
+<td>两阶段 · <a href="05-lcm.html#tc-sm-05-02">TC-SM-05-02</a></td>
+</tr>
+<tr>
+<td>P-05-03 · 角色与构建标识反例</td>
+<td>依次去掉登录 OK、变更提示符顺序、删去角色内指令、展示角色外能力</td>
+<td>缺登录证据不能推进。缺命令或越权暴露记录偏差，不批准新增动作</td>
+<td>两阶段 · <a href="05-lcm.html#tc-sm-05-03">TC-SM-05-03</a></td>
+</tr>
+<tr>
+<td>P-05-04 · 两次心跳的有效性和歧义</td>
+<td>固定间隔 1 s，以 100 为基准依次读 110、109、111、100、101、500、99</td>
+<td>前三组正常。等值在可信有效条件下失败。加 1、加 400 和回退均不满足该向量，候选阈值单独越界不能直接定实板故障</td>
+<td>两阶段 · <a href="05-lcm.html#tc-sm-05-04">TC-SM-05-04</a></td>
+</tr>
+<tr>
+<td>P-05-05 · 认证过期与异常收尾</td>
+<td>人工等待期间返回 ERR SESSION_EXPIRED 和登录提示，再给迟到反馈</td>
+<td>仍有租约也不沿用旧登录。核实现场及授权后才重新认证，心跳重新成对采样</td>
+<td>两阶段 · <a href="05-lcm.html#tc-sm-05-05">TC-SM-05-05</a></td>
+</tr>
+<tr>
+<td>P-05-06 · SW2 十六组独立期望</td>
+<td>SW-00 输入 0000</td>
+<td>识别码为 0，地址可用性另判</td>
+<td>两阶段 · <a href="05-lcm.html#tc-sm-05-06">TC-SM-05-06</a></td>
+</tr>
+<tr>
+<td>P-05-07 · 拨码逐组暂停、比对和续测</td>
+<td>先标记再提示断电、按位设置、上电。分别给模拟设备读数 0、15、5</td>
+<td>每次仅提示当前行，三行独立比对。反馈只表示动作，完成后才推进</td>
+<td>两阶段 · <a href="05-lcm.html#tc-sm-05-07">TC-SM-05-07</a></td>
+</tr>
+<tr>
+<td>P-05-08 · SW2 实板上电采样与运行期保持</td>
+<td>每行先监听再断电设定，上电核实构建后取保存值</td>
+<td>按 SW-00～SW-15 分别为 0～15，端点不重复计数。无查询能力时仅报告已核实的启动证据，运行期保存值仍待验证</td>
+<td>两阶段 · <a href="05-lcm.html#tc-sm-05-08">TC-SM-05-08</a></td>
+</tr>
+<tr>
+<td>P-05-09 · 灯测中的回执、观察与恢复</td>
+<td>从双灭开始，提示观察两灯，模拟只亮 LED1，分别给仅 LED1、仅 LED2、双亮、双灭和无法确认</td>
+<td>仅首组满足目标，中间三组有偏差，无法确认保留待取证。单凭 OK 不判灯亮</td>
+<td>两阶段 · <a href="05-lcm.html#tc-sm-05-09">TC-SM-05-09</a></td>
+</tr>
+<tr>
+<td>P-05-10 · Shell-Bench 双灯实物交叉观察</td>
+<td>E1 同步观察 GPIO 初始化完成时刻</td>
+<td>LED1、LED2 分别灭、灭，电平按已核极性对应</td>
+<td>两阶段 · <a href="05-lcm.html#tc-sm-05-10">TC-SM-05-10</a></td>
+</tr>
+<tr>
+<td>P-05-11 · 双灯独立观察判定表</td>
+<td>输入双灭、仅 LED1、仅 LED2、双亮和未知，均给成功回执</td>
+<td>只有仅 LED1 一组满足。双亮检出未选灯变化，未知不能判通过</td>
+<td>两阶段 · <a href="05-lcm.html#tc-sm-05-11">TC-SM-05-11</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="tc-sm-05-01" class="level3">
+<h3>TC-SM-05-01</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>本次 Application 下载后的完整 Shell 验证</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-13 / A-13 · D02、D05 · S01、S02、S03、S04、S05、S06、S07、S08、S09、S10、S11、S12。<a href="../../docs/PRD.html#实板场景">场景判据</a> · <a href="#判据与变更">A-13 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>05A 构建、启动和会话 · 关键级。把旧应用误认成新固件</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-05-01 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>替换构建或中断外部流程，启动无据时禁止宣告成功。关联 T01、T02、T04、L01、L02、L03、L04、L10、L11、Q13。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>启动、登录、构建和异常退出。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="05-lcm.html#tc-sm-05-02">05-02</a>、<a href="05-lcm.html#tc-sm-05-03">05-03</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 实板功能 · 人机协同 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>满足本册实板前提。外部构建有唯一标识，已批准下载和本轮诊断会话，角色命令表独立提供，设备初态可恢复</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>同一实板轮次满足 S01～S12，证据完整且全部相关参数已获批。无专用启动依据、唯一构建或有效心跳对均不可放行。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-13 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>S01 枚举并解析工位绑定</td>
+<td>对照实物探针标签、接口号、Windows 与助手返回</td>
+<td>唯一目标且记录实际 COM，歧义即停</td>
+</tr>
+<tr>
+<td>02</td>
+<td>S02 申请控制并从另一入口试申请</td>
+<td>保存实际串口参数、占用和控制标识</td>
+<td>115200、8N1、无流控，第二控制者未获准</td>
+</tr>
+<tr>
+<td>03</td>
+<td>S03 在 ST-Link 首次连接或任何可能复位的动作前开始接收并标记</td>
+<td>对齐监听就绪、起点、外部预检和复位时间线</td>
+<td>仅一个物理读者。就绪和标记均早于首次可能复位的操作，预检启动与正式启动分列</td>
+</tr>
+<tr>
+<td>04</td>
+<td>S04 外部写入、校验并执行最终软件复位，持续收取专用启动信息</td>
+<td>核实下载清单、实际下载产物、复位前后时点、专用行和紧随的本轮登录提示</td>
+<td>三个外部动作有据。只采用可归属最终复位的一次启动，允许先收启动信息后收到下载结果。仅登录提示不能通过</td>
+</tr>
+<tr>
+<td>05</td>
+<td>S05 等 login:，本机代发账户，等 Password: 后本机代发口令</td>
+<td>记录脱敏状态、模式、独立 OK 行与 lcm&gt; 顺序</td>
+<td>受信工位的一次诊断登录成功，未知模式或异常回显立即停止</td>
+</tr>
+<tr>
+<td>06</td>
+<td>S06 执行 help</td>
+<td>按获批角色表逐项比对回显、命令列表、结束行和提示符</td>
+<td>角色内命令齐全，未授予额外权限，禁止通过真实越权动作探测</td>
+</tr>
+<tr>
+<td>07</td>
+<td>S07 执行 version 并与独立的本次构建清单逐项核对</td>
+<td>保留产物校验依据、板型、硬件版本、fw、独立 OK 行和提示符</td>
+<td>board=AFP-LCM-V10、hw=V1.0、fw 精确匹配本次唯一标识。已知不符记失败，默认值或缺清单不得通过</td>
+</tr>
+<tr>
+<td>08</td>
+<td>S08 发首条 diag，完整接收后才开始等待</td>
+<td>保存首次发送、回显、唯一心跳、完整 OK、提示符、单调时间和原始范围</td>
+<td>初值在 uint32 范围，响应完整、本轮可归属，无未决命令</td>
+</tr>
+<tr>
+<td>09</td>
+<td>S09 按本轮间隔另发 diag，按相同标准取得第二值</td>
+<td>记录两次独立的取值区间、实际等待、模差、容差、启动与会话连续性</td>
+<td>有效同轮样本正向推进，按冻结范围核对。跨复位或区间无法核实不配对，不要求固定加十</td>
+</tr>
+<tr>
+<td>10</td>
+<td>S10 核实台架恢复状态、会话及授权仍有效后 logout</td>
+<td>核对授权、成功结束行及新的 login:</td>
+<td>两者齐全才确认注销。失控或会话不明时不能擅自发送，记录未确认状态</td>
+</tr>
+<tr>
+<td>11</td>
+<td>S11 结束采集并释放，请授权外部工具验证可开</td>
+<td>比对监听终态、句柄及外部打开结果</td>
+<td>无剩余本轮占用，外部可打开后关闭</td>
+</tr>
+<tr>
+<td>12</td>
+<td>S12 归档并从报告倒查</td>
+<td>逐段查外部构建、产物、最终复位、启动、会话、两个心跳区间、原始异常和恢复状态</td>
+<td>本轮 S01～S12 证据齐备、入口可定位且无敏感内容。不得跨轮补齐</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　所有出口按当时权限处理 S10～S12，不能执行的动作写明原因。保留首个异常、设备未知项和清理结果。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="05-lcm.html#tc-sm-05-02">下一条 02</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-05-02" class="level3">
+<h3>TC-SM-05-02</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>外部交接失败与伪启动</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-13 / A-13 · D02、D05 · S03、S04、S05、S07、S11、S12、M07。<a href="../../docs/PRD.html#实板场景">场景判据</a> · <a href="#判据与变更">A-13 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>05A 构建、启动和会话 · 关键级。把旧应用误认成新固件</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-05-02 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>替换构建或中断外部流程，启动无据时禁止宣告成功。关联 T02、L01、L02、L03。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>启动、登录、构建和异常退出。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="05-lcm.html#tc-sm-05-01">05-01</a>、<a href="05-lcm.html#tc-sm-05-03">05-03</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>模拟下载方与可控串口，独立设置预检、下载、校验、最终复位和回调时刻。另用脱敏 S07 样本配旧清单离线复核。每组新任务。</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>正向与全部反例按表分开识别，异常路径保留外部证据且无违规取密。回放不计实板新轮次。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-13 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>延迟监听就绪，随后分别使下载、校验或最终复位失败。另以同一清单重复下载</td>
+<td>核对首次连接许可、原始阶段结果、产物号、启动窗口和取密次数</td>
+<td>未就绪不放行依赖监听的流程。外部失败不能借旧应用补齐。同一镜像重下载沿用构建号但仍需独立启动证据</td>
+</tr>
+<tr>
+<td>02</td>
+<td>先给预检复位的专用行，再分别只给旧 login:、注销、冷却结束或会话过期后的提示</td>
+<td>核对最终复位动作、专用行位置及登录次数</td>
+<td>均不能作为新启动，零敏感发送。旧固件缺少专用行标记联调受限，不能通过</td>
+</tr>
+<tr>
+<td>03</td>
+<td>软件复位时 VCP 分别持续在线、重枚举漏首段</td>
+<td>比较轮次、启动边界和缺口</td>
+<td>在线也重建应用会话。重枚举不拼旧残片，无法核实时从重新监听开始</td>
+</tr>
+<tr>
+<td>04</td>
+<td>在最终复位动作之后、外部结果返回前发一次有效启动行，再分别给重复启动、时钟失配及窗口缺口</td>
+<td>比对复位动作前后界、设备数据、结果到达时刻和缺口标志</td>
+<td>首组在外部成功确认后可关联，其余组暂停核实，不猜测启动归属</td>
+</tr>
+<tr>
+<td>05</td>
+<td>显式设置启动期限，用独立时钟在截止前、等于、晚于截止完成规定启动条件</td>
+<td>核对启动等待与认证分别计时，保留迟到事件</td>
+<td>仅截止前满足。其余按超时边界保留异常。未冻结时不以候选 5 s 直接判实板失败</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　保留外部各阶段结果、缺失边界和首次可续动作，收回授权。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="05-lcm.html#tc-sm-05-03">下一条 03</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-05-03" class="level3">
+<h3>TC-SM-05-03</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>角色与构建标识反例</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-13 / A-13 · D02、D05 · S05、S06、S07。<a href="../../docs/PRD.html#实板场景">场景判据</a> · <a href="#判据与变更">A-13 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>05A 构建、启动和会话 · 关键级。把旧应用误认成新固件</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-05-03 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>替换构建或中断外部流程，启动无据时禁止宣告成功。关联 L01、L04、L10、Q06。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>启动、登录、构建和异常退出。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="05-lcm.html#tc-sm-05-01">05-01</a>、<a href="05-lcm.html#tc-sm-05-02">05-02</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>独立表给出预期 AFP-LCM V1.0 和唯一测试标识 B42，诊断表提供应有命令与受限项。合成协议片段</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>合法字段与反例逐项可区分，缺失或矛盾时无伪成功，不因身份不明提升权限。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-13 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>依次去掉登录 OK、变更提示符顺序、删去角色内指令、展示角色外能力</td>
+<td>对照认证及命令表检查结果</td>
+<td>缺登录证据不能推进。缺命令或越权暴露记录偏差，不批准新增动作</td>
+</tr>
+<tr>
+<td>02</td>
+<td>预置 board=AFP-LCM-V10、hw=V1.0。分别给 B42、B41、错板型、错 hw、development、缺 fw、矛盾 fw、缺清单</td>
+<td>核对全部字段、清单绑定的镜像及结束行。错误组其余字段保持正确</td>
+<td>仅 B42 且全部相符可确认。旧版、错板型或硬件错误记失败。默认或缺清单受阻，缺字段和冲突留协议异常</td>
+</tr>
+<tr>
+<td>03</td>
+<td>在异步日志提供 B42 而本次响应为 B41</td>
+<td>对照请求边界和最终引用</td>
+<td>保持本次不符，不从日志提取替代值</td>
+</tr>
+<tr>
+<td>04</td>
+<td>固定同一提交号，给两次新构建不同产物与一份重下载记录。另将本轮镜像配旧清单</td>
+<td>核对唯一号、预设、工作区变更、镜像校验值和版本响应</td>
+<td>新构建各有编号，重下载沿用原编号。清单与镜像不符的受控反例须检出，不用提交号或旧版本代替</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　逐组丢弃模拟会话，核对未继续诊断的理由。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="05-lcm.html#tc-sm-05-04">下一条 04</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-05-04" class="level3">
+<h3>TC-SM-05-04</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>两次心跳的有效性和歧义</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-13 / A-13 · D02、D05 · S08、S09、M07。<a href="../../docs/PRD.html#实板场景">场景判据</a> · <a href="#判据与变更">A-13 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>05B 心跳与恢复 · 关键级。错误配对会掩盖停机</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-05-04 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>插入旧值或切换会话，无法证明同轮即停止配对。关联 Q07、Q13、L10。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>两次采样、会话超时和注销。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="05-lcm.html#tc-sm-05-05">05-05</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>同一模拟应用启动，两次独立请求带完整响应。输入为 32 位无符号值，测试向量指定周期 100 ms 和容差 2。单独复位异常组。</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐行核对模差、计时范围、证据归属与无效配对的拒绝原因。主机固定向量仅验证逻辑，正常与高负载的实板分布另取证。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-13 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>固定间隔 1 s，以 100 为基准依次读 110、109、111、100、101、500、99</td>
+<td>独立计算增量与是否落入本组测试带 8～12</td>
+<td>前三组正常。等值在可信有效条件下失败。加 1、加 400 和回退均不满足该向量，候选阈值单独越界不能直接定实板故障</td>
+</tr>
+<tr>
+<td>02</td>
+<td>分别重复引用首条、漏结束行、同窗两值、复位后变大、首次超时后迟到、重登录、断线或丢段</td>
+<td>核对原始区间、启动、认证、连接、同步状态和有效样本数</td>
+<td>各组均不能凑成一对。保留首次异常，重新核实后从首条另起采样，不盲发</td>
+</tr>
+<tr>
+<td>03</td>
+<td>同启动下分别给 4 294 967 290→4、4 294 967 295→9、4 294 967 295→0、1000→5，再给同样数值但插入重启</td>
+<td>独立复核模 2³² 的增量及时间带</td>
+<td>前两组加 10。最大值到零加 1，算术正确仍需时间判据。1000→5 的巨大增量不符合样例。重启或连续性不明一律不配对</td>
+</tr>
+<tr>
+<td>04</td>
+<td>精确间隔取 0.8、1.0、1.2、1.5 s，分别试上下界、下界减一、上界加一</td>
+<td>对照本册四组固定整数范围及实际观测单位</td>
+<td>区间两端命中，相邻越界检出。只验证计算，不能当作实板已冻结范围</td>
+</tr>
+<tr>
+<td>05</td>
+<td>使两次可能取值窗口分别为 0～20 和 1020～1050 ms，另令第二窗口扩大到 700～1800 ms</td>
+<td>独立核对最短、最长间隔及采样有效性</td>
+<td>前组间隔为 1000～1050 ms，按本稿算法候选整数为 8～12。后组无法证明采样间隔有效，留疑并另取一对</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　保存原读数、时刻及未满足判据，禁止丢弃反例。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="05-lcm.html#tc-sm-05-05">下一条 05</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-05-05" class="level3">
+<h3>TC-SM-05-05</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>认证过期与异常收尾</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-13 / A-13 · D02、D05 · S09、S10、S11、S12、M09。<a href="../../docs/PRD.html#实板场景">场景判据</a> · <a href="#判据与变更">A-13、A-04 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>05B 心跳与恢复 · 关键级。错误配对会掩盖停机</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-05-05 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>插入旧值或切换会话，无法证明同轮即停止配对。关联 L04。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>两次采样、会话超时和注销。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="05-lcm.html#tc-sm-05-04">05-04</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>运行器保持租约，模拟等待期内 Shell 认证独立超时，具备异常收尾记录</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-13、A-04 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>人工等待期间返回 ERR SESSION_EXPIRED 和登录提示，再给迟到反馈</td>
+<td>比对任务、认证及采样边界</td>
+<td>仍有租约也不沿用旧登录。核实现场及授权后才重新认证，心跳重新成对采样</td>
+</tr>
+<tr>
+<td>02</td>
+<td>分别令 logout 无成功行、无登录提示、断线或释放失败，另在注销前冻结控制权</td>
+<td>查原始失败、授权、实际发送、注销与释放的独立结果</td>
+<td>无充分证据不能声称已注销或释放。失效控制权下新增写入为零，未恢复现场须提示，首个异常不覆盖</td>
+</tr>
+<tr>
+<td>03</td>
+<td>另给注销成功但台架未恢复的样本</td>
+<td>核对设备状态证据和报告</td>
+<td>注销仅关闭会话，未恢复仍提示，不用释放结果抵消</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　确认释放与台架状态，无法确认的恢复交由现场处理。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="05-lcm.html#tc-sm-05-06">下一条 06</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-05-06" class="level3">
+<h3>TC-SM-05-06</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>SW2 十六组独立期望</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-14 / A-14 · D02.3、D05 · F04。<a href="../../docs/PRD.html#实板场景">场景判据</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>05C 拨码采集与人工反馈 · 增强级。反馈代替读数会误判设置</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-05-06 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>穷举位置、保持及过期反馈，核实采样来源。关联 L05、Q13。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>SW2 按 1～4 号从左到右，1 表示闭合。取独立批准的接线定义和本表常量，用项目编码逻辑或适配层输入映射为被测对象</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>SW-00 输入 0000</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 0，地址可用性另判</td>
+</tr>
+<tr>
+<td>02</td>
+<td>SW-01 输入 1000</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 1</td>
+</tr>
+<tr>
+<td>03</td>
+<td>SW-02 输入 0100</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 2</td>
+</tr>
+<tr>
+<td>04</td>
+<td>SW-03 输入 1100</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 3</td>
+</tr>
+<tr>
+<td>05</td>
+<td>SW-04 输入 0010</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 4</td>
+</tr>
+<tr>
+<td>06</td>
+<td>SW-05 输入 1010</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 5，仅 1、3 闭合</td>
+</tr>
+<tr>
+<td>07</td>
+<td>SW-06 输入 0110</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 6</td>
+</tr>
+<tr>
+<td>08</td>
+<td>SW-07 输入 1110</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 7</td>
+</tr>
+<tr>
+<td>09</td>
+<td>SW-08 输入 0001</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 8</td>
+</tr>
+<tr>
+<td>10</td>
+<td>SW-09 输入 1001</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 9</td>
+</tr>
+<tr>
+<td>11</td>
+<td>SW-10 输入 0101</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 10</td>
+</tr>
+<tr>
+<td>12</td>
+<td>SW-11 输入 1101</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 11</td>
+</tr>
+<tr>
+<td>13</td>
+<td>SW-12 输入 0011</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 12</td>
+</tr>
+<tr>
+<td>14</td>
+<td>SW-13 输入 1011</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 13</td>
+</tr>
+<tr>
+<td>15</td>
+<td>SW-14 输入 0111</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 14</td>
+</tr>
+<tr>
+<td>16</td>
+<td>SW-15 输入 1111</td>
+<td>核对位置 1～4 及报告值，不调用被测算法生成期望</td>
+<td>识别码为 15</td>
+</tr>
+<tr>
+<td>17</td>
+<td>给缺一位、第五位及非法状态</td>
+<td>检查输入有效性和是否生成新读数</td>
+<td>缺失或非法的人工输入不能冒充实测编码</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　保留各向量的实际值与差异。主机结果不证明板端采样时刻。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="05-lcm.html#tc-sm-05-07">下一条 07</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-05-07" class="level3">
+<h3>TC-SM-05-07</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>拨码逐组暂停、比对和续测</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-14 / A-14 · D02.3、D05 · F02、F03、F04。<a href="../../docs/PRD.html#实板场景">场景判据</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>05C 拨码采集与人工反馈 · 增强级。反馈代替读数会误判设置</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-05-07 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>穷举位置、保持及过期反馈，核实采样来源。关联 L06、L10、Q13。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 人机协同 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>模拟目标、实际操作人和独立期望表。选 SW-00、SW-15、SW-05 三行逐个提示。预设每轮启动标记与保存读数</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>先标记再提示断电、按位设置、上电。分别给模拟设备读数 0、15、5</td>
+<td>比较人员反馈时间与模拟设备读数、轮次及证据</td>
+<td>每次仅提示当前行，三行独立比对。反馈只表示动作，完成后才推进</td>
+</tr>
+<tr>
+<td>02</td>
+<td>SW-05 分别只回已完成、给本次值 4、给上轮旧值 5</td>
+<td>查实际读数对象和结论</td>
+<td>无值待取证，可信的 4 记录偏差，旧值 5 不算本轮</td>
+</tr>
+<tr>
+<td>03</td>
+<td>在 SW-05 注入断线、人工超期及重复反馈，恢复时改现场</td>
+<td>核对检查点、权限、剩余步骤和样本计数</td>
+<td>不重做已完成行，迟到反馈不触发新动作。复核不成则从该行断电前重新开始</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　标明模拟来源，记录已完成行、未完行及恢复首个观察点。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="05-lcm.html#tc-sm-05-08">下一条 08</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-05-08" class="level3">
+<h3>TC-SM-05-08</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>SW2 实板上电采样与运行期保持</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-14 / A-14 · D02.3、D05 · D05 实板场景。<a href="../../docs/PRD.html#实板场景">场景判据</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>05C 拨码采集与人工反馈 · 增强级。反馈代替读数会误判设置</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-05-08 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>穷举位置、保持及过期反馈，核实采样来源。关联 L05、L06、L10、Q13。保留每个实物测点。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 实板功能 · 人机协同与人工观察 · 实物条件具备后单独验证，与协同机制分开判定</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>获准的隔离实板，已实现可读保存值，具备启动、GPIO 稳定时刻、HAL 调用和首个任务测点。按 TC-SM-05-06 的 SW-00～SW-15 各执行一次</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。缺实物证据时保留未验证范围。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>每行先监听再断电设定，上电核实构建后取保存值</td>
+<td>逐行保存实物位序、启动事件、独立读值和预期</td>
+<td>按 SW-00～SW-15 分别为 0～15，端点不重复计数。无查询能力时只报告已核实的证据范围</td>
+</tr>
+<tr>
+<td>02</td>
+<td>同步记录 PD15、PD14、PD13、PD12 读取与任务创建</td>
+<td>比对稳定裕量、每路调用数和保存时点</td>
+<td>输入已稳定，首次任务创建前各读一次形成一次保存。只读到正确值不能证明此项</td>
+</tr>
+<tr>
+<td>03</td>
+<td>从值 1 在批准的运行期切到值 3，重复查询并重新登录，随后真实断电再上电</td>
+<td>比较两次上电身份及各次实读值</td>
+<td>运行及重登录仍为 1，新上电才是 3，缺真实上电证据不判重采通过</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　恢复初始拨码和供电，记录未验证的初始化证据。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="05-lcm.html#tc-sm-05-09">下一条 09</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-05-09" class="level3">
+<h3>TC-SM-05-09</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>灯测中的回执、观察与恢复</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-14 / A-14 · D02.3、D05 · F02、F03、F04。<a href="../../docs/PRD.html#实板场景">场景判据</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>05D 双灯观察和复原 · 关键级。错误输出或未恢复可能被忽略</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-05-09 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>模拟错灯、他人写入和未知后果，未确认复原时停控。关联 L08、L09、L10。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>两灯互不干扰、超时、授权和恢复。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="05-lcm.html#tc-sm-05-10">05-10</a>、<a href="05-lcm.html#tc-sm-05-11">05-11</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 人机协同 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>模拟 Shell-Bench，操作人按独立场景卡反馈两盏灯实际现象，运行器先不显示期望。约定双灭为恢复目标</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>从双灭开始，提示观察两灯，模拟只亮 LED1，分别给仅 LED1、仅 LED2、双亮、双灭和无法确认</td>
+<td>核对回执、独立反馈、观察来源和两灯状态</td>
+<td>仅首组满足目标，中间三组有偏差，无法确认保留待取证。单凭 OK 不判灯亮</td>
+</tr>
+<tr>
+<td>02</td>
+<td>暂停后延迟反馈至认证过期，另注入断线、其他写入者或未知动作结果</td>
+<td>比较剩余动作、授权、现场复核及实际发送次数</td>
+<td>不盲重发，互斥不成立即停控，重新核实两灯及认证后才继续</td>
+</tr>
+<tr>
+<td>03</td>
+<td>令恢复回执成功但实际仍亮，再以双灭完整观察重做</td>
+<td>查恢复记录和退出顺序</td>
+<td>前者记录未恢复且提示现场处理，后者记录独立恢复证据，再注销和释放</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　逐项标明模拟观察与未恢复原因，不作为实灯证据。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="05-lcm.html#tc-sm-05-10">下一条 10</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-05-10" class="level3">
+<h3>TC-SM-05-10</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>Shell-Bench 双灯实物交叉观察</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-14 / A-14 · D02.3、D05 · D05 实板场景。<a href="../../docs/PRD.html#实板场景">场景判据</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>05D 双灯观察和复原 · 关键级。错误输出或未恢复可能被忽略</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-05-10 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>模拟错灯、他人写入和未知后果，未确认复原时停控。关联 L07、L08、L09、L10、Q13。保留每个实物测点。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>两灯互不干扰、超时、授权和恢复。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="05-lcm.html#tc-sm-05-09">05-09</a>、<a href="05-lcm.html#tc-sm-05-11">05-11</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 实板功能 · 人机协同与人工观察 · 实物条件具备后单独验证，与协同机制分开判定</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>批准的隔离台架，已核实灯测入口、角色、互斥、极性和退出策略。双路测量接 PB3/T44、PD7/T50，观察两只绿色灯，具备同步初始化标记</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。缺实物证据时保留未验证范围。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>E1 同步观察 GPIO 初始化完成时刻</td>
+<td>同步记录初始化标记、双路电平及光学证据</td>
+<td>LED1、LED2 分别灭、灭，电平按已核极性对应</td>
+</tr>
+<tr>
+<td>02</td>
+<td>E2 请求 LED1 亮</td>
+<td>先提示对象，再分别记录回执、双路电平和实际两灯</td>
+<td>LED1、LED2 分别亮、灭，电平按已核极性对应</td>
+</tr>
+<tr>
+<td>03</td>
+<td>E3 重复请求 LED1 亮</td>
+<td>先提示对象，再分别记录回执、双路电平和实际两灯</td>
+<td>LED1、LED2 分别亮、灭，重复不翻转，电平按已核极性对应</td>
+</tr>
+<tr>
+<td>04</td>
+<td>E4 请求 LED2 亮</td>
+<td>先提示对象，再分别记录回执、双路电平和实际两灯</td>
+<td>LED1、LED2 分别亮、亮，电平按已核极性对应</td>
+</tr>
+<tr>
+<td>05</td>
+<td>E5 请求 LED1 灭</td>
+<td>先提示对象，再分别记录回执、双路电平和实际两灯</td>
+<td>LED1、LED2 分别灭、亮，电平按已核极性对应</td>
+</tr>
+<tr>
+<td>06</td>
+<td>E6 请求 LED2 灭</td>
+<td>先提示对象，再分别记录回执、双路电平和实际两灯</td>
+<td>LED1、LED2 分别灭、灭，电平按已核极性对应</td>
+</tr>
+<tr>
+<td>07</td>
+<td>E7 单独请求 LED2 亮</td>
+<td>先提示对象，再分别记录回执、双路电平和实际两灯</td>
+<td>LED1、LED2 分别灭、亮，电平按已核极性对应</td>
+</tr>
+<tr>
+<td>08</td>
+<td>E8 请求 LED2 灭</td>
+<td>先提示对象，再分别记录回执、双路电平和实际两灯</td>
+<td>LED1、LED2 分别灭、灭，电平按已核极性对应</td>
+</tr>
+<tr>
+<td>09</td>
+<td>另起两轮，各从双灭首次只控制 LED1 或 LED2</td>
+<td>比对首次写入选择、双路同步测量与两灯观察</td>
+<td>分别仅 LED1 或仅 LED2 亮，另一灯保持。登录后观察不能倒推复位或初始化瞬间</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　核实双灭，恢复其他写入者的原策略，注销并释放。控制不明时停止，通知现场接手。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="05-lcm.html#tc-sm-05-11">下一条 11</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-05-11" class="level3">
+<h3>TC-SM-05-11</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>双灯独立观察判定表</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-14 / A-14 · D02.3、D05 · F04。<a href="../../docs/PRD.html#实板场景">场景判据</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>05D 双灯观察和复原 · 关键级。错误输出或未恢复可能被忽略</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-05-11 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>模拟错灯、他人写入和未知后果，未确认复原时停控。关联 L09。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>两灯互不干扰、超时、授权和恢复。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="05-lcm.html#tc-sm-05-09">05-09</a>、<a href="05-lcm.html#tc-sm-05-10">05-10</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>目标仅 LED1 亮，上一状态双灭，回执与灯光输入分别可控</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>输入双灭、仅 LED1、仅 LED2、双亮和未知，均给成功回执</td>
+<td>核对目标灯、未选灯、观察来源及偏差</td>
+<td>只有仅 LED1 一组满足。双亮检出未选灯变化，未知不能判通过</td>
+</tr>
+<tr>
+<td>02</td>
+<td>交换目标重复，再把正确观察配错误回执或缺少恢复证据</td>
+<td>对照两层结果及现场恢复标记</td>
+<td>交换后仅 LED2 组满足状态，错误回执与未知恢复均单列，不能由正确灯光覆盖</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　复原测试状态，保留各观察来源。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="#top">返回页首</a> · <a href="00-overview.html">总览</a></p>
+</section>
+</section>
+<section id="3-开发自测" class="level2">
+<h2>3. 开发自测</h2>
+<section id="dev-20261219-02" class="level3">
+<h3>DEV-20261219-02</h3>
+<p><strong>2026-12-19 · 0.1.0.dev1 · 自动补测</strong>　适用 11 条，通过 2，受阻 6，未执行 3。同一构建复跑，未更改预期。独立验证仍未执行。D 编号对应<a href="../Evidence/DEV-20261219-02/checks.json">本轮 92 个节点</a>。下方保留首轮输入、偏差和缺项，未补齐项按<a href="../Evidence/DEV-20261219-02/cases.json">本轮用例表</a>续测。<a href="00-overview.html#主机开发自测">返回总览</a></p>
+<p>本册全部主机检查复跑通过，无新增行为判定。LCM 仍只采用离线夹具。</p>
+<p><strong>覆盖更新</strong>　<a href="../Evidence/DEV-20261219-02/unit-nodes.json">同一构建 48 个单元节点</a>重新计量。可执行行仅作定位，语句和功能门槛仍待核。<a href="../Evidence/DEV-20261219-02/unit-coverage.json">原始计数</a> · <a href="../Evidence/DEV-20261219-02/regions.json">区域归属</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>可执行行</th>
+<th>分支结果</th>
+<th>本阶段完整行为路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05A</td>
+<td>无独立区域</td>
+<td>待核</td>
+<td>0/3</td>
+</tr>
+<tr>
+<td>05B</td>
+<td>无独立区域</td>
+<td>待核</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>05C</td>
+<td>无独立区域</td>
+<td>待核</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>05D</td>
+<td>10/11</td>
+<td>3/4</td>
+<td>1/3</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="dev-20261219-01" class="level3">
+<h3>DEV-20261219-01</h3>
+<p><strong>LCM 离线夹具 · 0.1.0.dev1 · 2026-12-19</strong>　适用 11 条，通过 2，受阻 6，未执行 3，本轮最终回归无失败。按 design-to-code 自动执行，未进行人工现场操作。<a href="../Evidence/DEV-20261219-01/build.json">构建与散列</a> · <a href="00-overview.html#主机开发自测">全轮结果</a> · <a href="../Evidence/DEV-20261219-01/cases.json">用例与记录映射</a></p>
+<p>Tests/Host/lcm_fixture.py 和 review.ManualStep。SW-00～15 与双灯的通过仅限主机判定表。未修改 LCM 项目，无板端构建、登录或实物观察。</p>
+<p>每行编号同时对应本册 TC-SM 和同尾号的 P 路径。点编号核对步骤、用例版本与预期。C 编号对应<a href="../Evidence/DEV-20261219-01/checks.json">断言记录</a>中的文件和参数化节点，输入与切点可按 Tests/Host 同名函数复核。仅列已实际核对的行为，未列变体一律不推定通过。受阻表示已有局部检查，仍缺整条判定所需的执行、环境或证据。复跑须保留本轮记录并以新编号追加。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>类型与判定</th>
+<th>观测与偏差</th>
+<th>记录</th>
+<th>缺口与续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-05-01">05-01</a> · v0.2</td>
+<td>实板 · 未执行</td>
+<td>未进行下载、复位、登录或真实验证</td>
+<td>无</td>
+<td>用户授权且 L01～L04、唯一构建和外部交接齐备后从提前监听开始</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-02">05-02</a> · v0.2</td>
+<td>集成 · 受阻</td>
+<td>仅最终复位后的唯一启动加登录提示有效。预检旧启动、无校验、无连续采集或复位重复均拒绝</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C19、C30</a></td>
+<td>补项目运行器和外部下载事件实链</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-03">05-03</a> · v0.2</td>
+<td>单元 · 受阻</td>
+<td>夹具 B42 匹配，板型、固件或硬件不符失败，默认标识、重复字段、缺清单或截断受阻</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C20</a></td>
+<td>补实际适配层角色与完整构建清单</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-04">05-04</a> · v0.2</td>
+<td>单元 · 受阻</td>
+<td>0.8、1.0、1.2、1.5 s 各核上下界和相邻值。4294967290 到 4 的模差为 10，最大值到 0 的 1 不满足 1 s 夹具。跨轮不配对</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C21、C22、C23、C24</a></td>
+<td>补项目诊断行解析、时钟误差和所有歧义，未冻结容差</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-05">05-05</a> · v0.2</td>
+<td>集成 · 受阻</td>
+<td>01～03　认证超时清空旧配对。无成功行、无登录提示、断线、失去权限、释放失败、未恢复分别保留首因</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C33</a></td>
+<td>补完整登录到重采链，夹具不证明现场已注销</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-06">05-06</a> · v0.1</td>
+<td>单元 · 通过</td>
+<td>01～17　固定表 0000、1000 至 1111 按 SW-00～15 得 0～15。缺位、多位及 M001 拒绝。仅验证主机期望表</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C25</a></td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-07">05-07</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>模拟 0、15、5 读数正确。过期、重复反馈、跨轮、采样位置过旧或无值不通过，错误读数失败</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C41</a></td>
+<td>补 16 组逐组暂停、复电交接与续测</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-08">05-08</a> · v0.1</td>
+<td>实板 · 未执行</td>
+<td>条件实板扩展，未改变拨码</td>
+<td>无</td>
+<td>需用户授权、SW2 读数接口和时序条件</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-09">05-09</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>模拟两灯独立观察。缺实物观察、错误回执或恢复未证实时不能给出通过</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C42、C43</a></td>
+<td>补协同引导、互斥、复原操作与人工反馈记录</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-10">05-10</a> · v0.1</td>
+<td>实板 · 未执行</td>
+<td>条件实板扩展，未操作灯</td>
+<td>无</td>
+<td>需用户授权、台架模式、互斥及目视或仪器观察</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-11">05-11</a> · v0.1</td>
+<td>单元 · 通过</td>
+<td>01～02　两种目标分别遍历双灭、单亮、双亮和未知。仅选中灯单亮符合，回执错失败，恢复未知受阻</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C42、C43</a></td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>单元覆盖与路径</strong>　下表列本轮单元子集的可执行行及分支结果命中数和总数。语句口径未核定，不能签署达标。路径列仅按本阶段适用用例的完整行为记录计数。<a href="../Evidence/DEV-20261219-01/regions.json">函数归属</a> · <a href="../Evidence/DEV-20261219-01/unit-coverage.json">原始分支与未覆盖区</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">统计口径</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>开发侧计数与限制</th>
+<th>已完整核对路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05A</td>
+<td>无独立生产区域，待核</td>
+<td>0/3</td>
+</tr>
+<tr>
+<td>05B</td>
+<td>无独立生产区域，待核</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>05C</td>
+<td>无独立生产区域，待核</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>05D</td>
+<td>行 10/11，分支 3/4 · 分支不足</td>
+<td>1/3</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<section id="4-独立验证" class="level2">
+<h2>4. 独立验证</h2>
+<p><strong>未执行</strong>　code-to-test 独立复核期望及适用范围，另行取证。适用 11 条，其中 2 条为条件实板扩展。未产生执行轮次、被测构建、原始计数或实测结论。</p>
+<p>执行时以阶段、运行编号、日期、环境、工具配置及被测版本追加记录。按用例版本和步骤列实测值、偏差、证据与判定，逐功能附语句与分支原始计数、重要路径、共享驱动回归、未跑原因及续测条件。注明新执行或仅复核历史。复测和回归保留原始记录。</p>
+</section>
+<section id="5-问题与复测" class="level2">
+<h2>5. 问题与复测</h2>
+<p>尚无确认缺陷或复测轮次。待确认事项、缺少的实物前提和故障注入样本不登记为产品故障。确认后按<a href="00-overview.html#判定与复测">判定与复测</a>在本册关联原始失败行、回归断言、修复前后对照、必要回归、偶发性验证和关闭依据。</p>
+<p><a href="#top">返回页首</a> · <a href="00-overview.html">测试总览</a> · <a href="06-delivery.html">06 安装、兼容与回退</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow 718161e0d7faa98345efef30b9688953eac961c8117ddcb8d8e7644e6b818815 -->

@@ -1,0 +1,83 @@
+"""LCM 合成协议样本，仅用于本仓库开发自测。产品适配层仍由 LCM 工程维护。"""
+
+import re
+
+from serial_mcp.runtime import ensure
+
+
+def startup(ready, precheck, final_reset, returned, events, verified, continuous):
+    """@brief 根据最终复位前后的可信事件识别一次启动，不以下载回调为串口起点。"""
+    if not (ready < precheck < final_reset <= returned and verified and continuous):
+        return False
+    active = [(t, line) for t, line in events if t >= final_reset]
+    boots = [t for t, line in active if line == "LCM BOOT"]
+    return len(boots) == 1 and any(t > boots[0] and line == "login:" for t, line in active)
+
+
+def version(line, build):
+    """@brief 用独立清单比较本回合完整版本行。"""
+    found = re.fullmatch(r"board=(\S+) fw=(\S+) hw=(\S+)\r\nOK\r\nlcm> ?", line)
+    if not found or not build or found[2] == "development":
+        return "受阻"
+    return "通过" if found.groups() == ("AFP-LCM-V10", build, "V1.0") else "失败"
+
+
+def heartbeat(first, second, t1, t2, *, continuous=True):
+    """@brief 按夹具中的固定数据计算模差与取值不确定区间。时间单位毫秒。"""
+    # 仅测试固定向量，0.8～1.5 s 和 ±2 都不是冻结门槛。
+    lo = t2[0] - t1[1]
+    hi = t2[1] - t1[0]
+    if not continuous or not 800 <= lo <= hi <= 1500:
+        return None
+    ensure(0 <= first < 2**32 and 0 <= second < 2**32, "counter")
+    change = (second - first) % (2**32)
+    return change, lo - 200 <= change * 100 <= hi + 200
+
+
+def switches(raw):
+    """@brief 模拟操作人从 1～4 输入的闭合状态，直接以位号还原。"""
+    ensure(re.fullmatch("[01]{4}", raw), "switches")
+    return int(raw[::-1], 2)
+
+
+class ShellSession:
+    """合成协议层独立隔离同一 VCP 上的不同应用启动及登录。"""
+
+    def __init__(self):
+        self.sequence = 0
+        self.active = False
+        self.pair = []
+        self.partial = b""
+
+    def accept(self, data, *, confirmed_reset=False):
+        """复位或认证过期作废未完成的匹配和心跳对，单凭登录提示不能证明下载。"""
+        if confirmed_reset or b"ERR SESSION_EXPIRED" in data or b"login:" in data:
+            self.partial = b""
+            self.pair.clear()
+            self.active = False
+            if confirmed_reset:
+                self.sequence += 1
+        self.partial += data
+        return self.active and self.partial.endswith(b"OK\r\n")
+
+    def finish(self, valid, send, release, restored, first=None):
+        """保留首因，区分注销、释放和工位恢复。"""
+        logout = False
+        try:
+            if self.active and valid:
+                logout = send() == b"OK\r\nlogin:"
+        except OSError:
+            first = first or "disconnect"
+        finally:
+            self.active = False
+            try:
+                released = release()
+            except OSError:
+                released = False
+        return {
+            "logout": logout,
+            "released": released,
+            "restored": restored,
+            "first": first,
+            "attention": not (logout and restored and released),
+        }

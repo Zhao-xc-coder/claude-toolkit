@@ -1,0 +1,1920 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="ec3a20ae61a7161a437066de5c026e95ba04fc0a4561b54caa737c8675a8f9cf">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>Serial MCP 04 证据、日志与工作流测试报告 · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="04-evidence.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#1-范围与结论">1. 范围与结论</a>
+<a href="#2-测试用例">2. 测试用例</a>
+<a href="#3-开发自测">3. 开发自测</a>
+<a href="#4-独立验证">4. 独立验证</a>
+<a href="#5-问题与复测">5. 问题与复测</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="serial-mcp-04-证据日志与工作流测试报告" class="level1">
+<h1>Serial MCP 04 证据、日志与工作流测试报告</h1>
+<p><strong>报告 v0.2 · 目标 v0.1.0 · 2026-12-19 · 用例评审通过</strong></p>
+<p><a href="00-overview.html">测试总览</a> · <a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="../../docs/PRD.html#四层验收">四层验收</a></p>
+<blockquote>
+<p>从报告逆向核对构建、数据行和原始范围。存储变更仅用隔离样本目录，按独立文件清单复算占用和回收量。</p>
+</blockquote>
+<section id="1-范围与结论" class="level2">
+<h2>1. 范围与结论</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>基线</th>
+<th>本轮说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求与设计</td>
+<td><a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> · <a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · D02.5、D02.9、D05 · P4、P7。用户已确认需求与技术设计，沿用原编号，版本见第 2 节。</td>
+</tr>
+<tr>
+<td>验证范围</td>
+<td><b class="key">R-10</b> / A-10、R-11 / A-11。共 14 条，5 条单元、8 条集成、1 条实板功能。</td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>报告与证据追溯为增强级，判定与阶段隔离为关键级，目录提示与计量显示为基础级，采集与回收为关键级，长期连续性为关键级。首版定级依据见下表。</td>
+</tr>
+<tr>
+<td>评审与覆盖</td>
+<td>设计完整 1/2，已评审覆盖 1/2。14 条均已评审通过。<a href="00-overview.html#覆盖口径">覆盖口径</a>。</td>
+</tr>
+<tr>
+<td>实际结论</td>
+<td><a href="#3-开发自测">开发自测</a> · 适用 13 条，通过 2，受阻 10，未执行 1。另 1 条独立验证专用。无本册整体验收结论。独立验证未执行。</td>
+</tr>
+<tr>
+<td>当前风险</td>
+<td><b class="key">A-11</b> 的正常连续性零缺口已确认。W07 正式时长、负载和资源门槛待 T06～T08、T12 实测冻结，验收项仍为部分覆盖。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>证据定位</strong>　计划按 <code>项目／阶段／运行号／用例版本／步骤或数据行</code> 查 <code>manifest.json</code>、<code>result.json</code> 和 <code>evidence.log</code>，再依据连接、方向、事件与字节范围复核。<code>communication.jsonl</code>、<code>audit.jsonl</code> 及连续二进制记录留在本机。项目只收脱敏精选证据和必要的归档索引。清理只针对当轮隔离样本，甲乙目录均不得指向用户真实历史。</p>
+</section>
+<section id="2-测试用例" class="level2">
+<h2>2. 测试用例</h2>
+<p><strong>评审记录</strong>　2026-12-19，v0.1 首稿提交时待评审，未执行。用户已确认 A-11 的十二项原则，本轮据此修订 8 条。<a href="04-evidence.html#tc-sm-04-06">04-06</a>、<a href="04-evidence.html#tc-sm-04-07">04-07</a>、<a href="04-evidence.html#tc-sm-04-08">04-08</a>、<a href="04-evidence.html#tc-sm-04-09">04-09</a>、<a href="04-evidence.html#tc-sm-04-10">04-10</a>、<a href="04-evidence.html#tc-sm-04-12">04-12</a>、<a href="04-evidence.html#tc-sm-04-13">04-13</a>、<a href="04-evidence.html#tc-sm-04-14">04-14</a> 升为 v0.2，其余用例沿用 v0.1。2026-12-19 用户整体评审通过本册全部现行用例与覆盖分析。候选参数待实测冻结。开发与自测仅授权无实板部分。用例评审时无已确认缺陷。</p>
+<p><strong>本轮变化</strong>　将日志目录、轮转、保护、清理和 W07 取证拆成可复核的数据行。正常连续性与人为中断分别成轮。 <a href="00-overview.html#1-优先处理事项">返回四项汇总</a> · <a href="00-overview.html#覆盖口径">覆盖口径</a></p>
+<section id="判据与变更" class="level4">
+<h4>判据与变更</h4>
+<p><strong>已确认的行为</strong></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>项次</th>
+<th>必须满足的行为</th>
+<th>核对入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1～2 分段及模式</td>
+<td>容量、时间先到者触发。临时调试以近期缓存和按需导出为主，自测及独立验证分别全程脱敏落盘。长期采集分段封存，故障前后窗口独立冻结。</td>
+<td><a href="#tc-sm-04-07">04-07</a></td>
+</tr>
+<tr>
+<td>3～5 位置与提示</td>
+<td>独立本机根目录由用户指定。首次配置及每轮开始、正常结束、失败、取消、中止可定位。旧根保留索引，离线容量未知。Codex 与执行 Skill 向用户展示。</td>
+<td><a href="#tc-sm-04-06">04-06</a>、<a href="#tc-sm-04-12">04-12</a></td>
+</tr>
+<tr>
+<td>6～8 证据及清理</td>
+<td>多重保护全部解除才可列入。默认只提示与预览，自动删除需项目、目录、期限及类型的专项授权。清理前预览并复查身份、范围、权限及引用。</td>
+<td><a href="#tc-sm-04-08">04-08</a>、<a href="#tc-sm-04-13">04-13</a></td>
+</tr>
+<tr>
+<td>9 容量与写盘</td>
+<td>受保护文件也占用预算，绝不因上限失去保护。授权清理仍不足时限制新增正式采集。无法持续写入时明示缺口和最后可信位置。</td>
+<td><a href="#tc-sm-04-09">04-09</a></td>
+</tr>
+<tr>
+<td>10～12 长测</td>
+<td>Windows 真实 VCP 配独立可核对数据源。正常轮丢失、重复、乱序、内容差异、未解释缺口、轮转丢失、服务异常退出及不可恢复损坏均为零。故障另轮，不能拼接。</td>
+<td><a href="#tc-sm-04-10">04-10</a>、<a href="#tc-sm-04-14">04-14</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>保护解除条件</strong>　活动文件先结束并封存。任务及恢复现场须结束、不再依赖本地记录或已正式归档。正式测试先归档并核实可读，未闭缺陷还须关闭且完成必要归档，关键证据须有明确解除批准。故障窗口待分析并确认归档或解除，手动保留项只能由用户解除。即使保护解除，仍须满足清理策略。项目正式证据由原项目管理，普通本机清理无权删除。</p>
+</section>
+<section id="候选配置与测量" class="level4">
+<h4>候选配置与测量</h4>
+<p>以下数字一律用于试采与评审。产品放行使用冻结后的配置版本。十进制 MB、GB 按字节计量。零缺口要求已确定，不随候选值放宽。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>候选值</th>
+<th>冻结所需证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缓存及轮转</td>
+<td>每口 8 MB，单段 64 MB 或 1 小时</td>
+<td>用缩小配置分别跨容量、时间和重合边界。记录压缩结果、耗时、队列峰值与跨段序号。</td>
+</tr>
+<tr>
+<td>容量及期限</td>
+<td>本机预算 10 GB，普通日志保留 30 天。使用率达到 80% 提示、90% 警告、100% 限制。卷保留至少 1 GB</td>
+<td>T12 实测有效根、历史根、可回收量、卷余量和预计本轮新增量。未指定默认根不写死盘符。</td>
+</tr>
+<tr>
+<td>故障捕获</td>
+<td>事件前 5 min、后 2 min</td>
+<td>从完整落盘记录优先冻结。核实窗口不足、异常重叠及高吞吐下的实际可追溯范围。</td>
+</tr>
+<tr>
+<td>W07 时长</td>
+<td>快速回归 10 min，首版正式连续 2 h，增强 8 h、扩展 24 h</td>
+<td>快速轮不能替代正式轮。增强与扩展留作后续，分别记录最长连续时长和中断。</td>
+</tr>
+<tr>
+<td>W07 负载</td>
+<td>单口 115200、8N1、无流控，以 RX 为主。每 10 min 先 9 min 按 80%，再 1 min 按 95%，正式候选共 12 轮</td>
+<td>以每字节 10 位折算，单向满速 11 520 B/s。理论两小时 67 599 360 字节，按源端实际记录比对。一个正常和一个慢观察者同时存在。</td>
+</tr>
+<tr>
+<td>资源采样与 CPU</td>
+<td>每秒采样。平均 ≤10%，P95 ≤25%，空闲 ≤2%</td>
+<td>以一个逻辑处理器为 100%，累计服务、入口、采集辅助进程 CPU 时间增量除以实际采样时长。分列空闲与负载，保留峰值、P95 算法及持续高占用区间。</td>
+</tr>
+<tr>
+<td>私有内存</td>
+<td>相关进程总量 ≤256 MB，稳定期增长 ≤20 MB</td>
+<td>同时刻合计私有字节，记录峰值和曲线。末 10 min 平均减第 10～20 min 平均，检查持续增长和任务结束后缓冲回收。</td>
+</tr>
+<tr>
+<td>持续高吞吐存储</td>
+<td>本轮新增存储量 ≤原始有效载荷的 5 倍</td>
+<td>封存后按本轮数据、索引、审计及剩余临时文件实际新增字节合计，除以源端已核载荷。另查压缩临时峰值及回收，低负载短消息单列。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>W07 记录</strong>　各保存一份源清单和接收索引。记录方向、序号、首尾标志、逐段内容及长度、负载实测值、分段时刻及观察者位置。资源样本还须含累计收发量、写盘量、文件大小、缓存、队列、任务与观察者数、压缩事件、卷余量及监测盲区。记录 CPU、内存、磁盘趋势及异常时点。资源门槛、负载容差和高占用持续判法冻结前只记测量及偏差。</p>
+<p><strong>讨论编号对照</strong>　以下编号对应 A-11 讨论中的 17 个场景，均落实到原 TC-SM 用例。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>A-11 场景</th>
+<th>对应用例和步骤</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 首次配置、02 改目录、17 全部结束出口</td>
+<td><a href="#tc-sm-04-06">04-06</a>（01～03）、<a href="#tc-sm-04-12">04-12</a>（01～03）</td>
+</tr>
+<tr>
+<td>03 容量、04 时间、05 压缩失败、12 故障窗口</td>
+<td><a href="#tc-sm-04-07">04-07</a>（02～05）</td>
+</tr>
+<tr>
+<td>06 分级提示、07 普通日志到期、11 不可写与低空间</td>
+<td><a href="#tc-sm-04-09">04-09</a>（01～04）、<a href="#tc-sm-04-08">04-08</a>（01、03）</td>
+</tr>
+<tr>
+<td>08 保护到期、09 预览后新增保护、10 替换及越界</td>
+<td><a href="#tc-sm-04-08">04-08</a>（02、04、05）、<a href="#tc-sm-04-13">04-13</a>（01～03）</td>
+</tr>
+<tr>
+<td>13 连续长测、14 慢观察者、15 资源趋势、16 中断恢复</td>
+<td><a href="#tc-sm-04-10">04-10</a>（01～05）、<a href="#tc-sm-04-14">04-14</a>（01～03）</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="功能与覆盖" class="level4">
+<h4>功能与覆盖</h4>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>需求与设计</th>
+<th>功能与验收场景</th>
+<th>深度与依据</th>
+<th>用例编号与版本</th>
+<th>覆盖与评审</th>
+<th>缺口及依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="key">R-10</b> / A-10 · D02.9</td>
+<td>04A 报告与证据追溯</td>
+<td>增强级。引用错位会使复核失效</td>
+<td>v0.1 · <a href="04-evidence.html#tc-sm-04-01">TC-SM-04-01</a>、<a href="04-evidence.html#tc-sm-04-02">TC-SM-04-02</a>、<a href="04-evidence.html#tc-sm-04-11">TC-SM-04-11</a></td>
+<td>设计完整，用例评审通过</td>
+<td>判据已列，实测待取证</td>
+</tr>
+<tr>
+<td><b class="key">R-10</b> / A-10 · D02.9</td>
+<td>04B 判定与阶段隔离</td>
+<td>关键级。混用阶段会错误放行</td>
+<td>v0.1 · <a href="04-evidence.html#tc-sm-04-03">TC-SM-04-03</a>、<a href="04-evidence.html#tc-sm-04-04">TC-SM-04-04</a>、<a href="04-evidence.html#tc-sm-04-05">TC-SM-04-05</a></td>
+<td>设计完整，用例评审通过</td>
+<td>判据已列，实测待取证</td>
+</tr>
+<tr>
+<td><b class="key">R-11</b> / A-11 · D02.9</td>
+<td>04C 目录提示与计量显示</td>
+<td>基础级。提示错误会让用户找不到记录</td>
+<td>v0.2 · <a href="04-evidence.html#tc-sm-04-06">04-06</a>、<a href="04-evidence.html#tc-sm-04-12">04-12</a></td>
+<td>部分覆盖，用例评审通过</td>
+<td><b class="key">A-11</b> 的正常连续性零缺口已确认。W07 正式时长、负载和资源门槛待 T06～T08、T12 实测冻结，验收项仍为部分覆盖。</td>
+</tr>
+<tr>
+<td><b class="key">R-11</b> / A-11 · D02.9</td>
+<td>04D 采集与回收</td>
+<td>关键级。丢证或误删无法复核</td>
+<td>v0.2 · <a href="04-evidence.html#tc-sm-04-07">04-07</a>、<a href="04-evidence.html#tc-sm-04-08">04-08</a>、<a href="04-evidence.html#tc-sm-04-09">04-09</a>、<a href="04-evidence.html#tc-sm-04-13">04-13</a></td>
+<td>部分覆盖，用例评审通过</td>
+<td><b class="key">A-11</b> 的正常连续性零缺口已确认。W07 正式时长、负载和资源门槛待 T06～T08、T12 实测冻结，验收项仍为部分覆盖。</td>
+</tr>
+<tr>
+<td><b class="key">R-11</b> / A-11 · D02.9</td>
+<td>04E 长期连续性</td>
+<td>关键级。中断拼接可能掩盖丢失</td>
+<td>v0.2 · <a href="04-evidence.html#tc-sm-04-10">04-10</a>、<a href="04-evidence.html#tc-sm-04-14">04-14</a></td>
+<td>部分覆盖，用例评审通过</td>
+<td><b class="key">A-11</b> 的正常连续性零缺口已确认。W07 正式时长、负载和资源门槛待 T06～T08、T12 实测冻结，验收项仍为部分覆盖。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>单元统计计划</strong>　对自研逻辑逐功能核对。表中门槛来自 test-case-design 0.1.10。当前无实现计数，不能用整册平均值判定。共享部分见<a href="02-io.html#共享驱动与回归">共享驱动与回归</a>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能与等级</th>
+<th>统计范围</th>
+<th>语句下限</th>
+<th>分支下限</th>
+<th>主机用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04A 报告与证据追溯 · 增强级</td>
+<td>清单、事件关联和导出索引</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="04-evidence.html#tc-sm-04-11">TC-SM-04-11</a></td>
+</tr>
+<tr>
+<td>04B 判定与阶段隔离 · 关键级</td>
+<td>判定映射、来源与历史隔离</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="04-evidence.html#tc-sm-04-03">TC-SM-04-03</a></td>
+</tr>
+<tr>
+<td>04C 目录提示与计量显示 · 基础级</td>
+<td>路径显示与用量换算</td>
+<td>≥80%</td>
+<td>≥70%</td>
+<td><a href="04-evidence.html#tc-sm-04-12">TC-SM-04-12</a></td>
+</tr>
+<tr>
+<td>04D 采集与回收 · 关键级</td>
+<td>轮转、保护、清理和错误处理</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="04-evidence.html#tc-sm-04-13">TC-SM-04-13</a></td>
+</tr>
+<tr>
+<td>04E 长期连续性 · 关键级</td>
+<td>序号核对、连续区间及中断记录</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="04-evidence.html#tc-sm-04-14">TC-SM-04-14</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>代码与排除</strong>　实现后将上述逻辑映射到文件、函数、配置与计数器。文件系统权限、真实卷余量和进程资源由集成或实板证据验证。相关自研判断、转换、故障处理和补偿逻辑仍计入。第三方库与测试代码按统一口径排除。</p>
+</section>
+<section id="重要路径清单" class="level4">
+<h4>重要路径清单</h4>
+<p>P 与 TC-SM 采用相同尾号。下表列首个触发及核心断言，完整通过条件包括所链用例中的所有操作、异常及恢复要求。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>路径编号与功能</th>
+<th>触发条件</th>
+<th>核心断言与禁止项</th>
+<th>适用阶段与用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-04-01 · 从离线总览逆查执行证据</td>
+<td>按能力查询区分自动、人工和需仪器的步骤，移去一个必要能力再生成对应范围</td>
+<td>步骤、输入范围及判据可定位，缺能力仅影响依赖项，不能降低期望</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-01">TC-SM-04-01</a></td>
+</tr>
+<tr>
+<td>P-04-02 · 导出范围、截短和二进制索引</td>
+<td>请求授权范围并比对分段原件</td>
+<td>仅可披露 4、5、8～11，遮蔽显式标记，不重排原位置</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-02">TC-SM-04-02</a></td>
+</tr>
+<tr>
+<td>P-04-03 · 通信、协议与五种执行状态</td>
+<td>给完整 ERR ARGS 且无变化，再保留同响应但让模拟状态改变</td>
+<td>首组按要求通过，次组失败。不能仅按错误关键字判定</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-03">TC-SM-04-03</a></td>
+</tr>
+<tr>
+<td>P-04-04 · 开发自测按评审版本追加</td>
+<td>调用运行器核对阶段、用例版本及需要的工具能力，尝试把草稿用作验收依据</td>
+<td>正式自测引用已评审版本，草稿无验收效力，能力不足时保留主机可测项</td>
+<td>开发自测 · <a href="04-evidence.html#tc-sm-04-04">TC-SM-04-04</a></td>
+</tr>
+<tr>
+<td>P-04-05 · 独立验证、复测与历史复核分开</td>
+<td>只读自测材料，核对原需求及独立期望，随后重新执行</td>
+<td>先记录为复核。独立执行另有新证据，不照抄自测判断或复用控制权</td>
+<td>独立验证 · <a href="04-evidence.html#tc-sm-04-05">TC-SM-04-05</a></td>
+</tr>
+<tr>
+<td>P-04-06 · 首次定位、改目录及每种结束提示</td>
+<td>首次选择独立根甲并启动一轮，结束后改为乙。重启或切换测试安装版本，再按项目、任务、时间筛选</td>
+<td>首次和每轮开始均告知实际路径。新记录进乙，甲可追溯，不静默搬移，不依赖源码、安装版本或临时工作树</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-06">TC-SM-04-06</a></td>
+</tr>
+<tr>
+<td>P-04-07 · 四种采集模式和轮转边界</td>
+<td>分别启动临时调试和正式采集，断开请求入口后查询任务</td>
+<td>临时模式按所选保留范围披露，正式模式保留全轮可披露事实，不依赖长调用</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-07">TC-SM-04-07</a></td>
+</tr>
+<tr>
+<td>P-04-08 · 清理预览、保护复核与回收量</td>
+<td>默认策略下预览同一筛选，再无授权申请执行</td>
+<td>候选仅 2 件共 300 内容字节。预览和无权请求零删除，受保护和未到期项均列明排除原因</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-08">TC-SM-04-08</a></td>
+</tr>
+<tr>
+<td>P-04-09 · 容量告警和写盘失败</td>
+<td>分别在每个已配置阈值的前一字节、恰好到达及之后取样。另跨过保留期，开关自动清理专项授权</td>
+<td>达到即触发相应级别，提示可估余量，警告给预览。上限只清已授权合格项，仍不足则限制新正式采集并提供换目录或调整预算入口</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-09">TC-SM-04-09</a></td>
+</tr>
+<tr>
+<td>P-04-10 · 长时间真实串口连续性与资源预算</td>
+<td>校准轮分别删一帧、复制一帧、交换相邻帧、等长改一字节，另测无起止标志。复位后才启动正式轮</td>
+<td>四类异常分别定位。缺边界不能证明全程，校准不计入正式时长</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-10">TC-SM-04-10</a></td>
+</tr>
+<tr>
+<td>P-04-11 · 报告引用的唯一性</td>
+<td>用完整键、错阶段、缺构建、重复索引依次解析</td>
+<td>完整键只命中预期来源，歧义与缺项不能静默回退到最近一次</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-11">TC-SM-04-11</a></td>
+</tr>
+<tr>
+<td>P-04-12 · 目录用量、过滤和未知值</td>
+<td>按甲、乙和全部分别统计，重复引用乙文件</td>
+<td>实际量分别为 100、30、130 字节，全局可清理 40，重复引用不重复计文件</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-12">TC-SM-04-12</a></td>
+</tr>
+<tr>
+<td>P-04-13 · 删除资格在执行时重新计算</td>
+<td>对同一到期普通记录依次增加活动、关键、缺陷、用户和正式引用标志</td>
+<td>无保护时可预览，任一保护成立均不可删，多个保护不得因解除一项而放行</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-13">TC-SM-04-13</a></td>
+</tr>
+<tr>
+<td>P-04-14 · 有效时长和异常序号计算</td>
+<td>对清单分别删 3、重复 4、互换 5 和 6</td>
+<td>各自定位到对应样本，完整对照没有异常，不能仅按总字节判定</td>
+<td>两阶段 · <a href="04-evidence.html#tc-sm-04-14">TC-SM-04-14</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="tc-sm-04-01" class="level3">
+<h3>TC-SM-04-01</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>从离线总览逆查执行证据</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-10 / A-10 · D02.9 · F04、F05、S12。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04A 报告与证据追溯 · 增强级。引用错位会使复核失效</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-01 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>倒查运行编号及原始范围，断开引用暴露缺证。关联 Q06。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>用隔离的合成项目副本，预置两个同编号的不同构建、两个心跳范围及一条人工数据行，准备独立期望清单</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>按能力查询区分自动、人工和需仪器的步骤，移去一个必要能力再生成对应范围</td>
+<td>对照来源、用例版本、可用能力和缺失证据的影响</td>
+<td>步骤、输入范围及判据可定位，缺能力仅影响依赖项，不能降低期望</td>
+</tr>
+<tr>
+<td>02</td>
+<td>把副本整体换目录并断网，从总览进入模块、阶段、轮次和指定行</td>
+<td>比较运行清单中的构建、来源改动、时区、工具配置、设备及固件</td>
+<td>相对链接可走通，同号不同版本不串用，两次心跳分别落到独立请求和启动依据</td>
+</tr>
+<tr>
+<td>03</td>
+<td>按引用倒查脱敏事件和二进制范围，再移去外部归档</td>
+<td>比对事件方向、轮次、原始片段、外部编号和取回说明</td>
+<td>本地精选证据可复核，外部不可用明确显示。仓库候选无本机配置、绑定、凭据或全量临时日志</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　移除演练副本引用，不写入正式项目结果。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-02">下一条 02</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-02" class="level3">
+<h3>TC-SM-04-02</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>导出范围、截短和二进制索引</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-10 / A-10 · D02.9 · M12、F05、S12。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04A 报告与证据追溯 · 增强级。引用错位会使复核失效</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-02 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>倒查运行编号及原始范围，断开引用暴露缺证。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>模拟原始位置 0～15，每字节值等于位置。授权范围 4～11，内有遮蔽区 6～7，另有缺失版本</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>请求授权范围并比对分段原件</td>
+<td>检查方向、轮次、序号、遮蔽说明及二进制引用</td>
+<td>仅可披露 4、5、8～11，遮蔽显式标记，不重排原位置</td>
+</tr>
+<tr>
+<td>02</td>
+<td>尝试越权取 0～15、限制单页返回量，再令 9～10 不可用</td>
+<td>按页核对可见字节、续读位置和缺失明细</td>
+<td>不泄露范围外内容。截短可续读，缺失不能称完整。错误保持原始范围</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　收回临时导出授权，保留范围差异清单。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-03">下一条 03</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-03" class="level3">
+<h3>TC-SM-04-03</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>通信、协议与五种执行状态</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-10 / A-10 · D02.9 · F02、F03、F04、S12。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04B 判定与阶段隔离 · 关键级。混用阶段会错误放行</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-03 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>注入缺失或过期证据，不得自动升级结论。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>两执行阶段、复测与总览。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="04-evidence.html#tc-sm-04-04">04-04</a>、<a href="04-evidence.html#tc-sm-04-05">04-05</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>合成样本按单一因素变化。要求一条完整拒绝响应且无状态变化，另组要求已批准时限内成功</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>给完整 ERR ARGS 且无变化，再保留同响应但让模拟状态改变</td>
+<td>核对通信事实、协议拒绝和前后快照</td>
+<td>首组按要求通过，次组失败。不能仅按错误关键字判定</td>
+</tr>
+<tr>
+<td>02</td>
+<td>未启动、缺必要证据、范围经评审排除分别输入</td>
+<td>查原因、下一观察点和报告计数</td>
+<td>依次为未执行、受阻、不适用。排除须有依据</td>
+</tr>
+<tr>
+<td>03</td>
+<td>提供可靠时限违约，再给采集中断导致无法核时，最后给已失败且尚缺一行的汇总</td>
+<td>核对时钟来源、已确认偏差与未完成列表</td>
+<td>依次为失败、受阻。汇总保留失败与缺口，不能由后续一次成功覆盖</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　逐项保存状态来源，禁止写入正式执行统计。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-04">下一条 04</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-04" class="level3">
+<h3>TC-SM-04-04</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>开发自测按评审版本追加</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-10 / A-10 · D02.9 · F02、F05。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04B 判定与阶段隔离 · 关键级。混用阶段会错误放行</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-04 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>注入缺失或过期证据，不得自动升级结论。关联 Q06。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>两执行阶段、复测与总览。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="04-evidence.html#tc-sm-04-03">04-03</a>、<a href="04-evidence.html#tc-sm-04-05">04-05</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>开发自测 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>design-to-code 使用隔离演练项目，存在已评审版本和另一个草稿，准备本轮构建及可运行替身</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>调用运行器核对阶段、用例版本及需要的工具能力，尝试把草稿用作验收依据</td>
+<td>查实际选中版本、调用者和设备范围</td>
+<td>正式自测引用已评审版本，草稿无验收效力，能力不足时保留主机可测项</td>
+</tr>
+<tr>
+<td>02</td>
+<td>执行一行正常和一行故意偏差，再以新轮次复跑</td>
+<td>对比两次原始证据、期望与实际、恢复记录和历史</td>
+<td>自测区按编号追加，两轮可区分，原偏差保留，不写独立验证结论</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　归档自测专属轮次和不足项，移交可读材料。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-05">下一条 05</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-05" class="level3">
+<h3>TC-SM-04-05</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>独立验证、复测与历史复核分开</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-10 / A-10 · D02.9 · F03、F05。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04B 判定与阶段隔离 · 关键级。混用阶段会错误放行</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-05 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>注入缺失或过期证据，不得自动升级结论。关联 Q06。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>两执行阶段、复测与总览。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="04-evidence.html#tc-sm-04-03">04-03</a>、<a href="04-evidence.html#tc-sm-04-04">04-04</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>独立验证 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>code-to-test 取得同一评审版和自测材料，另有受控偏差及修复前后样本。具备独立授权</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>只读自测材料，核对原需求及独立期望，随后重新执行</td>
+<td>比较来源、时间、构建、参数、采样与执行者</td>
+<td>先记录为复核。独立执行另有新证据，不照抄自测判断或复用控制权</td>
+</tr>
+<tr>
+<td>02</td>
+<td>在演练样本对同一触发行做前后对照，再重跑相邻调用路径</td>
+<td>沿总览核对原问题、旧失败断言、新版结果及回归范围</td>
+<td>复测和回归分别可查。缺任一必要证据不关闭问题，合成偏差不成为产品缺陷</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　保留新旧运行编号及实际未跑路径，不修改自测记录。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-06">下一条 06</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-06" class="level3">
+<h3>TC-SM-04-06</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>首次定位、改目录及每种结束提示</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-11 / A-11 · D02.9 · M12、F06。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="#判据与变更">A-11 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04C 目录提示与计量显示 · 基础级。提示错误会让用户找不到记录</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-06 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>对照独立目录清单及中止出口。关联 Q08、T12。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 人机协同 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>隔离用户首次配置，备根目录甲、乙与已知大小的测试文件，人工可打开显示路径</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-11 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>首次选择独立根甲并启动一轮，结束后改为乙。重启或切换测试安装版本，再按项目、任务、时间筛选</td>
+<td>打开本轮目录，按独立清单核对项目、运行号、采集模式、余量及可估算的需要量</td>
+<td>首次和每轮开始均告知实际路径。新记录进乙，甲可追溯，不静默搬移，不依赖源码、安装版本或临时工作树</td>
+</tr>
+<tr>
+<td>02</td>
+<td>分别正常结束、测试失败、取消、异常中止，核对直调及两个 Skill 展示</td>
+<td>逐一打开目录并对照本轮量、历史占用、保护量、可清理量、证据及清理入口</td>
+<td>四个出口均提示用户。无正式证据时说明未生成，异常退出后最迟在恢复查询时给出最后持久位置</td>
+</tr>
+<tr>
+<td>03</td>
+<td>令甲离线并恢复</td>
+<td>查旧索引、访问原因和统计口径</td>
+<td>离线显示不可访问，未知量不按零计算。恢复后历史可查</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　还原隔离账户选项，复查原根仍有索引。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-07">下一条 07</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-07" class="level3">
+<h3>TC-SM-04-07</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>四种采集模式和轮转边界</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-11 / A-11 · D02.9 · M12。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="#判据与变更">A-11 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04D 采集与回收 · 关键级。丢证或误删无法复核</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-07 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>替换预览对象或阻断写盘，保护状态不明停止删除。关联 T12、Q07。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>历史根、预览、异常恢复及正式导出。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="04-evidence.html#tc-sm-04-08">04-08</a>、<a href="04-evidence.html#tc-sm-04-09">04-09</a>、<a href="04-evidence.html#tc-sm-04-13">04-13</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>替身持续发编号记录。显式设置小分段上限 B、时间限、前后窗口及内存容量，另备空闲时段、跨段事件和可逆压缩对照。</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-11 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>分别启动临时调试和正式采集，断开请求入口后查询任务</td>
+<td>查实际根、起点、就绪、内存可读段和文件</td>
+<td>临时模式按所选保留范围披露，正式模式保留全轮可披露事实，不依赖长调用</td>
+</tr>
+<tr>
+<td>02</td>
+<td>用小限额 B 分别放入后恰到 B、再写将超过 B 的完整事件。另送单个超大二进制载荷</td>
+<td>比较文件边界、首末字节、分段时间与事件索引</td>
+<td>恰到可完整落入，下一事件将超限时先轮转，不截断事件。超大载荷独立分段且索引可还原</td>
+</tr>
+<tr>
+<td>03</td>
+<td>冻结事件前后窗口，另测启动不足、提前取消、缓存不足和相邻故障</td>
+<td>按时间查冻结记录、保护状态、缺段及重叠引用</td>
+<td>完整落盘可补缓存。不足处明确标记，重叠允许合并且每次故障可定位，保护到分析完成及确认解除。窗口不能充当全程</td>
+</tr>
+<tr>
+<td>04</td>
+<td>独立越过时间限、令双限同到并保持空闲后再来数据</td>
+<td>按起段时刻、文件数及末尾序号复核</td>
+<td>先触发的限制生效。到期封存，空闲不连续建空文件，双限同到不重复事件，首个新事件可定位</td>
+</tr>
+<tr>
+<td>05</td>
+<td>封存后压缩并解包比较，再注入压缩失败，分别在开发与独立轮次复现</td>
+<td>对照源、原文件、压缩后内容、临时文件与轮转时接收序号</td>
+<td>两阶段分别保全。解包逐字节相符，压缩失败原件不丢，临时占用可回收，接收无缺口</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　封存可读分段，核对任务终态和实际位置。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-08">下一条 08</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-08" class="level3">
+<h3>TC-SM-04-08</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>清理预览、保护复核与回收量</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-11 / A-11 · D02.9 · M12。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="#判据与变更">A-11 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04D 采集与回收 · 关键级。丢证或误删无法复核</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-08 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>替换预览对象或阻断写盘，保护状态不明停止删除。关联 T12、Q07、Q09。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>历史根、预览、异常恢复及正式导出。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="04-evidence.html#tc-sm-04-07">04-07</a>、<a href="04-evidence.html#tc-sm-04-09">04-09</a>、<a href="04-evidence.html#tc-sm-04-13">04-13</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>隔离根内可回收普通样本为 100、200 字节。各置一份活动、正式未归档引用、未闭缺陷、用户标记、关键必要证据和未到期文件</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-11 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>默认策略下预览同一筛选，再无授权申请执行</td>
+<td>逐文件比对实际大小、候选数量、角色与保护原因</td>
+<td>候选仅 2 件共 300 内容字节。预览和无权请求零删除，受保护和未到期项均列明排除原因</td>
+</tr>
+<tr>
+<td>02</td>
+<td>预览后把 200 字节样本设为保护，独立重做替换同名文件或改变目标归属</td>
+<td>比较对象身份、实时引用和实际删除清单</td>
+<td>旧预览不再生效，要求重审范围，替换对象和受管根外对象均未触及</td>
+</tr>
+<tr>
+<td>03</td>
+<td>重新预览只剩 100 字节项，先模拟删除失败再重新授权执行</td>
+<td>核对失败、跳过、实际回收与保护数量</td>
+<td>失败为零回收。成功只减少该 100 内容字节，物理空间增量单列，保护项仍在</td>
+</tr>
+<tr>
+<td>04</td>
+<td>追加失联恢复、故障窗、多重保护及项目正式证据副本。依次仅解除一项、全部解除、满足期限</td>
+<td>逐项检查本册保护解除条件、归档可读性和剩余原因</td>
+<td>缺少任一必要条件仍禁止删除。合格本地副本才可进入新预览。项目正式证据始终在普通清理范围外</td>
+</tr>
+<tr>
+<td>05</td>
+<td>仅对一个项目的指定目录、类别和期限授予自动清理，再分别变更项目、目录、类别、期限或撤权</td>
+<td>核对策略、预览集合、最终身份复查和实际清单</td>
+<td>仅完整匹配专项授权的可清理样本能被删除，授权外及变更对象保持原状</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　对照逐文件清单复核所有受保护文件，限隔离副本。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-09">下一条 09</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-09" class="level3">
+<h3>TC-SM-04-09</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>容量告警和写盘失败</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-11 / A-11 · D02.9 · M12。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="#判据与变更">A-11 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04D 采集与回收 · 关键级。丢证或误删无法复核</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-09 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>替换预览对象或阻断写盘，保护状态不明停止删除。关联 T12、Q07、Q09。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>历史根、预览、异常恢复及正式导出。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="04-evidence.html#tc-sm-04-07">04-07</a>、<a href="04-evidence.html#tc-sm-04-08">04-08</a>、<a href="04-evidence.html#tc-sm-04-13">04-13</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 集成 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>使用限额文件替身，配置提示、清理提醒及硬上限，内存保留已知区间。禁止填满真实系统盘</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-11 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>分别在每个已配置阈值的前一字节、恰好到达及之后取样。另跨过保留期，开关自动清理专项授权</td>
+<td>按真实字节复算占用，含保护项。核对各级提示、建议清理和准入</td>
+<td>达到即触发相应级别，提示可估余量，警告给预览。上限只清已授权合格项，仍不足则限制新正式采集并提供换目录或调整预算入口</td>
+</tr>
+<tr>
+<td>02</td>
+<td>分别注入空间不足、目录不可写、索引失效和写队列超载</td>
+<td>核对最后持久位置、内存范围、错误及受影响步骤</td>
+<td>不谎报采集完整，暂停依赖判断并说明恢复条件。无关任务按自身条件判定</td>
+</tr>
+<tr>
+<td>03</td>
+<td>撤销故障，从尚存数据补取并重开采集</td>
+<td>对照源序号和恢复记录</td>
+<td>可证实部分标明来源，不可恢复缺口仍在，禁止拼作完整长测</td>
+</tr>
+<tr>
+<td>04</td>
+<td>令实际卷余量先于日志预算触及保留线，再以预计本轮所需量超过安全可用量启动</td>
+<td>对照独立卷余量、预估、准入及原文件</td>
+<td>两种约束独立生效。不得无提示启动无法保全的长测或删除保护文件，恢复空间后重新检查</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　恢复可写后另起区间，重查缺口和受保护文件。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-10">下一条 10</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-10" class="level3">
+<h3>TC-SM-04-10</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>长时间真实串口连续性与资源预算</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-11 / A-11 · D02.9 · W07。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="#判据与变更">A-11 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04E 长期连续性 · 关键级。中断拼接可能掩盖丢失</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-10 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>注入序号缺口或采集中断，停止连续性判定。关联 T06、T07、T08、Q14。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>轮转、慢读者、压力与恢复。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="04-evidence.html#tc-sm-04-14">04-14</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 实板功能 · 人机协同 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>Windows 真实 VCP 与独立已知源。记录实际硬件、驱动、时钟对齐、方向、仪表及配置版本。候选轮用于校准，正式轮须先冻结 Q14。预检余量及写入权限，不向在役板发任意数据。</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>所有已确认完整性断言、适用故障行及冻结的 W07 时间、负载和资源要求均满足。已证实的数据丢失直接记录偏差。未冻结或缺源证据不能宣称正式长测通过。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-11 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>校准轮分别删一帧、复制一帧、交换相邻帧、等长改一字节，另测无起止标志。复位后才启动正式轮</td>
+<td>源端独立清单逐帧核验序号、时间、长度、内容和边界</td>
+<td>四类异常分别定位。缺边界不能证明全程，校准不计入正式时长</td>
+</tr>
+<tr>
+<td>02</td>
+<td>按本册 W07 配置运行，常规与高负载循环。快慢读者并行并穿越轮转，保持全程记录</td>
+<td>每段对照发送与落盘、实测速率、源时长、接收顺序及观察者续读。另用小阈值强制多次轮转</td>
+<td>零丢失、重复、乱序、差异、无解释缺口、轮转丢失、服务异常退出及不可恢复损坏。缓存覆盖仅在可从完整原件补读时不算采集丢失</td>
+</tr>
+<tr>
+<td>03</td>
+<td>另轮主动拔插、暂停数据源、令缓存覆盖且无补读来源、拒绝写盘、模拟空间不足和终止服务</td>
+<td>逐故障记录最后可信点、缺口、原因、最长连续段和首个恢复观察点</td>
+<td>缺口显式，不拼接。源端无发送的停顿另记，不虚构丢字节。正确报告和恢复可通过故障专项，不能抵正常轮</td>
+</tr>
+<tr>
+<td>04</td>
+<td>采集前取空闲基线，运行中持续取资源样本，封存后复查临时文件及缓存释放</td>
+<td>独立计算平均、峰值、P95、内存增长、存储放大和采样缺失，标注压缩、慢读及积压时刻</td>
+<td>正式判定须达到冻结的持续时间、实际负载和全部资源门槛。冻结前保留数据，不按候选数字判合格或失败</td>
+</tr>
+<tr>
+<td>05</td>
+<td>回放连续 90 min、中断 3 min、再连续 40 min 的时间表，分别归因工具与外部断电</td>
+<td>比对累计、最长段、中断次数及故障归属</td>
+<td>累计 130 min、最长 90 min、中断 1 次，不能满足候选连续 120 min。确证工具失效保留失败，外部中断无充分样本则受阻</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　停止源并排空允许的尾段，封存分段，释放，列出中断及下一起点。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-11">下一条 11</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-11" class="level3">
+<h3>TC-SM-04-11</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>报告引用的唯一性</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.1 · R-10 / A-10 · D02.9 · F05、S12。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04A 报告与证据追溯 · 增强级。引用错位会使复核失效</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-11 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>倒查运行编号及原始范围，断开引用暴露缺证。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>两个项目各有同一用例的不同版本，轮次和数据行故意重号</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>各步骤和变体均有独立观察，满足对应预期及禁止项。任一适用行缺证时保留未完成状态。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 沿用 · v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>用完整键、错阶段、缺构建、重复索引依次解析</td>
+<td>对照独立文件和区间表</td>
+<td>完整键只命中预期来源，歧义与缺项不能静默回退到最近一次</td>
+</tr>
+<tr>
+<td>02</td>
+<td>请求跨两个分段的字节范围，再删第二段索引</td>
+<td>比较拼接次序与缺失范围</td>
+<td>齐全时逐字节一致，缺段时返回明确缺口</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　清空独立索引，保留歧义样例。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-12">下一条 12</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-12" class="level3">
+<h3>TC-SM-04-12</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>目录用量、过滤和未知值</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-11 / A-11 · D02.9 · F06。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="#判据与变更">A-11 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04C 目录提示与计量显示 · 基础级。提示错误会让用户找不到记录</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-12 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>对照独立目录清单及中止出口。关联 Q08。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>两根各有已知清单。甲为活动 60 和到期 40 字节，乙为受保护 30 字节</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-11 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>按甲、乙和全部分别统计，重复引用乙文件</td>
+<td>按文件身份复算实际内容量、保护及可清理量</td>
+<td>实际量分别为 100、30、130 字节，全局可清理 40，重复引用不重复计文件</td>
+</tr>
+<tr>
+<td>02</td>
+<td>令乙状态未知，再筛一个已知空项目</td>
+<td>核对显示数值及未知原因</td>
+<td>全局为已知 100 加未知项，不能显示完整总量 100。已知空项目才显示零</td>
+</tr>
+<tr>
+<td>03</td>
+<td>计量到期普通记录与活动受保护记录的并集，令同一文件被不同报告重复引用</td>
+<td>对照实际内容字节、文件身份、受保护量和可清理量</td>
+<td>活动记录计入容量且不能清理，引用次数不放大总量。未知目录单列</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　恢复清单与计量单位。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-13">下一条 13</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-13" class="level3">
+<h3>TC-SM-04-13</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>删除资格在执行时重新计算</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-11 / A-11 · D02.9 · M12。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="#判据与变更">A-11 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04D 采集与回收 · 关键级。丢证或误删无法复核</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-13 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>替换预览对象或阻断写盘，保护状态不明停止删除。关联 Q09。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>历史根、预览、异常恢复及正式导出。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="04-evidence.html#tc-sm-04-07">04-07</a>、<a href="04-evidence.html#tc-sm-04-08">04-08</a>、<a href="04-evidence.html#tc-sm-04-09">04-09</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>模拟文件记录含身份、根、到期时间、保护引用和活动位，删除端为计数替身</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-11 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>对同一到期普通记录依次增加活动、关键、缺陷、用户和正式引用标志</td>
+<td>对照允许集合及逐项排除原因</td>
+<td>无保护时可预览，任一保护成立均不可删，多个保护不得因解除一项而放行</td>
+</tr>
+<tr>
+<td>02</td>
+<td>令已预览身份、根、权限或到期条件改变，再给不存在项</td>
+<td>核对最终删除次数及重新预览提示</td>
+<td>旧预览不能执行变化范围，缺失项不计回收</td>
+</tr>
+<tr>
+<td>03</td>
+<td>待恢复任务、关键引用和用户标记共存，依次解除用户标记、恢复任务、验证归档、批准解除关键保护</td>
+<td>逐步对照允许集合与最终调用计数</td>
+<td>全部必要条件满足前零删除。全部解除后仍须重新匹配期限、预览与授权，不自动触发删除</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　复核所有禁止项零调用，销毁样本。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="04-evidence.html#tc-sm-04-14">下一条 14</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-04-14" class="level3">
+<h3>TC-SM-04-14</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>有效时长和异常序号计算</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.2 · R-11 / A-11 · D02.9 · M12。<a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="#判据与变更">A-11 确认记录</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>04E 长期连续性 · 关键级。中断拼接可能掩盖丢失</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-04-14 · <a href="#重要路径清单">路径清单</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>注入序号缺口或采集中断，停止连续性判定。关联 Q14。仅以替身隔离外部依赖。</td>
+</tr>
+<tr>
+<td>关键级专项</td>
+<td>轮转、慢读者、压力与恢复。按本组异常步骤注入，发生越权或证据失真即停，依结束条件复原。联查 <a href="04-evidence.html#tc-sm-04-10">04-10</a>。</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 主机自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>独立序列为 1～6，虚拟有效区间分别为 0～4 秒、6～9 秒，两段间断开</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>逐项比对下表的实际值、独立观察和预期。禁止的副作用不得发生。计时及容量按本轮显式配置核对。</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-19 · v0.1 → v0.2 · A-11 行为已确认，v0.2 整体评审通过 · 评审时未执行</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>对清单分别删 3、重复 4、互换 5 和 6</td>
+<td>比较缺口、重复和乱序的位置及计数</td>
+<td>各自定位到对应样本，完整对照没有异常，不能仅按总字节判定</td>
+</tr>
+<tr>
+<td>02</td>
+<td>输入两个区间，第二段再去掉源记录</td>
+<td>核对最长连续、累计与未知时段</td>
+<td>起初最长 4 秒、累计 7 秒，缺源后第二段待核，均不得声称连续 7 秒</td>
+</tr>
+<tr>
+<td>03</td>
+<td>同一编号数据分别经完整文件补读和缺失原件恢复，另给 1000 字节有效载荷、新增文件共 4500 字节</td>
+<td>独立复算真实缺口与存储放大比</td>
+<td>前组可恢复不计真实丢失，后组缺失明确。存储比为 4.5，仅验证计算，不用候选上限判定发布</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　重置样本，从零开始新的连续轮次。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="#top">返回页首</a> · <a href="00-overview.html">总览</a></p>
+</section>
+</section>
+<section id="3-开发自测" class="level2">
+<h2>3. 开发自测</h2>
+<section id="dev-20261219-02" class="level3">
+<h3>DEV-20261219-02</h3>
+<p><strong>2026-12-19 · 0.1.0.dev1 · 自动补测</strong>　适用 13 条，通过 2，受阻 10，未执行 1。同一构建复跑，未更改预期。独立验证仍未执行。D 编号对应<a href="../Evidence/DEV-20261219-02/checks.json">本轮 92 个节点</a>。下方保留首轮输入、偏差和缺项，未补齐项按<a href="../Evidence/DEV-20261219-02/cases.json">本轮用例表</a>续测。<a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号与版本</th>
+<th>本轮增加的观察</th>
+<th>记录</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-04-08">04-08</a> · v0.2</td>
+<td>临时受管目录内补测清理预览复核，跨项目正式归档仍待补。</td>
+<td><a href="../Evidence/DEV-20261219-02/checks.json">D71、D72、D88</a></td>
+<td>受阻</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-13">04-13</a> · v0.2</td>
+<td>01～03　到期时可预览。活动、关键、缺陷、用户、正式五类保护逐项排除。待恢复和多重保护逐个解除，未自动删除。根离线、授权变化、未到期、文件缺失、预览失效或身份改变时旧预览均拒绝。重新授权预览后仅回收本次 11 字节样本。</td>
+<td><a href="../Evidence/DEV-20261219-02/checks.json">D71、D72、D88</a></td>
+<td>通过</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>覆盖更新</strong>　<a href="../Evidence/DEV-20261219-02/unit-nodes.json">同一构建 48 个单元节点</a>重新计量。可执行行仅作定位，语句和功能门槛仍待核。<a href="../Evidence/DEV-20261219-02/unit-coverage.json">原始计数</a> · <a href="../Evidence/DEV-20261219-02/regions.json">区域归属</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>可执行行</th>
+<th>分支结果</th>
+<th>本阶段完整行为路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04A</td>
+<td>31/31</td>
+<td>2/2</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>04B</td>
+<td>9/9</td>
+<td>8/8</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>04C</td>
+<td>41/45</td>
+<td>17/18</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>04D</td>
+<td>141/168</td>
+<td>24/30</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>04E</td>
+<td>12/12</td>
+<td>2/2</td>
+<td>0/2</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="dev-20261219-01" class="level3">
+<h3>DEV-20261219-01</h3>
+<p><strong>取证、存储和回收 · 0.1.0.dev1 · 2026-12-19</strong>　适用 13 条，通过 1，受阻 11，未执行 1。另 1 条独立验证专用，本轮最终回归无失败。按 design-to-code 自动执行，未进行人工现场操作。<a href="../Evidence/DEV-20261219-01/build.json">构建与散列</a> · <a href="00-overview.html#主机开发自测">全轮结果</a> · <a href="../Evidence/DEV-20261219-01/cases.json">用例与记录映射</a></p>
+<p>storage.py 与 review.py。临时受管区内验证轮转、离线目录、保护复核、拒删及导出。实用入口仅预览，未清理用户日志。正式报告归档绑定、自动压缩调度与长测尚缺。</p>
+<p>每行编号同时对应本册 TC-SM 和同尾号的 P 路径。点编号核对步骤、用例版本与预期。C 编号对应<a href="../Evidence/DEV-20261219-01/checks.json">断言记录</a>中的文件和参数化节点，输入与切点可按 Tests/Host 同名函数复核。仅列已实际核对的行为，未列变体一律不推定通过。受阻表示已有局部检查，仍缺整条判定所需的执行、环境或证据。复跑须保留本轮记录并以新编号追加。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>类型与判定</th>
+<th>观测与偏差</th>
+<th>记录</th>
+<th>缺口与续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-04-01">04-01</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>确认缺能力单列，完整键可跨段定位，提供总览、分册与本轮证据</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C09、C38</a></td>
+<td>补外部归档移除、两次心跳原始引用和完整运行器</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-02">04-02</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>模拟采集、范围核对及授权导出，越界拒绝</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C74</a></td>
+<td>补历史压缩段与截断缺口的全链复核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-03">04-03</a> · v0.1</td>
+<td>单元 · 受阻</td>
+<td>01～03 选点　同一 ERR ARGS 无变化通过，有变化失败。五态可区分，确认失败不因缺证覆盖</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C39</a></td>
+<td>补真实时限违约和未完成步骤清单</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-04">04-04</a> · v0.1</td>
+<td>集成 · 受阻</td>
+<td>以已评审版本记录本轮，失败和未完成均可区分。独立验证未写入执行结果</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C38、C39</a></td>
+<td>补草稿拒用和两轮偏差复跑的运行器检查</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-05">04-05</a> · v0.1</td>
+<td>集成 · 不适用</td>
+<td>独立验证专用</td>
+<td>无</td>
+<td>由独立验证另行取证</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-06">04-06</a> · v0.2</td>
+<td>集成 · 受阻</td>
+<td>两个隔离根累计 130 字节，迁移不挪旧文件。采集显示目录和结束信息</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C69、C74</a></td>
+<td>补所有出口提示及人工可定位性</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-07">04-07</a> · v0.2</td>
+<td>集成 · 受阻</td>
+<td>大小与时间边界轮转，压缩解压复核，监听到期封存</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C10、C70</a></td>
+<td>补故障前后窗口、全模式切换及自动压缩调度</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-08">04-08</a> · v0.2</td>
+<td>集成 · 受阻</td>
+<td>仅临时受管样本。预览后保护变化即拒绝，删除失败另列，未对运行目录执行清理</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C71、C72</a></td>
+<td>补跨项目引用保护及专项授权实链</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-09">04-09</a> · v0.2</td>
+<td>集成 · 受阻</td>
+<td>空间不足、根离线、分段异常变化或封存失败，保留错误及最后成功序号，未知不填零</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C10、C73、C75</a></td>
+<td>补慢盘积压、异常关机与并发告警</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-10">04-10</a> · v0.2</td>
+<td>实板 · 未执行</td>
+<td>未跑长时串口负载</td>
+<td>无</td>
+<td>获准后按 W07 另跑负载、缺口和资源趋势，候选值待冻结</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-11">04-11</a> · v0.1</td>
+<td>单元 · 通过</td>
+<td>01～02　完整键跨段 [1,4) 得 bcd。错阶段、缺构建、重复索引或缺段均拒绝，不回退到最近一次</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C38</a></td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-12">04-12</a> · v0.2</td>
+<td>单元 · 受阻</td>
+<td>两根总 130，保护 90，可回收 40。旧根不可达时已知 30，总量未知。空根为零</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C69、C75</a></td>
+<td>补全部过滤维度及边界显示</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-13">04-13</a> · v0.2</td>
+<td>单元 · 受阻</td>
+<td>执行前再次核实资格，受保护或身份已变文件不能直接沿用预览</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C71、C72</a></td>
+<td>补各类活动引用与预览失效全组合</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-14">04-14</a> · v0.2</td>
+<td>单元 · 受阻</td>
+<td>01～02　缺 3、重 4、乱序 5 和内容变化定位独立。累计 7 s，最长 4 s</td>
+<td><a href="../Evidence/DEV-20261219-01/checks.json">C40</a></td>
+<td>补 03 的恢复原件、不可恢复与存储放大比</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>单元覆盖与路径</strong>　下表列本轮单元子集的可执行行及分支结果命中数和总数。语句口径未核定，不能签署达标。路径列仅按本阶段适用用例的完整行为记录计数。<a href="../Evidence/DEV-20261219-01/regions.json">函数归属</a> · <a href="../Evidence/DEV-20261219-01/unit-coverage.json">原始分支与未覆盖区</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">统计口径</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>开发侧计数与限制</th>
+<th>已完整核对路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04A</td>
+<td>行 31/31，分支 2/2 · 门槛待核</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>04B</td>
+<td>行 9/9，分支 8/8 · 门槛待核</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>04C</td>
+<td>行 41/45，分支 17/18 · 门槛待核</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>04D</td>
+<td>行 141/168，分支 24/30 · 分支不足</td>
+<td>0/4</td>
+</tr>
+<tr>
+<td>04E</td>
+<td>行 12/12，分支 2/2 · 门槛待核</td>
+<td>0/2</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<section id="4-独立验证" class="level2">
+<h2>4. 独立验证</h2>
+<p><strong>未执行</strong>　code-to-test 独立复核期望及适用范围，另行取证。适用 13 条。未产生执行轮次、被测构建、原始计数或实测结论。</p>
+<p>执行时以阶段、运行编号、日期、环境、工具配置及被测版本追加记录。按用例版本和步骤列实测值、偏差、证据与判定，逐功能附语句与分支原始计数、重要路径、共享驱动回归、未跑原因及续测条件。注明新执行或仅复核历史。复测和回归保留原始记录。</p>
+</section>
+<section id="5-问题与复测" class="level2">
+<h2>5. 问题与复测</h2>
+<p>尚无确认缺陷或复测轮次。待确认事项、缺少的实物前提和故障注入样本不登记为产品故障。确认后按<a href="00-overview.html#判定与复测">判定与复测</a>在本册关联原始失败行、回归断言、修复前后对照、必要回归、偶发性验证和关闭依据。</p>
+<p><a href="#top">返回页首</a> · <a href="00-overview.html">测试总览</a> · <a href="05-lcm.html">05 LCM 场景联调</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow 5e54484dedae5c90bf8076b25d98bf80e0f96c25557b8de02e4c0ed25bc94f06 -->

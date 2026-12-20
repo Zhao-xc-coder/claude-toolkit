@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="747" viewBox="0 0 1060 747" role="img" aria-labelledby="ttl">
+<title id="ttl">串口 MCP 系统架构</title>
+<defs>
+<marker id="ok" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#087364"/></marker>
+<marker id="warn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#9b541c"/></marker>
+</defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect x="1" y="1" width="1058" height="745" rx="16" fill="#f4f9f8" stroke="#cfe2df" stroke-width="1.4"/>
+<rect x="25" y="22" width="98" height="36" rx="7" fill="#143443" stroke="#143443" stroke-width="1.4"/>
+<text x="74" y="47" text-anchor="middle" fill="white" font-size="19" font-weight="700">D01</text>
+<text x="143" y="48" text-anchor="start" fill="#143443" font-size="24" font-weight="700">调试和自动化共用串口服务，外部流程单独交接</text>
+<rect x="25" y="86" width="311" height="85" rx="12" fill="#fff" stroke="#c7dedc" stroke-width="1.4"/>
+<text x="180.5" y="120" text-anchor="middle" fill="#143443" font-size="23" font-weight="650">Codex 临时调试</text>
+<text x="180.5" y="151" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">查询、观察、授权交互</text>
+<rect x="371" y="86" width="342" height="85" rx="12" fill="#fff" stroke="#c7dedc" stroke-width="1.4"/>
+<text x="542" y="120" text-anchor="middle" fill="#143443" font-size="23" font-weight="650">项目 Python 运行器</text>
+<text x="542" y="151" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">开发自测或独立验证</text>
+<rect x="748" y="86" width="286" height="85" rx="12" fill="#fff6e8" stroke="#c7dedc" stroke-width="1.4"/>
+<text x="891" y="120" text-anchor="middle" fill="#143443" font-size="23" font-weight="650">外部构建与 ST-Link</text>
+<text x="891" y="151" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">镜像、校验、软件复位</text>
+<path d="M747 127 H714" fill="none" stroke="#9b541c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#warn)"/>
+<path d="M542 172 V205" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="371" y="207" width="342" height="85" rx="12" fill="#fff" stroke="#c7dedc" stroke-width="1.4"/>
+<text x="542" y="241" text-anchor="middle" fill="#143443" font-size="23" font-weight="650">项目协议适配与客户端</text>
+<text x="542" y="272" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">命令语义、响应解析、续租</text>
+<path d="M180 172 V340" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="199" y="256" text-anchor="start" fill="#087364" font-size="19" font-weight="600">直接调用</text>
+<path d="M542 293 V340" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<rect x="25" y="342" width="688" height="67" rx="12" fill="#e0f1ed" stroke="#c7dedc" stroke-width="1.4"/>
+<text x="369" y="384" text-anchor="middle" fill="#087364" font-size="23" font-weight="700">各自的 MCP stdio 入口　·　转发已授权请求</text>
+<path d="M369 410 V464" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="386" y="444" text-anchor="start" fill="#087364" font-size="19" font-weight="600">本机命名管道</text>
+<rect x="25" y="465" width="688" height="128" rx="12" fill="#143443" stroke="#143443" stroke-width="1.4"/>
+<text x="369" y="506" text-anchor="middle" fill="white" font-size="25" font-weight="700">共享串口后台服务</text>
+<rect x="43" y="526" width="208" height="48" rx="8" fill="#255264" stroke="#386579" stroke-width="1.4"/>
+<text x="147" y="558" text-anchor="middle" fill="white" font-size="20" font-weight="500">设备与租约</text>
+<rect x="265" y="526" width="208" height="48" rx="8" fill="#255264" stroke="#386579" stroke-width="1.4"/>
+<text x="369" y="558" text-anchor="middle" fill="white" font-size="20" font-weight="500">受控收发与匹配</text>
+<rect x="487" y="526" width="208" height="48" rx="8" fill="#255264" stroke="#386579" stroke-width="1.4"/>
+<text x="591" y="558" text-anchor="middle" fill="white" font-size="20" font-weight="500">脱敏与审计</text>
+<rect x="748" y="343" width="286" height="85" rx="12" fill="#fff" stroke="#c7dedc" stroke-width="1.4"/>
+<text x="891" y="377" text-anchor="middle" fill="#143443" font-size="23" font-weight="650">运行记录与证据</text>
+<text x="891" y="408" text-anchor="middle" fill="#38606b" font-size="19" font-weight="400">脱敏日志、范围、缺口</text>
+<path d="M714 536 H891 V429" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<path d="M369 594 V644" fill="none" stroke="#087364" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ok)"/>
+<text x="388" y="625" text-anchor="start" fill="#087364" font-size="19" font-weight="600">独占句柄 · 单点接收</text>
+<rect x="25" y="647" width="1009" height="74" rx="12" fill="#e0f1ed" stroke="#c7dedc" stroke-width="1.4"/>
+<text x="529" y="692" text-anchor="middle" fill="#143443" font-size="23" font-weight="650">实际设备　　VCP ↔ J3 / USART6　　　　　　　　　SWD 下载与复位</text>
+<path d="M891 172 V190 H1045 V621 H891" fill="none" stroke="#9b541c" stroke-width="2.2" stroke-linejoin="round"  stroke-dasharray="5 5"/>
+<path d="M891 621 V645" fill="none" stroke="#9b541c" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#warn)"/>
+<text x="891" y="241" text-anchor="middle" fill="#9b541c" font-size="19" font-weight="500">独立执行下载与校验</text>
+</g></svg>

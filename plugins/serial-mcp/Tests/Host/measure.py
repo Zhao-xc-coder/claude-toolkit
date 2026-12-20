@@ -1,0 +1,58 @@
+"""开发自测专用统计。只选择单元项，按文件及函数保留未命中分支和行。"""
+
+import json
+import sys
+from pathlib import Path
+
+import coverage
+import pytest
+
+# 按当前评审表的测试类型归类，故障注入集成项和 Windows IPC 另跑。
+UNITS = {
+    "test_runtime": "identity lease deadline readers policy origin mask",
+    "test_stream": "split binary text scope boundary",
+    "test_service": "isolation",
+    "test_review": "locate results continuity lights",
+    "test_storage": "directories protect reader",
+    "test_contract": "discovery negotiation",
+    "test_lcm": "version heartbeat switches",
+    "test_lifecycle": "idle rollback matrix",
+    "test_release": "release",
+}
+
+
+class UnitSelection:
+    """限定纳入覆盖计算的运行项，保留可独立复核的节点清单。"""
+
+    def pytest_collection_modifyitems(self, items):
+        """按测试文件及函数前缀精确选取，新增检查须先核对归属。"""
+        chosen = []
+        for item in items:
+            module = Path(item.path).stem
+            for label in UNITS.get(module, "").split():
+                if item.name.startswith("test_" + label + "_"):
+                    chosen.append(item)
+                    break
+        items[:] = chosen
+        self.nodes = [item.nodeid for item in chosen]
+
+
+def main(out):
+    """只输出覆盖原始计数。工具的可执行行不直接充当语句达标证明。"""
+    out.mkdir(parents=True, exist_ok=True)
+    selection = UnitSelection()
+    meter = coverage.Coverage(data_file=None, branch=True, source=["serial_mcp"])
+    meter.start()
+    try:
+        rc = pytest.main(["-q", "Tests/Host", "--ignore=Tests/Host/test_pipe.py"], plugins=[selection])
+    finally:
+        meter.stop()
+    if rc:
+        raise SystemExit(rc)
+    meter.json_report(outfile=str(out / "unit-coverage.json"))
+    (out / "unit-nodes.json").write_text(json.dumps(selection.nodes, indent=2) + "\n", encoding="utf-8")
+    meter.report()
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))
