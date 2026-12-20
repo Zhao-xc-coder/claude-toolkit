@@ -1,0 +1,186 @@
+{
+  "run": "DEV-20261221-01",
+  "package": {
+    "product": "0.1.0.dev5",
+    "target": "serial-mcp-v0.1.0",
+    "protocol": 2,
+    "api": 1,
+    "evidence": 1,
+    "lock": "ae4181f56a083aa3f22de905fb2220b8dbe52fde645091d1a465502100693d02",
+    "source": "991099a37405d9d98b59a8424bbb6d142e3d9ccd",
+    "components": {
+      "manager": "0.1.0.dev5",
+      "client": "0.1.0.dev5",
+      "entry": "0.1.0.dev5",
+      "service": "0.1.0.dev5"
+    },
+    "tools": [
+      "serial_info",
+      "serial_list",
+      "serial_status",
+      "serial_bind",
+      "serial_acquire",
+      "serial_tasks",
+      "serial_observe",
+      "serial_cancel",
+      "serial_resume",
+      "serial_release",
+      "serial_mark",
+      "serial_read",
+      "serial_send",
+      "serial_wait",
+      "serial_exchange",
+      "serial_capture",
+      "serial_export",
+      "serial_storage_status",
+      "serial_storage_cleanup"
+    ],
+    "dependencies": "6f7994c0ced34fc4b0f34369aa862a5d5b4b0439c7271a0630aa87526998038e",
+    "checksum": "5f8cf3da1df4f2b44adf15b226fef6a0a005d728a7d114a175b1fc3c51c14127",
+    "files": {
+      "access.py": "ce504b1c19cfffd16b1e9987bca49feabb3865dd1f34ae571ea669dfb599d89a",
+      "approval.py": "4f6f70bf091105bd615dec2c9ca8fcf146e59b9b9f9b124462928c80c0bccdf8",
+      "archive.py": "5574980111fcfeb36dd4600ff32dfce7810331dd1c743275b51a2f095e50a4a6",
+      "contract.py": "6aced5488b5c9c0ca6212fd3ab63ac7700aae3f6880a7f85dddee84e54ea7776",
+      "entry.py": "89f3e00e3532cd48f7c99aeb0f4eaf43c2f789ffd91d6380e4ac9194660e9d95",
+      "login.py": "326d2491d15d47f2e6ad9d96b2d92f7b77fdbe4fc70b0baf6e08c0c4df5c7520",
+      "pipe.py": "3d93a4d6e62565322a66adbbc1b570fe15eb5b89dad5af062a0c3e945e167282",
+      "release.py": "3725870f71bab75c967354bc634a4b41b97ddd5f3cd81ff14fe61f0b1844c4e2",
+      "review.py": "0a18d903f598cd3bb9608f46b4076e446ac2be378275de8391745886578349e3",
+      "runtime.py": "85ea21ee676c2dc554930ffb0b72c403b8e95f15913c6bf0ce18955c610bb0be",
+      "service.py": "eecbfd5aa0a2ee1ac70a2a3a01e13413f16d9b7db252076b3d7e9f527ed1032f",
+      "storage.py": "a27dc678fb910d377347993b62b3347aff0b03eccf318b32c1464df7f44db5b8",
+      "stream.py": "75ff2b0a113263dd0be216f9bd9267a07c5a5f0997cf80458cee835a63e63206",
+      "transport.py": "ffb3cef4b9071ea84da491fc5f821024e050d82ea8373f0a35b8e2ed9871a6f2",
+      "__init__.py": "1bf57c2beb19033f67662c8564a7a7410c2187751f4bccec133f29ba03662ea8",
+      "__main__.py": "4dbd4f54502a0e4133d967070f0932d158868a737d2aff18f6397b772b16db90"
+    },
+    "migration": "protocol 2, config/evidence 1, renew local approvals, rollback via previous installed version"
+  },
+  "test_revision": "991099a37405d9d98b59a8424bbb6d142e3d9ccd",
+  "previous_run": "DEV-20261220-03",
+  "workflow": "dev-workflow 0.3.12 / design-to-code 0.1.24",
+  "timezone": "+08:00",
+  "platform": "Windows 10.0.26300",
+  "python": "3.13.6",
+  "versions": {
+    "mcp": "2.0.0",
+    "pyserial": "3.5",
+    "pywin32": "312",
+    "pytest": "9.2.0",
+    "coverage": "7.18.0",
+    "ruff": "0.17.8",
+    "regex": "2026.12.19"
+  },
+  "host": 194,
+  "ipc": 12,
+  "unit_subset": 113,
+  "product_backend": "pyserial",
+  "physical_io": false,
+  "real_credentials": false,
+  "real_firmware": false,
+  "independent": false,
+  "checks": {
+    "lock": "passed",
+    "format": "52 files",
+    "ruff": "passed",
+    "fresh_offline_installs": 2,
+    "repeat_verify": true,
+    "fixed_entry_discovered": 19,
+    "codex_app_server_simulated_calls": 15,
+    "cross_version": [
+      "dev4/dev5",
+      "dev5/dev4"
+    ],
+    "offline_missing_dependencies": "blocked before creating candidate",
+    "test_backend": "injected only",
+    "recovery": "dev4 to dev5 to dev4",
+    "isolated_windows_accounts": false
+  },
+  "user_guides": {
+    "same_readme_in_wheel": true,
+    "toml_and_approvals": "parsed",
+    "python_examples": [
+      "query capabilities",
+      "idle first_timeout",
+      "binary bytes matched",
+      "echo only gap_timeout",
+      "release"
+    ]
+  },
+  "history": [
+    "单一临时批准和同一 READ 样本。dev4 无批准开口返回 approval_required，第一轮 ok，第二轮 port_confirmation_spent。dev5 无批次只收可用，按新批次授权两轮均成功。",
+    "观察者负向测试的预期错误码由 reader_denied 修正为 unknown_task，按原隐私规则不披露任务。未放宽禁止观察的要求。",
+    "原 v0.2 评审基线未改，v0.3 与 v0.4 增补待评审。"
+  ],
+  "loopback": {
+    "test": "test_direct_06_10_01_15",
+    "cycles": 100,
+    "stdio": 50,
+    "python": 50,
+    "text": 50,
+    "binary": 50,
+    "approvals_for_port": 1,
+    "distinct_tasks": 100,
+    "distinct_epochs": 100,
+    "active_after": 0
+  },
+  "coverage": {
+    "statement": [
+      2497,
+      2529
+    ],
+    "branch": [
+      706,
+      740
+    ],
+    "line": [
+      2571,
+      2612
+    ],
+    "source": "Tests/Host/measure.py, Tests/Host/probes.py",
+    "measurement": "identical node lists, separate runs",
+    "not_in_package": [
+      "05A",
+      "05B",
+      "05C"
+    ]
+  },
+  "test_sources": {
+    "codex_discovery.py": "91a6a8145ce40898c9f19eb37854c699ce7b1c8f284706e23dd70170aa8b5a9e",
+    "hostsim.py": "0bc74356a9b37ac55beae9d71b779f4eb16ab875a55206b979d55e88bffaa92e",
+    "lcm_fixture.py": "4e30ac05c8fe1df1364a44284c27b87555ecf481978176415de989ef37d5f08a",
+    "measure.py": "b58b3cb6796e933d02f43f3578cd9b15ca577274f1a63061898fd05384c8a6a5",
+    "probes.py": "67c10e9dc065c6838e19fd5bf4859cb3682a95db3509f37a51d58add97183596",
+    "run_process.py": "914a109436c9c062a4b2b1e1fa3e5b6274f7094c097c0de0141847085224bf8b",
+    "test_additional.py": "173e46e526dc6131a43926db270e6cfdfc3270df755307e6ff634e4c0825bbcf",
+    "test_batch.py": "6f041972df2489485af2f36ad1b32d1c2d6c8829d5aa564694f57a38a8eb9809",
+    "test_contract.py": "ebc4e16ceeaf0a4b2ffdc2f1631fbafdbc3bb5ec793865732ca922dba5bdc557",
+    "test_direct.py": "c71c73adb978998609b060ae845303e6b489bec3bdb7b9e6ddca1d5a5440b1bd",
+    "test_edges.py": "ce542f3e9e84f6dcf03d3f29f3c00d95c227e94c1288a37a00a0f75e8f7d473e",
+    "test_handoff.py": "cf2b04289b3c797a6ccc653c73d7c3bb306ae2cdf9c4b675cf92ff83501ddcd6",
+    "test_install.py": "8be86d6084ae997524385f9fdf3f6368f9575fb2997bc4201b8720b1e8841fc3",
+    "test_installed.py": "709eddebc923abede7d32b9476568d4a0caf261eecbcf323c9b52d8a45bf099f",
+    "test_lcm.py": "cf5e39a9b90ad93a7f0802f3772fb845a2e7d56b063aef9e43e1df7db05e2983",
+    "test_lifecycle.py": "78bf6ecc3a9873adb336583095bf2e2c058121170eb219690e627383b71cc613",
+    "test_matrix.py": "d04ab0bd6c5769e936d565e3978250a8936ed1c0a1ae8755d84c8f5ecc3fb857",
+    "test_multi.py": "85cab26f72cc122e77c5c2f61f9f8b2c846370ee49e98e1a22a91848dadfdb59",
+    "test_physical.py": "3433734d5b580ce490a008364910871c81389619b844241e220baea2cdb9ff3b",
+    "test_pipe.py": "fc0235ede8983ea470386ecdcc61cb5b2c5663944d05c4cc7df10e295284f473",
+    "test_platform.py": "3a63d24584b84f1263183a32543d46e93ff8b03045f368bba7ded9fe9ce8f561",
+    "test_process.py": "f7e3fe554fca939e3c9c9def738ffdb081035449ecc31b60272ca56be98399b4",
+    "test_release.py": "0189a2154aba237010af8d598536bb40db998a4c68dd3e02cf994de399319d33",
+    "test_review.py": "3dacf413d3c178a9efc39508fa3190b1af9050e19a74d24f490c20f9edc07820",
+    "test_rules.py": "455813cad8b4bfbb01c01c2153e17d892bd22e758936922a93674cead9d85c27",
+    "test_runtime.py": "c9a14698271c0608d8a17ccd3c818b4de485be7e4d835aef0b95f551fab5c5e1",
+    "test_scenarios.py": "dd990e3c4493dfe8e941a914c5c234609b0e0064455a61896339f2cef7c5083d",
+    "test_segments.py": "d86a94dd8635230ad9e55f656c7accd6659ac703f7fba76a425e617747309bd1",
+    "test_service.py": "e955a6f805f801d5371bed01e64259ab65e1d37206e009076073f89e4289e175",
+    "test_storage.py": "7df13cf6bc1533c785ad17989159af0b9eea6cf22078b509031fa5097aacd47e",
+    "test_stream.py": "73130e6a6040d8f10992f6ab856c96ccd173d347018577ee9dc1c1511a5402f4",
+    "test_unit.py": "9e11eaab291bcf265af5db80efe258a207fd3d0374915e8cad7cd9c15eedeee0",
+    "test_vectors.py": "e53987523d7d80bb4709280a037f363a386948efb448cd7bcabeea7429ea2329",
+    "test_windows.py": "d2df83a065e2bd13ce55bdf8f1a9c61e0041dc029d5f90ffd79521d492fb223a"
+  },
+  "prior_package": "0d25a52b73b5b3e0d6d0322e3aa820fd26e4326562a967b945cf6b903fc6fb8c"
+}

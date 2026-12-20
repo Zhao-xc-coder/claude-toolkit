@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="1c77a31da8080bface8acb4625a04caabb30171c548918acf896f5b51588abbd">
+<meta name="source-sha256" content="ee38c9939010a8506b28d591275c23ef38ec11c8571571fbd6ae3f01f6d51095">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>01　服务与任务 · 评审稿</title>
 <style>
@@ -102,9 +102,9 @@ a{color:inherit}
 <main>
 <section id="01-服务与任务" class="level1">
 <h1>01　服务与任务</h1>
-<p><strong>Serial MCP · 技术设计 1.1 · 0.1.0.dev4 · 2026-12-20 · D02.1～D02.4</strong></p>
+<p><strong>Serial MCP · 技术设计 1.2 · 0.1.0.dev5 · 2026-12-21 · D02.1～D02.4</strong></p>
 <p><a href="../DESIGN.html">技术总览</a>　/　<a href="../PRD.html#需求与验收">需求与验收</a>　/　<a href="../PRD.html#待确认事项">待确认事项</a></p>
-<p><strong>适用范围</strong>　R-01～R-04、R-09、R-12，对应 A-01～A-04、A-09、A-12。1.0 已评审。本次通用化增补待复核，候选值与未实测行为保留原状态。</p>
+<p><strong>适用范围</strong>　R-01～R-04、R-09、R-12，对应 A-01～A-04、A-09、A-12。1.0 已评审。本次授权增补待复核，候选值与未实测行为保留原状态。</p>
 <section id="入口与唯一所有者" class="level2">
 <h2>入口与唯一所有者</h2>
 <p>Codex 启动 stdio 入口，Python 可直接通过 Client 连接共享后台。入口只能转发授权请求，不能持有 COM 句柄或暴露后台控制凭据。用本机 Windows 命名管道连接当前用户的共享服务。服务持有设备注册表、任务、连接轮次和租约。客户端退出可能只结束一条连接。</p>
@@ -145,7 +145,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td><code>serial_acquire</code></td>
-<td>device 为 COM 号或已绑定别名，另有参数和期限</td>
+<td>device 为 COM 号或已绑定别名。直连批次另需 project 和 batch，可传参数和期限</td>
 <td>等待有明确期限。授权、独占、打开、配置、启动收发成功后才交付控制及轮次。失败回收本次分配</td>
 </tr>
 <tr>
@@ -233,7 +233,7 @@ a{color:inherit}
 <tr>
 <td>默认直连</td>
 <td><code>serial_acquire(device="COM5")</code>，设备名为 COM 加正十进制 ASCII 整数。忽略字母大小写，禁前导零、路径、URL。独立于枚举、USB 属性和绑定表</td>
-<td>当前号只代表当前选择。停止交互，核查线缆和最终写入状态。重新核实端口、批准并申请，不搜索同型号设备</td>
+<td>当前号只代表当前选择。停止交互，核查线缆和最终写入状态。重新核实端口，发送须另批新批次并申请，不搜索同型号设备</td>
 </tr>
 <tr>
 <td>可选稳定身份</td>
@@ -242,6 +242,8 @@ a{color:inherit}
 </tr>
 </tbody>
 </table></div>
+<p><strong>授权与连接正交。</strong> <code>connection_mode</code> 表示目标如何定位，<code>authorization_mode</code> 表示本轮按何种权限运行。COM 仅指定端口和被动参数时为 <code>passive</code>，显式指定匹配项目及批次时为 <code>batch</code>。别名为 <code>stable</code>。两种直连模式与同号别名共用一处端口预留。未授权发送不能通过另一个入口、另一个任务或回退只收模式执行。</p>
+<p><strong>正常重复。</strong> 每轮按顺序申请、核查 ready、标记、收发并保留本轮证据、停止自己的采集、释放并检查 retained 和 recovery。服务在命令队列、写入和独立监听全部结束并成功关闭驱动后才使本批次可再次申请。每次重新分配任务号、授权代次上下文与 epoch。等待或仅观察不会取得控制权。异常处理详见<a href="03-access.html">授权设计</a>。</p>
 <ol type="1">
 <li><code>serial_list</code> 仅供发现。pySerial 与 Windows 属性提供可得信息，缺失保留未知，单项身份冲突不阻挡其他端口。<code>direct</code> 与 <code>stable</code> 分别表示命名和身份条件，不保证空闲或获准。</li>
 <li>两条路径统一规范端口，在异步开口前预占，稳定目标另保留身份互斥。驱动持有 Windows 独占句柄。在途、已就绪、仍在采集及迟到句柄未关闭均不能从另一入口重复打开。外部开口失败保留系统错误。不同 COM 可并行。</li>
@@ -257,4 +259,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 6ba0ef92c7239f7918ac9e9bf1e235bc06e9d4ccdfb51e92b84f664018d554bd -->
+<!-- dev-workflow af05d2fd369257c90e25edc897a72c5b5dc3d5fee7ab967bd2f234da252f84df -->

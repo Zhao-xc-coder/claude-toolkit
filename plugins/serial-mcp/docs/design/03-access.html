@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="d5bff9f98798b90502a135f9f5854a49225b8af775830ab47f0407ad536d4c12">
+<meta name="source-sha256" content="c1dc7f2b760ad69080cf9852f12aa07db3c94042b7a8bb2439d90689e76723b1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>03　凭据与授权 · 评审稿</title>
 <style>
@@ -94,7 +94,6 @@ a{color:inherit}
 <nav aria-label="评审目录">
 <strong>评审目录</strong>
 <a href="#权限由谁决定">权限由谁决定</a>
-<a href="#单次授权的边界">单次授权的边界</a>
 <a href="#直连与稳定授权">直连与稳定授权</a>
 <a href="#本机凭据代发">本机凭据代发</a>
 <a href="#审计与验证">审计与验证</a>
@@ -103,9 +102,9 @@ a{color:inherit}
 <main>
 <section id="03-凭据与授权" class="level1">
 <h1>03　凭据与授权</h1>
-<p><strong>Serial MCP · 技术设计 1.1 · 0.1.0.dev4 · 2026-12-20 · D02.3、D02.8</strong></p>
+<p><strong>Serial MCP · 技术设计 1.2 · 0.1.0.dev5 · 2026-12-21 · D02.3、D02.8</strong></p>
 <p><a href="../DESIGN.html">技术总览</a>　/　<a href="../PRD.html#需求与验收">需求与验收</a>　/　<a href="../PRD.html#待确认事项">待确认事项</a></p>
-<p><strong>适用范围</strong>　R-03、R-04、R-08、R-09，对应 A-03、A-04、A-08、A-09。1.0 已评审。本次通用化增补待复核，候选值与未实测行为保留原状态。</p>
+<p><strong>适用范围</strong>　R-03、R-04、R-08、R-09，对应 A-03、A-04、A-08、A-09。1.0 已评审。本次授权增补待复核，候选值与未实测行为保留原状态。</p>
 <section id="权限由谁决定" class="level2">
 <h2>权限由谁决定</h2>
 <p><img src="figures/authority.svg" alt="调用经任务、角色和完整动作校验，再进入本机代发及受控写入。未获授权的输入不会到达串口" /></p>
@@ -121,7 +120,7 @@ a{color:inherit}
 <tbody>
 <tr>
 <td>L0 被动观察</td>
-<td>已有只读权限，限授权日志片段</td>
+<td>默认直连只收，跨任务观察另需授权</td>
 <td>枚举、查状态、观察脱敏输出。不能发 <code>help</code>，不能续控制权</td>
 </tr>
 <tr>
@@ -152,12 +151,42 @@ a{color:inherit}
 </tbody>
 </table></div>
 </section>
-<section id="单次授权的边界" class="level2">
-<h2>单次授权的边界</h2>
-</section>
 <section id="直连与稳定授权" class="level2">
 <h2>直连与稳定授权</h2>
-<p>默认由操作员在本机核准 COM、通信参数、项目、阶段、角色、时限和动作。快捷 <code>admin port</code> 仅收，发送走 <code>admin approve</code> 审批完整动作。直连使用 <code>approvals/ports/port-COM号.json</code> 及同一端口的使用记录。开口前核对用户、授权版本和参数，成功创建任务时登记本次版本已用。驱动打开失败可在原有效期内重试，任务释放、断线或服务重启均不恢复已用版本。撤销、超时或换权使旧权限失效。重新开口前须核实当前接线，批准本身不能识别设备被替换。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>申请条件</th>
+<th>权限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>passive</td>
+<td>只传 COM 口及被动参数，默认 115200、8N1。主动 DTR、RTS 和流控需另批</td>
+<td>自动建立内存只收范围，项目记为 local。读取、等待、限时采集及释放，无普通写、凭据或跨任务观察权</td>
+</tr>
+<tr>
+<td>batch</td>
+<td>同时提交 project、batch，匹配当前用户针对目标端口的本机有效批准。缺项、错号、错参数或过期即失败</td>
+<td>角色、阶段、动作、风险等级、观察及恢复权限均从本机清单取得。单次批准覆盖多个正常结束的任务</td>
+</tr>
+<tr>
+<td>stable</td>
+<td>通过已绑定别名申请。不得另传批次参数</td>
+<td>保留原有稳定身份核对和独立授权。受保护登录仍需可信工位</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>D02.8 · 方案 C。</strong> 项目及批次名只用来选择批准范围，不能证明调用方身份。权限边界为当前 Windows 用户和数据根。不同聊天不因名称获得额外权限，持有同样范围的本机执行者仍须竞争同一个端口。高风险动作按最终字节和项目核定的风险级别判定，通用工具不能推断专有协议含义。</p>
+<ol type="1">
+<li>操作员通过本机 <code>admin approve</code> 复核参数及完整动作。直连清单可指定批次名，未指定则生成。L2 必须具备隔离台架和恢复方案。L3/L4 逐项显示实际字节并分别要求人工输入，L4 另要求专项标记。任何一项未确认，本次不签发。MCP 无批准接口。</li>
+<li>直连批准由 <code>approvals/ports/port-COM号.json</code> 与同目录 <code>.used</code> 状态文件配对。新批准先写带新版本号的就绪标记，再替换批准文件。两者不一致时不接受该批次。dev4 无批次的批准不升级成可复用权限。</li>
+<li>开口前校验批准快照、参数与就绪标记，开口就绪后再次核验并写入在途标记。驱动未就绪时不启动任务。每次发送及到达实写边界时复核当前权限、完整字节和代次。L3/L4 在写入尝试前独占消费标记，短写、取消、未知结果和重启均不补发。</li>
+<li>正常释放且成功关闭、结果确定，才将同一批准的在途标记改回就绪。断线、非正常结束、后台中断、写入结果不明或记录损坏时停止自动发送。换权和撤销使旧任务失效。L3/L4 已消费标记独立保留，不能随端口释放而重置。</li>
+<li>批准有效期默认 900 秒，最长 86400 秒。控制任务默认 900 秒，最长 3600 秒，受批准剩余时长与租约约束。短任务可以在同一批准内串行完成。两轮间复用 COM 号无法排除接线变化，必要时选稳定模式。</li>
+</ol>
 <p>稳定模式用别名和已确认身份，权限与同口直连隔离。直连不接受登录配置或凭据请求。一般命令不能用来绕过凭据保护。参见<a href="../USER-GUIDE.html">本机审批</a>。</p>
 <p><strong>授权记录。</strong> 绑定操作者、项目、逻辑设备与实际接口、任务、阶段、准许动作及参数、凭据别名、风险上限、有效期及恢复范围。服务验证授权来源和当前代次。不能根据调用者自填的角色、任务号或“只读”声明放行。具体授权载体、可信确认通道及撤销见 Q03～Q05。</p>
 <div class="scroll" tabindex="0"><table>
@@ -194,7 +223,7 @@ a{color:inherit}
 </tr>
 </tbody>
 </table></div>
-<p><strong>要点。</strong> <code>serial_send</code> 与 <code>serial_exchange</code> 共用最终权限检查。建议将受限项目操作映射为本机已核实的动作模板，校验参数和最终字节，逐次校验队列中的待发动作。模板的可信来源、完整输入判定及变更审批须在 Q05 关闭前验证。</p>
+<p><strong>要点。</strong> <code>serial_send</code> 与 <code>serial_exchange</code> 共用最终权限检查。将受限项目操作映射为本机已核实的动作模板，校验参数和最终字节，逐次校验队列中的待发动作。模板的可信来源、完整输入判定及变更审批须在 Q05 关闭前验证。</p>
 </section>
 <section id="本机凭据代发" class="level2">
 <h2>本机凭据代发</h2>
@@ -223,4 +252,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 50ba3deaae584d6b036e50d7fe9f140fa835c870c20cf6bc3750a550c4d02793 -->
+<!-- dev-workflow 8ad5d4f7612d7416c899ebe35c98d34b51454a5101d855d1c55d51c4e31b211e -->

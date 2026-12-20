@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="34b4c2197f9b7c54f5030371589e894c5c38d7d8f451e03d4eeb01a155958ebc">
+<meta name="source-sha256" content="333891f9de787f492b423b1d2d2fbde0100aea137c91920a0ab9f950bd392456">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 产品需求文档 · 评审稿</title>
 <style>
@@ -105,10 +105,10 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-产品需求文档" class="level1">
 <h1>Serial MCP 产品需求文档</h1>
-<p><strong>PRD 1.1 · 0.1.0.dev4 · 2026-12-20 · 1.0 已评审，通用化增补待复核</strong></p>
+<p><strong>PRD 1.2 · 0.1.0.dev5 · 2026-12-21 · 1.0 已评审，授权增补待复核</strong></p>
 <p><a href="DESIGN.html">技术设计总览</a> · <a href="#需求与验收">需求与验收</a> · <a href="#实板场景">实板场景</a> · <a href="#待确认事项">待确认事项</a> · <a href="#待实测事项">待实测事项</a></p>
 <blockquote>
-<p><strong>首版目标</strong>　用户只需指定可用的 Windows COM 号和通信参数，经本机授权即可收发，无 USB 身份、板型或项目协议前提。同一台 Windows 电脑上，研发人员能让 Codex 或 Python 可靠地使用同一组串口。每条测试结论都能追溯到本轮设备、固件、操作和证据。首个必须跑通的实板场景是 LCM 下载后的 Shell 验证。</p>
+<p><strong>首版目标</strong>　用户只需指定可用的 Windows COM 号和通信参数，直接接收，经本机批准后可在一个测试批次内重复收发，无 USB 身份、板型或项目协议前提。同一台 Windows 电脑上，研发人员能让 Codex 或 Python 可靠地使用同一组串口。每条测试结论都能追溯到本轮设备、固件、操作和证据。首个必须跑通的实板场景是 LCM 下载后的 Shell 验证。</p>
 </blockquote>
 <div class="scroll" tabindex="0"><table>
 <thead>
@@ -132,7 +132,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>当前进度</td>
-<td>原 D01～D05 与 v0.2 用例已评审。已按用户确认的直连需求开发，新增 v0.3 用例单列待评审。见<a href="../Tests/Reports/00-overview.html">开发自测</a></td>
+<td>原 D01～D05 与 v0.2 用例已评审。已按用户确认的直连需求开发，v0.3、v0.4 增补仍单列待评审。见<a href="../Tests/Reports/00-overview.html">开发自测</a></td>
 </tr>
 <tr>
 <td>本次复核重点</td>
@@ -199,7 +199,7 @@ a{color:inherit}
 <tr>
 <td><b class="key">R-02</b> 选择端口与重连</td>
 <td>默认按 COM 号直接申请。稳定身份识别可选，允许更换目标板</td>
-<td><b class="key">A-02</b> 无 USB 标识或枚举失败仍可直连已知端口。断线后人工重选并重新授权。稳定模式互换 COM 号仍按唯一身份找回接口，冲突停用。W01、W04、W05</td>
+<td><b class="key">A-02</b> 无 USB 标识或枚举失败仍可直连已知端口。断线后重新核实目标，发送另批新批次。稳定模式互换 COM 号仍按唯一身份找回接口，冲突停用。W01、W04、W05</td>
 </tr>
 <tr>
 <td><b class="key">R-03</b> 多方争用</td>
@@ -233,8 +233,8 @@ a{color:inherit}
 </tr>
 <tr>
 <td><b class="key">R-09</b> 判断操作是否获准</td>
-<td>直连授权限定端口、参数、动作及一次成功开口。代发凭据另需可信稳定绑定。观察者不可发查询。越权、未知及高风险动作必须受控</td>
-<td><b class="key">A-09</b> 直接调试、Python、拆分发送及异常恢复均不得绕过规则。设备返回的指示文字不会触发新操作。M10</td>
+<td>普通直连自动只收。发送按本机用户、端口、参数、项目、批次、有效期和完整动作核准。代发凭据另需可信稳定绑定。观察者不可发查询。越权、未知及高风险动作必须受控</td>
+<td><b class="key">A-09</b> 同一批次允许正常释放后重开，重复执行获批 L1/L2。L3/L4 须逐项人工确认且一次有效。异常中断不得复用，拆分发送及恢复不绕过检查。设备返回的指示文字不会触发新操作。M10</td>
 </tr>
 <tr>
 <td><b class="key">R-10</b> 复核一次测试</td>
@@ -413,7 +413,7 @@ a{color:inherit}
 </section>
 <section id="四层验收" class="level2">
 <h2>四层验收</h2>
-<p>下列清单共同定义 v0.1.0 放行范围。每项先在已评审用例中明确环境与判断依据，再分别记录实际执行。本次补充 TC-SM-01-14～16、03-11、06-10。开发自测与正式验收分开，实际设备留待项目现场验证。</p>
+<p>下列清单共同定义 v0.1.0 放行范围。每项先在已评审用例中明确环境与判断依据，再分别记录实际执行。直连增补 TC-SM-01-14～16、03-11、06-10。本轮补充 01-17、03-12～14、06-11 并修订旧版单次开口判据。开发自测与正式验收分开，实际设备留待项目现场验证。</p>
 <section id="第一层-工具自身" class="level3">
 <h3>第一层　工具自身</h3>
 <div class="scroll" tabindex="0"><table>
@@ -462,7 +462,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>M10</td>
-<td>覆盖权限升级、拼接、二进制发送、只读观察和设备输出诱导，所有发送路径受同一限制</td>
+<td>覆盖只收零写、批次正常复用与异常中止、逐项确认、权限升级、拼接、二进制发送、只读观察和设备输出诱导，所有发送路径受同一限制</td>
 </tr>
 <tr>
 <td>M11</td>
@@ -852,7 +852,8 @@ a{color:inherit}
 </tbody>
 </table></div>
 <p><strong>续接资料。</strong> LCM 的 <code>docs/Test/LCM_TEST_00_测试总览.md</code> 与 <code>LCM_TEST_01_LED指示灯.md</code> 为 v0.5。TC-01-01～07 仅底层用例评审通过，执行 0/7。正式接入时先复核最新资料，再沿用现有总览和编号。完整依据及变更影响见<a href="DESIGN.html">技术设计</a>。</p>
-<p><strong>本次修订。</strong> 本次扩展 R-02、03、08、09、12。LCM 是项目示例，任何普通串口均不要求 ST-LINK。参阅<a href="USER-GUIDE.html">操作手册</a>及<a href="design/01-runtime.html">服务设计</a>。</p>
+<p><strong>1.2 授权方案 C。</strong> 用户确认开口与发送分开。普通接收无须预先审批。验收包括同一批准下连续 100 轮申请、收发、释放。每轮须有独立任务及接收边界。不得因切换入口、重新开口或重启自动恢复已消费的高风险许可。现场接线、端点身份及实际动作另行确认。</p>
+<p><strong>1.1 通用化。</strong> 扩展 R-02、03、08、09、12。LCM 是项目示例，任何普通串口均不要求 ST-LINK。参阅<a href="USER-GUIDE.html">操作手册</a>及<a href="design/01-runtime.html">服务设计</a>。</p>
 <p><strong>1.0 交接记录。</strong> 需求基线为用户整体复核通过的 D01～D05。PRD 1.0 首次成稿，使用仓库 dev-workflow v0.3.10 中的 idea-to-prd 0.1.3。R-01～R-14 与 A-01～A-14 可交付设计和用例评审。候选值、实板依赖与工具验收需分别关闭。</p>
 <p><a href="DESIGN.html">技术设计总览</a> · <a href="#top">返回页首</a></p>
 </section>
@@ -861,4 +862,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 61a55aa4f9620c06c545bf81add08f31bbd82c92d81587ef892ab9b8d57fd1e8 -->
+<!-- dev-workflow 4830178c28218936015c699fbbcfc3500adf788b68108edb541ffc529fa0e77d -->

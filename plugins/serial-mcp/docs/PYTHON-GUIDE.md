@@ -1,6 +1,6 @@
 # Python 调用 Serial MCP
 
-**Windows · Python 3.13 · 0.1.0.dev4**
+**Windows · Python 3.13 · 0.1.0.dev5**
 
 [使用手册](USER-GUIDE.html) · [AI 调用](AI-GUIDE.html) · [Skill 调用](SKILL-GUIDE.html) · [Python 调用](PYTHON-GUIDE.html) · [工具总览](../README.html) · [测试记录](../Tests/Reports/00-overview.html)
 
@@ -8,7 +8,7 @@
 
 项目通过 `serial_mcp.pipe.Client` 向共享后台提交相同的工具参数。无需再开一个 pySerial 句柄。与 Codex 使用同一 Windows 用户和 `SERIAL_MCP_HOME`。为避免抢占，申请、等待、读取、释放应在同一 Client 内完成。
 
-完成[安装和本机批准](USER-GUIDE.html)后，可在 PowerShell 查看当前版本，使用其解释器执行本地脚本。以下环境核对不触碰设备。若使用自有项目环境，请安装核实过的同批 Wheel 与兼容依赖，并先协商能力。
+完成[安装](USER-GUIDE.html)后，可在 PowerShell 查看当前版本，使用其解释器执行本地脚本。以下环境核对不触碰设备。若使用自有项目环境，请安装核实过的同批 Wheel 与兼容依赖，并先协商能力。
 
 ```powershell
 $dir = Join-Path $env:LOCALAPPDATA 'serial-mcp'
@@ -39,7 +39,7 @@ def listen(client, port):
     opened = require(client.call("serial_acquire", device=port))
     task = opened["task"]
     try:
-        if not opened["ready"] or opened["connection_mode"] != "direct":
+        if not opened["ready"] or opened["authorization_mode"] != "passive":
             raise RuntimeError("端口未就绪或模式不符")
         mark = require(client.call("serial_mark", task=task))
         result = client.call(
@@ -56,7 +56,7 @@ def listen(client, port):
 if __name__ == "__main__":
     with Client() as client:
         meta = require(client.call(
-            "serial_info", require=["physical", "pyserial", "direct_com", "serial_wait"]
+            "serial_info", require=["physical", "pyserial", "direct_com", "passive_com", "serial_wait"]
         ))
         print(meta["product"], meta["backend"], meta["log_root"])
         if len(sys.argv) == 2:
@@ -65,7 +65,7 @@ if __name__ == "__main__":
 
 ## 文本或二进制请求
 
-仅在另行批准[动作清单](USER-GUIDE.html#4-精确批准收发)后使用。下列两个函数是互相独立的示例。若设备协议吻合，可在上例的 try 块内选择一个替换从 mark 到 require(result) 的只收步骤。它们使用当前任务，不会重新申请或重试。
+仅在另行批准[动作清单](USER-GUIDE.html#4-精确批准收发)后使用。下列两个函数是互相独立的示例。只能在批次或稳定模式的已批准任务中调用，不能复用上例只收任务。它们使用当前任务，不会重新申请或重试。
 
 ```python
 def query_text(client, task):
@@ -85,6 +85,32 @@ def query_binary(client, task):
 ```
 
 `Client.call` 将 bytes 转为十六进制参数。JSON 客户端显式传 `format="hex"` 与不含分隔符的 `data`。有 7 个字节只表示满足长度条件，项目必须另验帧头、长度、校验、应答对象和字段。异步日志混流时，不宜单独以长度判定。比对时区分命令回显和真实响应。
+
+## 无人值守的重复开关
+
+以下函数使用前面的 Client、require、query_text。项目核实 READ 加 CRLF 确实返回完整一行 READY 后，在本机批准[相同项目与批次](USER-GUIDE.html#4-精确批准收发)。按需调用 `run_batch("COM5", "lab", "run-01")`。每轮新开口和新接收窗口。只接受明确成功的步骤，任一异常向上报告，调用方不要自动重试。项目还要按协议检查内容并保存脱敏证据。
+
+```python
+def run_batch(port, project, batch, count=100):
+    with Client() as client:
+        require(client.call("serial_info", require=["batch_actions", "serial_exchange"]))
+        for index in range(count):
+            opened = require(client.call(
+                "serial_acquire", device=port, project=project, batch=batch
+            ))
+            task = opened["task"]
+            try:
+                if not opened["ready"] or opened["authorization_mode"] != "batch":
+                    raise RuntimeError("未取得批准范围")
+                result = query_text(client, task)
+                print(index + 1, task, opened["epoch"], result["code"])
+            finally:
+                end = require(client.call("serial_release", task=task))
+                if end["retained"] or end["recovery"] != "no_pending_control":
+                    raise RuntimeError("需要核实本轮结果与释放状态")
+```
+
+上例不启动独立采集。有效期内正常释放后可重开。高风险动作逐项由人确认且只可尝试一次，不放进本循环。系统按当前用户和批准清单检查完整字节。设备控制与阶段策略由项目在本机批准前核实。
 
 ## 自动化注意事项
 

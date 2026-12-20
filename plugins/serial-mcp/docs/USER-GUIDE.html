@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="dfd4687e99069ccaa3071c785b939494994b39ea295e7a6bf7a8662cac01e3b8">
+<meta name="source-sha256" content="84c3e412e9c4ba4ef87ea6cd4f75a6f54a00b31b0e93c00a5dafd91cefa0001b">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 中文使用手册 · 评审稿</title>
 <style>
@@ -104,10 +104,10 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-中文使用手册" class="level1">
 <h1>Serial MCP 中文使用手册</h1>
-<p><strong>Windows · 0.1.0.dev4 · 开发版</strong></p>
+<p><strong>Windows · 0.1.0.dev5 · 开发版</strong></p>
 <p><a href="USER-GUIDE.html">使用手册</a> · <a href="AI-GUIDE.html">AI 调用</a> · <a href="SKILL-GUIDE.html">Skill 调用</a> · <a href="PYTHON-GUIDE.html">Python 调用</a> · <a href="../README.html">工具总览</a> · <a href="../Tests/Reports/00-overview.html">测试记录</a></p>
 <blockquote>
-<p><strong>已知端口时，从端口名开始。</strong> 在本机核对并批准 COM 口，然后让 AI 或 Python 申请。无须找到 USB 序列号，也无须先绑定。下文的 COM5、波特率和指令均为示例，请按实际设备替换。首次操作前先看第 2 节。</p>
+<p><strong>已知端口时，从端口名开始。</strong> 只收可直接申请，自动发送按项目和测试批次一次审批。无须找到 USB 序列号，也无须先绑定。下文的 COM5、波特率和指令均为示例，请按实际设备替换。首次操作前先看第 2 节。</p>
 </blockquote>
 <section id="1-安装和检查" class="level2">
 <h2>1. 安装和检查</h2>
@@ -116,7 +116,7 @@ a{color:inherit}
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">$homeDir</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$env</span><span class="op">:</span><span class="va">LOCALAPPDATA</span> <span class="st">&#39;serial-mcp&#39;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">$manage</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$homeDir</span> <span class="st">&#39;bin\manage.py&#39;</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> <span class="op">-</span>I <span class="va">$manage</span> show</span></code></pre></div>
-<p>下文命令共用上述 PowerShell 变量。未安装 Python 启动器时将 <code>$python</code> 设为 Python 3.13 的绝对路径。自定义安装目录时替换 <code>$homeDir</code>。Codex 启动固定入口，Python 使用相同产品版本和数据根。先用 <code>serial_info</code> 核对 <code>ok</code>、<code>product</code>、<code>backend=pyserial</code>、<code>physical=true</code>、<code>direct_com</code> 及 <code>log_root</code>。该查询不开口，不证明已接设备。发现旧后台时，先按所有者结束任务及监听，等待退出后切换。</p>
+<p>下文命令共用上述 PowerShell 变量。未安装 Python 启动器时将 <code>$python</code> 设为 Python 3.13 的绝对路径。自定义安装目录时替换 <code>$homeDir</code>。Codex 启动固定入口，Python 使用相同产品版本和数据根。先用 <code>serial_info</code> 核对 <code>ok</code>、<code>product</code>、<code>backend=pyserial</code>、<code>physical=true</code>、<code>direct_com</code>、<code>passive_com</code>、<code>batch_actions</code> 及 <code>log_root</code>。该查询不开口，不证明已接设备。发现旧后台时，先按所有者结束任务及监听，等待退出后切换。</p>
 </section>
 <section id="2-选对目标" class="level2">
 <h2>2. 选对目标</h2>
@@ -151,36 +151,41 @@ a{color:inherit}
 <section id="3-第一次只收" class="level2">
 <h2>3. 第一次只收</h2>
 <ol type="1">
-<li>在操作员本机终端执行下列第一条命令。核对端口、项目、时长与参数后手动输入规范端口名 <code>COM5</code>。可用第二条查看记录。不要让模型代替操作员确认。</li>
+<li>现场核实端口和接线后，由 AI 或 Python 调用 <code>serial_acquire(device="COM5", baud=115200)</code>。无需运行 admin port。允许反复申请和释放。无流控，DTR/RTS 关闭，控制线瞬态仍需现场评估。</li>
+<li>确认 ready、connection_mode 为 direct、authorization_mode 为 passive。使用 <code>serial_mark</code>、<code>serial_wait</code> 或 <code>serial_read</code>。设备不主动输出时，等待超时不能证明端口故障。即便同一 COM 有获批动作，此模式也不能通过 send、exchange 或凭据代发写入。</li>
+<li>留证可用 <code>serial_capture</code>，记下 directory。结束前停止自己的独立监听并释放任务。释放后若 retained 为真，先核查未结束的监听或操作。</li>
 </ol>
-<div class="sourceCode" id="cb2"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> <span class="op">-</span>I <span class="va">$manage</span> admin port COM5 <span class="op">--</span>baud <span class="dv">115200</span> <span class="op">--</span>project lab <span class="op">--</span>seconds <span class="dv">900</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> <span class="op">-</span>I <span class="va">$manage</span> admin show COM5</span></code></pre></div>
-<ol start="2" type="1">
-<li>从<a href="AI-GUIDE.html">AI</a>或<a href="PYTHON-GUIDE.html">Python</a>选择一个控制者。申请时传 <code>device="COM5"</code>。参数省略时使用本机批准值。成功后查看 <code>ready</code>、<code>connection_mode=direct</code>、<code>task</code> 和 <code>epoch</code>。</li>
-<li>用 <code>serial_mark</code> 标记接收位置，再 <code>serial_wait</code> 等待本轮输出，或 <code>serial_read</code> 拉取字节。可先开始限时 <code>serial_capture</code> 并记录 <code>directory</code>。无主动输出的设备可能一直沉默，等待超时不能单独证明端口故障。</li>
-<li>先保存所需范围，再取消自己启动的独立采集，最后 <code>serial_release</code> 并核实 <code>serial_tasks</code>。只释放控制权会保留独立监听。未用授权可在本机执行 <code>&amp; $python -I $manage admin revoke COM5</code> 撤销。</li>
-</ol>
-<p><strong>一次确认只允许一次成功开口。</strong> 有效任务内可多次接收并按授权执行动作。驱动拒绝打开时，原因消除且批准仍有效可重试。打开结果不明时先查任务，不能盲重试。成功后释放、拔插、服务重启都不会恢复已用批准。再次申请前请核对当前号和实际连接，按第 3 或 4 节重新确认。若接线在批准后发生变化，先撤销再确认。多聊天共享同一用户权限范围，勿向不可信本机进程开放。</p>
 </section>
 <section id="4-精确批准收发" class="level2">
 <h2>4. 精确批准收发</h2>
-<p>快捷命令固定为 8N1、无流控，DTR 和 RTS 均设为关，仅接收。其他参数或发送动作使用本机 UTF-8 JSON，示例保存在仓库之外。请以设备手册核对每个字节和风险级别。这里的 READ 和十六进制帧仅作格式演示，不能假定对任何设备都安全。</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;port&quot;</span><span class="fu">:</span> <span class="st">&quot;COM5&quot;</span><span class="fu">,</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;project&quot;</span><span class="fu">:</span> <span class="st">&quot;lab&quot;</span><span class="fu">,</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;stage&quot;</span><span class="fu">:</span> <span class="st">&quot;dev&quot;</span><span class="fu">,</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;role&quot;</span><span class="fu">:</span> <span class="st">&quot;query&quot;</span><span class="fu">,</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;settings&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;baud&quot;</span><span class="fu">:</span> <span class="dv">115200</span><span class="fu">,</span> <span class="dt">&quot;data_bits&quot;</span><span class="fu">:</span> <span class="dv">8</span><span class="fu">,</span> <span class="dt">&quot;parity&quot;</span><span class="fu">:</span> <span class="st">&quot;N&quot;</span><span class="fu">,</span> <span class="dt">&quot;stop_bits&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;flow&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;dtr&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;rts&quot;</span><span class="fu">:</span> <span class="kw">false</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;actions&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;READ&quot;</span><span class="fu">,</span> <span class="dt">&quot;ending&quot;</span><span class="fu">:</span> <span class="st">&quot;</span><span class="ch">\r\n</span><span class="st">&quot;</span><span class="fu">,</span> <span class="dt">&quot;risk&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">}</span><span class="ot">,</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">&quot;hex&quot;</span><span class="fu">:</span> <span class="st">&quot;0055aa00ff7e00&quot;</span><span class="fu">,</span> <span class="dt">&quot;risk&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span> <span class="dt">&quot;raw_approved&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">}</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
-<div class="sourceCode" id="cb4"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> <span class="op">-</span>I <span class="va">$manage</span> admin approve <span class="st">&quot;</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\serial-lab.json&quot;</span> <span class="op">--</span>seconds <span class="dv">900</span></span></code></pre></div>
+<p>需要发送、主动 DTR/RTS 或流控时，使用本机 UTF-8 JSON，示例保存在仓库之外。请以设备手册核对每个字节和风险级别。这里的 READ 和十六进制帧仅作格式演示，不能假定对任何设备都安全。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;port&quot;</span><span class="fu">:</span> <span class="st">&quot;COM5&quot;</span><span class="fu">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;project&quot;</span><span class="fu">:</span> <span class="st">&quot;lab&quot;</span><span class="fu">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;batch&quot;</span><span class="fu">:</span> <span class="st">&quot;run-01&quot;</span><span class="fu">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;stage&quot;</span><span class="fu">:</span> <span class="st">&quot;dev&quot;</span><span class="fu">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;role&quot;</span><span class="fu">:</span> <span class="st">&quot;query&quot;</span><span class="fu">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;settings&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;baud&quot;</span><span class="fu">:</span> <span class="dv">115200</span><span class="fu">,</span> <span class="dt">&quot;data_bits&quot;</span><span class="fu">:</span> <span class="dv">8</span><span class="fu">,</span> <span class="dt">&quot;parity&quot;</span><span class="fu">:</span> <span class="st">&quot;N&quot;</span><span class="fu">,</span> <span class="dt">&quot;stop_bits&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;flow&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;dtr&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;rts&quot;</span><span class="fu">:</span> <span class="kw">false</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;actions&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;READ&quot;</span><span class="fu">,</span> <span class="dt">&quot;ending&quot;</span><span class="fu">:</span> <span class="st">&quot;</span><span class="ch">\r\n</span><span class="st">&quot;</span><span class="fu">,</span> <span class="dt">&quot;risk&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">&quot;hex&quot;</span><span class="fu">:</span> <span class="st">&quot;0055aa00ff7e00&quot;</span><span class="fu">,</span> <span class="dt">&quot;risk&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span> <span class="dt">&quot;raw_approved&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">}</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> <span class="op">-</span>I <span class="va">$manage</span> admin approve <span class="st">&quot;</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\serial-lab.json&quot;</span> <span class="op">--</span>seconds <span class="dv">900</span></span></code></pre></div>
+<p><strong>操作员只需在开始前确认一次普通批次。</strong> 在本机交互终端核对项目、端口、参数、角色、期限和每个动作，输入规范端口名。可选 <code>admin port</code> 仍可生成限定只收范围。清单缺少 batch 时由管理器生成名称，使用 <code>admin show COM5</code> 在本机查看。旧版一次性批准不能自动变成批次。不要手动编辑 .used 或批准记录。</p>
+<p><strong>AI 和 Skill 的每一轮操作</strong></p>
+<ol type="1">
+<li>预检 <code>batch_actions</code>。调用 <code>serial_acquire(device="COM5", project="lab", batch="run-01")</code>。不传项目和批次则是自动只收。二者只传一个或与批准不符会失败。参数可省略以沿用清单。</li>
+<li>检查 ready 和 <code>authorization_mode=batch</code>，保存新 task、epoch。只按清单发送，以项目协议判断。结束后留证，停止自己的独立监听，再 <code>serial_release</code>。</li>
+<li>只有确认任务无残留、结果明确且批准仍有效时才能继续。正常循环无需再次输入确认。见<a href="PYTHON-GUIDE.html#无人值守的重复开关">可复用的 Python 示例</a>。</li>
+<li>发现接线更换、掉线、写入不确定、租约失效或进程异常时停止。核实上次结果，必要时本机 <code>admin revoke COM5</code>，准备新的批次重新确认。禁止自动重试未知动作。没有稳定身份时，两轮间拔插并复用原号可能无法被检测。</li>
+</ol>
+<p><strong>时限和风险。</strong> 批次默认 15 分钟，最长 24 小时。单任务默认 15 分钟，最长 1 小时，受剩余批准时间及租约限制。L1 可重复执行批准查询。L2 还须声明 <code>bench=true</code> 并给出 restore 恢复计划。L3 和 L4 每个动作都要求本机输入额外确认语句，如 <code>L3 COM5 2</code>，表示清单第 2 项。L3 需 confirmed，L4 还需 special。只允许一次尝试，失败或重新开口不会重置。需要再做同一高风险操作时必须重新人工批准。不要把高风险动作混入无人值守循环。</p>
+<p>同用户的项目和批次名称只用于选择已批准范围。通用工具不了解私有指令的后果，操作员应核实真实动作风险，并为不同阶段使用独立批次。Codex 自己的工具调用审批仍按已有设置执行。</p>
 <ul>
 <li>校验位支持 N、E、O、M、S。数据位 5～8，停止位 1、1.5 或 2。波特率允许正整数至 4 000 000。流控可为 false、rtscts、xonxoff、dsrdtr。实际可用组合取决于驱动。申请显式参数须与批准一致。</li>
 <li><code>serial_exchange</code> 会先准备接收窗口再发送，适合一问一答。文本要明确编码和结束符。二进制需显式批准。协议帧、校验和业务成功条件由项目提供。分包无需自行拼读历史窗口。</li>
@@ -208,8 +213,12 @@ a{color:inherit}
 <td>核实安装、活动版本、固定入口、共享后台和 AI 客户端是否加载</td>
 </tr>
 <tr>
-<td>approval_required、approval_expired、port_confirmation_spent</td>
+<td>approval_required、approval_expired、batch_scope</td>
 <td>核实同一 Windows 用户及数据根，检查批准状态，现场重新确认</td>
+</tr>
+<tr>
+<td>batch_interrupted、confirmation_spent</td>
+<td>批次中断或高风险动作已用。停下确认上轮结果，不能通过重开重试</td>
 </tr>
 <tr>
 <td>settings_denied</td>
@@ -221,7 +230,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>identity_missing、binding_required</td>
-<td>稳定模式补齐身份或绑定。已明确普通端口且无登录需求时，可单独审批直连</td>
+<td>稳定模式补齐身份或绑定。已明确普通端口且无登录需求时，可直接只收，发送单独审批批次</td>
 </tr>
 <tr>
 <td>超时、短写、断线</td>
@@ -236,4 +245,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow a3a9d4832bb262a70eb75e2a6e52b051d7a40a285970be900bc42d15a7818b84 -->
+<!-- dev-workflow 24011eb999bef06e10aea80178e87772d17f74d191f74f33a405fd8b4eb27cd5 -->

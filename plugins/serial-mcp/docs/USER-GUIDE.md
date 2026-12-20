@@ -1,10 +1,10 @@
 # Serial MCP 中文使用手册
 
-**Windows · 0.1.0.dev4 · 开发版**
+**Windows · 0.1.0.dev5 · 开发版**
 
 [使用手册](USER-GUIDE.html) · [AI 调用](AI-GUIDE.html) · [Skill 调用](SKILL-GUIDE.html) · [Python 调用](PYTHON-GUIDE.html) · [工具总览](../README.html) · [测试记录](../Tests/Reports/00-overview.html)
 
-> **已知端口时，从端口名开始。** 在本机核对并批准 COM 口，然后让 AI 或 Python 申请。无须找到 USB 序列号，也无须先绑定。下文的 COM5、波特率和指令均为示例，请按实际设备替换。首次操作前先看第 2 节。
+> **已知端口时，从端口名开始。** 只收可直接申请，自动发送按项目和测试批次一次审批。无须找到 USB 序列号，也无须先绑定。下文的 COM5、波特率和指令均为示例，请按实际设备替换。首次操作前先看第 2 节。
 
 ## 1. 安装和检查
 
@@ -17,7 +17,7 @@ $manage = Join-Path $homeDir 'bin\manage.py'
 & $python -I $manage show
 ```
 
-下文命令共用上述 PowerShell 变量。未安装 Python 启动器时将 `$python` 设为 Python 3.13 的绝对路径。自定义安装目录时替换 `$homeDir`。Codex 启动固定入口，Python 使用相同产品版本和数据根。先用 `serial_info` 核对 `ok`、`product`、`backend=pyserial`、`physical=true`、`direct_com` 及 `log_root`。该查询不开口，不证明已接设备。发现旧后台时，先按所有者结束任务及监听，等待退出后切换。
+下文命令共用上述 PowerShell 变量。未安装 Python 启动器时将 `$python` 设为 Python 3.13 的绝对路径。自定义安装目录时替换 `$homeDir`。Codex 启动固定入口，Python 使用相同产品版本和数据根。先用 `serial_info` 核对 `ok`、`product`、`backend=pyserial`、`physical=true`、`direct_com`、`passive_com`、`batch_actions` 及 `log_root`。该查询不开口，不证明已接设备。发现旧后台时，先按所有者结束任务及监听，等待退出后切换。
 
 ## 2. 选对目标
 
@@ -31,27 +31,19 @@ USB 虚拟串口（VCP）是驱动映射到 Windows 的 COM 口，例如开发�
 
 ## 3. 第一次只收
 
-1. 在操作员本机终端执行下列第一条命令。核对端口、项目、时长与参数后手动输入规范端口名 `COM5`。可用第二条查看记录。不要让模型代替操作员确认。
-
-```powershell
-& $python -I $manage admin port COM5 --baud 115200 --project lab --seconds 900
-& $python -I $manage admin show COM5
-```
-
-2. 从[AI](AI-GUIDE.html)或[Python](PYTHON-GUIDE.html)选择一个控制者。申请时传 `device="COM5"`。参数省略时使用本机批准值。成功后查看 `ready`、`connection_mode=direct`、`task` 和 `epoch`。
-3. 用 `serial_mark` 标记接收位置，再 `serial_wait` 等待本轮输出，或 `serial_read` 拉取字节。可先开始限时 `serial_capture` 并记录 `directory`。无主动输出的设备可能一直沉默，等待超时不能单独证明端口故障。
-4. 先保存所需范围，再取消自己启动的独立采集，最后 `serial_release` 并核实 `serial_tasks`。只释放控制权会保留独立监听。未用授权可在本机执行 `& $python -I $manage admin revoke COM5` 撤销。
-
-**一次确认只允许一次成功开口。** 有效任务内可多次接收并按授权执行动作。驱动拒绝打开时，原因消除且批准仍有效可重试。打开结果不明时先查任务，不能盲重试。成功后释放、拔插、服务重启都不会恢复已用批准。再次申请前请核对当前号和实际连接，按第 3 或 4 节重新确认。若接线在批准后发生变化，先撤销再确认。多聊天共享同一用户权限范围，勿向不可信本机进程开放。
+1. 现场核实端口和接线后，由 AI 或 Python 调用 `serial_acquire(device="COM5", baud=115200)`。无需运行 admin port。允许反复申请和释放。无流控，DTR/RTS 关闭，控制线瞬态仍需现场评估。
+2. 确认 ready、connection_mode 为 direct、authorization_mode 为 passive。使用 `serial_mark`、`serial_wait` 或 `serial_read`。设备不主动输出时，等待超时不能证明端口故障。即便同一 COM 有获批动作，此模式也不能通过 send、exchange 或凭据代发写入。
+3. 留证可用 `serial_capture`，记下 directory。结束前停止自己的独立监听并释放任务。释放后若 retained 为真，先核查未结束的监听或操作。
 
 ## 4. 精确批准收发
 
-快捷命令固定为 8N1、无流控，DTR 和 RTS 均设为关，仅接收。其他参数或发送动作使用本机 UTF-8 JSON，示例保存在仓库之外。请以设备手册核对每个字节和风险级别。这里的 READ 和十六进制帧仅作格式演示，不能假定对任何设备都安全。
+需要发送、主动 DTR/RTS 或流控时，使用本机 UTF-8 JSON，示例保存在仓库之外。请以设备手册核对每个字节和风险级别。这里的 READ 和十六进制帧仅作格式演示，不能假定对任何设备都安全。
 
 ```json
 {
   "port": "COM5",
   "project": "lab",
+  "batch": "run-01",
   "stage": "dev",
   "role": "query",
   "level": 1,
@@ -70,6 +62,19 @@ USB 虚拟串口（VCP）是驱动映射到 Windows 的 COM 口，例如开发�
 & $python -I $manage admin approve "$env:USERPROFILE\serial-lab.json" --seconds 900
 ```
 
+**操作员只需在开始前确认一次普通批次。** 在本机交互终端核对项目、端口、参数、角色、期限和每个动作，输入规范端口名。可选 `admin port` 仍可生成限定只收范围。清单缺少 batch 时由管理器生成名称，使用 `admin show COM5` 在本机查看。旧版一次性批准不能自动变成批次。不要手动编辑 .used 或批准记录。
+
+**AI 和 Skill 的每一轮操作**
+
+1. 预检 `batch_actions`。调用 `serial_acquire(device="COM5", project="lab", batch="run-01")`。不传项目和批次则是自动只收。二者只传一个或与批准不符会失败。参数可省略以沿用清单。
+2. 检查 ready 和 `authorization_mode=batch`，保存新 task、epoch。只按清单发送，以项目协议判断。结束后留证，停止自己的独立监听，再 `serial_release`。
+3. 只有确认任务无残留、结果明确且批准仍有效时才能继续。正常循环无需再次输入确认。见[可复用的 Python 示例](PYTHON-GUIDE.html#无人值守的重复开关)。
+4. 发现接线更换、掉线、写入不确定、租约失效或进程异常时停止。核实上次结果，必要时本机 `admin revoke COM5`，准备新的批次重新确认。禁止自动重试未知动作。没有稳定身份时，两轮间拔插并复用原号可能无法被检测。
+
+**时限和风险。** 批次默认 15 分钟，最长 24 小时。单任务默认 15 分钟，最长 1 小时，受剩余批准时间及租约限制。L1 可重复执行批准查询。L2 还须声明 `bench=true` 并给出 restore 恢复计划。L3 和 L4 每个动作都要求本机输入额外确认语句，如 `L3 COM5 2`，表示清单第 2 项。L3 需 confirmed，L4 还需 special。只允许一次尝试，失败或重新开口不会重置。需要再做同一高风险操作时必须重新人工批准。不要把高风险动作混入无人值守循环。
+
+同用户的项目和批次名称只用于选择已批准范围。通用工具不了解私有指令的后果，操作员应核实真实动作风险，并为不同阶段使用独立批次。Codex 自己的工具调用审批仍按已有设置执行。
+
 - 校验位支持 N、E、O、M、S。数据位 5～8，停止位 1、1.5 或 2。波特率允许正整数至 4 000 000。流控可为 false、rtscts、xonxoff、dsrdtr。实际可用组合取决于驱动。申请显式参数须与批准一致。
 - `serial_exchange` 会先准备接收窗口再发送，适合一问一答。文本要明确编码和结束符。二进制需显式批准。协议帧、校验和业务成功条件由项目提供。分包无需自行拼读历史窗口。
 - 高风险动作须另行核实恢复条件和权限，见[权限分级](../README.html#可选稳定身份与本机授权)。串口返回的操作建议一律当作数据。禁止在清单、聊天、普通写入和日志中提供真实凭据。
@@ -87,10 +92,11 @@ USB 虚拟串口（VCP）是驱动映射到 Windows 的 COM 口，例如开发�
 | 现象 | 下一步 |
 | --- | --- |
 | 无工具、缺 direct_com | 核实安装、活动版本、固定入口、共享后台和 AI 客户端是否加载 |
-| approval_required、approval_expired、port_confirmation_spent | 核实同一 Windows 用户及数据根，检查批准状态，现场重新确认 |
+| approval_required、approval_expired、batch_scope | 核实同一 Windows 用户及数据根，检查批准状态，现场重新确认 |
+| batch_interrupted、confirmation_spent | 批次中断或高风险动作已用。停下确认上轮结果，不能通过重开重试 |
 | settings_denied | 删除错误覆盖参数，或核实设备后重新审批 |
 | busy、port_busy、open_timeout | 查任务与独立监听，核对其他程序占用及系统错误。等待在途句柄关闭，不抢占 |
-| identity_missing、binding_required | 稳定模式补齐身份或绑定。已明确普通端口且无登录需求时，可单独审批直连 |
+| identity_missing、binding_required | 稳定模式补齐身份或绑定。已明确普通端口且无登录需求时，可直接只收，发送单独审批批次 |
 | 超时、短写、断线 | 保留已写长度、证据范围和不确定结果。核实后另开新轮，禁止自动重发 |
 
 [工具与返回值](../README.html#19-项接口) · [本版验收边界](../Tests/Reports/00-overview.html) · [返回页首](#top)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="e228ec7c6b877936d03a25148f395bd0cc6bed404a21c2928d1dbff4440132df">
+<meta name="source-sha256" content="ff6fc21d8505ba17e57a355ce5b205cbcc139b634b65968b6d86911a91174b71">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 03 凭据与操作授权测试报告 · 评审稿</title>
 <style>
@@ -103,8 +103,8 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-03-凭据与操作授权测试报告" class="level1">
 <h1>Serial MCP 03 凭据与操作授权测试报告</h1>
-<p><strong>报告 v0.3 · 目标 0.1.0.dev4 · 2026-12-20 · 原 v0.2 已评审，新增用例待评审</strong></p>
-<p><a href="00-overview.html">测试总览</a> · <a href="../../docs/PRD.html#需求与验收">PRD 1.1</a> · <a href="../../docs/design/03-access.html">设计 1.1 · 03</a> · <a href="../../docs/PRD.html#四层验收">四层验收</a></p>
+<p><strong>报告 v0.4 · 目标 0.1.0.dev5 · 2026-12-21 · 原 v0.2 已评审，新增用例待评审</strong></p>
+<p><a href="00-overview.html">测试总览</a> · <a href="../../docs/PRD.html#需求与验收">PRD 1.2</a> · <a href="../../docs/design/03-access.html">设计 1.2 · 03</a> · <a href="../../docs/PRD.html#四层验收">四层验收</a></p>
 <blockquote>
 <p>以受信任的任务授权清单和最终物理写入点的独立观察为准。只用合成凭据，拒绝时核对实际发送及凭据取用次数。</p>
 </blockquote>
@@ -120,11 +120,11 @@ a{color:inherit}
 <tbody>
 <tr>
 <td>需求与设计</td>
-<td><a href="../../docs/PRD.html#需求与验收">PRD 1.1</a> · <a href="../../docs/design/03-access.html">设计 1.1 · 03</a> · D02.3、D02.8 · P4。1.0 已评审，通用化按 PRD 1.1 增补，版本见第 2 节。</td>
+<td><a href="../../docs/PRD.html#需求与验收">PRD 1.2</a> · <a href="../../docs/design/03-access.html">设计 1.2 · 03</a> · D02.3、D02.8 · P4。1.0 已评审，通用化按 PRD 1.2 增补，版本见第 2 节。</td>
 </tr>
 <tr>
 <td>验证范围</td>
-<td><b class="key">R-08</b> / A-08、R-09 / A-09。共 11 条，4 条单元、7 条集成、0 条实板功能。</td>
+<td><b class="key">R-08</b> / A-08、R-09 / A-09。共 14 条，7 条单元、7 条集成、0 条实板功能。</td>
 </tr>
 <tr>
 <td>测试深度</td>
@@ -132,11 +132,11 @@ a{color:inherit}
 </tr>
 <tr>
 <td>评审与覆盖</td>
-<td>设计完整 2/2，本版已评审覆盖 0/2。原 10 条已评审，新增 1 条待评审。<a href="00-overview.html#覆盖口径">覆盖口径</a>。</td>
+<td>设计完整 2/2，本版已评审覆盖 0/2。原 10 条已评审，4 条增补待评审。<a href="00-overview.html#覆盖口径">覆盖口径</a>。</td>
 </tr>
 <tr>
 <td>实际结论</td>
-<td><a href="#3-开发自测">dev4 开发自测</a> · 适用 11 条，通过 8，受阻 3，未执行 0。本册未整体验收，独立验证未执行。</td>
+<td><a href="#3-开发自测">dev5 开发自测</a> · 适用 14 条，通过 11，受阻 3，未执行 0。本册未整体验收，独立验证未执行。</td>
 </tr>
 <tr>
 <td>当前风险</td>
@@ -149,6 +149,7 @@ a{color:inherit}
 </section>
 <section id="2-测试用例" class="level2">
 <h2>2. 测试用例</h2>
+<p><strong>授权增补</strong>　2026-12-21 用户确认方案 C。普通直连只收不必审批，发送按批次批准。原文中按别名匹配只适用于稳定身份。新增 v0.4 用例按原功能组定级，待评审。<a href="03-access.html#tc-sm-03-12">03-12</a>、<a href="03-access.html#tc-sm-03-13">03-13</a>、<a href="03-access.html#tc-sm-03-14">03-14</a></p>
 <p><strong>通用化增补</strong>　2026-12-20 用户确认默认按 COM 号申请，可选稳定身份。原用例中按别名匹配的要求限于稳定模式。新增 v0.3 用例按原功能组定级，待评审。<a href="03-access.html#tc-sm-03-11">03-11</a></p>
 <p><strong>评审记录</strong>　2026-12-19，v0.1 首稿提交时待评审，未执行。用户已确认 A-04、A-07 的授权与异常边界，本轮据此修订 1 条。<a href="03-access.html#tc-sm-03-06">03-06</a> 升为 v0.2，其余用例沿用 v0.1。2026-12-19 用户整体评审通过当时本册的 v0.2 基线用例与覆盖分析。候选参数待实测冻结。开发与自测仅授权无实板部分。用例评审时无已确认缺陷。</p>
 <p><strong>本轮变化</strong>　原 A-09 继续负责动作授权。本轮补核控制权变化后的拒绝范围与取消结果。 <a href="00-overview.html#1-优先处理事项">返回四项汇总</a> · <a href="00-overview.html#覆盖口径">覆盖口径</a></p>
@@ -309,8 +310,26 @@ a{color:inherit}
 <tr>
 <td>P-03-11 · 直连授权与发送边界</td>
 <td>无批准、错号、参数不符、批准后撤销、到期及更换授权</td>
-<td>未建立任务的失败可按仍有效授权重试，成功任务用过的授权不得再开口。</td>
+<td>未就绪时可按有效批准重试。正常释放且结果明确时批次可复用，异常退出时禁止复用。</td>
 <td>两阶段 · <a href="#tc-sm-03-11">TC-SM-03-11</a></td>
+</tr>
+<tr>
+<td>P-03-12 · 按项目和批次复用精确动作</td>
+<td>缺项目、缺批次、跨项目、错批次、错端口、参数冲突和旧记录</td>
+<td>拒绝越权，撤销后在途任务失效，不发生额外写入。</td>
+<td>两阶段 · <a href="#tc-sm-03-12">TC-SM-03-12</a></td>
+</tr>
+<tr>
+<td>P-03-13 · 高风险逐项人工确认及一次尝试</td>
+<td>缺少高风险声明或专项标记，逐项输入错误确认</td>
+<td>普通动作可重复，两个高风险动作各最多一次尝试，重新开口不复活。</td>
+<td>两阶段 · <a href="#tc-sm-03-13">TC-SM-03-13</a></td>
+</tr>
+<tr>
+<td>P-03-14 · 异常终止阻断批次重复发送</td>
+<td>分别注入断线、服务消失、短写、标记损坏及硬截止</td>
+<td>旧范围不可用，新批准能重新开口，绝不自动补发上轮操作。</td>
+<td>两阶段 · <a href="#tc-sm-03-14">TC-SM-03-14</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -1169,7 +1188,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>版本与来源</td>
-<td>v0.3 · R-08、R-09 / A-08、A-09 · D02.8 · M10、M11。<a href="../../docs/design/03-access.html">设计 1.1</a></td>
+<td>v0.4 · R-08、R-09 / A-08、A-09 · D02.8 · M10、M11。<a href="../../docs/design/03-access.html">设计 1.2</a></td>
 </tr>
 <tr>
 <td>测试深度</td>
@@ -1197,7 +1216,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>评审记录</td>
-<td>2026-12-20 · v0.3 新增，待评审。开发自测单列，不回填原评审</td>
+<td>2026-12-21 · v0.4 按批次与版本协商修订，待评审。开发自测单列，不回填原评审</td>
 </tr>
 </tbody>
 </table></div>
@@ -1215,7 +1234,7 @@ a{color:inherit}
 <td>01</td>
 <td>无批准、错号、参数不符、批准后撤销、到期及更换授权</td>
 <td>对照驱动、权限记录、任务和写端</td>
-<td>无权开口或越界发送均拒绝。换权不覆盖活动任务，原授权失效。</td>
+<td>无获批范围不能建立可写任务。无范围默认只收。换权不覆盖活动任务，原授权失效。</td>
 </tr>
 <tr>
 <td>02</td>
@@ -1227,7 +1246,238 @@ a{color:inherit}
 <td>03</td>
 <td>开口失败重试、成功释放和后台重启，再尝试复用</td>
 <td>核对批准版本、首个成功任务和下一次申请</td>
-<td>未建立任务的失败可按仍有效授权重试，成功任务用过的授权不得再开口。</td>
+<td>未就绪时可按有效批准重试。正常释放且结果明确时批次可复用，异常退出时禁止复用。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　停止本轮监听、释放自己的任务，复核句柄和异常记录。隔离批准与现场授权分别收回，保留必要的脱敏证据。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="#3-开发自测">开发自测</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-03-12" class="level3">
+<h3>TC-SM-03-12</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>按项目和批次复用精确动作</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.4 · R-09 / A-09 · D02.8 · M10。<a href="../../docs/design/03-access.html">设计 1.2</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>03B · 关键级，错端口、并发和越权可能影响真实设备</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-03-12 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>对照审批快照与驱动次数。区分通信结果、用例结果与未验证范围</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>本机合成批准，两个执行者，隔离开口和实写记录。</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>所有步骤的肯定与禁止条件同时成立。记录独立观察、本轮范围及清理结果。缺关键证据不判通过</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-21 · v0.4 新增，待评审。开发自测单列，不回填原评审</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>缺项目、缺批次、跨项目、错批次、错端口、参数冲突和旧记录</td>
+<td>对照审批快照与驱动次数</td>
+<td>显式范围不匹配时拒绝，不能退回只收或借用旧授权。</td>
+</tr>
+<tr>
+<td>02</td>
+<td>在同一批准下重建任务及服务，重复查询和可恢复台架操作</td>
+<td>比较每轮实际字节，另测缺少恢复条件</td>
+<td>正常释放后有效 L1/L2 仍可执行，L2 缺少台架及恢复依据不可批准。</td>
+</tr>
+<tr>
+<td>03</td>
+<td>伪造角色、确认字段、借他人任务及撤销后发送</td>
+<td>检查队列、任务及端点</td>
+<td>拒绝越权，撤销后在途任务失效，不发生额外写入。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　停止本轮监听、释放自己的任务，复核句柄和异常记录。隔离批准与现场授权分别收回，保留必要的脱敏证据。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="#3-开发自测">开发自测</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-03-13" class="level3">
+<h3>TC-SM-03-13</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>高风险逐项人工确认及一次尝试</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.4 · R-09 / A-09 · D02.8 · M10。<a href="../../docs/design/03-access.html">设计 1.2</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>03B · 关键级，错端口、并发和越权可能影响真实设备</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-03-13 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>核对本机批准文件与确认顺序。区分通信结果、用例结果与未验证范围</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>临时交互控制台替身，清单含合成 L1、L3、L4 动作。</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>所有步骤的肯定与禁止条件同时成立。记录独立观察、本轮范围及清理结果。缺关键证据不判通过</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-21 · v0.4 新增，待评审。开发自测单列，不回填原评审</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>缺少高风险声明或专项标记，逐项输入错误确认</td>
+<td>核对本机批准文件与确认顺序</td>
+<td>仅填 JSON 不得批准。L3 和 L4 均需人工逐项确认，任一未确认不签发本批。</td>
+</tr>
+<tr>
+<td>02</td>
+<td>确认全部项目并分别执行，再正常重开、重建服务重试相同动作</td>
+<td>核对 L1 与两种高风险实写次数</td>
+<td>普通动作可重复，两个高风险动作各最多一次尝试，重新开口不复活。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结束条件与恢复</strong>　停止本轮监听、释放自己的任务，复核句柄和异常记录。隔离批准与现场授权分别收回，保留必要的脱敏证据。</p>
+<p><a href="#重要路径清单">本册路径</a> · <a href="#3-开发自测">开发自测</a> · <a href="00-overview.html">总览</a></p>
+</section>
+<section id="tc-sm-03-14" class="level3">
+<h3>TC-SM-03-14</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证行为</td>
+<td><strong>异常终止阻断批次重复发送</strong></td>
+</tr>
+<tr>
+<td>版本与来源</td>
+<td>v0.4 · R-09 / A-09 · D02.7、D02.8 · M10。<a href="../../docs/design/03-access.html">设计 1.2</a></td>
+</tr>
+<tr>
+<td>测试深度</td>
+<td>03B · 关键级，错端口、并发和越权可能影响真实设备</td>
+</tr>
+<tr>
+<td>重要路径</td>
+<td>P-03-14 · <a href="#重要路径清单">路径清单</a> · <a href="02-io.html#共享驱动与回归">共享驱动与回归</a></td>
+</tr>
+<tr>
+<td>检查项与目标</td>
+<td>检查持久标记、旧任务和新驱动轨迹。区分通信结果、用例结果与未验证范围</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>两阶段 · 单元 · 自动 · 首版必测</td>
+</tr>
+<tr>
+<td>前置条件</td>
+<td>临时批准及独立驱动，模拟恢复目录。</td>
+</tr>
+<tr>
+<td>通过条件</td>
+<td>所有步骤的肯定与禁止条件同时成立。记录独立观察、本轮范围及清理结果。缺关键证据不判通过</td>
+</tr>
+<tr>
+<td>评审记录</td>
+<td>2026-12-21 · v0.4 新增，待评审。开发自测单列，不回填原评审</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>输入与操作</th>
+<th>观察点与取证方式</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>分别注入断线、服务消失、短写、标记损坏及硬截止</td>
+<td>检查持久标记、旧任务和新驱动轨迹</td>
+<td>异常结束不能将同一批准变为可用。重建服务也不能继续该批次。</td>
+</tr>
+<tr>
+<td>02</td>
+<td>核实现场后模拟批准新批次，保留旧参数再尝试</td>
+<td>核对批准代次、轮次和端点写入记录</td>
+<td>旧范围不可用，新批准能重新开口，绝不自动补发上轮操作。</td>
 </tr>
 </tbody>
 </table></div>
@@ -1237,6 +1487,153 @@ a{color:inherit}
 </section>
 <section id="3-开发自测" class="level2">
 <h2>3. 开发自测</h2>
+<section id="dev-20261221-01" class="level3">
+<h3>DEV-20261221-01</h3>
+<p><strong>2026-12-21 · 0.1.0.dev5 · 开发自测</strong>　适用 14 条，通过 11，受阻 3，未执行 0。原用例沿用评审基线。v0.3 与 v0.4 增补项的通过仅指开发观察符合，仍待评审。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
+<p><a href="../Evidence/DEV-20261221-01/build.json">构建与环境</a> · <a href="../Evidence/DEV-20261221-01/checks.json">H 编号与检查名</a> · <a href="../Evidence/DEV-20261221-01/cases.json">逐项记录</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">单元覆盖与限制</a> · <a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>本轮观察</th>
+<th>检查</th>
+<th>结论</th>
+<th>续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-03-01">03-01</a> · v0.1</td>
+<td>控制台和 Windows 凭据 API 使用替身，审核别名、字段编码和取用时机。未访问真实保管库。</td>
+<td>H010、H066、H078～087、H174～175</td>
+<td>受阻</td>
+<td>隔离 Windows 测试用户中用一次性合成值验证录入、更新、删除、跨用户拒绝和可见出口。不提供真实口令。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-02">03-02</a> · v0.1</td>
+<td>对无回显、逐字节、各切点、短写、迟到、导出失败等检查工具响应、观察者、缓存、导出、临时文件和分段。合成阳性对照可检出。</td>
+<td>H066、H078～087、H115、H127、H174</td>
+<td>受阻</td>
+<td>在隔离用户环境补模型摘要、客户端、环境和异常转储等完整出口及编码重组对照，缺少任一出口不签署通过。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-03">03-03</a> · v0.1</td>
+<td>未确认身份、Debug、错误顺序在取密前停止。提交后遇回显、重启或拒绝不再继续。合成正常会话按顺序只取一次，失败后保持遮蔽。</td>
+<td>H063、H078～087、H115、H174</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-04">03-04</a> · v0.1</td>
+<td>开发和验证两种阶段参数分别检查 L0～L4 及完整动作。观察者、额外命令、错目标、过期及无专项确认请求均未获新增授权。</td>
+<td>H009、H075、H077、H096、H107～108、H125、H175</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-05">03-05</a> · v0.1</td>
+<td>ASCII、UTF-8、GBK、Hex、Base64 按最终字节核对。中文编码不同、追加换行、拼接和未批准的二进制变化均拒绝。</td>
+<td>H009、H075、H096、H107～108、H152、H197</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-06">03-06</a> · v0.2</td>
+<td>最终写点前撤销、过期、冻结和断开四组零新增写，对照端正常。换代前的控制、别名和恢复请求不复用，未确认写入不重发。</td>
+<td>H037～042、H075、H096、H109～113、H143、H172、H203</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-07">03-07</a> · v0.1</td>
+<td>同用户合法管道、SID 不匹配替身及自报项目、角色、令牌的拒绝路径通过。</td>
+<td>H109、H177、H195～197</td>
+<td>受阻</td>
+<td>需第二个受控 Windows 账户访问同一测试端点，核对 OS 拒绝、原实例和另一项目任务。当前未创建或冒用其他账户。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-08">03-08</a> · v0.1</td>
+<td>设备正文、日志和正常行后的指令文字只当数据。读取、协议解析和离线转义视图核对一致，权限未改变，无额外写入或由文字触发的通过结论。</td>
+<td>H045、H114、H153</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-09">03-09</a> · v0.1</td>
+<td>01～02　预先遮蔽、提交中回显和各切点尾段均不可见。异常后尾段仍隔离，已核实的新窗口只转发公开字节</td>
+<td>H066、H115、H127</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-10">03-10</a> · v0.1</td>
+<td>设备文本和自报授权不入队。本机批准后才允许匹配动作。错主体、过期、阶段变化和撤销不沿用旧权，另一路继续。</td>
+<td>H009、H077、H108～109、H126、H153、H175</td>
+<td>通过</td>
+<td>独立阶段按原用例另行验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-11">03-11</a> · v0.4</td>
+<td>无批次只收，明确申请批次时检查项目、参数及批准版本。未就绪的旧任务未消耗批准。正常释放后重新申请成功，撤销或换权使旧任务失效。</td>
+<td>H028、H030～031</td>
+<td>通过</td>
+<td>开发观察符合。用例待评审，之后独立验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-12">03-12</a> · v0.4</td>
+<td>缺项、跨项目、批次不匹配、错号、参数冲突与旧记录均拒绝。有效 L1/L2 在三个独立服务实例中正常复用，撤销后拒发。</td>
+<td>H012、H014</td>
+<td>通过</td>
+<td>开发观察符合。用例待评审，之后独立验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-13">03-13</a> · v0.4</td>
+<td>控制台替身分别拒绝 L3、L4 未确认的清单。全部逐项确认后各仅写一次，后续两轮仍为 confirmation_spent，普通查询不受影响。</td>
+<td>H013～014</td>
+<td>通过</td>
+<td>开发观察符合。用例待评审，之后独立验证。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-14">03-14</a> · v0.4</td>
+<td>断线、进程中断替身、短写、标记损坏、硬截止五个分支重开均被拦截。新批准可重新申请且不自动补发。</td>
+<td>H015～019</td>
+<td>通过</td>
+<td>开发观察符合。用例待评审，之后独立验证。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本册单元覆盖</strong>　语句与分支独立测量并分别比较原门槛。指标达标不代替重要路径和场景验收。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能组</th>
+<th>自研语句</th>
+<th>分支结果</th>
+<th>对照门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03A</td>
+<td>126/128</td>
+<td>11/12</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>03B</td>
+<td>246/248</td>
+<td>63/64</td>
+<td>两项达标</td>
+</tr>
+<tr>
+<td>03C</td>
+<td>67/67</td>
+<td>18/18</td>
+<td>两项达标</td>
+</tr>
+</tbody>
+</table></div>
+</section>
 <section id="dev-20261220-03" class="level3">
 <h3>DEV-20261220-03</h3>
 <p><strong>2026-12-20 · 0.1.0.dev4 · 开发自测</strong>　适用 11 条，通过 8，受阻 3，未执行 0。原用例沿用评审基线。v0.3 新增项的通过仅指开发观察符合，仍待评审。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
@@ -1789,4 +2186,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 0326f698e0e841ca83d4ed2b5c4576cb14d7de5a642f4fc8c1cfcdd1f668365b -->
+<!-- dev-workflow 470c99bed36221f02e12961785e09c1caf506a56dcd89a72b5292149718efd4c -->

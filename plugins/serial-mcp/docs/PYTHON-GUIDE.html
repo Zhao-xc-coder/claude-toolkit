@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="9d0334cc8f7fe7b089345a22e041cbf11cab8fd44613c755d6201fba9ac61f9a">
+<meta name="source-sha256" content="e0567697ebddc94ff7dea007199944f2dbfdc92360603c741920f382b6698f63">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Python 调用 Serial MCP · 评审稿</title>
 <style>
@@ -96,18 +96,19 @@ a{color:inherit}
 <a href="#环境和入口">环境和入口</a>
 <a href="#可运行示例">可运行示例</a>
 <a href="#文本或二进制请求">文本或二进制请求</a>
+<a href="#无人值守的重复开关">无人值守的重复开关</a>
 <a href="#自动化注意事项">自动化注意事项</a>
 <a class="top" href="#top">↑ 返回顶部</a>
 </nav>
 <main>
 <section id="python-调用-serial-mcp" class="level1">
 <h1>Python 调用 Serial MCP</h1>
-<p><strong>Windows · Python 3.13 · 0.1.0.dev4</strong></p>
+<p><strong>Windows · Python 3.13 · 0.1.0.dev5</strong></p>
 <p><a href="USER-GUIDE.html">使用手册</a> · <a href="AI-GUIDE.html">AI 调用</a> · <a href="SKILL-GUIDE.html">Skill 调用</a> · <a href="PYTHON-GUIDE.html">Python 调用</a> · <a href="../README.html">工具总览</a> · <a href="../Tests/Reports/00-overview.html">测试记录</a></p>
 <section id="环境和入口" class="level2">
 <h2>环境和入口</h2>
 <p>项目通过 <code>serial_mcp.pipe.Client</code> 向共享后台提交相同的工具参数。无需再开一个 pySerial 句柄。与 Codex 使用同一 Windows 用户和 <code>SERIAL_MCP_HOME</code>。为避免抢占，申请、等待、读取、释放应在同一 Client 内完成。</p>
-<p>完成<a href="USER-GUIDE.html">安装和本机批准</a>后，可在 PowerShell 查看当前版本，使用其解释器执行本地脚本。以下环境核对不触碰设备。若使用自有项目环境，请安装核实过的同批 Wheel 与兼容依赖，并先协商能力。</p>
+<p>完成<a href="USER-GUIDE.html">安装</a>后，可在 PowerShell 查看当前版本，使用其解释器执行本地脚本。以下环境核对不触碰设备。若使用自有项目环境，请安装核实过的同批 Wheel 与兼容依赖，并先协商能力。</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">$dir</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$env</span><span class="op">:</span><span class="va">LOCALAPPDATA</span> <span class="st">&#39;serial-mcp&#39;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">$version</span> <span class="op">=</span> py <span class="op">-</span><span class="dv">3.13</span> <span class="op">-</span>I <span class="st">&quot;</span><span class="va">$dir</span><span class="st">\bin\manage.py&quot;</span> show</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">$exe</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$dir</span> <span class="st">&quot;versions\</span><span class="va">$version</span><span class="st">\Scripts\python.exe&quot;</span></span>
@@ -133,7 +134,7 @@ a{color:inherit}
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    opened <span class="op">=</span> require(client.call(<span class="st">&quot;serial_acquire&quot;</span>, device<span class="op">=</span>port))</span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    task <span class="op">=</span> opened[<span class="st">&quot;task&quot;</span>]</span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> opened[<span class="st">&quot;ready&quot;</span>] <span class="kw">or</span> opened[<span class="st">&quot;connection_mode&quot;</span>] <span class="op">!=</span> <span class="st">&quot;direct&quot;</span>:</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> opened[<span class="st">&quot;ready&quot;</span>] <span class="kw">or</span> opened[<span class="st">&quot;authorization_mode&quot;</span>] <span class="op">!=</span> <span class="st">&quot;passive&quot;</span>:</span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">&quot;端口未就绪或模式不符&quot;</span>)</span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        mark <span class="op">=</span> require(client.call(<span class="st">&quot;serial_mark&quot;</span>, task<span class="op">=</span>task))</span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> client.call(</span>
@@ -150,7 +151,7 @@ a{color:inherit}
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> Client() <span class="im">as</span> client:</span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        meta <span class="op">=</span> require(client.call(</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;serial_info&quot;</span>, require<span class="op">=</span>[<span class="st">&quot;physical&quot;</span>, <span class="st">&quot;pyserial&quot;</span>, <span class="st">&quot;direct_com&quot;</span>, <span class="st">&quot;serial_wait&quot;</span>]</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;serial_info&quot;</span>, require<span class="op">=</span>[<span class="st">&quot;physical&quot;</span>, <span class="st">&quot;pyserial&quot;</span>, <span class="st">&quot;direct_com&quot;</span>, <span class="st">&quot;passive_com&quot;</span>, <span class="st">&quot;serial_wait&quot;</span>]</span>
 <span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        ))</span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(meta[<span class="st">&quot;product&quot;</span>], meta[<span class="st">&quot;backend&quot;</span>], meta[<span class="st">&quot;log_root&quot;</span>])</span>
 <span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(sys.argv) <span class="op">==</span> <span class="dv">2</span>:</span>
@@ -158,7 +159,7 @@ a{color:inherit}
 </section>
 <section id="文本或二进制请求" class="level2">
 <h2>文本或二进制请求</h2>
-<p>仅在另行批准<a href="USER-GUIDE.html#4-精确批准收发">动作清单</a>后使用。下列两个函数是互相独立的示例。若设备协议吻合，可在上例的 try 块内选择一个替换从 mark 到 require(result) 的只收步骤。它们使用当前任务，不会重新申请或重试。</p>
+<p>仅在另行批准<a href="USER-GUIDE.html#4-精确批准收发">动作清单</a>后使用。下列两个函数是互相独立的示例。只能在批次或稳定模式的已批准任务中调用，不能复用上例只收任务。它们使用当前任务，不会重新申请或重试。</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> query_text(client, task):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> require(client.call(</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;serial_exchange&quot;</span>, task<span class="op">=</span>task, data<span class="op">=</span><span class="st">&quot;READ&quot;</span>, ending<span class="op">=</span><span class="st">&quot;</span><span class="ch">\r\n</span><span class="st">&quot;</span>,</span>
@@ -174,6 +175,28 @@ a{color:inherit}
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    ))</span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">bytes</span>.fromhex(response[<span class="st">&quot;hex&quot;</span>])</span></code></pre></div>
 <p><code>Client.call</code> 将 bytes 转为十六进制参数。JSON 客户端显式传 <code>format="hex"</code> 与不含分隔符的 <code>data</code>。有 7 个字节只表示满足长度条件，项目必须另验帧头、长度、校验、应答对象和字段。异步日志混流时，不宜单独以长度判定。比对时区分命令回显和真实响应。</p>
+</section>
+<section id="无人值守的重复开关" class="level2">
+<h2>无人值守的重复开关</h2>
+<p>以下函数使用前面的 Client、require、query_text。项目核实 READ 加 CRLF 确实返回完整一行 READY 后，在本机批准<a href="USER-GUIDE.html#4-精确批准收发">相同项目与批次</a>。按需调用 <code>run_batch("COM5", "lab", "run-01")</code>。每轮新开口和新接收窗口。只接受明确成功的步骤，任一异常向上报告，调用方不要自动重试。项目还要按协议检查内容并保存脱敏证据。</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_batch(port, project, batch, count<span class="op">=</span><span class="dv">100</span>):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> Client() <span class="im">as</span> client:</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        require(client.call(<span class="st">&quot;serial_info&quot;</span>, require<span class="op">=</span>[<span class="st">&quot;batch_actions&quot;</span>, <span class="st">&quot;serial_exchange&quot;</span>]))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> index <span class="kw">in</span> <span class="bu">range</span>(count):</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            opened <span class="op">=</span> require(client.call(</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;serial_acquire&quot;</span>, device<span class="op">=</span>port, project<span class="op">=</span>project, batch<span class="op">=</span>batch</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            ))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>            task <span class="op">=</span> opened[<span class="st">&quot;task&quot;</span>]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">try</span>:</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="kw">not</span> opened[<span class="st">&quot;ready&quot;</span>] <span class="kw">or</span> opened[<span class="st">&quot;authorization_mode&quot;</span>] <span class="op">!=</span> <span class="st">&quot;batch&quot;</span>:</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">&quot;未取得批准范围&quot;</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>                result <span class="op">=</span> query_text(client, task)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>                <span class="bu">print</span>(index <span class="op">+</span> <span class="dv">1</span>, task, opened[<span class="st">&quot;epoch&quot;</span>], result[<span class="st">&quot;code&quot;</span>])</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">finally</span>:</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>                end <span class="op">=</span> require(client.call(<span class="st">&quot;serial_release&quot;</span>, task<span class="op">=</span>task))</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> end[<span class="st">&quot;retained&quot;</span>] <span class="kw">or</span> end[<span class="st">&quot;recovery&quot;</span>] <span class="op">!=</span> <span class="st">&quot;no_pending_control&quot;</span>:</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">&quot;需要核实本轮结果与释放状态&quot;</span>)</span></code></pre></div>
+<p>上例不启动独立采集。有效期内正常释放后可重开。高风险动作逐项由人确认且只可尝试一次，不放进本循环。系统按当前用户和批准清单检查完整字节。设备控制与阶段策略由项目在本机批准前核实。</p>
 </section>
 <section id="自动化注意事项" class="level2">
 <h2>自动化注意事项</h2>
@@ -191,4 +214,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow a6b8d59b710ff02f8e43f813f38588b9df153a888998e0f435bd1ef59c39bb14 -->
+<!-- dev-workflow ee3e5d7cf7550fc5d0761f0a2ca4b163148a4427456fd8413abdcf717cdfca74 -->
