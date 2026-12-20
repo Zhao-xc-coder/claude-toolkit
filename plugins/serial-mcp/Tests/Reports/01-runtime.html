@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="58e91dea97d3660247d985680794c71f42abad399deaf299feb0349a1b482608">
+<meta name="source-sha256" content="21d876c305a7575614dd5ed87794f487d3947a510cb3f3debc376732098ce130">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 01 服务、设备与任务测试报告 · 评审稿</title>
 <style>
@@ -136,7 +136,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>实际结论</td>
-<td><a href="#3-开发自测">开发自测</a> · 适用 13 条，通过 3，受阻 7，未执行 3。无本册整体验收结论。独立验证未执行。</td>
+<td><a href="#3-开发自测">dev2 开发自测</a> · 适用 13 条，通过 3，受阻 7，未执行 3。本册未整体验收，独立验证未执行。</td>
 </tr>
 <tr>
 <td>当前风险</td>
@@ -1528,6 +1528,152 @@ a{color:inherit}
 </section>
 <section id="3-开发自测" class="level2">
 <h2>3. 开发自测</h2>
+<section id="dev-20261220-01" class="level3">
+<h3>DEV-20261220-01</h3>
+<p><strong>2026-12-20 · 0.1.0.dev2 · 开发自测</strong>　适用 13 条，通过 3，受阻 7，未执行 3。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
+<p><a href="../Evidence/DEV-20261220-01/build.json">构建与环境</a> · <a href="../Evidence/DEV-20261220-01/checks.json">E 编号与检查名</a> · <a href="../Evidence/DEV-20261220-01/cases.json">逐项记录</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">单元覆盖与限制</a> · <a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>本轮观察</th>
+<th>检查</th>
+<th>结论</th>
+<th>续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-01-01">01-01</a> · v0.1</td>
+<td>两个 stdio 与 Python 共用模拟实例。安装包默认后台仅查询能力和空任务。</td>
+<td>E036、E131、E133</td>
+<td>受阻</td>
+<td>补独立递增源的持续监听与启动时序对照。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-02">01-02</a> · v0.1</td>
+<td>SetupAPI 内存表返回端口实例和容器，句柄各归还一次。受控清单改号可重开，冲突与缺失拒绝，活动绑定拒绝替换。</td>
+<td>E003、E019、E051～052、E074、E086</td>
+<td>受阻</td>
+<td>补双别名跨目标改绑与角色过滤的组合。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-03">01-03</a> · v0.1</td>
+<td>未枚举真实设备</td>
+<td>—</td>
+<td>未执行</td>
+<td>获准后用两只 VCP 交换编号，核对接口属性及开口记录</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-04">01-04</a> · v0.1</td>
+<td>迟到的打开先保持独占再关闭。并行恢复仅一方成功。32 次交换、慢读者与归档顺序一致。</td>
+<td>E001、E003、E052、E076、E098、E133</td>
+<td>受阻</td>
+<td>补独立进程同口争写的完整时间序列。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-05">01-05</a> · v0.1</td>
+<td>观察者独立读取，禁观察的任务在另一入口不可见，退出后旧控制者写入被拒。</td>
+<td>E003、E099、E131、E133</td>
+<td>受阻</td>
+<td>补退出时的观察者列表及跨 Windows 身份复核。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-06">01-06</a> · v0.1</td>
+<td>未接管外部终端</td>
+<td>—</td>
+<td>未执行</td>
+<td>获准后由 SecureCRT 与服务双向交接，核验句柄释放</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-07">01-07</a> · v0.2</td>
+<td>E 和 F＋G 的前一毫秒可续或恢复，等于及晚一毫秒拒绝。双执行者并发恢复只有一个进入第 2 代。</td>
+<td>E003～004、E087～090、E100</td>
+<td>受阻</td>
+<td>补长暂停、授权提前到期与写队列的联合时序。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-08">01-08</a> · v0.2</td>
+<td>人工暂停阻断新写，反馈后需重查。释放后独立监听继续占用，监听到期才可重新申请。</td>
+<td>E021、E072、E083、E091～093、E131</td>
+<td>受阻</td>
+<td>补三种策略切换与反馈异常的完整恢复。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-09">01-09</a> · v0.2</td>
+<td>开口超时仍保留预留项，驱动返回后无残留句柄。后台重建检查保留中断标志。</td>
+<td>E001、E041、E100</td>
+<td>受阻</td>
+<td>补后台强制中止并恢复同号任务的实进程试验。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-10">01-10</a> · v0.2</td>
+<td>未连接真实聊天和设备</td>
+<td>—</td>
+<td>未执行</td>
+<td>获准后以两聊天、独立执行者重现失联并记录现场</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-11">01-11</a> · v0.1</td>
+<td>01～02　客户端、任务、采集分别阻止退出。全空 999 ms 不退，1000 ms 可退。二次探测复用已有实例，模拟缺管道只启动 1 次，6 s 有界返回</td>
+<td>E036</td>
+<td>通过</td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-12">01-12</a> · v0.1</td>
+<td>01～02　两种申请顺序仅一个成功，迟到释放不改登记。分配、打开、就绪三处失败均无残留，补偿各一次，另一别名可再申请</td>
+<td>E037～039、E098</td>
+<td>通过</td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-01-13">01-13</a> · v0.1</td>
+<td>01～02　甲取 04 和 050607，乙取 04050607。末端空读、起点 3 或 9 和负长度均不推进位置 8</td>
+<td>E094、E118</td>
+<td>通过</td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本册单元子集</strong>　按函数主责统计原始计数。未达到分支门槛或未核实语句分母的功能不得宣称覆盖达标。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能组</th>
+<th>可执行行</th>
+<th>分支结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01A</td>
+<td>68/148</td>
+<td>7/28</td>
+</tr>
+<tr>
+<td>01B</td>
+<td>82/89</td>
+<td>27/34</td>
+</tr>
+<tr>
+<td>01C</td>
+<td>317/448</td>
+<td>50/106</td>
+</tr>
+<tr>
+<td>01D</td>
+<td>5/5</td>
+<td>无独立分母</td>
+</tr>
+<tr>
+<td>01E</td>
+<td>50/73</td>
+<td>24/32</td>
+</tr>
+</tbody>
+</table></div>
+</section>
 <section id="dev-20261219-02" class="level3">
 <h3>DEV-20261219-02</h3>
 <p><strong>2026-12-19 · 0.1.0.dev1 · 自动补测</strong>　适用 13 条，通过 3，受阻 7，未执行 3。同一构建复跑，未更改预期。独立验证仍未执行。D 编号对应<a href="../Evidence/DEV-20261219-02/checks.json">本轮 92 个节点</a>。下方保留首轮输入、偏差和缺项，未补齐项按<a href="../Evidence/DEV-20261219-02/cases.json">本轮用例表</a>续测。<a href="00-overview.html#主机开发自测">返回总览</a></p>
@@ -1769,4 +1915,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow e973fbef155f66463306f97c888d71ba4bf36802ff602a73fffb22604f31eb90 -->
+<!-- dev-workflow d461a443f6f6c0e74f2b9972bd6f754e20c28bfe03c69067f866f007fac5f57d -->

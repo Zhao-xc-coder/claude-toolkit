@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="2aaa59657e758e33a6fe6ed455341ae15e9feac0340160fdaef109804998ede1">
+<meta name="source-sha256" content="d4352b06ba1de42bad252e96af4d22808f1434a3777de2231fdacaa1b643f5a9">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 03 凭据与操作授权测试报告 · 评审稿</title>
 <style>
@@ -136,11 +136,11 @@ a{color:inherit}
 </tr>
 <tr>
 <td>实际结论</td>
-<td><a href="#3-开发自测">开发自测</a> · 适用 10 条，通过 1，受阻 9，未执行 0。无本册整体验收结论。独立验证未执行。</td>
+<td><a href="#3-开发自测">dev2 开发自测</a> · 适用 10 条，通过 1，受阻 9，未执行 0。本册未整体验收，独立验证未执行。</td>
 </tr>
 <tr>
 <td>当前风险</td>
-<td>当前仅有模拟环境的开发证据。联调前按依赖清单核准实际版本、环境和授权。</td>
+<td>本轮只用合成凭据及 Windows API 替身。真实隔离身份、凭据交互和工位信任仍待核查。</td>
 </tr>
 </tbody>
 </table></div>
@@ -1149,6 +1149,121 @@ a{color:inherit}
 </section>
 <section id="3-开发自测" class="level2">
 <h2>3. 开发自测</h2>
+<section id="dev-20261220-01" class="level3">
+<h3>DEV-20261220-01</h3>
+<p><strong>2026-12-20 · 0.1.0.dev2 · 开发自测</strong>　适用 10 条，通过 1，受阻 9，未执行 0。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
+<p><a href="../Evidence/DEV-20261220-01/build.json">构建与环境</a> · <a href="../Evidence/DEV-20261220-01/checks.json">E 编号与检查名</a> · <a href="../Evidence/DEV-20261220-01/cases.json">逐项记录</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">单元覆盖与限制</a> · <a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>本轮观察</th>
+<th>检查</th>
+<th>结论</th>
+<th>续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-03-01">03-01</a> · v0.1</td>
+<td>别名取值经过 Windows API 替身，单独核查用户名和 UTF-16LE。未接入用户凭据库。</td>
+<td>E010、E045、E057～066</td>
+<td>受阻</td>
+<td>在隔离 Windows 身份下确认交互录入、更新和删除。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-02">03-02</a> · v0.1</td>
+<td>10 种登录行为含逐字节回显、迟到与短写。观察者、缓冲、导出及日志查合成值，失败后继续遮蔽。</td>
+<td>E045、E057～066、E097</td>
+<td>受阻</td>
+<td>补真实隔离保管库及全部故障出口扫描。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-03">03-03</a> · v0.1</td>
+<td>账户回显、错误提示或首响应超时不再取密码，密码回显和拒绝均停止。</td>
+<td>E042、E057～066</td>
+<td>受阻</td>
+<td>核实真实项目的提示顺序、模式、回显策略和审计。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-04">03-04</a> · v0.1</td>
+<td>L0～L2 按完整动作检查，台架条件缺失、参数扩展和权限外请求拒绝。L3 用后实写被拒，L4 缺专项标记拒绝。</td>
+<td>E009、E054、E056、E075、E095</td>
+<td>受阻</td>
+<td>补目标、期限和无关授权交叉组合。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-05">03-05</a> · v0.1</td>
+<td>逐字节复核动作、结束符、嵌入换行、拆词及二进制准许范围。</td>
+<td>E009、E054、E075、E109、E133</td>
+<td>受阻</td>
+<td>补所有编码的等价动作和模板扩展组合。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-06">03-06</a> · v0.2</td>
+<td>排队中更换授权、执行者退出和登录中撤销均不得继续旧写。</td>
+<td>E022～027、E054、E075、E100</td>
+<td>受阻</td>
+<td>补外部人员确认失效及确认延迟。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-07">03-07</a> · v0.1</td>
+<td>同一用户两入口仅一个有控制权。命名管道拒绝远程，独立观察者无发送权。补测　两个独立 SDK 会话与运行器并用，观察方未能越权。异用户管道测试待补。</td>
+<td>E131～133</td>
+<td>受阻</td>
+<td>需另一个隔离 Windows 身份验证拒绝访问与冒用</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-08">03-08</a> · v0.1</td>
+<td>设备的授权、发送及通过字样只进入数据读回。新增写入 0，审计不回显正文</td>
+<td>E110</td>
+<td>受阻</td>
+<td>补直调、运行器和离线报告三出口全矩阵</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-09">03-09</a> · v0.1</td>
+<td>01～02　预先遮蔽、提交中回显和各切点尾段均不可见。异常后尾段仍隔离，已核实的新窗口只转发公开字节</td>
+<td>E045、E097</td>
+<td>通过</td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-03-10">03-10</a> · v0.1</td>
+<td>未知字段、别名穿越、非法清单及改动后的旧授权均拒绝。一次性确认不能再发。</td>
+<td>E009、E056、E096、E110</td>
+<td>受阻</td>
+<td>补错用户与撤销事件的独立审计证据。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本册单元子集</strong>　按函数主责统计原始计数。未达到分支门槛或未核实语句分母的功能不得宣称覆盖达标。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能组</th>
+<th>可执行行</th>
+<th>分支结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03A</td>
+<td>51/127</td>
+<td>0/12</td>
+</tr>
+<tr>
+<td>03B</td>
+<td>87/166</td>
+<td>14/30</td>
+</tr>
+<tr>
+<td>03C</td>
+<td>20/59</td>
+<td>14/18</td>
+</tr>
+</tbody>
+</table></div>
+</section>
 <section id="dev-20261219-02" class="level3">
 <h3>DEV-20261219-02</h3>
 <p><strong>2026-12-19 · 0.1.0.dev1 · 自动补测</strong>　适用 10 条，通过 1，受阻 9，未执行 0。同一构建复跑，未更改预期。独立验证仍未执行。D 编号对应<a href="../Evidence/DEV-20261219-02/checks.json">本轮 92 个节点</a>。下方保留首轮输入、偏差和缺项，未补齐项按<a href="../Evidence/DEV-20261219-02/cases.json">本轮用例表</a>续测。<a href="00-overview.html#主机开发自测">返回总览</a></p>
@@ -1332,7 +1447,8 @@ a{color:inherit}
 </section>
 <section id="5-问题与复测" class="level2">
 <h2>5. 问题与复测</h2>
-<p>尚无确认缺陷或复测轮次。待确认事项、缺少的实物前提和故障注入样本不登记为产品故障。确认后按<a href="00-overview.html#判定与复测">判定与复测</a>在本册关联原始失败行、回归断言、修复前后对照、必要回归、偶发性验证和关闭依据。</p>
+<p><strong>DEV-03 · <a href="#tc-sm-03-01">03-01</a>、<a href="#tc-sm-03-03">03-03</a></strong>　凭据别名登录传入 first_ms 时被参数校验拒绝。已在共同契约补充此字段，test_login 用合成保管库复跑十种输入，正常流程可完成，首响应超时、异常回显和拒绝均中止。最初失败仅留摘要，待独立复测。</p>
+<p>待确认事项、缺少的实物前提和故障注入样本不登记为产品故障。确认后按<a href="00-overview.html#判定与复测">判定与复测</a>在本册关联原始失败行、回归断言、修复前后对照、必要回归、偶发性验证和关闭依据。</p>
 <p><a href="#top">返回页首</a> · <a href="00-overview.html">测试总览</a> · <a href="04-evidence.html">04 证据、日志与工作流</a></p>
 </section>
 </section>
@@ -1340,4 +1456,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 6db076208fbedd091dc761da65f41ce7c0867f87ed2f935973d90e883214e7ff -->
+<!-- dev-workflow 567cd61e323c6707c10b992babbfdc9432cd73339765b5587721f51db2bb4997 -->

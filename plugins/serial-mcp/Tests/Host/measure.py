@@ -20,6 +20,7 @@ UNITS = {
     "test_release": "release",
     "test_vectors": "split lines recheck",
     "test_physical": "metadata grant",
+    "test_matrix": "clock cross result volume manifest",
     "test_platform": "native",
     "test_additional": "duration diagnosis matching indicators history approval",
 }

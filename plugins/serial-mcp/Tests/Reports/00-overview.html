@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="15b2914cd9e7d21569d5420b674c96537b8555f2e585e8602b4e458332388018">
+<meta name="source-sha256" content="050bbba223ccb13c3c15bb774a64c104591d2cc6199976f4df82f069f7b52dda">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 统一测试总览 · 评审稿</title>
 <style>
@@ -210,11 +210,65 @@ a{color:inherit}
 <h2>2. 各模块进度</h2>
 <section id="主机开发自测" class="level3">
 <h3>主机开发自测</h3>
-<p><strong>最新轮次 DEV-20261219-02 · 2026-12-19</strong>　被测程序和 Wheel 与首轮一致。两条独立 MCP stdio 前端及 Python 运行器共用后台，完成抢占、观察、超时、取消和二进制收发补测。88 项进程内检查与 4 项已安装包跨进程检查全部通过。本轮 92 项包含前一轮的 87 项，没有累加轮次。新增 <a href="02-io.html#tc-sm-02-01">02-01</a>、<a href="02-io.html#tc-sm-02-02">02-02</a>、<a href="04-evidence.html#tc-sm-04-13">04-13</a> 三条主机行为通过。</p>
+<p><strong>最新轮次 DEV-20261220-01 · 0.1.0.dev2 · 2026-12-20</strong>　按 dev-workflow v0.3.12 的 design-to-code 推进。主仓库源码 273bf6c，主机开发包使用真实 pySerial 后端。无实板自测用模拟端口清单、合成凭据和 pySerial 内存回环。未枚举或打开物理串口，未改用户配置，未烧录。A-04、A-07、A-11、A-13 的候选参数保留待实测状态。</p>
+<p><strong>130 项进程内检查和 6 项安装包跨进程检查通过。</strong> 其中单元覆盖重跑 62 项，不重复累计。主机检查与用例多对多，缺少任一步的完整证据即列受阻。按评审用例统计，适用 68 条，通过 16，受阻 44，未执行 8。04-05 仅独立验证适用。实板 8 条中 6 条必测，2 条条件扩展。当前没有整体验收结论。</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
-<th>当前开发自测</th>
+<th>本轮开发自测</th>
+<th>适用</th>
+<th>通过</th>
+<th>失败</th>
+<th>受阻</th>
+<th>未执行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主机单元</td>
+<td>26</td>
+<td>16</td>
+<td>0</td>
+<td>10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>集成及协同</td>
+<td>34</td>
+<td>0</td>
+<td>0</td>
+<td>34</td>
+<td>0</td>
+</tr>
+<tr>
+<td>实板功能</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>68</td>
+<td>16</td>
+<td>0</td>
+<td>44</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../Evidence/DEV-20261220-01/build.json">版本、锁定依赖和校验值</a> · <a href="../Evidence/DEV-20261220-01/checks.json">136 项检查</a> · <a href="../Evidence/DEV-20261220-01/cases.json">69 条用例</a> · <a href="../Evidence/DEV-20261220-01/unit-nodes.json">单元节点</a> · <a href="../Evidence/DEV-20261220-01/unit-coverage.json">覆盖明细</a> · <a href="../Evidence/DEV-20261220-01/regions.json">函数归属</a></p>
+<p><strong>安装验证</strong>　Windows、Python 3.13.6、MCP 2.0.0、pySerial 3.5。初次离线缺依赖中止，按锁定哈希补齐后，在两套空环境离线复装，核验 Wheel 中 15 个源文件及同版再次安装。固定入口由临时空白配置的 Codex app-server 发现 19 项工具。SDK stdio 与 Python 共用测试后台。活动后台及未知索引版本阻止切换。回退只验证同版指针夹具，正式跨版兼容待核。Ruff 校验和格式检查通过。</p>
+<p><strong>复跑入口</strong>　见<a href="../../README.md">插件说明</a>。进程内排除三个管道脚本。另从候选环境运行 test_pipe、test_multi、test_installed，仅复制主机夹具，不加载工作区源码。使用独立、可丢弃的数据根，真实枚举和开口路径在收发测试中被替换。主机检查包含异常回显、权限失效、写入卡住、改号重连、日志压缩、人工反馈和诊断数据。实测仍需隔离 Windows 身份及真实驱动、设备、项目适配层、用户授权和连续采集条件。独立验证尚未开展。</p>
+</section>
+<section id="历史补测" class="level3">
+<h3>历史补测</h3>
+<p><strong>历史轮次 DEV-20261219-02 · 2026-12-19</strong>　被测程序和 Wheel 与首轮一致。两条独立 MCP stdio 前端及 Python 运行器共用后台，完成抢占、观察、超时、取消和二进制收发补测。88 项进程内检查与 4 项已安装包跨进程检查全部通过。本轮 92 项包含前一轮的 87 项，没有累加轮次。新增 <a href="02-io.html#tc-sm-02-01">02-01</a>、<a href="02-io.html#tc-sm-02-02">02-02</a>、<a href="04-evidence.html#tc-sm-04-13">04-13</a> 三条主机行为通过。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>dev1 开发自测</th>
 <th>适用</th>
 <th>通过</th>
 <th>失败</th>
@@ -313,7 +367,7 @@ a{color:inherit}
 <p>受阻的 51 条已有局部证据，缺少完整步骤、实用接口或执行条件。各册第 3 节列出本轮事实和续测点。9 条通过只指该用例的主机行为核对。实物、独立验证与功能覆盖门槛仍单列。修复记录见 <a href="01-runtime.html#5-问题与复测">DEV-01</a> 和 <a href="06-delivery.html#5-问题与复测">DEV-02</a>。</p>
 <p><strong>环境与取证</strong>　Windows 10.0.26300，时区 UTC+08，Python 3.13.6、MCP SDK 2.0.0、pywin32 312、pytest 9.2.0，依赖由 uv.lock 锁定。隔离模拟根，设备 SIM-A 和 SIM-B，夹具配置见各节点。关掉源码搜索路径后复核安装包，所装 37 个包依赖一致，包内 12 个源码文件与构建输入及安装结果一致。未改用户安装。Ruff 检查通过。</p>
 <p><a href="../Evidence/DEV-20261219-01/build.json">构建与文件散列</a> · <a href="../Evidence/DEV-20261219-01/checks.json">87 项检查</a> · <a href="../Evidence/DEV-20261219-01/cases.json">69 条用例映射</a> · <a href="../Evidence/DEV-20261219-01/unit-nodes.json">单元节点</a> · <a href="../Evidence/DEV-20261219-01/unit-coverage.json">覆盖明细</a> · <a href="../Evidence/DEV-20261219-01/regions.json">函数归属</a></p>
-<p><strong>下一轮优先级</strong>　先补双入口时序、授权与日志异常路径以及未执行的参数行。再完成正式驱动与可信凭据接口、升级和回退实链。LCM 仅有合成样本。实板、用户环境注册、长测和候选值冻结均未执行。每轮新增证据，禁止覆盖当前轮次。</p>
+<p><strong>首轮结束时的优先级</strong>　先补双入口时序、授权与日志异常路径以及未执行的参数行。再完成正式驱动与可信凭据接口、升级和回退实链。LCM 仅有合成样本。实板、用户环境注册、长测和候选值冻结均未执行。每轮新增证据，禁止覆盖当前轮次。</p>
 </section>
 <section id="当前分册状态" class="level3">
 <h3>当前分册状态</h3>
@@ -332,51 +386,51 @@ a{color:inherit}
 <tbody>
 <tr>
 <td><a href="01-runtime.html">01 服务、设备与任务</a></td>
-<td>0.1.0.dev1</td>
+<td>0.1.0.dev2</td>
 <td>13 条评审通过，<a href="01-runtime.html#判据与变更">修订 4</a></td>
-<td><a href="01-runtime.html#3-开发自测">通过 3/13 · 受阻 7</a></td>
+<td><a href="01-runtime.html#3-开发自测">通过 3/13 · 受阻 7 · 未执行 3</a></td>
 <td><a href="01-runtime.html#4-独立验证">未执行 0/13</a></td>
-<td>2026-12-19</td>
+<td>2026-12-20</td>
 </tr>
 <tr>
 <td><a href="02-io.html">02 字节收发与匹配</a></td>
-<td>0.1.0.dev1</td>
+<td>0.1.0.dev2</td>
 <td>12 条评审通过，<a href="02-io.html#判据与变更">修订 4</a></td>
-<td><a href="02-io.html#3-开发自测">通过 2/12 · 受阻 9</a></td>
+<td><a href="02-io.html#3-开发自测">通过 2/12 · 受阻 9 · 未执行 1</a></td>
 <td><a href="02-io.html#4-独立验证">未执行 0/12</a></td>
-<td>2026-12-19</td>
+<td>2026-12-20</td>
 </tr>
 <tr>
 <td><a href="03-access.html">03 凭据与操作授权</a></td>
-<td>0.1.0.dev1</td>
+<td>0.1.0.dev2</td>
 <td>10 条评审通过，<a href="03-access.html#判据与变更">修订 1</a></td>
-<td><a href="03-access.html#3-开发自测">通过 1/10 · 受阻 9</a></td>
+<td><a href="03-access.html#3-开发自测">通过 1/10 · 受阻 9 · 未执行 0</a></td>
 <td><a href="03-access.html#4-独立验证">未执行 0/10</a></td>
-<td>2026-12-19</td>
+<td>2026-12-20</td>
 </tr>
 <tr>
 <td><a href="04-evidence.html">04 证据、日志与工作流</a></td>
-<td>0.1.0.dev1</td>
+<td>0.1.0.dev2</td>
 <td>14 条评审通过，<a href="04-evidence.html#判据与变更">修订 8</a></td>
-<td><a href="04-evidence.html#3-开发自测">通过 2/13 · 受阻 10</a></td>
+<td><a href="04-evidence.html#3-开发自测">通过 5/13 · 受阻 7 · 未执行 1</a></td>
 <td><a href="04-evidence.html#4-独立验证">未执行 0/13</a></td>
-<td>2026-12-19</td>
+<td>2026-12-20</td>
 </tr>
 <tr>
 <td><a href="05-lcm.html">05 LCM 场景联调</a></td>
-<td>0.1.0.dev1</td>
+<td>0.1.0.dev2</td>
 <td>11 条评审通过，<a href="05-lcm.html#判据与变更">修订 5</a></td>
-<td><a href="05-lcm.html#3-开发自测">通过 2/11 · 受阻 6</a></td>
+<td><a href="05-lcm.html#3-开发自测">通过 3/11 · 受阻 5 · 未执行 3</a></td>
 <td><a href="05-lcm.html#4-独立验证">未执行 0/11</a></td>
-<td>2026-12-19</td>
+<td>2026-12-20</td>
 </tr>
 <tr>
 <td><a href="06-delivery.html">06 安装、兼容与回退</a></td>
-<td>0.1.0.dev1</td>
+<td>0.1.0.dev2</td>
 <td>9 条评审通过，<a href="06-delivery.html#判据与变更">修订 1</a></td>
-<td><a href="06-delivery.html#3-开发自测">通过 2/9 · 受阻 7</a></td>
+<td><a href="06-delivery.html#3-开发自测">通过 2/9 · 受阻 7 · 未执行 0</a></td>
 <td><a href="06-delivery.html#4-独立验证">未执行 0/9</a></td>
-<td>2026-12-19</td>
+<td>2026-12-20</td>
 </tr>
 </tbody>
 </table></div>
@@ -952,6 +1006,219 @@ a{color:inherit}
 </section>
 <section id="4-单元测试覆盖率与重要路径" class="level2">
 <h2>4. 单元测试覆盖率与重要路径</h2>
+<section id="dev2-单元覆盖" class="level3">
+<h3>dev2 单元覆盖</h3>
+<p>按本轮 62 个单元节点的并集，覆盖产品包 15 个源文件，命中 <strong>1350/2115 可执行行与 333/570 分支结果</strong>。各组计数合计与 coverage.py 一致。分母不含集成脚本、项目夹具、第三方库及独立安装脚本 tools。行覆盖不能替代逐语句达标证明，安装脚本还需单独核定分母。空组不计作通过。24 组的重要路径沿用原编号，独立验证 0/68。</p>
+<p><a href="../Evidence/DEV-20261220-01/regions.json">函数映射</a> · <a href="../Evidence/DEV-20261220-01/unit-coverage.json">未覆盖行与分支</a> · <a href="../Evidence/DEV-20261220-01/cases.json">各路径证据及补测条件</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能与分级</th>
+<th>版本与阶段</th>
+<th>语句下限</th>
+<th>分支下限</th>
+<th>路径与用例</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01A 服务启动与退出 · 增强级</td>
+<td>dev2 · 开发</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="01-runtime.html#tc-sm-01-01">01-01</a>、<a href="01-runtime.html#tc-sm-01-11">01-11</a></td>
+<td>行 68/148，分支 7/28 · 分支不足</td>
+</tr>
+<tr>
+<td>01B 通信接口身份 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="01-runtime.html#tc-sm-01-02">01-02</a>、<a href="01-runtime.html#tc-sm-01-03">01-03</a></td>
+<td>行 82/89，分支 27/34 · 分支不足</td>
+</tr>
+<tr>
+<td>01C 控制与端口独占 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="01-runtime.html#tc-sm-01-04">01-04</a>、<a href="01-runtime.html#tc-sm-01-06">01-06</a>、<a href="01-runtime.html#tc-sm-01-12">01-12</a></td>
+<td>行 317/448，分支 50/106 · 分支不足</td>
+</tr>
+<tr>
+<td>01D 观察隔离 · 增强级</td>
+<td>dev2 · 开发</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="01-runtime.html#tc-sm-01-05">01-05</a>、<a href="01-runtime.html#tc-sm-01-13">01-13</a></td>
+<td>行 5/5，分支 0/0 · 门槛待核</td>
+</tr>
+<tr>
+<td>01E 续租、暂停和恢复 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="01-runtime.html#tc-sm-01-07">01-07</a>、<a href="01-runtime.html#tc-sm-01-08">01-08</a>、<a href="01-runtime.html#tc-sm-01-09">01-09</a>、<a href="01-runtime.html#tc-sm-01-10">01-10</a></td>
+<td>行 50/73，分支 24/32 · 分支不足</td>
+</tr>
+<tr>
+<td>02A 编码与二进制表示 · 增强级</td>
+<td>dev2 · 开发</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="02-io.html#tc-sm-02-01">02-01</a>、<a href="02-io.html#tc-sm-02-02">02-02</a>、<a href="02-io.html#tc-sm-02-05">02-05</a></td>
+<td>行 10/10，分支 4/4 · 门槛待核</td>
+</tr>
+<tr>
+<td>02B 条件匹配 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="02-io.html#tc-sm-02-03">02-03</a>、<a href="02-io.html#tc-sm-02-04">02-04</a></td>
+<td>行 140/145，分支 55/60 · 门槛待核</td>
+</tr>
+<tr>
+<td>02C 数据归属与完整性 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="02-io.html#tc-sm-02-06">02-06</a>、<a href="02-io.html#tc-sm-02-07">02-07</a>、<a href="02-io.html#tc-sm-02-08">02-08</a>、<a href="02-io.html#tc-sm-02-09">02-09</a>、<a href="02-io.html#tc-sm-02-12">02-12</a></td>
+<td>行 40/92，分支 10/34 · 分支不足</td>
+</tr>
+<tr>
+<td>02D 发送进度和期限 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="02-io.html#tc-sm-02-10">02-10</a>、<a href="02-io.html#tc-sm-02-11">02-11</a></td>
+<td>行 127/214，分支 47/84 · 分支不足</td>
+</tr>
+<tr>
+<td>03A 本机凭据代发 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="03-access.html#tc-sm-03-01">03-01</a>、<a href="03-access.html#tc-sm-03-02">03-02</a>、<a href="03-access.html#tc-sm-03-03">03-03</a>、<a href="03-access.html#tc-sm-03-09">03-09</a></td>
+<td>行 51/127，分支 0/12 · 分支不足</td>
+</tr>
+<tr>
+<td>03B 动作与授权边界 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="03-access.html#tc-sm-03-04">03-04</a>、<a href="03-access.html#tc-sm-03-05">03-05</a>、<a href="03-access.html#tc-sm-03-06">03-06</a></td>
+<td>行 87/166，分支 14/30 · 分支不足</td>
+</tr>
+<tr>
+<td>03C 本机信任与输入隔离 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="03-access.html#tc-sm-03-07">03-07</a>、<a href="03-access.html#tc-sm-03-08">03-08</a>、<a href="03-access.html#tc-sm-03-10">03-10</a></td>
+<td>行 20/59，分支 14/18 · 分支不足</td>
+</tr>
+<tr>
+<td>04A 报告与证据追溯 · 增强级</td>
+<td>dev2 · 开发</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="04-evidence.html#tc-sm-04-01">04-01</a>、<a href="04-evidence.html#tc-sm-04-02">04-02</a>、<a href="04-evidence.html#tc-sm-04-11">04-11</a></td>
+<td>行 32/32，分支 2/2 · 门槛待核</td>
+</tr>
+<tr>
+<td>04B 判定与阶段隔离 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="04-evidence.html#tc-sm-04-03">04-03</a>、<a href="04-evidence.html#tc-sm-04-04">04-04</a>、<a href="04-evidence.html#tc-sm-04-05">04-05</a></td>
+<td>行 9/9，分支 8/8 · 门槛待核</td>
+</tr>
+<tr>
+<td>04C 目录提示与计量显示 · 基础级</td>
+<td>dev2 · 开发</td>
+<td>≥80%</td>
+<td>≥70%</td>
+<td><a href="04-evidence.html#tc-sm-04-06">04-06</a>、<a href="04-evidence.html#tc-sm-04-12">04-12</a></td>
+<td>行 46/50，分支 21/22 · 门槛待核</td>
+</tr>
+<tr>
+<td>04D 采集与回收 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="04-evidence.html#tc-sm-04-07">04-07</a>、<a href="04-evidence.html#tc-sm-04-08">04-08</a>、<a href="04-evidence.html#tc-sm-04-09">04-09</a>、<a href="04-evidence.html#tc-sm-04-13">04-13</a></td>
+<td>行 174/257，分支 28/54 · 分支不足</td>
+</tr>
+<tr>
+<td>04E 长期连续性 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="04-evidence.html#tc-sm-04-10">04-10</a>、<a href="04-evidence.html#tc-sm-04-14">04-14</a></td>
+<td>行 21/21，分支 6/6 · 门槛待核</td>
+</tr>
+<tr>
+<td>05A 构建、启动和会话 · 关键级</td>
+<td>dev1 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="05-lcm.html#tc-sm-05-01">05-01</a>、<a href="05-lcm.html#tc-sm-05-02">05-02</a>、<a href="05-lcm.html#tc-sm-05-03">05-03</a></td>
+<td>无独立生产区域，待核</td>
+</tr>
+<tr>
+<td>05B 心跳与恢复 · 关键级</td>
+<td>dev1 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="05-lcm.html#tc-sm-05-04">05-04</a>、<a href="05-lcm.html#tc-sm-05-05">05-05</a></td>
+<td>无独立生产区域，待核</td>
+</tr>
+<tr>
+<td>05C 拨码采集与人工反馈 · 增强级</td>
+<td>dev1 · 开发</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="05-lcm.html#tc-sm-05-06">05-06</a>、<a href="05-lcm.html#tc-sm-05-07">05-07</a>、<a href="05-lcm.html#tc-sm-05-08">05-08</a></td>
+<td>无独立生产区域，待核</td>
+</tr>
+<tr>
+<td>05D 双灯观察和复原 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="05-lcm.html#tc-sm-05-09">05-09</a>、<a href="05-lcm.html#tc-sm-05-10">05-10</a>、<a href="05-lcm.html#tc-sm-05-11">05-11</a></td>
+<td>行 10/11，分支 3/4 · 分支不足</td>
+</tr>
+<tr>
+<td>06A 安装与工具发现 · 增强级</td>
+<td>dev2 · 开发</td>
+<td>≥90%</td>
+<td>≥80%</td>
+<td><a href="06-delivery.html#tc-sm-06-01">06-01</a>、<a href="06-delivery.html#tc-sm-06-02">06-02</a>、<a href="06-delivery.html#tc-sm-06-08">06-08</a></td>
+<td>行 33/52，分支 4/8 · 分支不足</td>
+</tr>
+<tr>
+<td>06B 协商及回退 · 关键级</td>
+<td>dev2 · 开发</td>
+<td>≥95%</td>
+<td>≥90%</td>
+<td><a href="06-delivery.html#tc-sm-06-03">06-03</a>、<a href="06-delivery.html#tc-sm-06-04">06-04</a>、<a href="06-delivery.html#tc-sm-06-05">06-05</a>、<a href="06-delivery.html#tc-sm-06-06">06-06</a></td>
+<td>行 21/100，分支 9/24 · 分支不足</td>
+</tr>
+<tr>
+<td>06C 发布资料一致性 · 基础级</td>
+<td>dev2 · 开发</td>
+<td>≥80%</td>
+<td>≥70%</td>
+<td><a href="06-delivery.html#tc-sm-06-07">06-07</a>、<a href="06-delivery.html#tc-sm-06-09">06-09</a></td>
+<td>行 7/7，分支 0/0 · 门槛待核</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="dev1-历史覆盖" class="level3">
+<h3>dev1 历史覆盖</h3>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -1159,8 +1426,9 @@ a{color:inherit}
 </tbody>
 </table></div>
 <p>24 个功能组中，基础级 2 组、增强级 6 组、关键级 16 组。共 69 条重要路径，P 与 TC-SM 同尾号。路径逐一核对触发、断言和禁止项，开发阶段完整行为证据 12/68，独立验证 0/68。<a href="02-io.html#共享驱动与回归">共享驱动与回归</a>按关键级归 02 册统计一次。首轮开发侧的 45 个单元节点由 Tests/Host/measure.py 选取。coverage.py 7.18.0 记录自研 src/serial_mcp 全部 12 个文件，未运行路径保留。排除第三方包、测试代码、LCM 夹具和另跑的集成取证。共命中 <strong>967/1333 可执行行、230/356 个分支结果</strong>。按文件和函数唯一归属相加复核，与工具总数一致。未把两次运行相加。</p>
-<p>补测轮次以 48 个单元节点重新取证，命中 <strong>1002/1333 可执行行、249/356 个分支结果</strong>。下表列第二轮实测，前一轮保留在各分册。</p>
+<p>补测轮次以 48 个单元节点重新取证，命中 <strong>1002/1333 可执行行、249/356 个分支结果</strong>。本节历史表列第二轮实测，前一轮保留在各分册。</p>
 <p><a href="../Evidence/DEV-20261219-02/regions.json">区域清单</a>按主责归类，包含模块顶层。跨功能调度暂归 01C，收发驱动按 02C、02D 去重，人工观察共用判定暂归风险较高的 05D。没有独立实现的区域不填 100%。<a href="../Evidence/DEV-20261219-02/unit-coverage.json">未覆盖行及分支</a>保留原始位置。按未舍入分支比值提示缺口。工具计数基于可执行行，尚缺逐语句标识与完整生产构建范围，表中行数不替代语句覆盖。所有组均保留覆盖门槛待核。</p>
+</section>
 <section id="覆盖口径" class="level3">
 <h3>覆盖口径</h3>
 <ul>
@@ -1175,6 +1443,7 @@ a{color:inherit}
 <section id="判定与复测" class="level3">
 <h3>判定与复测</h3>
 <p><strong>执行记录</strong>　依次记录通信事实、协议结果、实物观察与用例判定。通过须满足全部适用步骤。确认实测偏差记失败，缺必要条件或可信证据记受阻，尚未开展记未执行，不适用需给范围理由。可靠时限违约可判失败。必测缺项保留待验证，已有失败不覆盖。续测附原行、最后可信位置、缺失条件及恢复后首个观察点。</p>
+<p><strong>本轮问题</strong>　<a href="03-access.html#5-问题与复测">DEV-03 登录参数校验</a>和 <a href="02-io.html#5-问题与复测">DEV-04 并发写入顺序</a>开发侧复跑通过，独立复测和关闭待办。</p>
 <p><strong>缺陷回归</strong>　<a href="01-runtime.html#5-问题与复测">DEV-01</a> 和 <a href="06-delivery.html#5-问题与复测">DEV-02</a> 已开发侧修正，待独立复测。后续在原模块第 5 节双向关联缺陷、原记录与能检出的步骤。先复用原编号，补充时说明原因、自动化入口与相邻路径。固定输入及环境复核修复前应失败的断言，排除工具原因，再以相同判据核对修复版及禁止副作用。无法重现时注明差异与证据局限。只有开发自测、独立复测和必要回归证据齐备后才可按工作流关闭，例外由用户确认。</p>
 <p><strong>偶发性问题</strong>　登记历史故障次数、有效触发次数或时长及来源。无分母则频率未知。按风险、触发机制和样本局限预定重复次数、有效时长、负载、连贯性、停止与失败条件。仅计满足触发且可观测的样本。复现一次即保留失败，未达目标单列待续，连续要求不能跨中断拼接。</p>
 <p><a href="#top">返回页首</a> · <a href="../../docs/PRD.html#需求与验收">需求与验收</a> · <a href="../../docs/DESIGN.html">技术设计总览</a></p>
@@ -1185,4 +1454,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 581dca0de9f6475e49f55b9a01d8cfe5a509303231754b30390bf54815fbda22 -->
+<!-- dev-workflow f2942951627ddaef25058a26b89cfc1e38d61419408ded154fce82bbc7aa3d03 -->

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="7fa1b143c02f7d082e965cc236cf34331cae79a901df10710d1aa090cc005fe5">
+<meta name="source-sha256" content="8086c0084e73586fea0b79f5e893b86846fc283486921f7847db76c8dd7ae78b">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 05 LCM 场景联调测试报告 · 评审稿</title>
 <style>
@@ -136,7 +136,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>实际结论</td>
-<td><a href="#3-开发自测">开发自测</a> · 适用 11 条，通过 2，受阻 6，未执行 3。无本册整体验收结论。独立验证未执行。</td>
+<td><a href="#3-开发自测">dev2 开发自测</a> · 适用 11 条，通过 3，受阻 5，未执行 3。本册未整体验收，独立验证未执行。</td>
 </tr>
 <tr>
 <td>当前风险</td>
@@ -1523,6 +1523,118 @@ a{color:inherit}
 </section>
 <section id="3-开发自测" class="level2">
 <h2>3. 开发自测</h2>
+<section id="dev-20261220-01" class="level3">
+<h3>DEV-20261220-01</h3>
+<p><strong>2026-12-20 · 0.1.0.dev2 · 开发自测</strong>　适用 11 条，通过 3，受阻 5，未执行 3。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
+<p><a href="../Evidence/DEV-20261220-01/build.json">构建与环境</a> · <a href="../Evidence/DEV-20261220-01/checks.json">E 编号与检查名</a> · <a href="../Evidence/DEV-20261220-01/cases.json">逐项记录</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">单元覆盖与限制</a> · <a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>本轮观察</th>
+<th>检查</th>
+<th>结论</th>
+<th>续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-05-01">05-01</a> · v0.2</td>
+<td>未进行下载、复位、登录或真实验证</td>
+<td>—</td>
+<td>未执行</td>
+<td>用户授权且 L01～L04、唯一构建和外部交接齐备后从提前监听开始</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-02">05-02</a> · v0.2</td>
+<td>仅最终复位后的唯一启动加登录提示有效。预检旧启动、无校验、无连续采集或复位重复均拒绝</td>
+<td>E029、E040</td>
+<td>受阻</td>
+<td>补项目运行器和外部下载事件实链</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-03">05-03</a> · v0.2</td>
+<td>合成 B42 绑定镜像、预设、工作区和角色。缺登录 OK、命令缺漏、角色外能力、B41 和旧清单分别检出。</td>
+<td>E030、E050</td>
+<td>受阻</td>
+<td>补异步日志混入同轮窗口及项目清单的交接。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-04">05-04</a> · v0.2</td>
+<td>独立请求、连接、启动与登录逐项核验。重复引用、无结束、同窗双值及断线拒绝。模差、上下界及采样区间按固定向量复算。</td>
+<td>E007、E031～034</td>
+<td>通过</td>
+<td>固定主机向量符合预期，覆盖门槛另核。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-05">05-05</a> · v0.2</td>
+<td>01～03　认证超时清空旧配对。无成功行、无登录提示、断线、失去权限、释放失败、未恢复分别保留首因</td>
+<td>E043</td>
+<td>受阻</td>
+<td>补完整登录到重采链，夹具不证明现场已注销</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-06">05-06</a> · v0.1</td>
+<td>01～17　固定表 0000、1000 至 1111 按 SW-00～15 得 0～15。缺位、多位及 M001 拒绝。仅验证主机期望表</td>
+<td>E035</td>
+<td>通过</td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-07">05-07</a> · v0.1</td>
+<td>16 种拨码逐行走合成反馈和独立读数，旧位置、重复反馈和超期拒绝。</td>
+<td>E008、E083</td>
+<td>受阻</td>
+<td>补现场变化后的复电续测与剩余清单。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-08">05-08</a> · v0.1</td>
+<td>条件实板扩展，未改变拨码</td>
+<td>—</td>
+<td>未执行</td>
+<td>需用户授权、SW2 读数接口和时序条件</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-09">05-09</a> · v0.1</td>
+<td>双灯 4 种观察和未知分别判定。恢复回执之外再比对双灭读数。</td>
+<td>E008、E084～085</td>
+<td>受阻</td>
+<td>补暂停期间会话失效、抢占与实际复原顺序。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-10">05-10</a> · v0.1</td>
+<td>条件实板扩展，未操作灯</td>
+<td>—</td>
+<td>未执行</td>
+<td>需用户授权、台架模式、互斥及目视或仪器观察</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-05-11">05-11</a> · v0.1</td>
+<td>01～02　两种目标分别遍历双灭、单亮、双亮和未知。仅选中灯单亮符合，回执错失败，恢复未知受阻</td>
+<td>E084～085</td>
+<td>通过</td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本册单元子集</strong>　按函数主责统计原始计数。未达到分支门槛或未核实语句分母的功能不得宣称覆盖达标。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能组</th>
+<th>可执行行</th>
+<th>分支结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05D</td>
+<td>10/11</td>
+<td>3/4</td>
+</tr>
+</tbody>
+</table></div>
+</section>
 <section id="dev-20261219-02" class="level3">
 <h3>DEV-20261219-02</h3>
 <p><strong>2026-12-19 · 0.1.0.dev1 · 自动补测</strong>　适用 11 条，通过 2，受阻 6，未执行 3。同一构建复跑，未更改预期。独立验证仍未执行。D 编号对应<a href="../Evidence/DEV-20261219-02/checks.json">本轮 92 个节点</a>。下方保留首轮输入、偏差和缺项，未补齐项按<a href="../Evidence/DEV-20261219-02/cases.json">本轮用例表</a>续测。<a href="00-overview.html#主机开发自测">返回总览</a></p>
@@ -1709,4 +1821,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 718161e0d7faa98345efef30b9688953eac961c8117ddcb8d8e7644e6b818815 -->
+<!-- dev-workflow bb78465d98bc0d34d1218564a05f900c9118ec45eb3669017f50f9f4584b9c2a -->

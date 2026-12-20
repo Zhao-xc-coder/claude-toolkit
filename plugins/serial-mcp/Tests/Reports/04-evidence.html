@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="ec3a20ae61a7161a437066de5c026e95ba04fc0a4561b54caa737c8675a8f9cf">
+<meta name="source-sha256" content="1570825fe1da05686536fbb1273644b470f55913ba7d78a12deff12ca96d4291">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 04 证据、日志与工作流测试报告 · 评审稿</title>
 <style>
@@ -136,7 +136,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>实际结论</td>
-<td><a href="#3-开发自测">开发自测</a> · 适用 13 条，通过 2，受阻 10，未执行 1。另 1 条独立验证专用。无本册整体验收结论。独立验证未执行。</td>
+<td><a href="#3-开发自测">dev2 开发自测</a> · 适用 13 条，通过 5，受阻 7，未执行 1。本册未整体验收，独立验证未执行。</td>
 </tr>
 <tr>
 <td>当前风险</td>
@@ -1676,6 +1676,159 @@ a{color:inherit}
 </section>
 <section id="3-开发自测" class="level2">
 <h2>3. 开发自测</h2>
+<section id="dev-20261220-01" class="level3">
+<h3>DEV-20261220-01</h3>
+<p><strong>2026-12-20 · 0.1.0.dev2 · 开发自测</strong>　适用 13 条，通过 5，受阻 7，未执行 1。用例版本和预期沿用评审基线。测试均在隔离主机环境进行，物理端口、现场凭据和实板均未操作。通信成功只证明该次调用达到通信预期。主机样本、Windows API 替身和 pySerial 内存回环均不作为物理收发证据。</p>
+<p><a href="../Evidence/DEV-20261220-01/build.json">构建与环境</a> · <a href="../Evidence/DEV-20261220-01/checks.json">E 编号与检查名</a> · <a href="../Evidence/DEV-20261220-01/cases.json">逐项记录</a> · <a href="00-overview.html#4-单元测试覆盖率与重要路径">单元覆盖与限制</a> · <a href="00-overview.html#主机开发自测">返回总览</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例与版本</th>
+<th>本轮观察</th>
+<th>检查</th>
+<th>结论</th>
+<th>续测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tc-sm-04-01">04-01</a> · v0.1</td>
+<td>确认缺能力单列，完整键可跨段定位，提供总览、分册与本轮证据</td>
+<td>E019、E080</td>
+<td>受阻</td>
+<td>补外部归档移除、两次心跳原始引用和完整运行器</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-02">04-02</a> · v0.1</td>
+<td>模拟采集、范围核对及授权导出，越界拒绝</td>
+<td>E116</td>
+<td>受阻</td>
+<td>补历史压缩段与截断缺口的全链复核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-03">04-03</a> · v0.1</td>
+<td>ERR ARGS 按预期与状态变化分别判定。可信超时判失败，无法核时判受阻，失败与未完成行一并保留。</td>
+<td>E048、E081</td>
+<td>通过</td>
+<td>固定主机向量符合预期，覆盖门槛另核。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-04">04-04</a> · v0.1</td>
+<td>以已评审版本记录本轮，失败和未完成均可区分。独立验证未写入执行结果</td>
+<td>E080～081</td>
+<td>受阻</td>
+<td>补草稿拒用和两轮偏差复跑的运行器检查</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-05">04-05</a> · v0.1</td>
+<td>独立验证专用</td>
+<td>—</td>
+<td>不适用</td>
+<td>由独立验证另行取证</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-06">04-06</a> · v0.2</td>
+<td>能力、采集、封存及状态查询提供目录。跨根计量和筛选已复核。</td>
+<td>E073、E111、E116</td>
+<td>受阻</td>
+<td>补全部异常终止出口与人工定位。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-07">04-07</a> · v0.2</td>
+<td>故障前窗回收已脱敏事件，不足时标明。后台自动压缩后解压核对 32 轮双向完整序列。</td>
+<td>E020、E073、E076、E112</td>
+<td>受阻</td>
+<td>补长前窗及各模式连续切换。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-08">04-08</a> · v0.2</td>
+<td>仅临时受管样本。预览后保护变化即拒绝，删除失败另列，未对运行目录执行清理。补测　临时受管目录内补测清理预览复核，跨项目正式归档仍待补。</td>
+<td>E113～114、E130</td>
+<td>受阻</td>
+<td>补跨项目引用保护及专项授权实链</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-09">04-09</a> · v0.2</td>
+<td>容量为一的队列阻塞后明确 archive_overflow，最后可信序号为 2，中断文件受保护。</td>
+<td>E020、E077、E115、E117</td>
+<td>受阻</td>
+<td>补异常关机与持续资源告警。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-10">04-10</a> · v0.2</td>
+<td>未跑长时串口负载</td>
+<td>—</td>
+<td>未执行</td>
+<td>获准后按 W07 另跑负载、缺口和资源趋势，候选值待冻结</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-11">04-11</a> · v0.1</td>
+<td>01～02　完整键跨段 [1,4) 得 bcd。错阶段、缺构建、重复索引或缺段均拒绝，不回退到最近一次</td>
+<td>E047、E080</td>
+<td>通过</td>
+<td>本行行为符合期望，功能覆盖另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-12">04-12</a> · v0.2</td>
+<td>两根按项目分别 100 和 30 字节，合计 130，可回收 40。重复登记不累加。乙根离线仅知 100，全局未知，甲根空项目为 0。</td>
+<td>E049、E073、E111、E117</td>
+<td>通过</td>
+<td>固定主机向量符合预期，覆盖门槛另核。</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-13">04-13</a> · v0.2</td>
+<td>执行前再次核实资格，受保护或身份已变文件不能直接沿用预览。补测　01～03　到期时可预览。活动、关键、缺陷、用户、正式五类保护逐项排除。待恢复和多重保护逐个解除，未自动删除。根离线、授权变化、未到期、文件缺失、预览失效或身份改变时旧预览均拒绝。重新授权预览后仅回收本次 11 字节样本。</td>
+<td>E113～114、E130</td>
+<td>通过</td>
+<td>主机行为符合，覆盖门槛另核</td>
+</tr>
+<tr>
+<td><a href="#tc-sm-04-14">04-14</a> · v0.2</td>
+<td>缺失、重复、乱序和区间复算。仅唯一且内容一致的原件可补缺，4500 / 1000 为 4.5。</td>
+<td>E006、E082</td>
+<td>通过</td>
+<td>固定主机向量符合预期，覆盖门槛另核。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本册单元子集</strong>　按函数主责统计原始计数。未达到分支门槛或未核实语句分母的功能不得宣称覆盖达标。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能组</th>
+<th>可执行行</th>
+<th>分支结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04A</td>
+<td>32/32</td>
+<td>2/2</td>
+</tr>
+<tr>
+<td>04B</td>
+<td>9/9</td>
+<td>8/8</td>
+</tr>
+<tr>
+<td>04C</td>
+<td>46/50</td>
+<td>21/22</td>
+</tr>
+<tr>
+<td>04D</td>
+<td>174/257</td>
+<td>28/54</td>
+</tr>
+<tr>
+<td>04E</td>
+<td>21/21</td>
+<td>6/6</td>
+</tr>
+</tbody>
+</table></div>
+</section>
 <section id="dev-20261219-02" class="level3">
 <h3>DEV-20261219-02</h3>
 <p><strong>2026-12-19 · 0.1.0.dev1 · 自动补测</strong>　适用 13 条，通过 2，受阻 10，未执行 1。同一构建复跑，未更改预期。独立验证仍未执行。D 编号对应<a href="../Evidence/DEV-20261219-02/checks.json">本轮 92 个节点</a>。下方保留首轮输入、偏差和缺项，未补齐项按<a href="../Evidence/DEV-20261219-02/cases.json">本轮用例表</a>续测。<a href="00-overview.html#主机开发自测">返回总览</a></p>
@@ -1917,4 +2070,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 5e54484dedae5c90bf8076b25d98bf80e0f96c25557b8de02e4c0ed25bc94f06 -->
+<!-- dev-workflow a4a7a901eabfa7c23309b3ba2951b43411f3fd7d9f8338a00d436b28287463ca -->
