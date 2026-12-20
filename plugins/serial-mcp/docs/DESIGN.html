@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="045cd2356ecbf41ce0ded3ec77d92721cb3487641a914054d8296f4ae768f383">
+<meta name="source-sha256" content="b50ed9e20fdf0e338095129a18ba25499dbfd09ff2747cf5884cef4a9f2cd5bc">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 技术设计总览 · 评审稿</title>
 <style>
@@ -104,14 +104,14 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-技术设计总览" class="level1">
 <h1>Serial MCP 技术设计总览</h1>
-<p><strong>设计 1.0 · 对应 PRD 1.0 · 产品 v0.1.0 · 2026-12-19 · 决策已确认，详细设计待评审</strong></p>
+<p><strong>设计 1.1 · 对应 PRD 1.1 · 0.1.0.dev4 · 2026-12-20 · 原版已评审，增补待复核</strong></p>
 <p><a href="PRD.html">产品需求</a> · <a href="#分模块评审">分模块评审</a> · <a href="#决策记录">决策记录</a> · <a href="PRD.html#待确认事项">待确认事项</a> · <a href="#开发交接">开发交接</a></p>
 <blockquote>
 <p><strong>设计判断</strong>　无论请求来自哪个聊天或 Python 进程，只有共享服务可以打开物理串口。一次控制只归属一个任务，观察者各自读取副本。项目适配层解释设备响应，测试流程依据已评审用例作出结论。</p>
 </blockquote>
 <section id="分模块评审" class="level2">
 <h2>分模块评审</h2>
-<p>先看总体边界，再按需要进入下列章节。各页均有对应 Markdown，随稿附可编辑 SVG。所有章节均为评审稿，尚无实现或实测结论。</p>
+<p>先看总体边界，再按需要进入下列章节。各页均有对应 Markdown，随稿附可编辑 SVG。本轮更新 01、03、06。02、04、05 沿用 1.0。<a href="USER-GUIDE.html">使用手册</a>与<a href="../Tests/Reports/00-overview.html">开发自测</a>分别记录操作和证据。</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -246,8 +246,8 @@ a{color:inherit}
 </tr>
 <tr>
 <td>D02.4</td>
-<td>简化方案　绑定通信接口</td>
-<td>允许目标板更换，不用 MCU UID 判定同一实体。核对板型、协议、目标构建与当前任务</td>
+<td>通用化修订　按 COM 直连，稳定身份可选</td>
+<td>端口名仅标识当前选择。需要跨改号识别或受保护登录时才用稳定绑定，允许更换目标板。核对板型、协议、目标构建与当前任务</td>
 </tr>
 <tr>
 <td>D02.5</td>
@@ -277,7 +277,7 @@ a{color:inherit}
 <tr>
 <td>D03.1</td>
 <td>A　同仓库独立插件</td>
-<td>工作流与通信工具独立目录、分支和 worktree。公共文件由工作流一方整合</td>
+<td>保留独立目录。首次按分支与 worktree 隔离，已归并主仓库 main，后续按目录维护。公共文件由工作流一方整合</td>
 </tr>
 <tr>
 <td>D03.2</td>
@@ -362,8 +362,8 @@ a{color:inherit}
 </tr>
 <tr>
 <td><b class="key">R-02</b> / A-02</td>
-<td>D02.4　设备绑定与重连</td>
-<td>互换端口、拔插、冲突候选。W01、W04、W05</td>
+<td>D02.4　直连、可选绑定与重连</td>
+<td>无身份直连、混合独占、一次性授权、互换端口、拔插、冲突候选。W01、W04、W05</td>
 </tr>
 <tr>
 <td><b class="key">R-03</b> / A-03</td>
@@ -477,7 +477,7 @@ a{color:inherit}
 </tr>
 </tbody>
 </table></div>
-<p><strong>版本与来源</strong>　设计 1.0 基于整体确认记录和 <a href="PRD.html">PRD 1.0</a>，使用 dev-workflow v0.3.10 内 prd-to-design 0.1.4。文档分支基于 main，评审工具取自对应已提交的工作流版本。首稿新增 R/A、F 交叉引用和模块导航。后续改动按原决策编号核对需求、接口、验收与用例影响。</p>
+<p><strong>版本与来源</strong>　设计 1.0 基于整体确认记录和初版 PRD，使用 dev-workflow v0.3.10 内 prd-to-design 0.1.4。文档分支基于 main，评审工具取自对应已提交的工作流版本。首稿新增 R/A、F 交叉引用和模块导航。后续改动按原决策编号核对需求、接口、验收与用例影响。</p>
 <p><a href="PRD.html#待确认事项">待确认项与取证计划</a> · <a href="#top">返回页首</a></p>
 </section>
 </section>
@@ -485,4 +485,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow ae653884ccaf2bab5f124a36ddb14ef5bf07fd84b1f810a4ceb985bc56f09653 -->
+<!-- dev-workflow 76aa80e7c675af8eef023107cdf95aa0f2df1c540a9707af9550719749549b8b -->

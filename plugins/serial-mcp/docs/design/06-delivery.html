@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="9decfcc73ef3f70eb85499977a3630d53b2170491ca41434a56b7be9915789b0">
+<meta name="source-sha256" content="091842c71c6513aea4233364a3d98768e4c372320fcad40c39bf2866b23b2182">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>06　安装与升级 · 评审稿</title>
 <style>
@@ -95,6 +95,7 @@ a{color:inherit}
 <strong>评审目录</strong>
 <a href="#仓库与职责">仓库与职责</a>
 <a href="#技术组成">技术组成</a>
+<a href="#dev4-兼容边界">dev4 兼容边界</a>
 <a href="#安装与回退">安装与回退</a>
 <a href="#版本与发布">版本与发布</a>
 <a href="#兼容性验证">兼容性验证</a>
@@ -103,9 +104,9 @@ a{color:inherit}
 <main>
 <section id="06-安装与升级" class="level1">
 <h1>06　安装与升级</h1>
-<p><strong>Serial MCP · 技术设计 1.0 · v0.1.0 · 2026-12-19 · D03.1、D03.2、D05</strong></p>
+<p><strong>Serial MCP · 技术设计 1.1 · 0.1.0.dev4 · 2026-12-20 · D03.1、D03.2、D05</strong></p>
 <p><a href="../DESIGN.html">技术总览</a>　/　<a href="../PRD.html#需求与验收">需求与验收</a>　/　<a href="../PRD.html#待确认事项">待确认事项</a></p>
-<p><strong>适用范围</strong>　R-01、R-10～R-12，对应 M01、M02、M13、M14、F01～F06。沿用总体方案。下文接口细节为评审稿，候选值与未实测行为保留原状态。</p>
+<p><strong>适用范围</strong>　R-01、R-10～R-12，对应 M01、M02、M13、M14、F01～F06。1.0 已评审。本次通用化增补待复核，候选值与未实测行为保留原状态。</p>
 <section id="仓库与职责" class="level2">
 <h2>仓库与职责</h2>
 <div class="scroll" tabindex="0"><table>
@@ -118,7 +119,7 @@ a{color:inherit}
 <tbody>
 <tr>
 <td><code>5_AI_Github/plugins/serial-mcp/</code></td>
-<td>串口插件独立维护服务、客户端、工具自身测试、示例、说明、内部清单和变更记录。当前只交付 docs</td>
+<td>串口插件独立维护服务、客户端、工具自身测试、示例、说明、内部清单和变更记录。本轮交付源码、测试、用户资料及开发取证</td>
 </tr>
 <tr>
 <td><code>plugins/dev-workflow/</code></td>
@@ -134,7 +135,7 @@ a{color:inherit}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Q12 当前基线。</strong> 本次文档采用 <code>codex/serial-mcp</code> 独立分支及 Git worktree，起点为 main 的 <code>47eceb0</code>。核对时工作流分支为 <code>38bfcc3</code>，对应 <code>dev-workflow-v0.3.10</code>，包含主线尚无的工作流工具。文档生成可从该版本只读调用 <code>review.py</code> 与同目录模板，配合 Pandoc 3。首次合并时再核对分支差异及公共清单，每方只交付各自目录。不要把本机 worktree 路径写入安装资料。</p>
+<p><strong>Q12 当前基线。</strong> 现已整合到主仓库 main，仅维护本插件目录。首次文档采用 <code>codex/serial-mcp</code> 独立分支及 Git worktree，起点为 main 的 <code>47eceb0</code>。核对时工作流分支为 <code>38bfcc3</code>，对应 <code>dev-workflow-v0.3.10</code>，包含主线尚无的工作流工具。文档生成可从该版本只读调用 <code>review.py</code> 与同目录模板，配合 Pandoc 3。每方只交付各自目录。不要把本机 worktree 路径写入安装资料。</p>
 </section>
 <section id="技术组成" class="level2">
 <h2>技术组成</h2>
@@ -169,10 +170,14 @@ a{color:inherit}
 </tbody>
 </table></div>
 </section>
+<section id="dev4-兼容边界" class="level2">
+<h2>dev4 兼容边界</h2>
+<p>19 项工具及工具 API 1、内部协议 2、配置和证据格式 1 保持不变。dev3 缺少 <code>direct_com</code>，直连调用方须先声明必要能力。COM 加数字保留给直连。旧同名别名需改名、重新审批和绑定。切换前释放任务，回退时撤销不再使用的端口授权。不得通过回退复用旧任务或将同名目标重新解释为直连。参考<a href="../USER-GUIDE.html">安装与使用</a>。</p>
+</section>
 <section id="安装与回退" class="level2">
 <h2>安装与回退</h2>
 <p><img src="figures/upgrade.svg" alt="候选版本先隔离安装并自检，活动任务结束后切换固定入口，失败保留旧版本和配置" /></p>
-<p><strong>图 06-A · D03.2 / M13、M14。</strong> 准备候选版本和启用版本是两个动作。旧任务结束前保留旧服务，入口协商失败时不能私自启动并行服务。最终安装及迁移工具待 Q11。</p>
+<p><strong>图 06-A · D03.2 / M13、M14。</strong> 准备候选版本和启用版本是两个动作。旧任务结束前保留旧服务，入口协商失败时不能私自启动并行服务。本地管理入口为 bin/manage.py，现场迁移仍需按 Q11 核实。</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -190,11 +195,11 @@ a{color:inherit}
 <td>每一产品版本独立环境和发布包。Python 项目安装兼容的公共客户端，不污染系统依赖</td>
 </tr>
 <tr>
-<td><code>config\</code>、<code>state\</code></td>
+<td><code>local\</code></td>
 <td>本机参数、设备绑定和必要任务状态。秘密保存在凭据管理器。进程重启后不沿用旧句柄</td>
 </tr>
 <tr>
-<td><code>storage-index\</code></td>
+<td><code>local\storage-index.json</code></td>
 <td>管理各项目现行及历史存储根目录。升级不得覆盖外置证据、旧目录索引或凭据</td>
 </tr>
 </tbody>
@@ -247,7 +252,7 @@ a{color:inherit}
 </tr>
 </tbody>
 </table></div>
-<p>每次候选版保留实际验证过的 Windows、Python、SDK、Codex、dev-workflow、Python 客户端和 LCM 适配层版本，附验证范围及证据。当前无兼容性实测结果。</p>
+<p>每次候选版保留实际验证过的 Windows、Python、SDK、Codex、dev-workflow、Python 客户端和 LCM 适配层版本，附验证范围及证据。本轮主机证据见<a href="../../Tests/Reports/00-overview.html">测试总览</a>，实际用户环境和物理端口待复核。</p>
 <hr />
 <p><a href="05-lcm.html">上一章 · LCM 联调</a>　·　<a href="../PRD.html#四层验收">验收清单</a>　·　<a href="#top">返回页首</a></p>
 </section>
@@ -256,4 +261,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow eca3ccf93b2b3e55bc34ed319bb50b2f334ac72508098e772a3cbf98051d2013 -->
+<!-- dev-workflow eb33d54f451e28c40d4c3357b052bdf0fdc89245e53a0ef8dc2f4e30db51bf0b -->

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="f566fdcaef9f040eb82082cc82a1cdb4e7349312711ac4a9e7c22a2244db2189">
+<meta name="source-sha256" content="d5bff9f98798b90502a135f9f5854a49225b8af775830ab47f0407ad536d4c12">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>03　凭据与授权 · 评审稿</title>
 <style>
@@ -95,6 +95,7 @@ a{color:inherit}
 <strong>评审目录</strong>
 <a href="#权限由谁决定">权限由谁决定</a>
 <a href="#单次授权的边界">单次授权的边界</a>
+<a href="#直连与稳定授权">直连与稳定授权</a>
 <a href="#本机凭据代发">本机凭据代发</a>
 <a href="#审计与验证">审计与验证</a>
 <a class="top" href="#top">↑ 返回顶部</a>
@@ -102,9 +103,9 @@ a{color:inherit}
 <main>
 <section id="03-凭据与授权" class="level1">
 <h1>03　凭据与授权</h1>
-<p><strong>Serial MCP · 技术设计 1.0 · v0.1.0 · 2026-12-19 · D02.3、D02.8</strong></p>
+<p><strong>Serial MCP · 技术设计 1.1 · 0.1.0.dev4 · 2026-12-20 · D02.3、D02.8</strong></p>
 <p><a href="../DESIGN.html">技术总览</a>　/　<a href="../PRD.html#需求与验收">需求与验收</a>　/　<a href="../PRD.html#待确认事项">待确认事项</a></p>
-<p><strong>适用范围</strong>　R-03、R-04、R-08、R-09，对应 A-03、A-04、A-08、A-09。沿用总体方案。下文接口细节为评审稿，候选值与未实测行为保留原状态。</p>
+<p><strong>适用范围</strong>　R-03、R-04、R-08、R-09，对应 A-03、A-04、A-08、A-09。1.0 已评审。本次通用化增补待复核，候选值与未实测行为保留原状态。</p>
 <section id="权限由谁决定" class="level2">
 <h2>权限由谁决定</h2>
 <p><img src="figures/authority.svg" alt="调用经任务、角色和完整动作校验，再进入本机代发及受控写入。未获授权的输入不会到达串口" /></p>
@@ -153,7 +154,12 @@ a{color:inherit}
 </section>
 <section id="单次授权的边界" class="level2">
 <h2>单次授权的边界</h2>
-<p><strong>授权记录建议。</strong> 绑定操作者、项目、逻辑设备与实际接口、任务、阶段、准许动作及参数、凭据别名、风险上限、有效期及恢复范围。服务验证授权来源和当前代次。不能根据调用者自填的角色、任务号或“只读”声明放行。具体授权载体、可信确认通道及撤销见 Q03～Q05。</p>
+</section>
+<section id="直连与稳定授权" class="level2">
+<h2>直连与稳定授权</h2>
+<p>默认由操作员在本机核准 COM、通信参数、项目、阶段、角色、时限和动作。快捷 <code>admin port</code> 仅收，发送走 <code>admin approve</code> 审批完整动作。直连使用 <code>approvals/ports/port-COM号.json</code> 及同一端口的使用记录。开口前核对用户、授权版本和参数，成功创建任务时登记本次版本已用。驱动打开失败可在原有效期内重试，任务释放、断线或服务重启均不恢复已用版本。撤销、超时或换权使旧权限失效。重新开口前须核实当前接线，批准本身不能识别设备被替换。</p>
+<p>稳定模式用别名和已确认身份，权限与同口直连隔离。直连不接受登录配置或凭据请求。一般命令不能用来绕过凭据保护。参见<a href="../USER-GUIDE.html">本机审批</a>。</p>
+<p><strong>授权记录。</strong> 绑定操作者、项目、逻辑设备与实际接口、任务、阶段、准许动作及参数、凭据别名、风险上限、有效期及恢复范围。服务验证授权来源和当前代次。不能根据调用者自填的角色、任务号或“只读”声明放行。具体授权载体、可信确认通道及撤销见 Q03～Q05。</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -217,4 +223,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 16070ffb6d8f2f33054ebc8b7f98b84d0f0e9695aea7cb69e8a617f799ba65d7 -->
+<!-- dev-workflow 50ba3deaae584d6b036e50d7fe9f140fa835c870c20cf6bc3750a550c4d02793 -->

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source-sha256" content="9d0334cc8f7fe7b089345a22e041cbf11cab8fd44613c755d6201fba9ac61f9a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>Python 调用 Serial MCP · 评审稿</title>
+<style>
+:root{color-scheme:light;--ink:#152f40;--text:#263e4a;--muted:#506874;--teal:#056a60;--line:#d7e3e5;--tint:#e7f4f0;--accent:#bd6c19}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;color:var(--text);background:#f1f5f5;font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #d78634;outline-offset:3px}
+header{background:#132f3c;border-bottom:4px solid #33ab99;color:white}
+.bar{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(16px,4vw,56px);font-size:14px}
+.bar strong{letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.bar strong:before{content:"";width:5px;height:17px;background:#73dcc2;box-shadow:7px 0 #40998d;margin-right:6px}
+.bar a{color:#e6f9f5}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(22px,3vw,46px);padding:30px clamp(16px,4vw,56px) 70px}
+nav{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;align-self:start;display:grid;gap:5px;padding:6px 4px}
+nav strong{color:var(--muted);font-size:13px;letter-spacing:.1em;margin:0 0 7px 13px}
+nav a{border-left:3px solid #c4d5d7;display:block;padding:8px 10px 8px 14px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal);background:white}
+nav a.top{border:0;color:var(--teal);margin-top:10px}
+main{background:white;min-width:0;padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 26px #193c4606;overflow-wrap:anywhere}
+h1,h2,h3,h4{color:var(--ink);line-height:1.36}
+h1{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.015em;margin:0 0 12px}
+h1+p{margin-top:8px}
+h1+p>strong:only-child{color:#884911;font-size:15px;font-weight:550}
+h2{font-size:clamp(21px,2vw,26px);margin:0 0 18px;border-left:5px solid #118879;padding-left:14px}
+h3{font-size:19px;margin:24px 0 8px}
+.level2{margin-top:32px;padding-top:30px;border-top:1px solid var(--line)}
+.level2:target h2{border-color:var(--accent)}
+p{margin:.68em 0}
+ul,ol{padding-left:1.35em}
+li::marker{color:#008375}
+li+li{margin-top:.42em}
+blockquote{border-left:4px solid #cb812c;margin:1em 0;padding:.35em 1.2em;background:#fff5e8}
+.scroll{max-width:100%;overflow-x:auto;border-radius:5px;border:1px solid #c7d9da;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.68}
+th,td{text-align:left;vertical-align:top;min-width:10em;padding:13px 15px;border-bottom:1px solid var(--line)}
+thead th{color:#effffc;background:#214a53;font-weight:600}
+td+td,th+th{border-left:1px solid #dce7e7}
+th+th{border-color:#40656c}
+td:first-child{font-weight:550;color:var(--ink)}
+tbody tr:nth-child(even){background:#f6f9f9}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f0f8f5}
+.key{font:600 .93em/1.85 Consolas,monospace;white-space:nowrap;color:var(--teal);background:var(--tint);border-radius:4px;display:inline-block;padding:0 .38em}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.95em}
+code{color:#154958;background:#edf4f5;padding:1px 4px;border-radius:3px}
+pre{white-space:pre-wrap;background:#152f40;color:#f3f9f6;padding:1.1em;border-radius:5px}
+pre code{color:inherit;background:none;padding:0}
+img,svg{max-width:100%;height:auto}
+@media(max-width:1080px){
+.layout{display:block;padding-top:14px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px;max-height:none;padding:0 0 14px}
+nav a{font-size:14px;border:0;padding:5px 0;text-decoration:underline}
+nav strong,nav a.top{display:none}
+}
+@media(max-width:620px){
+body{font-size:15px}
+main{padding:20px 14px}
+.layout{padding:12px 9px 24px}
+nav{padding:0 8px 12px 8px}
+nav a{font-size:13px}
+th,td{padding:10px;min-width:9.5em}
+.level2{margin-top:22px;padding-top:21px}
+.scroll:before{content:"横向滑动查看表格";display:block;font-size:12px;position:sticky;left:0;color:#48616a;padding:5px 10px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:#fff;font-size:10pt;line-height:1.55}
+header,nav,.scroll:before{display:none}
+.layout,main{padding:0;margin:0;border:0;display:block;box-shadow:none}
+h1{font-size:21pt}h2{font-size:15pt}h3{font-size:12pt}
+h1,h2,h3,thead{break-after:avoid}
+.level2{padding-top:12pt;margin-top:14pt}
+.scroll{overflow:visible;border:0;margin:8pt 0}
+table{font-size:9pt;line-height:1.48}
+thead{display:table-header-group}
+tr,pre,blockquote{break-inside:avoid}
+th,td,th+th,td+td{min-width:0;padding:5pt;border:1px solid #aabfc2}
+thead th,.key,pre,code{background:white;color:#132f3c}
+a{color:inherit}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><strong>文档评审</strong><a href="PYTHON-GUIDE.md">查看 Markdown 原稿 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="评审目录">
+<strong>评审目录</strong>
+<a href="#环境和入口">环境和入口</a>
+<a href="#可运行示例">可运行示例</a>
+<a href="#文本或二进制请求">文本或二进制请求</a>
+<a href="#自动化注意事项">自动化注意事项</a>
+<a class="top" href="#top">↑ 返回顶部</a>
+</nav>
+<main>
+<section id="python-调用-serial-mcp" class="level1">
+<h1>Python 调用 Serial MCP</h1>
+<p><strong>Windows · Python 3.13 · 0.1.0.dev4</strong></p>
+<p><a href="USER-GUIDE.html">使用手册</a> · <a href="AI-GUIDE.html">AI 调用</a> · <a href="SKILL-GUIDE.html">Skill 调用</a> · <a href="PYTHON-GUIDE.html">Python 调用</a> · <a href="../README.html">工具总览</a> · <a href="../Tests/Reports/00-overview.html">测试记录</a></p>
+<section id="环境和入口" class="level2">
+<h2>环境和入口</h2>
+<p>项目通过 <code>serial_mcp.pipe.Client</code> 向共享后台提交相同的工具参数。无需再开一个 pySerial 句柄。与 Codex 使用同一 Windows 用户和 <code>SERIAL_MCP_HOME</code>。为避免抢占，申请、等待、读取、释放应在同一 Client 内完成。</p>
+<p>完成<a href="USER-GUIDE.html">安装和本机批准</a>后，可在 PowerShell 查看当前版本，使用其解释器执行本地脚本。以下环境核对不触碰设备。若使用自有项目环境，请安装核实过的同批 Wheel 与兼容依赖，并先协商能力。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">$dir</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$env</span><span class="op">:</span><span class="va">LOCALAPPDATA</span> <span class="st">&#39;serial-mcp&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">$version</span> <span class="op">=</span> py <span class="op">-</span><span class="dv">3.13</span> <span class="op">-</span>I <span class="st">&quot;</span><span class="va">$dir</span><span class="st">\bin\manage.py&quot;</span> show</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">$exe</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$dir</span> <span class="st">&quot;versions\</span><span class="va">$version</span><span class="st">\Scripts\python.exe&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$exe</span> <span class="op">-</span>I <span class="op">-</span>c <span class="st">&quot;import serial_mcp; print(serial_mcp.__version__)&quot;</span></span></code></pre></div>
+</section>
+<section id="可运行示例" class="level2">
+<h2>可运行示例</h2>
+<p>按需将下段保存为本地 <code>listen.py</code>。执行 <code>&amp; $exe -I .\listen.py</code> 只查能力。实际项目批准后，执行 <code>&amp; $exe -I .\listen.py COM5</code> 将打开指定端口，只等待一行 READY，不发送数据。先启动窗口再让对端输出。设备不主动输出时等待可能超时。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> serial_mcp.pipe <span class="im">import</span> Client</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> require(result):</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> result[<span class="st">&quot;ok&quot;</span>]:</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(result[<span class="st">&quot;code&quot;</span>])</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> listen(client, port):</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> re.fullmatch(<span class="vs">r&quot;COM</span><span class="pp">[1-9][0-9]</span><span class="op">*</span><span class="vs">&quot;</span>, port, re.ASCII <span class="op">|</span> re.I):</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;请使用规范 COM 名称&quot;</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    opened <span class="op">=</span> require(client.call(<span class="st">&quot;serial_acquire&quot;</span>, device<span class="op">=</span>port))</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    task <span class="op">=</span> opened[<span class="st">&quot;task&quot;</span>]</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> opened[<span class="st">&quot;ready&quot;</span>] <span class="kw">or</span> opened[<span class="st">&quot;connection_mode&quot;</span>] <span class="op">!=</span> <span class="st">&quot;direct&quot;</span>:</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">&quot;端口未就绪或模式不符&quot;</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        mark <span class="op">=</span> require(client.call(<span class="st">&quot;serial_mark&quot;</span>, task<span class="op">=</span>task))</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> client.call(</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;serial_wait&quot;</span>, task<span class="op">=</span>task, epoch<span class="op">=</span>mark[<span class="st">&quot;epoch&quot;</span>], start<span class="op">=</span>mark[<span class="st">&quot;start&quot;</span>],</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>            match<span class="op">=</span>{<span class="st">&quot;kind&quot;</span>: <span class="st">&quot;line&quot;</span>, <span class="st">&quot;value&quot;</span>: <span class="st">&quot;READY&quot;</span>},</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>            first_ms<span class="op">=</span><span class="dv">2000</span>, total_ms<span class="op">=</span><span class="dv">5000</span>,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;通信&quot;</span>, result[<span class="st">&quot;code&quot;</span>], <span class="st">&quot;轮次&quot;</span>, mark[<span class="st">&quot;epoch&quot;</span>], <span class="st">&quot;起点&quot;</span>, mark[<span class="st">&quot;start&quot;</span>])</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>        require(result)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">finally</span>:</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        require(client.call(<span class="st">&quot;serial_release&quot;</span>, task<span class="op">=</span>task))</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> Client() <span class="im">as</span> client:</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        meta <span class="op">=</span> require(client.call(</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;serial_info&quot;</span>, require<span class="op">=</span>[<span class="st">&quot;physical&quot;</span>, <span class="st">&quot;pyserial&quot;</span>, <span class="st">&quot;direct_com&quot;</span>, <span class="st">&quot;serial_wait&quot;</span>]</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        ))</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(meta[<span class="st">&quot;product&quot;</span>], meta[<span class="st">&quot;backend&quot;</span>], meta[<span class="st">&quot;log_root&quot;</span>])</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(sys.argv) <span class="op">==</span> <span class="dv">2</span>:</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>            listen(client, sys.argv[<span class="dv">1</span>])</span></code></pre></div>
+</section>
+<section id="文本或二进制请求" class="level2">
+<h2>文本或二进制请求</h2>
+<p>仅在另行批准<a href="USER-GUIDE.html#4-精确批准收发">动作清单</a>后使用。下列两个函数是互相独立的示例。若设备协议吻合，可在上例的 try 块内选择一个替换从 mark 到 require(result) 的只收步骤。它们使用当前任务，不会重新申请或重试。</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> query_text(client, task):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> require(client.call(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;serial_exchange&quot;</span>, task<span class="op">=</span>task, data<span class="op">=</span><span class="st">&quot;READ&quot;</span>, ending<span class="op">=</span><span class="st">&quot;</span><span class="ch">\r\n</span><span class="st">&quot;</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        match<span class="op">=</span>{<span class="st">&quot;kind&quot;</span>: <span class="st">&quot;line&quot;</span>, <span class="st">&quot;value&quot;</span>: <span class="st">&quot;READY&quot;</span>},</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        first_ms<span class="op">=</span><span class="dv">2000</span>, total_ms<span class="op">=</span><span class="dv">5000</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    ))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> query_binary(client, task):</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    response <span class="op">=</span> require(client.call(</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;serial_exchange&quot;</span>, task<span class="op">=</span>task, data<span class="op">=</span><span class="bu">bytes</span>.fromhex(<span class="st">&quot;00 55 AA 00 FF 7E 00&quot;</span>),</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        match<span class="op">=</span>{<span class="st">&quot;kind&quot;</span>: <span class="st">&quot;length&quot;</span>, <span class="st">&quot;value&quot;</span>: <span class="dv">7</span>}, total_ms<span class="op">=</span><span class="dv">5000</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    ))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">bytes</span>.fromhex(response[<span class="st">&quot;hex&quot;</span>])</span></code></pre></div>
+<p><code>Client.call</code> 将 bytes 转为十六进制参数。JSON 客户端显式传 <code>format="hex"</code> 与不含分隔符的 <code>data</code>。有 7 个字节只表示满足长度条件，项目必须另验帧头、长度、校验、应答对象和字段。异步日志混流时，不宜单独以长度判定。比对时区分命令回显和真实响应。</p>
+</section>
+<section id="自动化注意事项" class="level2">
+<h2>自动化注意事项</h2>
+<ul>
+<li><code>ok</code> 和 <code>code</code> 是工具结果。错误时保留脱敏任务、轮次、操作号、部分写入和不确定状态，不自动重发。管道异常可能直接抛出异常。若无法确认释放，使用 <code>serial_tasks</code>、<code>serial_status</code> 复核，避免覆盖原始错误。</li>
+<li><code>serial_wait</code> 不写，显式起点需同轮的 epoch。<code>serial_exchange</code> 自带发送前接收窗口。已取消的纯等待可按原操作号和剩余期限续等。历史补读不得参与本轮判定。</li>
+<li>如需独立留证，先 <code>serial_capture</code> 并保存 directory，再按同一轮范围 <code>serial_export</code>。结束时在释放前对自己的活动采集调用 <code>client.call("serial_cancel", task=task, capture=True)</code>。仅退出上下文不能替代显式停止独立监听。</li>
+<li>稳定身份场景先按手册审批并绑定，预检 <code>stable_identity</code>，改传别名并核对返回模式为 stable。勿在上例的普通端口入口混用两类身份。</li>
+<li>开发自测采用隔离的驱动替身和 pySerial 内存回环。运行本页带端口参数的脚本会访问实际驱动，请留到现场授权后执行。</li>
+</ul>
+<p><a href="#top">返回页首</a></p>
+</section>
+</section>
+</main>
+</div>
+</body>
+</html>
+<!-- dev-workflow a6b8d59b710ff02f8e43f813f38588b9df153a888998e0f435bd1ef59c39bb14 -->

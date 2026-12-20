@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="cbe3c9ceb2354d256dfe20f6be36db57c6a38c100730103ccd14f2aa2296d4bd">
+<meta name="source-sha256" content="34b4c2197f9b7c54f5030371589e894c5c38d7d8f451e03d4eeb01a155958ebc">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 产品需求文档 · 评审稿</title>
 <style>
@@ -105,10 +105,10 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-产品需求文档" class="level1">
 <h1>Serial MCP 产品需求文档</h1>
-<p><strong>PRD 1.0 · 产品 v0.1.0 · 2026-12-19 · 总体方案已确认，文档待评审</strong></p>
+<p><strong>PRD 1.1 · 0.1.0.dev4 · 2026-12-20 · 1.0 已评审，通用化增补待复核</strong></p>
 <p><a href="DESIGN.html">技术设计总览</a> · <a href="#需求与验收">需求与验收</a> · <a href="#实板场景">实板场景</a> · <a href="#待确认事项">待确认事项</a> · <a href="#待实测事项">待实测事项</a></p>
 <blockquote>
-<p><strong>首版目标</strong>　同一台 Windows 电脑上，研发人员能让 Codex 或 Python 可靠地使用同一组串口。每条测试结论都能追溯到本轮设备、固件、操作和证据。首个必须跑通的实板场景是 LCM 下载后的 Shell 验证。</p>
+<p><strong>首版目标</strong>　用户只需指定可用的 Windows COM 号和通信参数，经本机授权即可收发，无 USB 身份、板型或项目协议前提。同一台 Windows 电脑上，研发人员能让 Codex 或 Python 可靠地使用同一组串口。每条测试结论都能追溯到本轮设备、固件、操作和证据。首个必须跑通的实板场景是 LCM 下载后的 Shell 验证。</p>
 </blockquote>
 <div class="scroll" tabindex="0"><table>
 <thead>
@@ -132,7 +132,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>当前进度</td>
-<td>设计决策 D01～D05 已确认。本文记录验收条件，尚未执行 Serial MCP 测试，尚未完成正式用例评审</td>
+<td>原 D01～D05 与 v0.2 用例已评审。已按用户确认的直连需求开发，新增 v0.3 用例单列待评审。见<a href="../Tests/Reports/00-overview.html">开发自测</a></td>
 </tr>
 <tr>
 <td>本次复核重点</td>
@@ -197,13 +197,13 @@ a{color:inherit}
 <td><b class="key">A-01</b> 同时启动两个入口和运行器，只产生一个有效串口服务。结束后释放资源，再次调用可恢复。M01、M02</td>
 </tr>
 <tr>
-<td><b class="key">R-02</b> 插拔后 COM 号改变</td>
-<td>按绑定找回原通信接口，允许更换目标板。候选不唯一时展示理由并等待确认</td>
-<td><b class="key">A-02</b> 交换两个设备的 COM 号后仍找回正确接口。遇到重复身份不自动发送。W01、W04、W05</td>
+<td><b class="key">R-02</b> 选择端口与重连</td>
+<td>默认按 COM 号直接申请。稳定身份识别可选，允许更换目标板</td>
+<td><b class="key">A-02</b> 无 USB 标识或枚举失败仍可直连已知端口。断线后人工重选并重新授权。稳定模式互换 COM 号仍按唯一身份找回接口，冲突停用。W01、W04、W05</td>
 </tr>
 <tr>
 <td><b class="key">R-03</b> 多方争用</td>
-<td>一个控制任务、多个授权观察者。不同串口可以并行。外部占用时报告系统错误并保留现场</td>
+<td>同口直连和别名共用一个控制任务，可有多个授权观察者。不同串口可以并行。外部占用时报告系统错误并保留现场</td>
 <td><b class="key">A-03</b> 第二控制者不能发送。观察者读取不消耗他人数据。释放后外部工具可重新打开。M03、M04、W03、W06、W08</td>
 </tr>
 <tr>
@@ -228,12 +228,12 @@ a{color:inherit}
 </tr>
 <tr>
 <td><b class="key">R-08</b> 登录及使用敏感信息</td>
-<td>用户在本机录入凭据，调用方只使用别名。目标或协议异常时停止登录</td>
+<td>只对可信的稳定身份启用代发。用户在本机录入凭据，调用方只使用别名。目标或协议异常时停止登录</td>
 <td><b class="key">A-08</b> 模拟密码按任意边界回显，观察者、工具结果、错误、证据与审计中均无明文。账户拒绝不连续重试。M11、S05</td>
 </tr>
 <tr>
 <td><b class="key">R-09</b> 判断操作是否获准</td>
-<td>按任务授权，范围内自动执行。观察者不可发查询。越权、未知及高风险动作必须受控</td>
+<td>直连授权限定端口、参数、动作及一次成功开口。代发凭据另需可信稳定绑定。观察者不可发查询。越权、未知及高风险动作必须受控</td>
 <td><b class="key">A-09</b> 直接调试、Python、拆分发送及异常恢复均不得绕过规则。设备返回的指示文字不会触发新操作。M10</td>
 </tr>
 <tr>
@@ -413,7 +413,7 @@ a{color:inherit}
 </section>
 <section id="四层验收" class="level2">
 <h2>四层验收</h2>
-<p>下列清单共同定义 v0.1.0 放行范围。每项先在已评审用例中明确环境与判断依据，再分别记录实际执行。<strong>本稿列出的 Serial MCP 验收均未执行。</strong></p>
+<p>下列清单共同定义 v0.1.0 放行范围。每项先在已评审用例中明确环境与判断依据，再分别记录实际执行。本次补充 TC-SM-01-14～16、03-11、06-10。开发自测与正式验收分开，实际设备留待项目现场验证。</p>
 <section id="第一层-工具自身" class="level3">
 <h3>第一层　工具自身</h3>
 <div class="scroll" tabindex="0"><table>
@@ -434,7 +434,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>M03</td>
-<td>同端口两个申请仅一个成功，另一端口任务仍可独立执行</td>
+<td>直连与稳定别名同时申请同一 COM 口仅一个成功，另一端口任务仍可独立执行</td>
 </tr>
 <tr>
 <td>M04</td>
@@ -495,7 +495,7 @@ a{color:inherit}
 <tbody>
 <tr>
 <td>W01、W02</td>
-<td>实测 VCP 标识及映射。目标参数下确认双向字节收发与解码</td>
+<td>实测普通 COM 直连及可选 VCP 标识映射。按项目参数核实双向原始字节及解码</td>
 </tr>
 <tr>
 <td>W03、W08</td>
@@ -503,7 +503,7 @@ a{color:inherit}
 </tr>
 <tr>
 <td>W04、W05</td>
-<td>实际拔插重枚举及 COM 改号后找回原接口。冲突时保留候选，禁止误发</td>
+<td>直连断线不跟随、不重发。稳定模式实际拔插重枚举及 COM 改号后按身份找回原接口。冲突时保留候选，禁止误发</td>
 </tr>
 <tr>
 <td>W06</td>
@@ -570,7 +570,7 @@ a{color:inherit}
 </section>
 <section id="待确认事项" class="level2">
 <h2>待确认事项</h2>
-<p>本表沿用 Q01～Q14。候选方案仅供评审，不能直接变为验收门槛。Q12 已完成本次建树选择，合并前仍需核对目标分支。</p>
+<p>本表沿用 Q01～Q14。候选方案仅供评审，不能直接变为验收门槛。Q12 已转为主仓库分目录维护。</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -638,7 +638,7 @@ a{color:inherit}
 <tr>
 <td>Q12 · R-12</td>
 <td>开发基线和整合时点</td>
-<td>本次从 main 的 <code>47eceb0</code> 建立 <code>codex/serial-mcp</code>。整合前复核工作流分支与清单所有权</td>
+<td>首次文档分支起点为 47eceb0。现已归并 main，仅改 plugins/serial-mcp</td>
 </tr>
 <tr>
 <td>Q13 · R-13、R-14</td>
@@ -709,7 +709,7 @@ a{color:inherit}
 </section>
 <section id="待实测事项" class="level2">
 <h2>待实测事项</h2>
-<p>T01～T12 均待实测。执行时同时记录工具版本、现场配置、原始记录和不确定性。验证结论按实际证据填写。</p>
+<p>T01～T12 保留为现场及发布核对清单，主机已取证部分见开发自测。执行时同时记录工具版本、现场配置、原始记录和不确定性。验证结论按实际证据填写。</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -721,7 +721,7 @@ a{color:inherit}
 <tbody>
 <tr>
 <td>T01</td>
-<td>探针序列号、接口号、容器与位置属性，含缺失或重复的设备样例</td>
+<td>无 USB 身份的普通 COM，另测探针序列号、接口号、容器与位置属性，含缺失或重复的设备样例</td>
 <td>W01</td>
 </tr>
 <tr>
@@ -846,13 +846,14 @@ a{color:inherit}
 </tr>
 <tr>
 <td>L11</td>
-<td>Serial MCP 及相应联调用例待独立评审。已有 LED 底层用例评审单独沿用</td>
+<td>Serial MCP 新增直连用例与后续联调仍须相应评审。已有 LED 底层用例评审单独沿用</td>
 <td>各阶段</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>续接资料。</strong> LCM 的 <code>docs/Test/LCM_TEST_00_测试总览.md</code> 与 <code>LCM_TEST_01_LED指示灯.md</code> 为 v0.5。TC-01-01～07 仅底层用例评审通过，执行 0/7。正式接入时先复核最新资料，再沿用现有总览和编号。完整依据及变更影响见<a href="DESIGN.html">技术设计</a>。</p>
-<p><strong>交接结论。</strong> 需求基线为用户整体复核通过的 D01～D05。PRD 1.0 首次成稿，使用仓库 dev-workflow v0.3.10 中的 idea-to-prd 0.1.3。R-01～R-14 与 A-01～A-14 可交付设计和用例评审。候选值、实板依赖与工具验收需分别关闭。</p>
+<p><strong>本次修订。</strong> 本次扩展 R-02、03、08、09、12。LCM 是项目示例，任何普通串口均不要求 ST-LINK。参阅<a href="USER-GUIDE.html">操作手册</a>及<a href="design/01-runtime.html">服务设计</a>。</p>
+<p><strong>1.0 交接记录。</strong> 需求基线为用户整体复核通过的 D01～D05。PRD 1.0 首次成稿，使用仓库 dev-workflow v0.3.10 中的 idea-to-prd 0.1.3。R-01～R-14 与 A-01～A-14 可交付设计和用例评审。候选值、实板依赖与工具验收需分别关闭。</p>
 <p><a href="DESIGN.html">技术设计总览</a> · <a href="#top">返回页首</a></p>
 </section>
 </section>
@@ -860,4 +861,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow d09c0e5653099257184598224d2b0bc607d8f4766b841e49e1662a6bca8decd9 -->
+<!-- dev-workflow 61a55aa4f9620c06c545bf81add08f31bbd82c92d81587ef892ab9b8d57fd1e8 -->

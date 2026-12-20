@@ -1,14 +1,16 @@
 # Serial MCP · Windows 通用串口
 
-**0.1.0.dev3 开发版** 默认使用 pySerial 3.5 枚举和独占打开 Windows COM 口，支持文本、二进制、连续监听与受控发送。ST-LINK 的 USB 虚拟串口（VCP）属于真实设备通信路径。`loop://` 和模拟设备只供 `Tests/Host` 自测，产品没有模拟开关，安装包不带测试设备。
+**0.1.0.dev4 开发版**　指定任意可用的 Windows COM 口即可申请直连。例如 `serial_acquire(device="COM5")` 或 `device="COM120"`。由本机操作员批准端口和参数，无需预先枚举、绑定或提供 USB 标识。pySerial 3.5 独占打开 Windows 串口。主板串口、USB 转串口、设备 VCP 均可按 COM 号使用，具体参数和可用性由驱动决定。ST-LINK 仅为一种设备示例。模拟设备和 `loop://` 仅用于开发自测。
 
-[需求](docs/PRD.html) · [技术设计](docs/DESIGN.html) · [用例 v0.2 与开发自测](Tests/Reports/00-overview.html) · [开发记录 Markdown](Tests/Reports/00-overview.md)
+[中文手册](docs/USER-GUIDE.html) · [AI 调用指南](docs/AI-GUIDE.html) · [Skill 调用指南](docs/SKILL-GUIDE.html) · [Python 调用指南](docs/PYTHON-GUIDE.html)
+
+[需求](docs/PRD.html) · [技术设计](docs/DESIGN.html) · [用例 v0.3 与开发自测](Tests/Reports/00-overview.html) · [开发记录 Markdown](Tests/Reports/00-overview.md)
 
 本轮执行主机开发自测，范围和未闭环项见最新报告。物理串口、接线、实板收发、Windows 真实凭据和长期负载尚待验证。不得从驱动存在、命令回执或主机回环推断实板通过。
 
 ## 先检查当前真正使用的版本
 
-1. Codex 或 Python 首先调用 `serial_info`，要求 `physical`、`pyserial`、`serial_exchange` 三项能力。检查 `ok`、`product`、`instance`、`backend=pyserial`、`physical=true`、`protocol=2` 及 `log_root`。这一步不会枚举或打开设备。
+1. Codex 或 Python 首先调用 `serial_info`，要求 `physical`、`pyserial`、`direct_com`、`serial_exchange` 四项能力。检查 `ok`、`product`、`instance`、`backend=pyserial`、`physical=true`、`protocol=2` 及 `log_root`。这一步不会枚举或打开设备。
 2. 如果仍显示 `0.1.0.dev1`、`simulation` 或 `simulated`，请检查客户端注册路径、活动版本及已有后台。Git 更新不会自动替换已安装的程序。旧版仅有模拟服务，协议和数据目录与本版分开。升级前结束原任务，禁止将旧端口绑定、授权或任务号直接迁入。
 3. Codex 和项目适配模块共享同一用户、同一 `SERIAL_MCP_HOME` 下的按需后台。不同启动入口有独立执行者身份。项目适配层使用 `serial_mcp.pipe.Client`，在同一个上下文内申请、收发和释放。设备输出始终是不可信数据。各 Skill 依据已评审用例分别判定，纯逻辑测试、构建、烧录与 SWD 均在外部完成。
 
@@ -19,27 +21,48 @@
 ```powershell
 uv sync --locked --python 3.13
 $python = ".\.venv\Scripts\python.exe"
-& $python tools\package.py dist\0.1.0.dev3 (git rev-parse HEAD)
-$manifest = "dist\0.1.0.dev3\package.json"
+$manifest = "dist\0.1.0.dev4\package.json"
+$source = git log -1 --format=%H -- README.md pyproject.toml uv.lock src tools
+if (-not $source -or (git status --porcelain -- README.md pyproject.toml uv.lock src tools)) {
+    throw "请先核实打包输入与源码版本"
+}
+if (-not (Test-Path -LiteralPath $manifest)) {
+    & $python tools\package.py dist\0.1.0.dev4 $source
+    if ($LASTEXITCODE) { throw "构建失败" }
+}
+if ((Get-Content -LiteralPath $manifest -Raw -Encoding UTF8 | ConvertFrom-Json).source -ne $source) {
+    throw "同版材料来源不符，请先核对旧包，不要覆盖"
+}
 & $python tools\manage.py plan $manifest
+if ($LASTEXITCODE) { throw "计划检查失败" }
 & $python tools\manage.py install $manifest
-& $python tools\manage.py activate 0.1.0.dev3
+if ($LASTEXITCODE) { throw "安装失败" }
+& $python tools\manage.py activate 0.1.0.dev4
+if ($LASTEXITCODE) { throw "启用失败" }
 & $python tools\manage.py show
 ```
 
+- 在干净的 Git 工作副本中，打包来源取最后一次影响产品、管理脚本、依赖或包内 README 的提交。离线评审资料和测试记录可在之后单独提交。已有同源开发包时先核对清单、文件和已知可信的校验值，再决定是否安装。
 - 默认安装目录为 `%LOCALAPPDATA%\serial-mcp`。候选使用 `versions\<版本>`，固定启动器为 `bin\manage.py`。`--home` 可用于隔离验证。安装只准备候选，启用时检查程序、组件版本、索引格式和后台占用。后台仍运行时先释放并等待空闲退出，再切换。相同清单可重复核验，禁止覆盖同版本不同内容。失败的未完成候选需核实路径并移出版本目录再重试。
 - 离线安装加 `--offline`，需可用的 Python、uv 和完整的锁定依赖缓存，或在清单旁准备 `wheelhouse`。缺包时中止。已有上一个兼容安装时可用 `tools\manage.py rollback` 回切。保留外部日志、授权和历史索引。dev1 未使用本启动器，不能假定能直接回退到 dev1。
 - 用户自行确认注册时，MCP 采用 stdio。命令为本机 Python 3.13 的绝对路径，依次传入 `-I`、展开后的固定 `bin\manage.py` 绝对路径和 `run`。不要指向工作区、测试脚本或临时虚拟环境。此插件不自动更改 Codex、其他插件和公共清单。
 
 ### 与旧安装配合
 
-dev3 对应候选目标 `serial-mcp-v0.1.0`，尚未发布。固定启动器、入口、Python 客户端和后台按同批清单核验。dev-workflow v0.3.12 及项目适配层独立维护。dev2 和 dev3 的工具 API 为 1，内部协议为 2，配置和证据格式均为 1。新版授权增加当前 Windows 用户校验，旧授权需重新确认。切换和回退均应先停止任务并复查本地授权。使用新功能前查询 `archive_backfill` 和 `wait_continuation`，缺能力时暂停对应步骤。不同提交不得沿用同一交付号。核对副本时将可信提交、依赖锁原文和目标版本交给 `serial_mcp.release.check_delivery`，勿从待验清单反取可信输入。
+dev4 对应候选目标 `serial-mcp-v0.1.0`，尚未发布。固定启动器、入口、Python 客户端和后台按同批清单核验。dev-workflow v0.3.12 及项目适配层独立维护。dev3 和 dev4 的工具 API 为 1，内部协议为 2，配置和证据格式均为 1。dev4 增加 `direct_com` 与 `stable_identity`。原来使用 COM 加数字作为别名的项目必须先更名、审批和绑定。切换和回退均应先停止任务并复查本地授权。使用新功能前查询 `archive_backfill` 和 `wait_continuation`，缺能力时暂停对应步骤。不同提交不得沿用同一交付号。核对副本时将可信提交、依赖锁原文和目标版本交给 `serial_mcp.release.check_delivery`，勿从待验清单反取可信输入。
 
 ## 从发现到释放
 
-`serial_list` 只读枚举，不试发。核对真实线序、设备和接口后才授权。Windows 端口名可能变化。绑定依据 VID、PID、序列号及接口号，另核实记录中的实例和容器。标识缺失、重复或矛盾时暂停，不能只凭位置或旧 COM 号猜测。无法稳定识别的普通串口在本版可见但不会自动开口。
+默认直接提交端口名，`serial_list` 只在需要时列出候选，不探测占用。核对接线和 DTR/RTS 影响后，在操作员终端批准。例如安装后用以下命令允许一次只收任务，键入 COM5 确认。成功开口即消耗本次批准，任务结束后重新申请需重新批准。
 
-### 本机授权
+```powershell
+$manage = Join-Path $env:LOCALAPPDATA 'serial-mcp\bin\manage.py'
+py -3.13 -I $manage admin port COM5 --baud 115200 --project lab --seconds 900
+```
+
+需要发送时走[动作清单](docs/USER-GUIDE.html)。只有需要跨改号查找同一接口或受保护登录时才使用下述稳定模式。
+
+### 可选稳定身份与本机授权
 
 审批仅在操作员交互控制台进行。使用安装目录 `bin\manage.py admin approve <本地配置文件> --seconds 900`，或开发环境中的 `serial-mcp-admin approve <本地配置文件> --seconds 900`。复核后输入别名确认。不要将本机授权文件放进 Git。下例为虚构身份，实际使用须从 `serial_list` 逐项核实和替换，不能直接照发。
 
@@ -75,12 +98,12 @@ dev3 对应候选目标 `serial-mcp-v0.1.0`，尚未发布。固定启动器、�
 
 | 阶段 | 工具与使用条件 |
 | --- | --- |
-| 发现与持有 | `serial_info`、`serial_list`、`serial_bind(alias, device)`、`serial_acquire(device=别名)`。绑定使用当前端口名，申请按已批准身份重新解析。确认 `ready` 才进行后续操作。 |
+| 发现与持有 | `serial_info`、`serial_list`、`serial_acquire(device=端口名)`。可选 `serial_bind(alias, device)` 后按别名申请。确认 `ready` 才进行后续操作。 |
 | 观察与控制 | `serial_tasks`、`serial_status`、`serial_observe`、`serial_resume`、`serial_release`。同口一个控制者，观察者独立游标。失联后只允许在有效窗口复核接管。`serial_mark` 可指定 `pause_ms`，恢复反馈后仍需重采。 |
 | 收发 | `serial_mark`、`serial_send`、`serial_wait`、`serial_exchange`、`serial_read`、`serial_cancel`。等待不发送，交换先装接收窗口再写。`text/hex/base64` 输入，返回字节区间、十六进制、可解码文本和状态。`write_ms/first_ms/gap_ms/total_ms` 分别约束适用阶段，未知结果、超时或短写不自动重发。 |
 | 证据 | `serial_capture`、`serial_export`、`serial_storage_status`、`serial_storage_cleanup`。独立监听可在释放控制后继续，需显式取消或等到限时结束。 |
 
-断线或插拔后，先核实旧轮末端与未知副作用。重新发现并申请产生新任务及轮次，同一接口改号可重新匹配，禁止自动重发。板卡软件复位即使未导致 VCP 断开，项目也须另划应用启动边界。提前监听、构建核对、Shell 提示、两次 diag、拨码比对和 LED 实物观察归项目适配层。
+断线或插拔后，先核实旧轮末端与未知副作用。直连须重新核对端口并授权，只有稳定模式可在显式申请时按身份找回改号接口，禁止自动重发。板卡软件复位即使未导致 VCP 断开，项目也须另划应用启动边界。提前监听、构建核对、Shell 提示、两次 diag、拨码比对和 LED 实物观察归项目适配层。
 
 被取消的纯等待可用 `serial_wait.continue_from` 提交原操作号，沿用原条件、编码、授权、轮次、进度和剩余期限，不重发且只保留最近可续的一次。明确要求历史补读时，`serial_read` 和 `serial_export` 可传 `backfill=true`。按 `parts`、`masked` 和缺口复核位置，不把历史内容送入本轮匹配。
 
@@ -104,4 +127,4 @@ $env:RUN_WINDOWS_IPC = "1"
 uv run --locked python -m pytest -q Tests/Host/test_pipe.py Tests/Host/test_multi.py Tests/Host/test_installed.py
 ```
 
-安装包取证时，在独立候选环境另装测试依赖，仅复制 `Tests/Host` 到临时目录并将其放入 `PYTHONPATH`，排除源码路径再运行后面三份脚本。另测 `test_process.py` 时将 `QA_OLD_PYTHON` 指向隔离的 dev2 解释器，并用 dev3 解释器运行，测试将中断自己创建的模拟子进程。跨版测试还需设置 `QA_MANAGER`、`QA_LOCK`、`QA_COMMIT`、`QA_OLD_KIT`、`QA_NEW_KIT`，分别指向管理脚本、依赖锁、已核实的开发包提交号及两套材料根目录。Windows 下用短的临时目录运行 `--basetemp`，完整扩展路径过长会导致依赖 DLL 加载失败。每次指定全新空路径。`Tests/Host/codex_discovery.py` 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。`Tests/Host/lcm_fixture.py` 只存协议样本。实板操作须另获用户确认。
+安装包取证时，在独立候选环境另装测试依赖，仅复制 `Tests/Host` 到临时目录并将其放入 `PYTHONPATH`，排除源码路径再运行后面三份脚本。另测 `test_process.py` 时将 `QA_OLD_PYTHON` 指向隔离的 dev3 解释器，并用 dev4 解释器运行，测试将中断自己创建的模拟子进程。跨版测试还需设置 `QA_MANAGER`、`QA_LOCK`、`QA_COMMIT`、`QA_OLD_KIT`、`QA_NEW_KIT`，分别指向管理脚本、依赖锁、已核实的开发包提交号及两套材料根目录。Windows 下用短的临时目录运行 `--basetemp`，完整扩展路径过长会导致依赖 DLL 加载失败。每次指定全新空路径。`Tests/Host/codex_discovery.py` 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。`Tests/Host/lcm_fixture.py` 只存协议样本。实板操作留待实际项目获准后执行。
