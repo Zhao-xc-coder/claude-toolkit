@@ -7,9 +7,18 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
+from hostsim import Client
 from test_contract import NAMES
 
-from serial_mcp.pipe import Client
+
+@pytest.fixture(autouse=True)
+def host_environment(monkeypatch):
+    """@brief 无论哪个客户端先启动，都只使用隔离的测试管道和短暂空闲期。"""
+    monkeypatch.setenv(
+        "PYTHONPATH", os.pathsep.join([os.path.dirname(__file__), os.environ.get("PYTHONPATH", "")])
+    )
+    monkeypatch.setenv("SERIAL_MCP_IDLE_MS", "1100")
+
 
 pytestmark = pytest.mark.skipif(os.getenv("RUN_WINDOWS_IPC") != "1", reason="需要用户级管道")
 
@@ -53,11 +62,13 @@ def test_sdk_stdio_06_01(tmp_path, monkeypatch):
         env = {
             "SERIAL_MCP_HOME": str(tmp_path),
             "SERIAL_MCP_IDLE_MS": "1500",
-            "PYTHONPATH": os.environ.get("PYTHONPATH", ""),
+            "PYTHONPATH": os.pathsep.join(
+                [os.path.dirname(__file__), os.environ.get("PYTHONPATH", "")]
+            ),
             "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONUTF8": "1",
         }
-        config = StdioServerParameters(command=sys.executable, args=["-m", "serial_mcp"], env=env)
+        config = StdioServerParameters(command=sys.executable, args=["-m", "hostsim"], env=env)
         async with stdio_client(config) as streams, ClientSession(*streams) as session:
             await session.initialize()
             tools = (await session.list_tools()).tools

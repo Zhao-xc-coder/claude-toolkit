@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 
 import pytest
+from hostsim import Service
 from test_service import invoke, start
 
-from serial_mcp.service import Service
 from serial_mcp.storage import Journal, Refusal, Store
 
 

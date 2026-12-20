@@ -97,3 +97,20 @@ class ManualStep:
         if observed is None:
             return "受阻"
         return result(deviation=not ack or observed != expected, complete=restored)
+
+
+def recovery(expected, received, archive, payload_bytes, added_bytes):
+    """@brief 仅允许原件按同编号、同内容补缺。放大比按实际新增文件与有效载荷计算。"""
+    ensure(payload_bytes > 0 and added_bytes >= 0, "volume")
+    before = continuity(expected, received, [])
+    originals = dict(expected)
+    restored = []
+    for number in before["missing"]:
+        matches = [value for key, value in archive if key == number]
+        if matches == [originals[number]]:
+            restored.append(number)
+    return {
+        "recovered": restored,
+        "unresolved": sorted(set(before["missing"]) - set(restored)),
+        "amplification": added_bytes / payload_bytes,
+    }

@@ -81,3 +81,20 @@ class ShellSession:
             "first": first,
             "attention": not (logout and restored and released),
         }
+
+
+def diag_pair(first, second):
+    """@brief 两次独立请求各自只接受一个完整值，复位、重新认证、缺口均使配对无效。"""
+    if any(first[k] != second[k] for k in ("boot", "epoch", "login")) or first["op"] == second["op"]:
+        return None
+    if first["end"] > second["start"]:
+        return None
+    counters = []
+    for item in (first, second):
+        if not item["valid"] or not item["start"] < item["end"] or item["times"][0] > item["times"][1]:
+            return None
+        line = re.fullmatch(r"heartbeat=([0-9]{1,10})\r\nOK\r\nlcm> ?", item["data"])
+        if not line or int(line[1]) >= 2**32:
+            return None
+        counters.append(int(line[1]))
+    return heartbeat(*counters, first["times"], second["times"])

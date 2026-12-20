@@ -1,10 +1,10 @@
 """DEV-02 主机向量。补齐完整表示往返与清理前复核。"""
 
 import pytest
+from hostsim import Service, Simulated
 from test_service import invoke, start
 from test_storage import sample
 
-from serial_mcp.service import Service, Simulated
 from serial_mcp.storage import Refusal, Store
 from serial_mcp.stream import Ring, encode, match
 

@@ -2,53 +2,17 @@
 
 import asyncio
 import json
+import time
+from collections import deque
 from dataclasses import asdict, dataclass, field
 
-from .access import Permission
+from .approval import Approvals, check_profile, settings_for
 from .contract import TOOLS, info, validate
+from .login import login
 from .runtime import Device, Grant, Lease, Reader, Refusal, ensure, identity, milliseconds, resolve
-from .storage import Journal, atom, safe_dir, stamp
+from .storage import Journal, QueuedJournal, atom, safe_dir, stamp
 from .stream import MAX_WINDOW, Budget, Ring, check_rule, encode, match
-
-# 这是隔离模拟器仅有的动作。没有将字符串转交给外部程序或真实设备的路径。
-VECTOR = bytes.fromhex("00 55 AA 00 FF 7E 00")
-FIXTURES = {
-    b"PING": b"PONG\r\n",
-    b"PING\r\n": b"PONG\r\n",
-    b"SILENT": b"",
-    b"SPLIT": b"OK\r\nNEXT",
-    b"PART": b"HE",
-    b"FAIL": b"ERR ARGS\r\n",
-    VECTOR: VECTOR,
-}
-
-
-class Simulated:
-    """独立的内存端点。可在单测替换驱动以注入短写与迟到事件。"""
-
-    def __init__(self):
-        """@brief 测试只记录动作次数，不记录敏感输入。"""
-        self.writes = 0
-
-    def open(self, device, settings):
-        """@brief 打开内存端点，不枚举也不触碰系统设备。"""
-        self.opened = True
-
-    def ready(self):
-        """@brief 模拟驱动的就绪屏障，后续测试可独立注入失败。"""
-        return self.opened
-
-    def close(self):
-        """@brief 关闭本轮内存端点。"""
-        self.opened = False
-
-    def write(self, data, receive):
-        """@brief 在返回本地写入事实前允许先收到应答。"""
-        self.writes += 1
-        reply = FIXTURES[data]
-        if reply:
-            receive(reply)
-        return len(data)
+from .transport import SerialPort, describe, driver_fault, inventory
 
 
 @dataclass
@@ -57,7 +21,7 @@ class Task:
     epoch: str
     device: Device
     lease: Lease
-    driver: Simulated
+    driver: object
     settings: dict
     rx: Ring = field(default_factory=Ring)
     readers: dict = field(default_factory=dict)
@@ -73,6 +37,18 @@ class Task:
     writing: bool = False
     draining: bool = False
     last_rx: int = 0
+    approval: dict | None = None
+    owner: str = ""
+    protected: object = None
+    masked: bool = False
+    attempted: bool = False
+    fault: str | None = None
+    system_error: int | None = None
+    active_write: str | None = None
+    history: list = field(default_factory=list)
+    recent: deque = field(default_factory=deque)
+    recent_size: int = 0
+    waiting_at: int | None = None
 
 
 @dataclass
@@ -84,17 +60,39 @@ class Operation:
     cancelled: int | None = None
     events: list = field(default_factory=list)
     overflow: bool = False
+    encoding: str = "utf-8"
 
 
 class Service:
     """后台仲裁器，Windows 管道适配器和单元测试调用相同入口。"""
 
-    def __init__(self, store, clock=milliseconds, driver=Simulated, ttl=60000, grace=120000):
-        """@brief 将模拟清单、租约及日志根限定在一个服务实例。"""
+    def __init__(
+        self,
+        store,
+        clock=milliseconds,
+        driver=SerialPort,
+        ttl=60000,
+        grace=120000,
+        *,
+        discover=inventory,
+        devices=None,
+        test_actions=(),
+        vault=None,
+    ):
+        """@brief 默认使用 pySerial，只有开发夹具可注入固定清单。"""
         self.store, self.clock, self.factory = store, clock, driver
         self.ttl, self.grace = ttl, grace
         self.instance = identity()
-        self.devices = [Device("SIM-" + n, 1, 2, n, 0, "box" + n) for n in "AB"]
+        self.physical = devices is None
+        self.devices = [] if self.physical else devices
+        self.discover = discover
+        self.test_actions = frozenset(test_actions)
+        self.vault = vault
+        self.access = Approvals(store.home)
+        self.opening = set()
+        self.open_timeout = 5.0
+        self.pending_open = {}
+        self.ended = []
         self.bindings = {d.name: d for d in self.devices}
         self.binding_file = store.home / "bindings.json"
         if self.binding_file.exists():
@@ -117,15 +115,18 @@ class Service:
         """@brief 注册的前端、任务、独立监听及恢复窗口都阻止空闲退出。"""
         # 客户端每 10 秒续约。异常消失的客户端不能无限期阻止退出。
         self.clients = {k: end for k, end in self.clients.items() if now < end}
-        return not self.clients and not self.tasks and now - self.activity >= idle
+        return not self.clients and not self.tasks and not self.opening and now - self.activity >= idle
 
-    def disconnect(self, t):
+    def disconnect(self, t, reason="disconnected", system_error=None):
         """@brief 由驱动报告连接中断。切断匹配，保留旧轮缺口，重开需重新申请。"""
         if self.owners.get(t.device.key) != t.id or t.draining:
             return
         t.draining = True
+        t.fault, t.system_error = reason, system_error
+        if t.writing and self.physical:
+            t.driver.interrupt()
         t.lease.end("disconnected")
-        self._event(t, "disconnect", end=t.rx.tail)
+        self._event(t, "disconnect", end=t.rx.tail, reason=reason, system_error=system_error)
         if t.capture:
             t.capture.error = t.capture.error or "interrupted"
             self._close_capture(t)
@@ -135,33 +136,45 @@ class Service:
     def _event(self, t, kind, **details):
         """@brief 保存原始方向与位置。审计仅存类型、操作号和必要的非敏感元数据。"""
         t.seq += 1
+        event = {
+            "task": t.id,
+            "seq": t.seq,
+            "epoch": t.epoch,
+            "at": stamp(),
+            "ms": self.clock(),
+            "kind": kind,
+            **details,
+        }
+        if self.physical:
+            # 故障前窗保存已经脱敏的同轮事件，容量与时间两者取较短者。
+            t.recent.append(event)
+            t.recent_size += len(event.get("hex", "")) + 256
+            while t.recent and (t.recent_size > 8_000_000 or event["ms"] - t.recent[0]["ms"] > 300000):
+                old = t.recent.popleft()
+                t.recent_size -= len(old.get("hex", "")) + 256
         if t.capture:
-            t.capture.append(
-                dict(
-                    task=t.id,
-                    seq=t.seq,
-                    epoch=t.epoch,
-                    at=stamp(),
-                    ms=self.clock(),
-                    kind=kind,
-                    **details,
-                )
-            )
+            t.capture.append(event)
 
-    def receive(self, t, data):
+    def receive(self, t, data, received=None):
         """@brief 将一次接收分发给缓冲和记录，结束轮次的迟到数据直接忽略。"""
         # 防止一个已关闭端点的回调污染新连接。
         if t.draining or self.owners.get(t.device.key) != t.id:
             return
+        if t.masked:
+            # 先于缓冲、匹配、审计和所有日志分流，失败后整轮保持隔离。
+            if t.protected is not None:
+                t.protected.feed(data)
+                t.wake.set()
+            return
         a, b = t.rx.append(data)
-        t.last_rx = self.clock()
+        t.last_rx = self.clock() if received is None else received
         for op in t.pending.values():
             if hasattr(op, "start"):
                 if len(op.events) < 4096:
                     op.events.append((t.last_rx, b))
                 else:
                     op.overflow = True
-        self._event(t, "rx", start=a, end=b, hex=data.hex())
+        self._event(t, "rx", start=a, end=b, hex=data.hex(), received_ms=t.last_rx)
         t.wake.set()
 
     def _valid(self, t, actor):
@@ -184,9 +197,13 @@ class Service:
         record = {
             "task": t.id,
             "directory": str(journal.root),
+            "project": (t.approval or {}).get("project", ""),
+            "finished": self.store.clock(),
+            "cleanup_tool": "serial_storage_cleanup",
             "last_saved": journal.last,
             "issue": journal.error,
             "files": [str(x) for x in journal.files],
+            "peak_events": getattr(journal, "peak", 0),
             "run_bytes": self._run_size(journal.files),
         }
         self.completed.append(record)
@@ -209,7 +226,17 @@ class Service:
         for t in list(self.tasks.values()):
             old = t.lease.state
             t.lease.refresh(now)
+            if (
+                self.physical
+                and not t.draining
+                and (t.lease.state != "ended" or t.capture)
+                and not self._approved(t)
+            ):
+                self.disconnect(t, "approval_revoked")
+                continue
             if old != t.lease.state:
+                if self.physical and t.writing:
+                    t.driver.interrupt()
                 self._event(t, t.lease.state)
                 t.wake.set()
             if (
@@ -232,6 +259,20 @@ class Service:
                     t.draining = True
                     t.uncertain = True
                     continue
+                self.ended.append(
+                    {
+                        "task": t.id,
+                        "epoch": t.epoch,
+                        "code": t.fault or t.lease.reason,
+                        "system_error": t.system_error,
+                        "last_rx": t.rx.tail,
+                        "uncertain": t.uncertain,
+                        "masked": t.masked,
+                        "history": t.history,
+                        "owner": t.owner,
+                    }
+                )
+                del self.ended[:-40]
                 self.owners.pop(t.device.key, None)
                 del self.tasks[t.id]
                 for pair in list(self.grants):
@@ -239,7 +280,7 @@ class Service:
                         del self.grants[pair]
 
     def visible(self, t, actor):
-        """@brief 只报告公开的模拟任务信息，绝不将授权标识返回给模型。"""
+        """@brief 只报告公开的任务信息，绝不将授权标识返回给模型。"""
         return {
             "task": t.id,
             "epoch": t.epoch,
@@ -250,55 +291,127 @@ class Service:
             "control": bool(t.lease.grant and t.lease.grant.owner == actor),
             "expires": t.lease.expires,
             "restore_before": t.lease.recover_until,
-            "ready": not t.draining,
+            "ready": not t.draining and t.driver.ready(),
             "earliest": t.rx.start,
             "tail": t.rx.tail,
             "uncertain": t.uncertain,
             "unsynced": t.unsynced,
             "capture_until": t.until,
             "capture_issue": t.capture.error if t.capture else None,
+            "masked": t.masked,
+            "reason": t.fault,
+            "system_error": t.system_error,
+            "history": list(t.history) if actor == t.owner else [],
+            "human_until": t.lease.human_until,
+            "directory": str(t.capture.root) if t.capture else None,
         }
 
-    def _open(self, actor, a):
-        """@brief 在同一事件循环片段内完成解析、构造端点和注册，失败不留占用。"""
-        ensure(self.enabled, "upgrade_pending")
-        bound = self.bindings.get(a["device"])
-        ensure(bound, "device_absent")
-        d = resolve(bound, self.devices)
-        ensure(d.key not in self.owners, "busy")
-        settings = {
-            "baud": a.get("baud", 115200),
-            "data_bits": a.get("data_bits", 8),
-            "parity": a.get("parity", "N"),
-            "stop_bits": a.get("stop_bits", 1),
-            "flow": a.get("flow", False),
-        }
-        ensure(
-            0 < settings["baud"] <= 4_000_000
-            and settings["data_bits"] in [7, 8]
-            and settings["parity"] in ["N", "E", "O"]
-            and settings["stop_bits"] in [1, 2],
-            "configuration",
+    def _approved(self, t):
+        """@brief 对活动任务复查授权，过期或撤销终止接收和控制。"""
+        try:
+            self.access.current(t)
+            return True
+        except Refusal:
+            return False
+
+    def _visible(self, t, actor):
+        """@brief 缺省只公开自己的任务，额外观察和恢复由本机显式授权。"""
+        return (
+            not self.physical
+            or t.owner == actor
+            or t.approval.get("observe") is True
+            or (t.lease.state == "frozen" and t.approval.get("resume") is True)
         )
+
+    async def _refresh(self):
+        """@brief 查询时才枚举，启动、能力协商及空闲维护不访问设备。"""
+        if self.physical:
+            self.devices = await asyncio.to_thread(self.discover)
+
+    async def _open(self, actor, a):
+        """@brief 先预留唯一身份，再打开并复核，读线程就绪后才发布任务。"""
+        ensure(self.enabled, "upgrade_pending")
+        name = a["device"]
+        bound = self.bindings.get(name)
+        ensure(bound, "binding_required" if self.physical else "device_absent")
+        d = resolve(bound, self.devices)
+        ensure(d.key not in self.owners and d.key not in self.opening, "busy")
+        profile = None
+        settings = settings_for(a)
         duration = a.get("duration_ms", 900000)
-        ensure(0 < duration <= 3_600_000, "duration")
+        ensure(0 < duration <= 3600000, "duration")
         now = self.clock()
+        if self.physical:
+            profile = self.access.read(name)
+            ensure(resolve(check_profile(profile), self.devices) == d, "approval_scope")
+            expected = settings_for(profile.get("settings", {}))
+            ensure(all(k not in a or a[k] == v for k, v in expected.items()), "settings_denied")
+            settings = expected
+            duration = min(duration, int((profile["expires"] - time.time()) * 1000))
+            ensure(duration > 0, "approval_expired")
         grant = Grant(actor, 1)
         lease = Lease(grant, now + min(duration, self.ttl), now + duration, self.ttl, self.grace)
-        t = Task(identity(), identity(), d, lease, self.factory(), settings)
+        t = Task(
+            identity(), identity(), d, lease, self.factory(), settings, approval=profile, owner=actor
+        )
+        self.opening.add(d.key)
         try:
-            t.driver.open(d, settings)
-            ensure(t.driver.ready(), "not_ready")
-        except Exception:
-            # 已分配驱动负责撤回部分打开的资源。关闭不确定时隔离登记。
+            if self.physical:
+                # 其他端口和后台接收不等待 Windows 打开过程。
+                attempt = asyncio.create_task(asyncio.to_thread(t.driver.open, d, settings))
+                self.pending_open[d.key] = attempt
+                try:
+                    await asyncio.wait_for(asyncio.shield(attempt), self.open_timeout)
+                except TimeoutError:
+                    raise Refusal("open_timeout") from None
+                self.pending_open.pop(d.key, None)
+                t.driver.listen(
+                    asyncio.get_running_loop(),
+                    lambda data, at: self.receive(t, data, at),
+                    lambda code, err: self.disconnect(t, code, err),
+                )
+                self.owners[d.key] = t.id
+                ensure(resolve(bound, await asyncio.to_thread(self.discover)) == d, "device_changed")
+                self.access.current(t)
+                lease.check(grant, self.clock())
+            else:
+                t.driver.open(d, settings)
+            ensure(t.driver.ready() and not t.draining, "not_ready")
+        except BaseException:
+            # 已启动接收时也可能发现身份变化。清空本次登记，禁止用旧快照写入。
+            self.owners.pop(d.key, None)
+            attempt = self.pending_open.pop(d.key, None)
+            if attempt and not attempt.done():
+                # 取消等待不能中断 Windows 的打开调用。完成前继续占用身份，返回后只允许关闭。
+                self.pending_open[d.key] = attempt
+
+                def close_late(future):
+                    """@brief 收回迟到句柄，不发布任务或启动读线程。"""
+                    if not future.cancelled():
+                        future.exception()
+                    try:
+                        t.driver.close()
+                    except OSError:
+                        t.draining = t.uncertain = True
+                        lease.end("close_failed")
+                        self.tasks[t.id] = t
+                        self.owners[d.key] = t.id
+                    self.pending_open.pop(d.key, None)
+                    self.opening.discard(d.key)
+
+                attempt.add_done_callback(close_late)
+                raise
             try:
                 t.driver.close()
             except OSError:
                 t.draining = t.uncertain = True
-                t.lease.end("close_failed")
+                lease.end("close_failed")
                 self.tasks[t.id] = t
                 self.owners[d.key] = t.id
             raise
+        finally:
+            if d.key not in self.pending_open:
+                self.opening.discard(d.key)
         t.readers[actor] = Reader(0, 0)
         self.tasks[t.id] = t
         self.owners[d.key] = t.id
@@ -361,10 +474,35 @@ class Service:
             result = {"ok": False, "code": str(exc)}
         except (TypeError, ValueError, KeyError, AttributeError, OverflowError):
             result = {"ok": False, "code": "arguments"}
-        except OSError:
-            result = {"ok": False, "code": "storage_or_driver"}
+        except OSError as exc:
+            code, number = driver_fault(exc)
+            result = {
+                "ok": False,
+                "code": code if self.physical else "storage_or_driver",
+                "system_error": number,
+            }
         # 仅允许类别和受控标识进入内存审计。设备内容不触发工具。
         self.audit.append((self.clock(), name if name in TOOLS else "internal", result["code"]))
+        if self.physical and name in (
+            "send",
+            "exchange",
+            "resume",
+            "cancel",
+            "capture",
+            "release",
+            "mark",
+        ):
+            task = self.tasks.get(a.get("task")) if isinstance(a.get("task"), str) else None
+            if task:
+                self._event(
+                    task,
+                    "audit",
+                    operation_kind=name,
+                    code=result["code"],
+                    generation=task.lease.generation,
+                    stage=task.approval["stage"],
+                    role=task.approval["role"],
+                )
         del self.audit[:-500]
         self.sweep()
         return result
@@ -372,34 +510,67 @@ class Service:
     async def _dispatch(self, actor, name, a):
         """@brief 首先处理无需端口的动作，随后按任务角色收窄权限。"""
         if name == "info":
-            return info(self.instance, a.get("require", []))
+            return info(self.instance, a.get("require", []), physical=self.physical) | {
+                "log_root": str(self.store.root),
+                "cleanup_tool": "serial_storage_cleanup",
+            }
+        if name in ("list", "bind", "acquire", "resume"):
+            await self._refresh()
         if name == "list":
             return {
                 "devices": [
-                    asdict(d)
+                    describe(d, self.devices)
                     for d in self.devices
+                    if "alias" not in a
+                    or (a["alias"] in self.bindings and self.bindings[a["alias"]].key == d.key)
                     if all(a.get(k, getattr(d, k)) == getattr(d, k) for k in ("vid", "pid"))
                 ]
             }
         if name == "tasks":
-            return {"tasks": [self.visible(t, actor) for t in self.tasks.values()]}
+            return {
+                "tasks": [
+                    self.visible(t, actor)
+                    for t in self.tasks.values()
+                    if self._visible(t, actor) and a.get("state", t.lease.state) == t.lease.state
+                ],
+                "ended": [
+                    {k: v for k, v in row.items() if k != "owner"}
+                    for row in self.ended
+                    if row["owner"] == actor
+                ],
+            }
         if name == "storage_status":
-            return self.store.status() | {"completed": list(self.completed)}
+            status = await asyncio.to_thread(self.store.status, **a)
+            return status | {
+                "completed": [
+                    row
+                    for row in self.completed
+                    if (not a.get("project") or a["project"] == row["project"])
+                    and (not a.get("run") or a["run"] == row["task"])
+                    and (not a.get("root") or a["root"] == row["directory"])
+                    and ("after" not in a or a["after"] <= row["finished"])
+                    and ("before" not in a or row["finished"] < a["before"])
+                ]
+            }
         if name == "storage_cleanup":
-            return self.store.cleanup(actor, a.get("preview_id"))
+            return await asyncio.to_thread(self.store.cleanup, actor, **a)
         if name == "bind":
             key = a["alias"]
             ensure(isinstance(key, str) and key.isidentifier() and len(key) <= 48, "alias")
             target = next((d for d in self.devices if d.name == a["device"]), None)
             ensure(target, "device_absent")
+            if self.physical:
+                record = self.access.read(key)
+                ensure(resolve(check_profile(record), self.devices) == target, "approval_scope")
+                ensure(target.key not in self.opening and target.key not in self.owners, "busy")
             old = self.bindings.get(key)
-            ensure(not old or old.key not in self.owners, "busy")
+            ensure(not old or (old.key not in self.owners and old.key not in self.opening), "busy")
             updated = self.bindings | {key: target}
             atom(self.binding_file, {k: asdict(v) for k, v in updated.items()})
             self.bindings = updated
             return {"alias": key, "previous": old.name if old else None, "device": target.name}
         if name == "acquire":
-            return self._open(actor, a)
+            return await self._open(actor, a)
         if name in {"_renew", "_exit"}:
             for t in list(self.tasks.values()):
                 if name == "_exit":
@@ -409,16 +580,22 @@ class Service:
                         t.lease.renew(self._valid(t, actor), self.clock())
                     else:
                         t.lease.freeze(self.clock())
+                        if self.physical and t.writing:
+                            t.driver.interrupt()
                         t.wake.set()
             if name == "_exit":
                 self.store.previews.pop(actor, None)
             return {}
         t = self.tasks.get(a["task"])
-        ensure(t, "unknown_task")
+        ensure(t and self._visible(t, actor), "unknown_task")
+        if self.physical:
+            t.driver.drain()
+            ensure(not t.draining, "disconnected")
+            self.access.current(t)
         if name == "status":
             return self.visible(t, actor)
         if name == "observe":
-            # 主机模拟域只含公开夹具，同一用户的其他入口可以只读观察。
+            ensure(not self.physical or t.approval.get("observe") is True, "reader_denied")
             ensure(not t.lease.grant or actor != t.lease.grant.owner, "already_controller")
             start = a.get("start", t.rx.tail)
             end = a.get("end")
@@ -430,6 +607,16 @@ class Service:
         if name in {"read", "export"}:
             return self._read(actor, t, a, name == "export")
         if name == "resume":
+            if a.get("feedback"):
+                ensure(
+                    a["epoch"] == t.epoch
+                    and a["device"] == t.device.name
+                    and t.lease.human_until is not None,
+                    "feedback_denied",
+                )
+                t.lease.feedback(self._valid(t, actor), self.clock())
+                return self.visible(t, actor) | {"recheck_from": t.waiting_at}
+            ensure(not self.physical or t.approval.get("resume") is True, "resume_denied")
             # 重新绑定、未知副作用和未结束写入都必须先在现场核实。
             ok = (
                 a["epoch"] == t.epoch
@@ -441,6 +628,7 @@ class Service:
                 and resolve(t.device, self.devices) == t.device
             )
             grant = t.lease.resume(actor, self.clock(), ok)
+            t.owner = actor
             self.grants[actor, t.id] = grant
             t.readers[actor] = Reader(t.rx.tail, t.rx.tail)
             self._event(t, "resume", generation=grant.generation)
@@ -451,12 +639,26 @@ class Service:
             return result | {"storage": self.store.status()}
         grant = self._valid(t, actor)
         if name == "mark":
-            return {"task": t.id, "epoch": t.epoch, "start": t.rx.tail, "ms": self.clock()}
+            if "pause_ms" in a:
+                ensure(not t.pending and not t.writing, "pending")
+                t.lease.pause(grant, self.clock(), a["pause_ms"])
+                t.waiting_at = t.rx.tail
+            return {
+                "task": t.id,
+                "epoch": t.epoch,
+                "start": t.rx.tail,
+                "ms": self.clock(),
+                "human_until": t.lease.human_until,
+            }
         if name == "release":
+            if self.physical and t.writing:
+                t.driver.interrupt()
             t.lease.end("released")
             self._event(t, "release")
             t.wake.set()
             t.readers.pop(actor, None)
+            self.sweep()
+            ensure(not t.draining, "close_failed")
             return {
                 "control": False,
                 "retained": bool(t.capture or t.pending or t.writing),
@@ -464,7 +666,16 @@ class Service:
             }
         if name == "capture":
             ensure(not t.capture and 0 < a["duration_ms"] <= 86_400_000, "capture_state")
-            t.capture = Journal(self.store, t.id, a.get("mode", "continuous"))
+            mode = a.get("mode", "continuous")
+            if self.physical:
+                t.capture = QueuedJournal(self.store, t.id, mode, t.approval["project"])
+            else:
+                t.capture = Journal(self.store, t.id, mode)
+            history_ms = 0
+            if mode == "fault" and t.recent:
+                history_ms = self.clock() - t.recent[0]["ms"]
+                for event in t.recent:
+                    t.capture.append(event)
             t.capture.actor = actor
             t.until = self.clock() + a["duration_ms"]
             self._event(t, "capture_ready", start=t.rx.tail)
@@ -477,6 +688,8 @@ class Service:
                 "start": t.rx.tail,
                 "epoch": t.epoch,
                 "until": t.until,
+                "pretrigger_ms": history_ms,
+                "pretrigger_short": mode == "fault" and history_ms < 300000,
                 "directory": str(t.capture.root),
                 "storage": self.store.status(),
             }
@@ -485,27 +698,44 @@ class Service:
             ensure(op and op.grant == grant, "unknown_operation")
             if op.cancelled is None:
                 op.cancelled = self.clock()
+                if self.physical and t.active_write == op.id:
+                    t.driver.interrupt()
             t.wake.set()
             return {"operation": op.id, "cancellation_requested": True}
+        if "credential" in a:
+            ensure(
+                self.physical
+                and name == "send"
+                and not ({"data", "format", "encoding", "ending"} & a.keys()),
+                "credential_scope",
+            )
+            return await login(self, t, actor, grant, a)
         return await self._operate(t, actor, grant, name, a)
 
     async def _operate(self, t, actor, grant, name, a):
         """@brief 受理时启动总时钟。每口仅一项未决控制动作，排队也可取消。"""
+        ensure(not t.masked, "protected_session")
         budget = Budget(self.clock(), a)
         op = Operation(a.get("operation", identity()), actor, grant, budget)
         ensure(isinstance(op.id, str) and 0 < len(op.id) <= 64 and op.id not in t.pending, "operation")
         rule = a.get("match")
         enc = a.get("encoding", "utf-8")
+        ensure(enc in {"utf-8", "ascii", "gbk"}, "encoding")
+        op.encoding = enc
         if name != "send":
             check_rule(rule, enc)
         wire = None
         if name != "wait":
+            ensure("start" not in a, "arguments")
             wire = encode(a["data"], a.get("format", "text"), enc, a.get("ending", ""))
+        if self.physical and "start" in a:
+            ensure(name == "wait" and "epoch" in a, "epoch_required")
         ensure(a.get("epoch", t.epoch) == t.epoch, "stale_epoch")
         t.pending[op.id] = op
-        # 锁内只运行当前控制操作，读取及取消不依赖此锁。
+        # 按同一事件循环中的受理次序放行。仅轮询锁状态会使后到请求越过先到者。
+        # 取消和超时可独立退出队列，读取无需等待写入。
         try:
-            while t.queue.locked():
+            while next(iter(t.pending)) != op.id or t.queue.locked():
                 now = self.clock()
                 if budget.expired(now) or op.cancelled is not None:
                     return self._finish(t, op, wire, 0, "cancelled", now)
@@ -527,12 +757,20 @@ class Service:
         start = getattr(op, "start", t.rx.tail)
         end = start + hit.end if hit and code == "ok" else min(t.rx.tail, start + MAX_WINDOW)
         chunk, gap = t.rx.slice(start, end)
+        try:
+            decoded = chunk.decode(op.encoding)
+        except UnicodeError:
+            decoded = None
         unknown = written is None or bool(written) and code != "ok"
         if unknown:
-            # 迟到无关联号的应答不可被下一条命令消费。模拟器重新开轮后才能继续。
+            # 迟到无关联号的应答不可被下一条命令消费。核实后须重新开轮。
             t.unsynced = True
             t.uncertain = True
-        self._event(t, "finish", code=code, start=start, end=end)
+        self._event(t, "finish", code=code, start=start, end=end, operation=op.id)
+        t.history.append(
+            {"operation": op.id, "code": code, "start": start, "end": end, "written": written}
+        )
+        del t.history[:-16]
         return {
             "ok": code == "ok",
             "code": code,
@@ -553,6 +791,7 @@ class Service:
             "missing": gap,
             "hex": chunk.hex(),
             "next": end,
+            "text": decoded,
             "branch": hit.branch if hit else -1,
             "parts": hit.parts if hit else (),
             "match_start": start + hit.start if hit and hit.start >= 0 else None,
@@ -564,6 +803,9 @@ class Service:
         """@brief 先固定起点，再复核代次并写入。等待只按有效目标推进。"""
         budget = op.budget
         now = self.clock()
+        if self.physical:
+            t.driver.drain()
+            ensure(t.driver.ready(), "disconnected")
         start = a.get("start", t.rx.tail)
         ensure(0 <= start <= t.rx.tail, "range")
         ensure(not t.unsynced, "resync_required")
@@ -573,10 +815,10 @@ class Service:
             return self._finish(t, op, wire, 0, "cancelled", now)
         written = 0
         if wire is not None:
-            # 模拟域的设备、任务和白名单由服务决定，不能由工具参数增加动作。
-            scope = (t.id, t.device.key, op.grant.generation)
-            permission = Permission(scope, 1, t.lease.hard, frozenset(FIXTURES))
-            permission.allow(scope, now, wire, 1)
+            if self.physical:
+                self.access.allow(t, wire)
+            else:
+                ensure(wire in self.test_actions, "action_denied")
             t.lease.check(op.grant, self.clock())
             if t.lease.human_until is not None:
                 raise Refusal("paused")
@@ -589,11 +831,35 @@ class Service:
                 t.lease.check(op.grant, now)
                 if budget.expired(now):
                     return self._finish(t, op, wire, 0, "write_timeout", now)
-                written = t.driver.write(wire, lambda data: self.receive(t, data))
+                if self.physical:
+                    t.active_write = op.id
+
+                    def check():
+                        """@brief 线程实际写入前再次核实授权，旧队列与已撤销任务不能写。"""
+                        self.access.allow(t, wire, commit=True)
+                        current = self.clock()
+                        ensure(
+                            t.lease.grant == op.grant
+                            and current < min(t.lease.hard, t.lease.expires)
+                            and not t.draining,
+                            "control_lost",
+                        )
+                        ensure(op.cancelled is None, "cancelled")
+
+                    def remaining():
+                        """@brief 写调用同时受本阶段和总截止约束。"""
+                        return min(budget.total, budget.deadline) - self.clock()
+
+                    written, reason = await t.driver.transmit(wire, check, remaining)
+                    if reason:
+                        return self._finish(t, op, wire, written, reason, self.clock())
+                else:
+                    written = t.driver.write(wire, lambda data: self.receive(t, data))
             except OSError:
                 return self._finish(t, op, wire, None, "write_unknown", self.clock())
             finally:
                 t.writing = False
+                t.active_write = None
             now = self.clock()
             if written is not None:
                 t.tx += written
@@ -622,6 +888,9 @@ class Service:
                 when = max(at, now)
                 if budget.expired(when) or (op.cancelled is not None and op.cancelled <= when):
                     return self._finish(t, op, wire, written, "cancelled", when)
+                t.lease.refresh(when)
+                if t.lease.grant != op.grant:
+                    return self._finish(t, op, wire, written, "control_lost", when)
                 if tail - start > MAX_WINDOW:
                     return self._finish(t, op, wire, written, "search_limit", when)
                 data, gap = t.rx.slice(start, tail)

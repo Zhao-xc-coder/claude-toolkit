@@ -7,21 +7,21 @@ from . import __version__
 # 名称是兼容性边界。未启用的功能在 info 中单列，不能靠只注册名字表示支持。
 TOOLS = {
     "info": ("查询版本和缺少的能力", "", "require"),
-    "list": ("查询模拟设备，不打开端口", "", "vid pid"),
+    "list": ("查询设备，不打开端口", "", "vid pid alias"),
     "status": ("查看任务、轮次及接收位置", "task", ""),
-    "bind": ("绑定空闲的模拟通信接口", "alias device", ""),
-    "acquire": ("申请模拟设备控制权", "device", "baud data_bits parity stop_bits flow duration_ms"),
-    "tasks": ("列出当前入口可见任务", "", ""),
+    "bind": ("绑定空闲的通信接口", "alias device", ""),
+    "acquire": ("申请设备控制权", "device", "baud data_bits parity stop_bits flow duration_ms dtr rts"),
+    "tasks": ("列出当前入口可见任务", "", "state"),
     "observe": ("从授权区间创建独立的只读位置", "task", "start end"),
     "cancel": ("取消本入口的等待或后台监听", "task", "operation capture"),
-    "resume": ("复核失联模拟任务并换代", "task device epoch", ""),
+    "resume": ("复核失联任务并换代", "task device epoch", "feedback"),
     "release": ("释放控制权，保留未到期的独立监听", "task", ""),
-    "mark": ("标记当前已就绪轮次的字节位置", "task", ""),
+    "mark": ("标记当前已就绪轮次的字节位置，可选限时人工暂停", "task", "pause_ms"),
     "read": ("读取本读者范围，返回文本及原始十六进制", "task", "start limit epoch encoding"),
     "send": (
-        "按既有授权发送一条模拟动作，不确认设备执行",
-        "task data",
-        "format encoding ending write_ms total_ms operation",
+        "发送已批准的完整动作，或仅按凭据别名完成受保护会话，不接收明文凭据",
+        "task",
+        "data format encoding ending write_ms first_ms total_ms operation credential epoch start",
     ),
     "wait": (
         "不发送，从标记或当前点等待目标响应",
@@ -35,8 +35,12 @@ TOOLS = {
     ),
     "capture": ("限时后台接收并保留日志，返回任务和实际路径", "task duration_ms", "mode"),
     "export": ("导出已授权的原始片段到受管目录", "task start end epoch", ""),
-    "storage_status": ("统计日志目录、保护与可回收量", "", ""),
-    "storage_cleanup": ("预览清理。执行另需本机专项授权", "", "preview_id"),
+    "storage_status": ("统计日志目录、保护与可回收量", "", "project run root after before"),
+    "storage_cleanup": (
+        "预览清理。执行另需本机专项授权",
+        "",
+        "preview_id project run root after before",
+    ),
 }
 FIELDS = {
     "require": {"type": "array", "items": {"type": "string"}},
@@ -52,7 +56,10 @@ FIELDS = {
     },
     "mode": {"enum": ["continuous", "formal", "fault"]},
     "capture": {"type": "boolean"},
-    "flow": {"type": "boolean"},
+    "feedback": {"type": "boolean"},
+    "flow": {"oneOf": [{"type": "boolean"}, {"enum": ["xonxoff", "rtscts", "dsrdtr"]}]},
+    "dtr": {"type": "boolean"},
+    "rts": {"type": "boolean"},
     "operation": {"type": "string", "description": "本次操作的唯一标识，可供另一并行调用取消"},
 }
 for key in [
@@ -63,6 +70,9 @@ for key in [
     "data_bits",
     "stop_bits",
     "duration_ms",
+    "pause_ms",
+    "after",
+    "before",
     "write_ms",
     "first_ms",
     "gap_ms",
@@ -71,6 +81,7 @@ for key in [
     FIELDS[key] = {"type": "integer", "minimum": 0 if key in {"start", "end"} else 1}
 
 
+FIELDS["stop_bits"] = {"type": "number", "enum": [1, 1.5, 2]}
 for key in ("vid", "pid"):
     FIELDS[key] = {"type": "integer", "minimum": 0, "maximum": 65535}
 
@@ -93,12 +104,14 @@ def definitions():
     ]
 
 
-def info(instance, require=()):
+def info(instance, require=(), *, physical=True):
     """@brief 报告当前实例的版本与实际能力。@param instance 本地后台编号。@param require 必需能力集合。"""
-    # 物理设备和真实凭据不作为模拟后端的能力，缺项须由调用方中止对应步骤。
-    supported = ["simulated", "binary", "bounded_wait", "capture", "leases", "observation"] + [
-        "serial_" + k for k in TOOLS
-    ]
+    # 能力表示已安装的驱动路径，不表示设备存在、已授权或通过实板验证。
+    supported = (
+        (["physical", "pyserial", "credential_alias"] if physical else ["simulated"])
+        + ["binary", "bounded_wait", "capture", "leases", "observation"]
+        + ["serial_" + k for k in TOOLS]
+    )
     missing = sorted(set(require) - set(supported))
     return {
         "ok": not missing,
@@ -106,12 +119,12 @@ def info(instance, require=()):
         "instance": instance,
         "product": __version__,
         "api": 1,
-        "protocol": 1,
+        "protocol": 2,
         "config": 1,
         "evidence": 1,
-        "backend": "simulation",
-        "physical": False,
-        "credentials": False,
+        "backend": "pyserial" if physical else "simulation",
+        "physical": physical,
+        "credentials": physical,
         "capabilities": supported,
         "missing": missing,
     }
@@ -127,7 +140,7 @@ def discovery_diff(expected, observed):
     }
 
 
-def negotiate(remote, needed, protocol=1, *, evidence=None):
+def negotiate(remote, needed, protocol=2, *, evidence=None):
     """@brief 能力协商不改写旧记录。证据格式只约束需要历史读取的调用。"""
     if remote.get("protocol") != protocol:
         return "incompatible_transport"
@@ -141,7 +154,7 @@ def negotiate(remote, needed, protocol=1, *, evidence=None):
     return "missing_capability" if set(needed) - set(capabilities) else "ok"
 
 
-def compatible(remote, needed, protocol=1):
+def compatible(remote, needed, protocol=2):
     """@brief 兼容性按必需能力和协议逐一核验。@param remote 实例声明。@param needed 所需字段与能力。@param protocol 本地协议。"""
     # 可选字段可以增加；必要字段缺失或语义不兼容时不能按版本号猜测。
     return negotiate(remote, needed, protocol) == "ok"
@@ -155,10 +168,14 @@ def validate(name, args):
     ensure(
         set(required.split()) <= args.keys() <= set((required + " " + optional).split()), "arguments"
     )
+    if name == "send":
+        ensure(("data" in args) != ("credential" in args), "arguments")
     for key, value in args.items():
         field = FIELDS.get(key, {"type": "string"})
-        if "enum" in field:
-            ensure(value in field["enum"], "arguments")
+        if key == "flow":
+            ensure(type(value) is bool or value in ("xonxoff", "rtscts", "dsrdtr"), "arguments")
+        elif "enum" in field:
+            ensure(type(value) is not bool and value in field["enum"], "arguments")
         elif field["type"] == "integer":
             ensure(
                 type(value) is int and field["minimum"] <= value <= field.get("maximum", value),

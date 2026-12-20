@@ -31,10 +31,10 @@ def identity():
 @dataclass(frozen=True)
 class Device:
     name: str
-    vid: int
-    pid: int
+    vid: int | None
+    pid: int | None
     serial: str
-    interface: int
+    interface: int | None
     container: str = ""
     instance: str = ""
     location: str = ""
@@ -55,7 +55,7 @@ def resolve(bound, inventory):
     ensure(len(matches) == 1, "ambiguous_device")
     d = matches[0]
     for a, b in [(bound.container, d.container), (bound.instance, d.instance)]:
-        ensure(not (a and b and a != b), "identity_conflict")
+        ensure(not a or a == b, "identity_conflict")
     return d
 
 

@@ -3,8 +3,8 @@
 import asyncio
 
 import pytest
+from hostsim import VECTOR, Service, Simulated
 
-from serial_mcp.service import VECTOR, Service, Simulated
 from serial_mcp.storage import Store
 from serial_mcp.stream import Ring
 

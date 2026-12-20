@@ -4,13 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "serial-mcp"
-version = "0.1.0.dev1"
-description = "Windows 本机共享串口工具，主机验证版"
+version = "0.1.0.dev2"
+description = "Windows 本机共享串口工具，pySerial 通信服务"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
-dependencies = ["mcp==2.0.0", "regex>=2025.7.31", "pywin32>=311; sys_platform=='win32'"]
+dependencies = ["pyserial==3.5", "mcp==2.0.0", "regex>=2025.7.31", "pywin32>=311; sys_platform=='win32'"]
 
 [project.scripts]
+serial-mcp-admin = "serial_mcp.approval:main"
 serial-mcp = "serial_mcp.entry:main"
 
 [dependency-groups]

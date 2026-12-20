@@ -32,7 +32,7 @@ def test_discovery_06_08():
     names = [x["name"] for x in definitions()]
     assert sorted(names) == sorted("serial_" + x for x in NAMES)
     assert len(names) == len(set(names)) == 19
-    assert info("A", ["physical"])["missing"] == ["physical"]
+    assert info("A", ["physical"])["ok"] and info("A", ["simulated"])["missing"] == ["simulated"]
     assert info("A", names)["ok"]
 
 

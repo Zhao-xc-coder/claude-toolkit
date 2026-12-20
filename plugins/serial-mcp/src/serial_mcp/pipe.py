@@ -95,7 +95,7 @@ def handle_request(pipe, loop, service):
         try:
             check_peer(win32pipe.GetNamedPipeClientProcessId(pipe))
             req = read_packet(pipe)
-            ensure(req.get("protocol") == 1, "incompatible")
+            ensure(req.get("protocol") == 2, "incompatible")
             actor = req["session"]
             ensure(isinstance(actor, str) and len(actor) == 32, "session")
             ensure(isinstance(req["args"], dict) and isinstance(req["name"], str), "arguments")
@@ -128,7 +128,7 @@ def accept(address, pipe, loop, service):
         threading.Thread(target=handle_request, args=(active, loop, service), daemon=True).start()
 
 
-async def serve(home, idle):
+async def serve(home, idle, factory=Service):
     """@brief 按需后台。仍有客户端、监听或恢复窗时不能空闲退出。"""
     address = endpoint(home)
     try:
@@ -137,7 +137,11 @@ async def serve(home, idle):
         if exc.winerror in (5, 231):
             return
         raise
-    service = Service(Store(home))
+    store = Store(home)
+    marker = home / "log-root.json"
+    if marker.is_file() and not marker.is_symlink():
+        store.switch(json.loads(marker.read_text(encoding="utf8"))["directory"])
+    service = factory(store)
     loop = asyncio.get_running_loop()
     threading.Thread(target=accept, args=(address, pipe, loop, service), daemon=True).start()
     while True:
@@ -168,7 +172,7 @@ def connect_once(address):
         raise
 
 
-def connect(home):
+def connect(home, module="serial_mcp.pipe"):
     """@brief 冷启动加锁复查，只重试尚未发送的连接。"""
     addr = endpoint(home)
     try:
@@ -192,7 +196,13 @@ def connect(home):
                     if child is None and exc.winerror == 2:
                         # 后台与前端标准流隔离，避免破坏 MCP 协议。
                         child = subprocess.Popen(
-                            [sys.executable, "-m", "serial_mcp.pipe", str(home)],
+                            [
+                                sys.executable,
+                                *(["-I"] if sys.flags.isolated else []),
+                                "-m",
+                                module,
+                                str(home),
+                            ],
                             stdin=subprocess.DEVNULL,
                             stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL,
@@ -206,12 +216,14 @@ def connect(home):
 
 def base_dir():
     """@brief 由启动方指定隔离工作区，默认在当前用户的本机目录。"""
-    fallback = Path(os.environ["LOCALAPPDATA"]) / "serial-mcp" / "simulation"
+    fallback = Path(os.environ["LOCALAPPDATA"]) / "serial-mcp" / "local"
     return safe_dir(os.environ.get("SERIAL_MCP_HOME", fallback))
 
 
 class Client:
     """直接 Python 入口与 MCP 入口共用客户端，不向工具结果公开内部会话。"""
+
+    worker_module = "serial_mcp.pipe"
 
     def __init__(self, home=None):
         """@brief 建立独立执行者。@param home 本地启动设置，不接受设备输出覆盖。"""
@@ -223,9 +235,9 @@ class Client:
 
     def _send(self, name, args, launch=True):
         """@brief 发送一次，不在结果不明时重放。"""
-        opener = connect(self.home) if launch else connect_once(endpoint(self.home))
+        opener = connect(self.home, self.worker_module) if launch else connect_once(endpoint(self.home))
         with closing(opener) as p:
-            packet(p, {"session": self.session, "protocol": 1, "name": name, "args": args})
+            packet(p, {"session": self.session, "protocol": 2, "name": name, "args": args})
             return read_packet(p)
 
     def _heartbeat(self):

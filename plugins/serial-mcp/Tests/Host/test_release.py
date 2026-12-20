@@ -4,12 +4,12 @@ import json
 from hashlib import sha256
 
 import pytest
+from hostsim import Service
 from test_contract import NAMES
 from test_service import invoke, start
 
 from serial_mcp.release import activate, check_package
 from serial_mcp.runtime import Refusal
-from serial_mcp.service import Service
 from serial_mcp.storage import Store, atom
 
 

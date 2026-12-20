@@ -4,6 +4,7 @@ import asyncio
 from types import SimpleNamespace
 
 import pytest
+from hostsim import Service, Simulated
 from lcm_fixture import ShellSession
 from test_contract import NAMES
 from test_service import invoke, start
@@ -11,7 +12,6 @@ from test_service import invoke, start
 from serial_mcp.access import SensitiveWindow
 from serial_mcp.contract import discovery_diff, info, negotiate
 from serial_mcp.runtime import Refusal
-from serial_mcp.service import Service, Simulated
 from serial_mcp.storage import Store
 
 
@@ -232,7 +232,7 @@ def test_matrix_06_03_08():
     assert negotiate(peer, [], evidence=1) == "use_compatible_reader" and peer["evidence"] == 0
     assert negotiate(peer | {"capabilities": None}, []) == "invalid_capabilities"
     assert negotiate(peer | {"api": 0}, []) == "incompatible_api"
-    assert negotiate(peer, [], protocol=2) == "incompatible_transport"
+    assert negotiate(peer, [], protocol=3) == "incompatible_transport"
 
 
 def test_synthetic_03_01_02(tmp_path):

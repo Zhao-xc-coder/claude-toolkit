@@ -3,10 +3,10 @@
 import asyncio
 
 import pytest
+from hostsim import Service, Simulated
 from test_service import invoke, start
 
 from serial_mcp.runtime import Refusal
-from serial_mcp.service import Service, Simulated
 from serial_mcp.storage import Store
 from serial_mcp.stream import check_rule, match
 

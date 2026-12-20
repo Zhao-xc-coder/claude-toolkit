@@ -18,6 +18,10 @@ UNITS = {
     "test_lcm": "version heartbeat switches",
     "test_lifecycle": "idle rollback matrix",
     "test_release": "release",
+    "test_vectors": "split lines recheck",
+    "test_physical": "metadata grant",
+    "test_platform": "native",
+    "test_additional": "duration diagnosis matching indicators history approval",
 }
 
 

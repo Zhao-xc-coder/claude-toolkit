@@ -6,9 +6,18 @@ import os
 import sys
 
 import pytest
+from hostsim import Client
 from mcp import ClientSession, StdioServerParameters, stdio_client
 
-from serial_mcp.pipe import Client
+
+@pytest.fixture(autouse=True)
+def host_environment(monkeypatch):
+    """@brief 无论哪个客户端先启动，都只使用隔离的测试管道和短暂空闲期。"""
+    monkeypatch.setenv(
+        "PYTHONPATH", os.pathsep.join([os.path.dirname(__file__), os.environ.get("PYTHONPATH", "")])
+    )
+    monkeypatch.setenv("SERIAL_MCP_IDLE_MS", "1100")
+
 
 pytestmark = pytest.mark.skipif(os.getenv("RUN_WINDOWS_IPC") != "1", reason="需要用户级管道")
 
@@ -18,11 +27,11 @@ def test_two_frontends_01_01_04_05_06_02(tmp_path):
     env = {
         "SERIAL_MCP_HOME": str(tmp_path),
         "SERIAL_MCP_IDLE_MS": "1100",
-        "PYTHONPATH": os.environ.get("PYTHONPATH", ""),
+        "PYTHONPATH": os.pathsep.join([os.path.dirname(__file__), os.environ.get("PYTHONPATH", "")]),
         "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONUTF8": "1",
     }
-    params = StdioServerParameters(command=sys.executable, args=["-m", "serial_mcp"], env=env)
+    params = StdioServerParameters(command=sys.executable, args=["-m", "hostsim"], env=env)
 
     async def call(session, tool, **kw):
         reply = await asyncio.wait_for(session.call_tool("serial_" + tool, kw), 8)
@@ -106,11 +115,11 @@ def test_binary_clients_02_02(tmp_path):
     env = {
         "SERIAL_MCP_HOME": str(tmp_path),
         "SERIAL_MCP_IDLE_MS": "1100",
-        "PYTHONPATH": os.environ.get("PYTHONPATH", ""),
+        "PYTHONPATH": os.pathsep.join([os.path.dirname(__file__), os.environ.get("PYTHONPATH", "")]),
         "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONUTF8": "1",
     }
-    params = StdioServerParameters(command=sys.executable, args=["-m", "serial_mcp"], env=env)
+    params = StdioServerParameters(command=sys.executable, args=["-m", "hostsim"], env=env)
 
     async def run():
         raw = bytes.fromhex("0055aa00ff7e00")
