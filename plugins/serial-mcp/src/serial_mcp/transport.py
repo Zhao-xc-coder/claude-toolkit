@@ -11,7 +11,7 @@ from dataclasses import asdict
 import serial
 from serial.tools import list_ports
 
-from .runtime import Device, Refusal, ensure, milliseconds, resolve
+from .runtime import Device, Refusal, ensure, milliseconds, port_name, resolve
 
 
 def windows_ids():
@@ -113,7 +113,7 @@ def inventory(ports=None, attributes=None):
     devices = []
     for row in rows:
         name = row.device.upper()
-        if not re.fullmatch(r"COM[1-9]\d*", name):
+        if not port_name(name):
             continue
         instance, container = ids.get(name, ("", ""))
         usb = re.search(r"VID_([0-9A-F]{4}).*?PID_([0-9A-F]{4})", instance, re.IGNORECASE)
@@ -141,7 +141,13 @@ def describe(device, devices):
         reason = "unique"
     except Refusal as exc:
         reason = str(exc)
-    return asdict(device) | {"missing": missing, "identity": reason, "external_busy": None}
+    return asdict(device) | {
+        "missing": missing,
+        "identity": reason,
+        "external_busy": None,
+        "direct": bool(port_name(device.name)),
+        "stable": reason == "unique",
+    }
 
 
 def driver_fault(exc):
@@ -180,7 +186,7 @@ class SerialPort:
     def open(self, device, settings):
         """@brief 配置后独占打开。@param device 已核实的 COM 接口。@param settings 物理帧参数。"""
         # 生产路径绝不接受 URL，避免网络后端和测试回环绕过绑定。
-        ensure(re.fullmatch(r"COM[1-9]\d*", device.name), "device_name")
+        ensure(port_name(device.name) == device.name and device.name, "device_name")
         flow = settings["flow"]
         port = self.factory(
             port=None,

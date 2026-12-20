@@ -10,7 +10,18 @@ from .approval import Approvals, check_profile, settings_for
 from .archive import restore, view
 from .contract import TOOLS, info, validate
 from .login import login
-from .runtime import Device, Grant, Lease, Reader, Refusal, ensure, identity, milliseconds, resolve
+from .runtime import (
+    Device,
+    Grant,
+    Lease,
+    Reader,
+    Refusal,
+    ensure,
+    identity,
+    milliseconds,
+    port_name,
+    resolve,
+)
 from .storage import Journal, QueuedJournal, atom, safe_dir, stamp
 from .stream import MAX_WINDOW, Budget, Ring, check_rule, encode, match
 from .transport import SerialPort, describe, driver_fault, inventory
@@ -95,6 +106,8 @@ class Service:
         self.vault = vault
         self.access = Approvals(store.home)
         self.opening = set()
+        # 一份共享的物理端口预留，覆盖两种连接方式和迟到的驱动回调。
+        self.ports = set()
         self.open_timeout = 5.0
         self.pending_open = {}
         self.ended = []
@@ -290,6 +303,7 @@ class Service:
                 )
                 del self.ended[:-40]
                 self.owners.pop(t.device.key, None)
+                self.ports.discard(t.device.name)
                 del self.tasks[t.id]
                 for pair in list(self.grants):
                     if pair[1] == t.id:
@@ -301,6 +315,9 @@ class Service:
             "task": t.id,
             "epoch": t.epoch,
             "device": t.device.name,
+            "connection_mode": ("direct" if "port" in t.approval else "stable")
+            if t.approval
+            else "simulation",
             "params": t.settings,
             "state": t.lease.state,
             "generation": t.lease.generation,
@@ -339,27 +356,50 @@ class Service:
             return True
         return t.lease.state == "frozen" and t.approval.get("resume") is True
 
-    async def _refresh(self):
-        """@brief 查询时才枚举，启动、能力协商及空闲维护不访问设备。"""
+    async def _refresh(self, *, listing=False):
+        """@brief 直连不依赖枚举。列表允许在缺失可选属性时退回端口名，绑定仍须严格枚举。"""
         if self.physical:
-            self.devices = await asyncio.to_thread(self.discover)
+            try:
+                self.devices = await asyncio.to_thread(self.discover)
+            except Refusal:
+                if not listing or self.discover is not inventory:
+                    raise
+                self.devices = await asyncio.to_thread(inventory, attributes=dict)
+
+    def _available(self, d):
+        """@brief 同一 COM 的两种入口互斥，稳定身份改号时仍检查原有预留。"""
+        return d.name not in self.ports and d.key not in self.owners and d.key not in self.opening
+
+    def _finish_open(self, t):
+        """@brief 只有关闭确实完成或句柄从未建立时才能让出名称。"""
+        self.opening.discard(t.device.key)
+        if t.device.key not in self.owners:
+            self.ports.discard(t.device.name)
 
     async def _open(self, actor, a):
         """@brief 先预留唯一身份，再打开并复核，读线程就绪后才发布任务。"""
         ensure(self.enabled, "upgrade_pending")
         name = a["device"]
-        bound = self.bindings.get(name)
-        ensure(bound, "binding_required" if self.physical else "device_absent")
-        d = resolve(bound, self.devices)
-        ensure(d.key not in self.owners and d.key not in self.opening, "busy")
+        port = port_name(name) if self.physical else None
+        if port:
+            # 由 Windows 打开结果决定该端口是否存在及可用，不能借同名绑定发送。
+            d = Device(port, None, None, "", None)
+        else:
+            bound = self.bindings.get(name)
+            ensure(bound, "binding_required" if self.physical else "device_absent")
+            d = resolve(bound, self.devices)
+        ensure(self._available(d), "busy")
         profile = None
         settings = settings_for(a)
         duration = a.get("duration_ms", 900000)
         ensure(0 < duration <= 3600000, "duration")
         now = self.clock()
         if self.physical:
-            profile = self.access.read(name)
-            ensure(resolve(check_profile(profile), self.devices) == d, "approval_scope")
+            profile = self.access.read(port or name)
+            if port:
+                self.access.direct(profile)
+            else:
+                ensure(resolve(check_profile(profile), self.devices) == d, "approval_scope")
             expected = settings_for(profile.get("settings", {}))
             ensure(all(k not in a or a[k] == v for k, v in expected.items()), "settings_denied")
             settings = expected
@@ -371,6 +411,7 @@ class Service:
             identity(), identity(), d, lease, self.factory(), settings, approval=profile, owner=actor
         )
         self.opening.add(d.key)
+        self.ports.add(d.name)
         try:
             if self.physical:
                 # 其他端口和后台接收不等待 Windows 打开过程。
@@ -387,12 +428,17 @@ class Service:
                     lambda code, err: self.disconnect(t, code, err),
                 )
                 self.owners[d.key] = t.id
-                ensure(resolve(bound, await asyncio.to_thread(self.discover)) == d, "device_changed")
+                if not port:
+                    ensure(
+                        resolve(bound, await asyncio.to_thread(self.discover)) == d, "device_changed"
+                    )
                 self.access.current(t)
                 lease.check(grant, self.clock())
             else:
                 t.driver.open(d, settings)
             ensure(t.driver.ready() and not t.draining, "not_ready")
+            if port:
+                self.access.direct(profile, commit=True)
         except BaseException:
             # 已启动接收时也可能发现身份变化。清空本次登记，禁止用旧快照写入。
             self.owners.pop(d.key, None)
@@ -413,7 +459,7 @@ class Service:
                         self.tasks[t.id] = t
                         self.owners[d.key] = t.id
                     self.pending_open.pop(d.key, None)
-                    self.opening.discard(d.key)
+                    self._finish_open(t)
 
                 attempt.add_done_callback(close_late)
                 raise
@@ -427,7 +473,7 @@ class Service:
             raise
         finally:
             if d.key not in self.pending_open:
-                self.opening.discard(d.key)
+                self._finish_open(t)
         t.readers[actor] = Reader(0, 0)
         self.tasks[t.id] = t
         self.owners[d.key] = t.id
@@ -537,8 +583,8 @@ class Service:
                 "log_root": str(self.store.root),
                 "cleanup_tool": "serial_storage_cleanup",
             }
-        if name in ("list", "bind", "acquire", "resume"):
-            await self._refresh()
+        if name in ("list", "bind") or (name == "acquire" and not port_name(a["device"])):
+            await self._refresh(listing=name == "list")
         if name == "list":
             role_keys = set()
             if "role" in a:
@@ -589,15 +635,18 @@ class Service:
             return await asyncio.to_thread(self.store.cleanup, actor, **a)
         if name == "bind":
             key = a["alias"]
-            ensure(isinstance(key, str) and key.isidentifier() and len(key) <= 48, "alias")
+            ensure(
+                isinstance(key, str) and key.isidentifier() and len(key) <= 48 and not port_name(key),
+                "alias",
+            )
             target = next((d for d in self.devices if d.name == a["device"]), None)
             ensure(target, "device_absent")
             if self.physical:
                 record = self.access.read(key)
                 ensure(resolve(check_profile(record), self.devices) == target, "approval_scope")
-                ensure(target.key not in self.opening and target.key not in self.owners, "busy")
+                ensure(self._available(target), "busy")
             old = self.bindings.get(key)
-            ensure(not old or (old.key not in self.owners and old.key not in self.opening), "busy")
+            ensure(not old or self._available(old), "busy")
             updated = self.bindings | {key: target}
             atom(self.binding_file, {k: asdict(v) for k, v in updated.items()})
             self.bindings = updated
@@ -621,6 +670,10 @@ class Service:
             return {}
         t = self.tasks.get(a["task"])
         ensure(t and self._visible(t, actor), "unknown_task")
+        direct = bool(t.approval and "port" in t.approval)
+        if name == "resume" and not direct:
+            await self._refresh()
+            ensure(self.tasks.get(t.id) is t, "unknown_task")
         if self.physical:
             t.driver.drain()
             ensure(not t.draining, "disconnected")
@@ -658,7 +711,7 @@ class Service:
                 and not t.pending
                 and not t.unsynced
                 and not t.writing
-                and resolve(t.device, self.devices) == t.device
+                and (t.driver.ready() if direct else resolve(t.device, self.devices) == t.device)
             )
             grant = t.lease.resume(actor, self.clock(), ok)
             t.continuation = None

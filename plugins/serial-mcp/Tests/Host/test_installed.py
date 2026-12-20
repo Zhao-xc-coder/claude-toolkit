@@ -26,6 +26,10 @@ def loop_service(store):
     """@brief 仅注入硬件发现与句柄工厂，收发栈、授权与 IPC 使用产品实现。"""
     service = Service(store, driver=lambda: SerialPort(memory_port), discover=lambda: [A])
     service.access.confirm(profile(), 900)
+    from test_direct import direct
+
+    for name in ("COM915", "COM916"):
+        service.access.confirm(direct(name, observe=True, level=1, actions=profile()["actions"]), 900)
     return service
 
 
@@ -75,6 +79,59 @@ def test_wheel_roundtrip_02_06_06_01(tmp_path, monkeypatch):
                 assert r["written"] == 7 and r["hex"] == RAW.hex()
                 assert (await call("read", task=key))["hex"] == RAW.hex()
                 assert runner.call("release", task=key)["ok"]
+
+    asyncio.run(run())
+
+
+def test_direct_06_10_01_15(tmp_path, monkeypatch):
+    """只向已确认的回环工作进程发起直连，不访问系统串口。"""
+    monkeypatch.setenv("SERIAL_MCP_IDLE_MS", "8000")
+
+    async def run():
+        env = {
+            "SERIAL_MCP_HOME": str(tmp_path),
+            "PYTHONPATH": os.environ["PYTHONPATH"],
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONUTF8": "1",
+        }
+        params = StdioServerParameters(command=sys.executable, args=["-m", "serial_mcp"], env=env)
+        with LoopClient(tmp_path) as python:
+            info = python.call("info", require=["direct_com"])
+            assert info["ok"]
+            async with stdio_client(params) as streams, ClientSession(*streams) as session:
+                await session.initialize()
+                assert len((await session.list_tools()).tools) == 19
+
+                async def call(name, **kw):
+                    return (await session.call_tool("serial_" + name, kw)).structured_content
+
+                assert (await call("info", require=["direct_com"]))["instance"] == info["instance"]
+                # COM915 和 COM916 的批准仅存在测试根，未绑定任何别名。
+                a = await call("acquire", device="COM915")
+                assert a["ready"] and a["connection_mode"] == "direct"
+                assert python.call("acquire", device="com915")["code"] == "busy"
+                assert python.call("observe", task=a["task"])["ok"]
+                r = await call(
+                    "exchange",
+                    task=a["task"],
+                    data="READ",
+                    ending="\r\n",
+                    match={"kind": "line", "value": "READ"},
+                )
+                assert (
+                    r["text"] == "READ\r\n" and python.call("read", task=a["task"])["hex"] == r["hex"]
+                )
+                assert (await call("release", task=a["task"]))["ok"]
+                b = python.call("acquire", device="com916")
+                assert b["ready"] and b["connection_mode"] == "direct"
+                assert (await call("observe", task=b["task"]))["ok"]
+                r = python.call(
+                    "exchange", task=b["task"], data=RAW, match={"kind": "length", "value": 7}
+                )
+                assert r["hex"] == RAW.hex() == (await call("read", task=b["task"]))["hex"]
+                assert (
+                    python.call("release", task=b["task"])["ok"] and not (await call("tasks"))["tasks"]
+                )
 
     asyncio.run(run())
 

@@ -10,7 +10,11 @@ TOOLS = {
     "list": ("查询设备，不打开端口", "", "vid pid alias role"),
     "status": ("查看任务、轮次及接收位置", "task", ""),
     "bind": ("绑定空闲的通信接口", "alias device", ""),
-    "acquire": ("申请设备控制权", "device", "baud data_bits parity stop_bits flow duration_ms dtr rts"),
+    "acquire": (
+        "按 COM 号直连或按已绑定稳定别名申请，需本机批准",
+        "device",
+        "baud data_bits parity stop_bits flow duration_ms dtr rts",
+    ),
     "tasks": ("列出当前入口可见任务", "", "state"),
     "observe": ("从授权区间创建独立的只读位置", "task", "start end"),
     "cancel": ("取消本入口的等待或后台监听", "task", "operation capture"),
@@ -57,6 +61,10 @@ FIELDS = {
     "ending": {
         "type": "string",
         "description": "不自动添加。文本仅允许空、CR、LF、CRLF 或指定模板的单字节结束符。",
+    },
+    "device": {
+        "type": "string",
+        "description": "本机端口名，例如 COM5。acquire 也可传已绑定的稳定别名。",
     },
     "backfill": {"type": "boolean"},
     "mode": {"enum": ["continuous", "formal", "fault"]},
@@ -114,8 +122,13 @@ def info(instance, require=(), *, physical=True):
     """@brief 报告当前实例的版本与实际能力。@param instance 本地后台编号。@param require 必需能力集合。"""
     # 能力表示已安装的驱动路径，不表示设备存在、已授权或通过实板验证。
     supported = (
-        (["physical", "pyserial", "credential_alias"] if physical else ["simulated"])
+        (
+            ["physical", "pyserial", "credential_alias", "direct_com", "stable_identity"]
+            if physical
+            else ["simulated"]
+        )
         + [
+            "connection_mode",
             "binary",
             "bounded_wait",
             "archive_backfill",

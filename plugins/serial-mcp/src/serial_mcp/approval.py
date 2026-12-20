@@ -9,7 +9,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .access import Permission
-from .runtime import Device, Refusal, ensure, resolve
+from .runtime import Device, Refusal, ensure, port_name, resolve
 from .storage import atom, safe_dir
 
 
@@ -86,6 +86,17 @@ def wire_for(item):
     return raw
 
 
+def target(record):
+    """@brief 直连与稳定别名互斥，绝不将一方的批准当成另一方使用。"""
+    if "port" in record:
+        name = port_name(record["port"])
+        ensure(name and not {"alias", "identity", "login"}.intersection(record), "port_scope")
+        return name
+    alias = alias_name(record["alias"])
+    ensure(not port_name(alias), "reserved_port")
+    return alias
+
+
 def check_profile(record):
     """@brief 校验已审批范围。@return 经核实的身份。无动作清单只允许被动接收。"""
     allowed = {
@@ -94,6 +105,7 @@ def check_profile(record):
         "stage",
         "role",
         "identity",
+        "port",
         "settings",
         "level",
         "observe",
@@ -112,7 +124,7 @@ def check_profile(record):
     }
     ensure(record.keys() <= allowed, "profile_fields")
     ensure(record.get("settings", {}).keys() <= settings_for({}).keys(), "configuration")
-    alias_name(record["alias"])
+    name = target(record)
     ensure(
         all(
             isinstance(record[k], str) and record[k].isprintable() and record[k].strip()
@@ -120,8 +132,11 @@ def check_profile(record):
         ),
         "approval_scope",
     )
-    device = Device(**record["identity"])
-    resolve(device, [device])
+    if "port" in record:
+        device = Device(name, None, None, "", None)
+    else:
+        device = Device(**record["identity"])
+        resolve(device, [device])
     settings_for(record.get("settings", {}))
     level = record.get("level", 0)
     ensure(type(level) is int and 0 <= level <= 4, "role_denied")
@@ -188,7 +203,12 @@ class Approvals:
 
     def path(self, name):
         """@brief 检查文件位置，调用端只能选择已确认的逻辑名称。"""
-        file = safe_dir(self.folder) / (alias_name(name) + ".json")
+        # COM1～COM9 在 Windows 上是保留文件名。独立子目录也避免与稳定别名冲突。
+        port = port_name(name)
+        if port:
+            file = safe_dir(self.folder / "ports") / ("port-" + port + ".json")
+        else:
+            file = safe_dir(self.folder) / (alias_name(name) + ".json")
         ensure(not file.is_symlink(), "unsafe_path")
         return file
 
@@ -197,7 +217,9 @@ class Approvals:
         try:
             record = json.loads(self.path(name).read_text(encoding="utf8"))
             ensure(
-                record["alias"] == name and record["format"] == 1 and record["revision"],
+                target(record) == (port_name(name) or name)
+                and record["format"] == 1
+                and record["revision"],
                 "approval_scope",
             )
             ensure(record["principal"] == principal(), "principal_mismatch")
@@ -212,9 +234,10 @@ class Approvals:
         check_profile(profile)
         ensure(0 < seconds <= 86400, "duration")
         now = time.time()
-        self.folder.mkdir(exist_ok=True, parents=True)
+        file = self.path(target(profile))
+        file.parent.mkdir(exist_ok=True, parents=True)
         atom(
-            self.path(profile["alias"]),
+            file,
             profile
             | {
                 "principal": principal(),
@@ -225,9 +248,22 @@ class Approvals:
             },
         )
 
+    def direct(self, record, *, commit=False):
+        """@brief 一个本机批准版本只建立一个直连任务。就绪后才登记，失败可重试。"""
+        # 服务已持有当前端口的预留。每个端口只保留一个消费记录，重启不能复活旧批准。
+        marker = self.path(target(record)).with_suffix(".used")
+        ensure(not marker.is_symlink(), "unsafe_path")
+        if marker.exists():
+            ensure(
+                marker.read_text(encoding="utf8").strip() != json.dumps(record["revision"]),
+                "port_confirmation_spent",
+            )
+        if commit:
+            atom(marker, record["revision"])
+
     def current(self, task):
         """@brief 每次敏感操作前复核完整快照，撤销、替换或过期后旧任务不可复活。"""
-        record = self.read(task.approval["alias"])
+        record = self.read(target(task.approval))
         ensure(record == task.approval, "approval_changed")
         return record
 
@@ -253,7 +289,7 @@ class Approvals:
             # 明确确认的高风险动作按授权版本一次性消费，写入结果不明也不允许重放。
             from hashlib import sha256
 
-            token = sha256((record["alias"] + record["revision"]).encode() + wire).hexdigest()
+            token = sha256((target(record) + record["revision"]).encode() + wire).hexdigest()
             used = safe_dir(self.folder) / ("spent-" + token + ".flag")
             ensure(not used.exists(), "confirmation_spent")
             if commit:
@@ -280,6 +316,7 @@ def main():
         "command",
         choices=[
             "approve",
+            "port",
             "revoke",
             "credential",
             "show",
@@ -291,6 +328,8 @@ def main():
     )
     parser.add_argument("value", help="批准时为配置文件路径，其他操作为别名")
     parser.add_argument("--seconds", type=int, default=900)
+    parser.add_argument("--baud", type=int, default=115200, help="port 只收模式的波特率")
+    parser.add_argument("--project", default="local", help="port 只收模式的项目")
     args = parser.parse_args()
     store = Approvals(base_dir())
     if args.command == "show":
@@ -381,10 +420,26 @@ def main():
     if args.command == "revoke":
         store.path(args.value).unlink()
         return
-    profile = json.loads(Path(args.value).read_text(encoding="utf8"))
+    if args.command == "port":
+        port = port_name(args.value)
+        ensure(port, "device_name")
+        profile = {
+            "port": port,
+            "project": args.project,
+            "stage": "dev",
+            "role": "listener",
+            "level": 0,
+            "settings": settings_for({"baud": args.baud}),
+        }
+    else:
+        profile = json.loads(Path(args.value).read_text(encoding="utf-8-sig"))
     check_profile(profile)
     print(json.dumps(profile, ensure_ascii=True, indent=2), args.seconds, "秒")
-    ensure(input("核实接口、权限、动作和恢复方案后输入别名确认 ") == profile["alias"], "unconfirmed")
+    if "port" in profile:
+        print("直连只认当前端口名，不识别设备。核对接线及 DTR/RTS 影响，仅供一次成功申请。")
+    ensure(
+        input("核实接口、权限、动作和恢复方案后输入端口名或别名确认 ") == target(profile), "unconfirmed"
+    )
     store.confirm(profile, args.seconds)
 
 

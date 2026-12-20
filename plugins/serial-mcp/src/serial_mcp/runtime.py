@@ -1,5 +1,6 @@
 """设备身份和任务生命周期。由服务事件循环串行修改，测试可注入整数毫秒。"""
 
+import re
 import time
 from dataclasses import dataclass, field
 from uuid import uuid4
@@ -28,6 +29,13 @@ def identity():
     return uuid4().hex
 
 
+def port_name(value):
+    """@brief 仅识别 Windows 本机 COM 正整数端口，拒绝路径、URL、前导零和非 ASCII 数字。"""
+    if isinstance(value, str) and re.fullmatch(r"COM[1-9][0-9]*", value, re.IGNORECASE | re.ASCII):
+        return value.upper()
+    return None
+
+
 @dataclass(frozen=True)
 class Device:
     name: str
@@ -41,8 +49,10 @@ class Device:
 
     @property
     def key(self):
-        """@brief 身份不依赖可复用的端口名。"""
+        """@brief 稳定模式使用硬件身份。无序列号只按本次选择的端口隔离。"""
         # 同一复合设备的两个串口也必须分别仲裁。
+        if not self.serial:
+            return "port", self.name
         return self.vid, self.pid, self.serial, self.interface
 
 
