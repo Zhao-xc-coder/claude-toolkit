@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="f6c5990f33b1ac4b7909316643d5fbb7b579c600cfae475d7ded510d65c7c290">
+<meta name="source-sha256" content="cf1fc41572733f36ff101776bba4c084c491412be98ee5c26f1db4ab14097838">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 技术设计总览 · 评审稿</title>
 <style>
@@ -104,8 +104,9 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-技术设计总览" class="level1">
 <h1>Serial MCP 技术设计总览</h1>
-<p><strong>设计 1.2 · 对应 PRD 1.2 · 0.1.0.dev5 · 2026-12-21 · 原版已评审，增补待复核</strong></p>
+<p><strong>设计 1.3 · 对应 PRD 1.3 · 0.1.0.dev6 · 2026-12-22 · 原版已评审，增补待复核</strong></p>
 <p><a href="PRD.html">产品需求</a> · <a href="#分模块评审">分模块评审</a> · <a href="#决策记录">决策记录</a> · <a href="PRD.html#待确认事项">待确认事项</a> · <a href="#开发交接">开发交接</a></p>
+<p><strong>dev6 增补</strong>　共享服务读取<a href="design/03-access.html#开发机关闭审批">本机开发开关</a>。开发模式可按 COM 号直接收发，无需批准动作、确定项目或引用批次。只收显式指定 read_only=true。新后台报告 development_mode，当前开发任务报告 authorization_mode=development。原授权清单规则仅适用于审批模式，控制租约与证据规则独立。其他模块按原版保留。</p>
 <blockquote>
 <p><strong>设计判断</strong>　无论请求来自哪个聊天或 Python 进程，只有共享服务可以打开物理串口。一次控制只归属一个任务，观察者各自读取副本。项目适配层解释设备响应，测试流程依据已评审用例作出结论。</p>
 </blockquote>
@@ -485,4 +486,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow bbdfe709d9e738a37f0a04093c379ff3bb4136b9fe17242a0cfa4a07fc9192a9 -->
+<!-- dev-workflow e94fdda1b549330cf37da52d733cc45030ed2a6142949834fef37b8364074e30 -->

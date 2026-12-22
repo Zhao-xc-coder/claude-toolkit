@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="c1dc7f2b760ad69080cf9852f12aa07db3c94042b7a8bb2439d90689e76723b1">
+<meta name="source-sha256" content="6024f7e483a5cb4f9a1b85271ece47a81185342ee8122a85922d3155eef55e39">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>03　凭据与授权 · 评审稿</title>
 <style>
@@ -93,6 +93,7 @@ a{color:inherit}
 <div class="layout">
 <nav aria-label="评审目录">
 <strong>评审目录</strong>
+<a href="#开发机关闭审批">开发机关闭审批</a>
 <a href="#权限由谁决定">权限由谁决定</a>
 <a href="#直连与稳定授权">直连与稳定授权</a>
 <a href="#本机凭据代发">本机凭据代发</a>
@@ -102,9 +103,18 @@ a{color:inherit}
 <main>
 <section id="03-凭据与授权" class="level1">
 <h1>03　凭据与授权</h1>
-<p><strong>Serial MCP · 技术设计 1.2 · 0.1.0.dev5 · 2026-12-21 · D02.3、D02.8</strong></p>
+<p><strong>Serial MCP · 技术设计 1.3 · 0.1.0.dev6 · 2026-12-22 · D02.3、D02.8</strong></p>
 <p><a href="../DESIGN.html">技术总览</a>　/　<a href="../PRD.html#需求与验收">需求与验收</a>　/　<a href="../PRD.html#待确认事项">待确认事项</a></p>
 <p><strong>适用范围</strong>　R-03、R-04、R-08、R-09，对应 A-03、A-04、A-08、A-09。1.0 已评审。本次授权增补待复核，候选值与未实测行为保留原状态。</p>
+<section id="开发机关闭审批" class="level2">
+<h2>开发机关闭审批</h2>
+<ul>
+<li>当前用户通过本地 <code>admin development on|off|status</code> 管理共享服务数据目录的 <code>development.json</code>。此文件仅保存启用代次或关闭状态，不记录端口、动作和凭据。没有 MCP 远程切换工具，不要求项目配置。缺失或无效时沿用审批模式。</li>
+<li><code>serial_info.development_mode</code> 表示实际状态，仅在真实驱动后台启用时提供 <code>development_io</code>。开发任务直接接受串口设置和协议字节，不检查发送模板。项目与批次字段不能证明批准。显式只收使用直连端口、<code>read_only=true</code> 且不带项目和批次，仍禁止主动握手和写入。稳定别名仍核实唯一性与开口前后身份。</li>
+<li>开发任务用内存状态保存本次开关代次。启用不升级现有任务。恢复审批或重新开启换代后，旧开发任务在服务巡检及驱动写入前复核时失效。已经发出的字节无法撤回。整个过程不签发、消费或删除批次文件。</li>
+<li>端口互斥、同用户管道、控制租约、超时、取消、恢复限制和日志清理检查继续生效。普通收发可能留存原始报文，禁止将真实口令作为普通 MCP 数据。开发模式不读取凭据，不提供动作风险拦截或受保护登录。项目层负责判断指令性质与现场条件。以下审批和受保护登录规则适用于审批模式。</li>
+</ul>
+</section>
 <section id="权限由谁决定" class="level2">
 <h2>权限由谁决定</h2>
 <p><img src="figures/authority.svg" alt="调用经任务、角色和完整动作校验，再进入本机代发及受控写入。未获授权的输入不会到达串口" /></p>
@@ -252,4 +262,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 8ad5d4f7612d7416c899ebe35c98d34b51454a5101d855d1c55d51c4e31b211e -->
+<!-- dev-workflow 0d8af703f18f420d60e48b2c0339fdc0856a4c00c51aed50c9596dd397860f59 -->

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="61c950c10d7c2f15304908f56b4296122dd0c98c25d27287f1fa3e2779a67e88">
+<meta name="source-sha256" content="c4b4bcd22113182aa2bd6821b7df9a6bf0a0c136f3610244e16ad3ccbf80a8c6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 统一测试总览 · 评审稿</title>
 <style>
@@ -93,6 +93,8 @@ a{color:inherit}
 <div class="layout">
 <nav aria-label="评审目录">
 <strong>评审目录</strong>
+<a href="#本机开发模式自测">本机开发模式自测</a>
+<a href="#010dev5--用例集与报告-v04--2026-12-21">0.1.0.dev5 · 用例集与报告 v0.4 · 2026-12-21</a>
 <a href="#1-优先处理事项">1. 优先处理事项</a>
 <a href="#2-各模块进度">2. 各模块进度</a>
 <a href="#3-覆盖与实测">3. 覆盖与实测</a>
@@ -102,13 +104,51 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-统一测试总览" class="level1">
 <h1>Serial MCP 统一测试总览</h1>
-<p><strong>0.1.0.dev5 · 用例集与报告 v0.4 · 2026-12-21 · v0.2 基线已评审，10 条增补待评审</strong></p>
+<p><strong>0.1.0.dev6 · 2026-12-22 开发模式增补 · 原 v0.4 用例与结论保留</strong></p>
+<section id="本机开发模式自测" class="level2">
+<h2>本机开发模式自测</h2>
+<p>本次按开发机免审批要求验证通用接口。产品基线 <code>488c1aa</code>，运行编号 <code>DEV-20261222-01</code>。启用和恢复方式见<a href="../../docs/USER-GUIDE.html">使用手册</a>。以下结果为开发自测，未开展实板或独立验证。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>结果与范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主机与进程</td>
+<td>200 项主机检查、12 项 Windows 进程与安装检查全部通过，0 跳过。详见<a href="../Evidence/DEV-20261222-01/checks.json">逐项结果</a>。包含新旧版能力协商、占用时禁止强切、安装和回退。</td>
+</tr>
+<tr>
+<td>开发模式专项</td>
+<td>200 项内含 6 项新增检查。覆盖本地开关和无交互、文本及二进制、只收和换代、pySerial 回环、驱动写前关闭开关、别名唯一性和改号。原审批模式的批次、撤销和风险测试继续通过。</td>
+</tr>
+<tr>
+<td>安装包追加检查</td>
+<td>使用独立安装的 0.1.0.dev6，禁止真实枚举和打开系统串口。注入 pySerial 内存回环，按端口名重复打开、交换本轮唯一文本和释放 100 轮。100 个不同 epoch，零残留任务、未生成批准文件。此项未计入 212 项。</td>
+</tr>
+<tr>
+<td>本机启用</td>
+<td>Codex 当前对话、新的临时会话及 Python 查询同一后台。发现 19 项工具，<code>serial_info</code> 返回 <code>0.1.0.dev6</code>、<code>pyserial</code>、<code>development_mode=true</code>、<code>development_io</code>。固定启动器和 Codex 配置文件摘要未变。</td>
+</tr>
+<tr>
+<td>边界</td>
+<td>未读项目本地配置、未发送实板指令，未将旧版的 9 条受阻用例改判为通过。本轮未重测单元覆盖率。下面的版本、用例状态与覆盖数据均为 dev5 历史基线。</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="010dev5--用例集与报告-v04--2026-12-21" class="level2">
+<h2>0.1.0.dev5 · 用例集与报告 v0.4 · 2026-12-21</h2>
+<p>v0.2 基线已评审，10 条增补待评审。</p>
 <p><a href="../../docs/PRD.html">需求基线</a> · <a href="../../docs/DESIGN.html">技术设计</a> · <a href="#2-各模块进度">模块入口</a> · <a href="#验收矩阵">验收矩阵</a> · <a href="#四层清单">四层清单</a> · <a href="#工具索引">工具索引</a></p>
 <blockquote>
 <p><strong>授权方案 C</strong>　只收自动开关，已批准的测试批次可重复收发。用例共 79 条、272 个步骤或数据行。见<a href="../../docs/USER-GUIDE.html">操作手册</a>、<a href="#主机开发自测">本轮自测</a>和<a href="#dev5-单元覆盖">覆盖分析</a>。</p>
 </blockquote>
 <p><strong>v0.2 评审记录</strong>　A-13、A-04、A-07、A-11 四项行为规则均已确认。保留 69 条原编号，共 246 个步骤或数据行。23 条实质修订为 v0.2，46 条沿用 v0.1。2026-12-19 用户整体评审通过原 69 条用例及覆盖分析，实测后另行冻结候选参数。用户另授权先开发和自测无实板部分。</p>
 <p><a href="../../docs/PRD.html#需求与验收">PRD 1.0</a> 与 <a href="../../docs/DESIGN.html#决策记录">技术设计 1.0</a> 已通过用户评审，原稿保留当时状态。下表采纳后续四次确认。沿用 dev-workflow v0.3.10（38bfcc3）的 test-case-design 0.1.10 与三份模板。<a href="history/serial-mcp-tests-v0.1.zip">v0.1 原稿归档</a> 保存修订前的 7 组文件。需对照旧链接时，可解压至与 Reports 同级的独立目录。</p>
+</section>
 <section id="1-优先处理事项" class="level2">
 <h2>1. 优先处理事项</h2>
 <p><strong>本次复核重点</strong>　<a href="../../docs/PRD.html">需求 1.2</a> · <a href="../../docs/DESIGN.html">设计 1.2</a> · <a href="#主机开发自测">206 项检查</a> · <a href="#需要协助的事项">9 条受阻</a> · <a href="#当前分册状态">分册状态</a> · <a href="#dev5-单元覆盖">单元覆盖</a>。</p>
@@ -274,7 +314,7 @@ a{color:inherit}
 <h2>2. 各模块进度</h2>
 <section id="主机开发自测" class="level3">
 <h3>主机开发自测</h3>
-<p><strong>最新轮次 DEV-20261221-01 · 0.1.0.dev5 · 2026-12-21</strong>　按 dev-workflow v0.3.12 的 design-to-code 执行。产品及测试提交 991099a。dev4 用驱动替身和 READ 样本复现无批准时 approval_required、一次批准后首轮成功、次轮 port_confirmation_spent。dev5 同一输入在默认只收下自动打开，指定项目和批次后两轮均成功。新批次参数为本次方案新增。未操作物理口、固件或现场凭据，未执行独立验证。</p>
+<p><strong>历史轮次 DEV-20261221-01 · 0.1.0.dev5 · 2026-12-21</strong>　按 dev-workflow v0.3.12 的 design-to-code 执行。产品及测试提交 991099a。dev4 用驱动替身和 READ 样本复现无批准时 approval_required、一次批准后首轮成功、次轮 port_confirmation_spent。dev5 同一输入在默认只收下自动打开，指定项目和批次后两轮均成功。新批次参数为本次方案新增。未操作物理口、固件或现场凭据，未执行独立验证。</p>
 <p><strong>连续 100 轮</strong>　同一端口、同一合成批准下，已安装 stdio 与 Python 交替控制，各执行 50 轮。每轮重新开口、核实起点、交换数据并释放。文本和二进制各 50 轮，实际字节与样本逐轮一致。共 100 个任务和 100 个不同轮次，最后任务清空。pySerial 句柄为内存回环，结果不代表实际端点或长期负载。</p>
 <p><strong>异常路径</strong>　L3/L4 逐项确认使用交互终端替身，拒绝确认不签发。消费后重开仍然拒绝。断线、短写、在途崩溃、标记损坏和硬截止均阻止重用。初测把未授权观察的错误码预期为 reader_denied。按现有可见性规则应隐藏任务，修正测试预期为 unknown_task 后复跑，保持禁止观察的判据。</p>
 <p><strong>计数口径</strong>　评审基线 69 条中开发适用 68 条，51 通过、9 受阻、8 未执行。增补 10 条待评审，其中 9 条主机开发观察符合，1 条实板未执行。表中通过合计含这 9 条，不形成新增用例评审或整体验收结论。</p>
@@ -2506,4 +2546,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow b0a97b2cb6cfacd0b37715f0d56abd5357f756a36cac83087f2b78513759e209 -->
+<!-- dev-workflow a3a93c893bb42611147cebe44057280e80a50ae224261422c0ccadc3de22529a -->

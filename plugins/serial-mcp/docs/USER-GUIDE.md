@@ -1,10 +1,10 @@
 # Serial MCP 中文使用手册
 
-**Windows · 0.1.0.dev5 · 开发版**
+**Windows · 0.1.0.dev6 · 开发版**
 
 [使用手册](USER-GUIDE.html) · [AI 调用](AI-GUIDE.html) · [Skill 调用](SKILL-GUIDE.html) · [Python 调用](PYTHON-GUIDE.html) · [工具总览](../README.html) · [测试记录](../Tests/Reports/00-overview.html)
 
-> **已知端口时，从端口名开始。** 只收可直接申请，自动发送按项目和测试批次一次审批。无须找到 USB 序列号，也无须先绑定。下文的 COM5、波特率和指令均为示例，请按实际设备替换。首次操作前先看第 2 节。
+> **已知端口时，从端口名开始。** 开发模式直接收发，审批模式下发送需预先批准。无须找到 USB 序列号，也无须先绑定。下文的 COM5、波特率和指令均为示例，请按实际设备替换。首次操作前先看第 2 节。
 
 ## 1. 安装和检查
 
@@ -19,25 +19,40 @@ $manage = Join-Path $homeDir 'bin\manage.py'
 
 下文命令共用上述 PowerShell 变量。未安装 Python 启动器时将 `$python` 设为 Python 3.13 的绝对路径。自定义安装目录时替换 `$homeDir`。Codex 启动固定入口，Python 使用相同产品版本和数据根。先用 `serial_info` 核对 `ok`、`product`、`backend=pyserial`、`physical=true`、`direct_com`、`passive_com`、`batch_actions` 及 `log_root`。该查询不开口，不证明已接设备。发现旧后台时，先按所有者结束任务及监听，等待退出后切换。
 
+### 开发机使用免审批模式
+
+这是 Serial MCP 当前 Windows 用户和数据目录下的持久设置。所有使用同一个后台的项目、聊天、Skill 和 Python 客户端共用。不依赖任何项目的配置文件或设备型号。全新安装默认保留审批。只在可信的本机开发环境执行以下命令，第一行开启开发模式，第二行查询状态。
+
+```powershell
+& $python -I $manage admin development on
+& $python -I $manage admin development status
+```
+
+- `serial_info` 应显示 `development_mode=true`，能力列表含 `development_io`。旧后台缺少此字段时，不推断开关状态。仅查看状态不会打开串口。
+- `serial_acquire(device="COM5", baud=115200)` 直接收发，按实际情况替换端口和参数。检查 `ready` 和 `authorization_mode=development` 后使用 `serial_send`、`serial_wait` 或 `serial_exchange`，最后 `serial_release`。需要只收时明确指定 `read_only=true`。稳定绑定仍需核实唯一身份。
+- 不需要输入 COM 号确认、动作清单或 15 分钟审批续期。每个任务仍有控制租约和最长持有时间，结束后可重新申请。调用方不应再启动审批窗口。兼容命令 `admin approve` 和 `admin port` 只提示已跳过，不读清单、不创建授权。
+- **通用字节流没有风险分级拦截。** 调用方应限制危险动作，核实设备和恢复条件。普通报文与回显可能进入采集，禁止向 AI 或普通 MCP 调用传入真实口令。开发任务不能借用已审批的登录凭据、观察或接管策略。
+- 恢复审批用 `& $python -I $manage admin development off`。切换前请先释放任务。恢复后旧开发任务失效，原有审批记录保留并按其本来的条件和期限检查。开关不改变 Codex、Windows、其他 MCP 或日志清理权限。
+
 ## 2. 选对目标
 
 | 现场需要 | 选用入口 | 注意 |
 | --- | --- | --- |
 | 知道 COM 号，包括无 USB 属性的主板串口 | 直接申请 `COM5`、`COM120` 等 | Windows 提供且驱动能按参数打开即可。仅代表当前端口，不能判断设备是否已换 |
 | 不知道 COM 号 | 看设备管理器，或请求 `serial_list` | 查询不发送探测帧。`direct`、`stable` 是候选条件。占用未知时不应试开全部端口 |
-| 接口可能改号，或需要受保护登录 | 可选稳定别名 | 需要可核实的唯一身份与本机审批。身份不足时停止该流程 |
+| 接口可能改号，或需要受保护登录 | 可选稳定别名 | 需要可核实的唯一身份。受保护登录要求审批模式。身份不足时停止该流程 |
 
 USB 虚拟串口（VCP）是驱动映射到 Windows 的 COM 口，例如开发板的 USB 串口桥。通过它可与实体设备收发。工具不要求 ST-LINK、特定芯片或 Shell。串口协议、线序、逻辑电平、复位条件和允许的操作由现场决定。关闭占用该端口的终端须先与使用者协调。只收也会打开驱动，DTR/RTS 初始瞬态可能影响设备。
 
 ## 3. 第一次只收
 
-1. 现场核实端口和接线后，由 AI 或 Python 调用 `serial_acquire(device="COM5", baud=115200)`。无需运行 admin port。允许反复申请和释放。无流控，DTR/RTS 关闭，控制线瞬态仍需现场评估。
+1. 现场核实端口和接线后，由 AI 或 Python 调用 `serial_acquire(device="COM5", baud=115200, read_only=true)`。无需运行 admin port。允许反复申请和释放。无流控，DTR/RTS 关闭，控制线瞬态仍需现场评估。
 2. 确认 ready、connection_mode 为 direct、authorization_mode 为 passive。使用 `serial_mark`、`serial_wait` 或 `serial_read`。设备不主动输出时，等待超时不能证明端口故障。即便同一 COM 有获批动作，此模式也不能通过 send、exchange 或凭据代发写入。
 3. 留证可用 `serial_capture`，记下 directory。结束前停止自己的独立监听并释放任务。释放后若 retained 为真，先核查未结束的监听或操作。
 
 ## 4. 精确批准收发
 
-需要发送、主动 DTR/RTS 或流控时，使用本机 UTF-8 JSON，示例保存在仓库之外。请以设备手册核对每个字节和风险级别。这里的 READ 和十六进制帧仅作格式演示，不能假定对任何设备都安全。
+**本节仅适用于审批模式**（`development_mode=false`）。需要发送、主动 DTR/RTS 或流控时，使用本机 UTF-8 JSON，示例保存在仓库之外。请以设备手册核对每个字节和风险级别。这里的 READ 和十六进制帧仅作格式演示，不能假定对任何设备都安全。
 
 ```json
 {
@@ -81,6 +96,8 @@ USB 虚拟串口（VCP）是驱动映射到 Windows 的 COM 口，例如开发�
 
 ## 5. 可选稳定模式
 
+开发模式允许对唯一接口直接 `serial_bind` 并按别名申请，返回 `connection_mode=stable` 和 `authorization_mode=development`。下文的本机授权与凭据代发限审批模式。
+
 依次执行 `serial_list`、[核对身份并在本机批准别名](../README.html#可选稳定身份与本机授权)、`serial_bind(alias="bench", device="COM5")`、`serial_acquire(device="bench")`。看到 `connection_mode=stable` 后才按对应清单操作。不要把列表里的状态字段复制进 identity。别名避免 COM 加数字。直连和稳定别名指向同一端口时共用独占，权限不共用。
 
 拔插后旧任务结束。稳定别名仅在显式重新申请时查找唯一接口，找不到或冲突则停止。两种模式都要复核新轮次、可能缺失的数据和上一次发送的副作用。应用复位但 COM 仍在线时，项目还须单独识别新启动和目标构建。受保护登录只用于经确认的稳定身份和可信工位。
@@ -96,7 +113,7 @@ USB 虚拟串口（VCP）是驱动映射到 Windows 的 COM 口，例如开发�
 | batch_interrupted、confirmation_spent | 批次中断或高风险动作已用。停下确认上轮结果，不能通过重开重试 |
 | settings_denied | 删除错误覆盖参数，或核实设备后重新审批 |
 | busy、port_busy、open_timeout | 查任务与独立监听，核对其他程序占用及系统错误。等待在途句柄关闭，不抢占 |
-| identity_missing、binding_required | 稳定模式补齐身份或绑定。已明确普通端口且无登录需求时，可直接只收，发送单独审批批次 |
+| identity_missing、binding_required | 稳定模式补齐身份或绑定。已明确普通端口且无登录需求时，可按 COM 号直连，审批模式下发送需单独批准 |
 | 超时、短写、断线 | 保留已写长度、证据范围和不确定结果。核实后另开新轮，禁止自动重发 |
 
 [工具与返回值](../README.html#19-项接口) · [本版验收边界](../Tests/Reports/00-overview.html) · [返回页首](#top)

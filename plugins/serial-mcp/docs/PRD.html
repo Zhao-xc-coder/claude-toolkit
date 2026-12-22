@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="333891f9de787f492b423b1d2d2fbde0100aea137c91920a0ab9f950bd392456">
+<meta name="source-sha256" content="ba6defc10860df0603b5d08cf1e2cb9681107e33b2a5449e76c575577dcb5125">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 产品需求文档 · 评审稿</title>
 <style>
@@ -105,11 +105,15 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-产品需求文档" class="level1">
 <h1>Serial MCP 产品需求文档</h1>
-<p><strong>PRD 1.2 · 0.1.0.dev5 · 2026-12-21 · 1.0 已评审，授权增补待复核</strong></p>
+<p><strong>PRD 1.3 · 0.1.0.dev6 · 2026-12-22 · 1.0 已评审，授权增补待复核</strong></p>
 <p><a href="DESIGN.html">技术设计总览</a> · <a href="#需求与验收">需求与验收</a> · <a href="#实板场景">实板场景</a> · <a href="#待确认事项">待确认事项</a> · <a href="#待实测事项">待实测事项</a></p>
 <blockquote>
-<p><strong>首版目标</strong>　用户只需指定可用的 Windows COM 号和通信参数，直接接收，经本机批准后可在一个测试批次内重复收发，无 USB 身份、板型或项目协议前提。同一台 Windows 电脑上，研发人员能让 Codex 或 Python 可靠地使用同一组串口。每条测试结论都能追溯到本轮设备、固件、操作和证据。首个必须跑通的实板场景是 LCM 下载后的 Shell 验证。</p>
+<p><strong>首版目标</strong>　用户只需指定可用的 Windows COM 号和通信参数，在本机开发模式直接反复收发，审批模式按已批准批次发送，无 USB 身份、板型或项目协议前提。同一台 Windows 电脑上，研发人员能让 Codex 或 Python 可靠地使用同一组串口。每条测试结论都能追溯到本轮设备、固件、操作和证据。首个必须跑通的实板场景是 LCM 下载后的 Shell 验证。</p>
 </blockquote>
+<section id="开发模式增补r-03r-08r-09" class="level3">
+<h3>开发模式增补（R-03、R-08、R-09）</h3>
+<p>开发机可由本机操作者为当前用户和 Serial MCP 数据目录一次性关闭串口收发审批。该设置跨项目、跨聊天和进程重启保留。无需项目文件、批次、预先列举命令、首次输入端口名或续期。调用方可显式限制为只收，设备输出始终仅作数据。不得将收发免审批扩展到其他任务控制权、凭据访问、日志清理或其他工具。</p>
+<p>验收要求为直接传入 COM 号可重复打开、文本与二进制收发、释放，明确只收时禁写，未启用开发模式的独立目录及原审批流程不受影响。恢复审批使原开发任务失效。高风险字节在此模式下无法由通用串口层判定和拦截，现场操作须由上层核实。下文动作批准、级别和到期规则适用于审批模式。原评审结论不扩展到本增补。</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -140,6 +144,7 @@ a{color:inherit}
 </tr>
 </tbody>
 </table></div>
+</section>
 <section id="使用者与边界" class="level2">
 <h2>使用者与边界</h2>
 <p>研发人员可以直接查看端口、观察日志或发起授权交互。正式测试由运行器管理连续步骤，用户只需完成工具无法代劳的操作。同一串口同时只允许一个任务发送。</p>
@@ -862,4 +867,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 4830178c28218936015c699fbbcfc3500adf788b68108edb541ffc529fa0e77d -->
+<!-- dev-workflow c6ffe5d8b1bd92a9da76e2ebd3404e6a8823f6ee3b7e617f2ebf724abcf4fce3 -->
