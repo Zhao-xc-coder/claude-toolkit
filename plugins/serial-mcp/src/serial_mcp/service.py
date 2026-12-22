@@ -323,6 +323,8 @@ class Service:
             "authorization_mode": (
                 "passive"
                 if t.approval.get("passive")
+                else "development"
+                if "development" in t.approval
                 else "batch"
                 if "batch" in t.approval
                 else "stable"
@@ -392,6 +394,7 @@ class Service:
         ensure(self.enabled, "upgrade_pending")
         name = a["device"]
         port = port_name(name) if self.physical else None
+        ensure(port or not a.get("read_only"), "read_only_scope")
         if port:
             # 由 Windows 打开结果决定该端口是否存在及可用，不能借同名绑定发送。
             d = Device(port, None, None, "", None)
@@ -407,15 +410,13 @@ class Service:
         ensure(0 < duration <= 3600000, "duration")
         now = self.clock()
         if self.physical:
-            if port:
-                profile = self.access.for_port(port, a, settings)
-            else:
-                profile = self.access.read(name)
+            profile = self.access.for_device(name, a, settings)
+            if not port and "development" not in profile:
                 ensure(resolve(check_profile(profile), self.devices) == d, "approval_scope")
             expected = settings_for(profile.get("settings", {}))
             ensure(all(k not in a or a[k] == v for k, v in expected.items()), "settings_denied")
             settings = expected
-            if not profile.get("passive"):
+            if "expires" in profile:
                 duration = min(duration, int((profile["expires"] - time.time()) * 1000))
             ensure(duration > 0, "approval_expired")
         grant = Grant(actor, 1)
@@ -450,7 +451,7 @@ class Service:
             else:
                 t.driver.open(d, settings)
             ensure(t.driver.ready() and not t.draining, "not_ready")
-            if port and not profile.get("passive"):
+            if port and "batch" in profile:
                 self.access.direct(profile, commit=True)
         except BaseException:
             # 已启动接收时也可能发现身份变化。清空本次登记，禁止用旧快照写入。
@@ -592,7 +593,12 @@ class Service:
     async def _dispatch(self, actor, name, a):
         """@brief 首先处理无需端口的动作，随后按任务角色收窄权限。"""
         if name == "info":
-            return info(self.instance, a.get("require", []), physical=self.physical) | {
+            return info(
+                self.instance,
+                a.get("require", []),
+                physical=self.physical,
+                development=self.physical and bool(self.access.development_id()),
+            ) | {
                 "log_root": str(self.store.root),
                 "cleanup_tool": "serial_storage_cleanup",
             }
@@ -655,8 +661,12 @@ class Service:
             target = next((d for d in self.devices if d.name == a["device"]), None)
             ensure(target, "device_absent")
             if self.physical:
-                record = self.access.read(key)
-                ensure(resolve(check_profile(record), self.devices) == target, "approval_scope")
+                if self.access.development_id():
+                    # 免审批并不允许将缺失、冲突或重复的身份当作稳定别名。
+                    resolve(target, self.devices)
+                else:
+                    record = self.access.read(key)
+                    ensure(resolve(check_profile(record), self.devices) == target, "approval_scope")
                 ensure(self._available(target), "busy")
             old = self.bindings.get(key)
             ensure(not old or self._available(old), "busy")

@@ -136,7 +136,7 @@ def discover(manager, base, simulated=False, peer=None):
                 if peer:
                     assert meta["instance"] == peer[1]
                     assert tool(32, "info", require=["binary"])["ok"]
-                    check = tool(33, "info", require=["authorization_mode"])
+                    check = tool(33, "info", require=["development_mode"])
                     assert check["ok"] == peer[2]
                     if not peer[2]:
                         assert check["code"] == "missing_capability"

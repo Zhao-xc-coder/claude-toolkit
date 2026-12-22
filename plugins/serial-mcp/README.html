@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="abedfcf47af6a053140eb2a0321f88e2f10566e48f9695f404ea94bf3ea69f63">
+<meta name="source-sha256" content="765945683d6de2921353b8447d5eaa46c3f488d113ff339290ef8d32e32c217f">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP · Windows 通用串口 · 评审稿</title>
 <style>
@@ -93,6 +93,7 @@ a{color:inherit}
 <div class="layout">
 <nav aria-label="评审目录">
 <strong>评审目录</strong>
+<a href="#开发机关闭串口审批">开发机关闭串口审批</a>
 <a href="#先检查当前真正使用的版本">先检查当前真正使用的版本</a>
 <a href="#构建与安装">构建与安装</a>
 <a href="#从发现到释放">从发现到释放</a>
@@ -103,10 +104,24 @@ a{color:inherit}
 <main>
 <section id="serial-mcp--windows-通用串口" class="level1">
 <h1>Serial MCP · Windows 通用串口</h1>
-<p><strong>0.1.0.dev5 开发版</strong>　指定任意可用的 Windows COM 口即可申请直连。例如 <code>serial_acquire(device="COM5")</code> 或 <code>device="COM120"</code>。默认打开、接收、释放无需串口工具的交互审批。无需预先枚举、绑定或提供 USB 标识。发送按项目、批次和完整动作授权。pySerial 3.5 独占打开 Windows 串口。主板串口、USB 转串口、设备 VCP 均可按 COM 号使用，具体参数和可用性由驱动决定。ST-LINK 仅为一种设备示例。模拟设备和 <code>loop://</code> 仅用于开发自测。</p>
+<p><strong>0.1.0.dev6 开发版</strong>　指定任意可用的 Windows COM 口即可申请直连。例如 <code>serial_acquire(device="COM5")</code> 或 <code>device="COM120"</code>。默认打开、接收、释放无需串口工具的交互审批。无需预先枚举、绑定或提供 USB 标识。本机开发模式下直接收发，审批模式下发送需批准。pySerial 3.5 独占打开 Windows 串口。主板串口、USB 转串口、设备 VCP 均可按 COM 号使用，具体参数和可用性由驱动决定。ST-LINK 仅为一种设备示例。模拟设备和 <code>loop://</code> 仅用于开发自测。</p>
 <p><a href="docs/USER-GUIDE.html">中文手册</a> · <a href="docs/AI-GUIDE.html">AI 调用指南</a> · <a href="docs/SKILL-GUIDE.html">Skill 调用指南</a> · <a href="docs/PYTHON-GUIDE.html">Python 调用指南</a></p>
 <p><a href="docs/PRD.html">需求</a> · <a href="docs/DESIGN.html">技术设计</a> · <a href="Tests/Reports/00-overview.html">用例 v0.4 与开发自测</a> · <a href="Tests/Reports/00-overview.md">开发记录 Markdown</a></p>
 <p>本轮执行主机开发自测，范围和未闭环项见最新报告。物理串口、接线、实板收发、Windows 真实凭据和长期负载尚待验证。不得从驱动存在、命令回执或主机回环推断实板通过。</p>
+<section id="开发机关闭串口审批" class="level2">
+<h2>开发机关闭串口审批</h2>
+<p>只在可信开发机上启用一次。开关保存在当前用户的 Serial MCP 数据目录，跨项目和重启有效。默认目录为 <code>%LOCALAPPDATA%\serial-mcp\local</code>，可由 <code>SERIAL_MCP_HOME</code> 隔离。全新安装缺省使用审批模式。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">$manage</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$env</span><span class="op">:</span><span class="va">LOCALAPPDATA</span> <span class="st">&#39;serial-mcp\bin\manage.py&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>py <span class="op">-</span><span class="dv">3.13</span> <span class="op">-</span>I <span class="va">$manage</span> admin development on</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>py <span class="op">-</span><span class="dv">3.13</span> <span class="op">-</span>I <span class="va">$manage</span> admin development status</span></code></pre></div>
+<ol type="1">
+<li>先查 <code>serial_info</code>，核实 <code>development_mode=true</code> 和 <code>development_io</code>。不运行 approve，不需要项目配置、批次、动作清单或重复输入端口名。</li>
+<li>用 <code>serial_acquire(device="COM5", baud=115200)</code> 打开实际指定的端口，检查 <code>ready</code> 和 <code>authorization_mode=development</code>。只想监听时加 <code>read_only=true</code>，应得到 <code>passive</code>。</li>
+<li>通过 <code>serial_send</code> 或 <code>serial_exchange</code> 发送文本、十六进制或 Base64，结束后 <code>serial_release</code>。新任务可反复打开。端口独占、控制租约、单轮时限和断线保护仍有效。</li>
+</ol>
+<p><strong>开发模式允许同一用户和数据目录下的调用者直接发送任意协议字节。</strong> 不再按动作风险分级拦截。调用方负责核实接线、危险指令与恢复条件。普通报文和回显可能进入日志，禁止把明文口令交给 AI 或普通 MCP 参数。切换只影响串口收发及绑定，不放开凭据库、跨任务访问、日志删除或系统权限。</p>
+<p>恢复审批执行 <code>py -3.13 -I $manage admin development off</code>。旧开发任务失效，之前的只收任务也不会因打开开关变成可写。切换前先释放任务。旧版客户端若只接受 passive 或 batch，需按实际返回的 development 判断收发模式。完整步骤见<a href="docs/USER-GUIDE.html">手册</a>。</p>
+</section>
 <section id="先检查当前真正使用的版本" class="level2">
 <h2>先检查当前真正使用的版本</h2>
 <ol type="1">
@@ -118,27 +133,27 @@ a{color:inherit}
 <section id="构建与安装" class="level2">
 <h2>构建与安装</h2>
 <p>在主仓库 <code>plugins/serial-mcp</code> 内使用 Windows、Python 3.13 和 uv。下列命令创建开发环境和本地发行材料。只安装已核对来源及校验值的候选包。<code>package.json</code> 中的摘要用来检查文件一致性，发行方身份需另行核实。</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>uv sync <span class="op">--</span>locked <span class="op">--</span>python <span class="dv">3.13</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">$python</span> <span class="op">=</span> <span class="st">&quot;.\.venv\Scripts\python.exe&quot;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">$manifest</span> <span class="op">=</span> <span class="st">&quot;dist\0.1.0.dev5\package.json&quot;</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">$source</span> <span class="op">=</span> git log <span class="op">-</span><span class="dv">1</span> <span class="op">--</span>format<span class="op">=%</span><span class="fu">H</span> <span class="op">--</span> README<span class="op">.</span><span class="fu">md</span> pyproject<span class="op">.</span><span class="fu">toml</span> uv<span class="op">.</span><span class="fu">lock</span> src tools</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(-not</span> <span class="va">$source</span> <span class="op">-or</span> <span class="op">(</span>git status <span class="op">--</span>porcelain <span class="op">--</span> README<span class="op">.</span><span class="fu">md</span> pyproject<span class="op">.</span><span class="fu">toml</span> uv<span class="op">.</span><span class="fu">lock</span> src tools<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="st">&quot;请先核实打包输入与源码版本&quot;</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(-not</span> <span class="op">(</span><span class="fu">Test-Path</span> <span class="op">-</span>LiteralPath <span class="va">$manifest</span><span class="op">))</span> <span class="op">{</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> <span class="va">$python</span> tools\package<span class="op">.</span><span class="fu">py</span> dist\<span class="dv">0.1</span><span class="op">.</span><span class="dv">0.</span><span class="dt">dev5</span> <span class="va">$source</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&quot;构建失败&quot;</span> <span class="op">}</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">((</span><span class="fu">Get-Content</span> <span class="op">-</span>LiteralPath <span class="va">$manifest</span> <span class="op">-</span>Raw <span class="op">-</span>Encoding UTF8 <span class="op">|</span> <span class="fu">ConvertFrom-Json</span><span class="op">).</span><span class="fu">source</span> <span class="op">-ne</span> <span class="va">$source</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="st">&quot;同版材料来源不符，请先核对旧包，不要覆盖&quot;</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> tools\manage<span class="op">.</span><span class="fu">py</span> plan <span class="va">$manifest</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&quot;计划检查失败&quot;</span> <span class="op">}</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> tools\manage<span class="op">.</span><span class="fu">py</span> install <span class="va">$manifest</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&quot;安装失败&quot;</span> <span class="op">}</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> tools\manage<span class="op">.</span><span class="fu">py</span> activate <span class="dv">0.1</span><span class="op">.</span><span class="dv">0.</span><span class="dt">dev5</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&quot;启用失败&quot;</span> <span class="op">}</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> tools\manage<span class="op">.</span><span class="fu">py</span> show</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>uv sync <span class="op">--</span>locked <span class="op">--</span>python <span class="dv">3.13</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">$python</span> <span class="op">=</span> <span class="st">&quot;.\.venv\Scripts\python.exe&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="va">$manifest</span> <span class="op">=</span> <span class="st">&quot;dist\0.1.0.dev6\package.json&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="va">$source</span> <span class="op">=</span> git log <span class="op">-</span><span class="dv">1</span> <span class="op">--</span>format<span class="op">=%</span><span class="fu">H</span> <span class="op">--</span> README<span class="op">.</span><span class="fu">md</span> pyproject<span class="op">.</span><span class="fu">toml</span> uv<span class="op">.</span><span class="fu">lock</span> src tools</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(-not</span> <span class="va">$source</span> <span class="op">-or</span> <span class="op">(</span>git status <span class="op">--</span>porcelain <span class="op">--</span> README<span class="op">.</span><span class="fu">md</span> pyproject<span class="op">.</span><span class="fu">toml</span> uv<span class="op">.</span><span class="fu">lock</span> src tools<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="st">&quot;请先核实打包输入与源码版本&quot;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(-not</span> <span class="op">(</span><span class="fu">Test-Path</span> <span class="op">-</span>LiteralPath <span class="va">$manifest</span><span class="op">))</span> <span class="op">{</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> <span class="va">$python</span> tools\package<span class="op">.</span><span class="fu">py</span> dist\<span class="dv">0.1</span><span class="op">.</span><span class="dv">0.</span><span class="dt">dev6</span> <span class="va">$source</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&quot;构建失败&quot;</span> <span class="op">}</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">((</span><span class="fu">Get-Content</span> <span class="op">-</span>LiteralPath <span class="va">$manifest</span> <span class="op">-</span>Raw <span class="op">-</span>Encoding UTF8 <span class="op">|</span> <span class="fu">ConvertFrom-Json</span><span class="op">).</span><span class="fu">source</span> <span class="op">-ne</span> <span class="va">$source</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="st">&quot;同版材料来源不符，请先核对旧包，不要覆盖&quot;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> tools\manage<span class="op">.</span><span class="fu">py</span> plan <span class="va">$manifest</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&quot;计划检查失败&quot;</span> <span class="op">}</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> tools\manage<span class="op">.</span><span class="fu">py</span> install <span class="va">$manifest</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&quot;安装失败&quot;</span> <span class="op">}</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> tools\manage<span class="op">.</span><span class="fu">py</span> activate <span class="dv">0.1</span><span class="op">.</span><span class="dv">0.</span><span class="dt">dev6</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&quot;启用失败&quot;</span> <span class="op">}</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> tools\manage<span class="op">.</span><span class="fu">py</span> show</span></code></pre></div>
 <ul>
 <li>在干净的 Git 工作副本中，打包来源取最后一次影响产品、管理脚本、依赖或包内 README 的提交。离线评审资料和测试记录可在之后单独提交。已有同源开发包时先核对清单、文件和已知可信的校验值，再决定是否安装。</li>
 <li>默认安装目录为 <code>%LOCALAPPDATA%\serial-mcp</code>。候选使用 <code>versions\&lt;版本&gt;</code>，固定启动器为 <code>bin\manage.py</code>。<code>--home</code> 可用于隔离验证。安装只准备候选，启用时检查程序、组件版本、索引格式和后台占用。后台仍运行时先释放并等待空闲退出，再切换。相同清单可重复核验，禁止覆盖同版本不同内容。失败的未完成候选需核实路径并移出版本目录再重试。</li>
@@ -147,11 +162,12 @@ a{color:inherit}
 </ul>
 <section id="与旧安装配合" class="level3">
 <h3>与旧安装配合</h3>
-<p>dev5 对应候选目标 <code>serial-mcp-v0.1.0</code>，尚未发布。固定启动器、入口、Python 客户端和后台按同批清单核验。dev-workflow v0.3.12 及项目适配层独立维护。dev4 和 dev5 的工具 API 为 1，内部协议为 2，配置和证据格式均为 1。dev5 新增 <code>passive_com</code>、<code>batch_actions</code> 与 <code>authorization_mode</code>。旧版直连批准不扩大权限，升级后要发送请重新审批批次。稳定别名仍按原规则。原来使用 COM 加数字作为别名的项目必须先更名、审批和绑定。切换和回退均应先停止任务并复查本地授权。使用新功能前查询 <code>archive_backfill</code> 和 <code>wait_continuation</code>，缺能力时暂停对应步骤。不同提交不得沿用同一交付号。核对副本时将可信提交、依赖锁原文和目标版本交给 <code>serial_mcp.release.check_delivery</code>，勿从待验清单反取可信输入。</p>
+<p>dev6 对应候选目标 <code>serial-mcp-v0.1.0</code>。dev5 和 dev6 的工具 API 为 1，内部协议为 2，配置和证据格式均为 1。dev6 新增本机开发开关与显式只收参数。缺少 <code>development_mode</code> 字段的旧后台不能使用新模式。升级、回退前先停止任务，确认活动后台版本。回退前建议关闭开发开关，避免将来再升级时复用。原有批准文件不迁移、不删除。应独立核实提交、依赖锁和版本，再用 <code>serial_mcp.release.check_delivery</code> 验证。</p>
 </section>
 </section>
 <section id="从发现到释放" class="level2">
 <h2>从发现到释放</h2>
+<p>以下审批清单、受保护登录及分级确认适用于 <code>development_mode=false</code>。</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -182,25 +198,25 @@ a{color:inherit}
 <section id="可选稳定身份与本机授权" class="level3">
 <h3>可选稳定身份与本机授权</h3>
 <p>审批仅在操作员交互控制台进行。使用安装目录 <code>bin\manage.py admin approve &lt;本地配置文件&gt; --seconds 900</code>，或开发环境中的 <code>serial-mcp-admin approve &lt;本地配置文件&gt; --seconds 900</code>。复核后输入别名确认。不要将本机授权文件放进 Git。下例为虚构身份，实际使用须从 <code>serial_list</code> 逐项核实和替换，不能直接照发。</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;alias&quot;</span><span class="fu">:</span> <span class="st">&quot;bench&quot;</span><span class="fu">,</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;project&quot;</span><span class="fu">:</span> <span class="st">&quot;example&quot;</span><span class="fu">,</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;stage&quot;</span><span class="fu">:</span> <span class="st">&quot;dev&quot;</span><span class="fu">,</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;role&quot;</span><span class="fu">:</span> <span class="st">&quot;reader&quot;</span><span class="fu">,</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;identity&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;COM915&quot;</span><span class="fu">,</span> <span class="dt">&quot;vid&quot;</span><span class="fu">:</span> <span class="dv">65535</span><span class="fu">,</span> <span class="dt">&quot;pid&quot;</span><span class="fu">:</span> <span class="dv">65535</span><span class="fu">,</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;serial&quot;</span><span class="fu">:</span> <span class="st">&quot;EXAMPLE&quot;</span><span class="fu">,</span> <span class="dt">&quot;interface&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;container&quot;</span><span class="fu">:</span> <span class="st">&quot;example&quot;</span><span class="fu">,</span> <span class="dt">&quot;instance&quot;</span><span class="fu">:</span> <span class="st">&quot;example&quot;</span><span class="fu">,</span> <span class="dt">&quot;location&quot;</span><span class="fu">:</span> <span class="st">&quot;example&quot;</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;settings&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;baud&quot;</span><span class="fu">:</span> <span class="dv">115200</span><span class="fu">,</span> <span class="dt">&quot;data_bits&quot;</span><span class="fu">:</span> <span class="dv">8</span><span class="fu">,</span> <span class="dt">&quot;parity&quot;</span><span class="fu">:</span> <span class="st">&quot;N&quot;</span><span class="fu">,</span> <span class="dt">&quot;stop_bits&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;flow&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;dtr&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;rts&quot;</span><span class="fu">:</span> <span class="kw">false</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;observe&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;resume&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;actions&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;version&quot;</span><span class="fu">,</span> <span class="dt">&quot;ending&quot;</span><span class="fu">:</span> <span class="st">&quot;</span><span class="ch">\r\n</span><span class="st">&quot;</span><span class="fu">,</span> <span class="dt">&quot;risk&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">}</span><span class="ot">]</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;alias&quot;</span><span class="fu">:</span> <span class="st">&quot;bench&quot;</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;project&quot;</span><span class="fu">:</span> <span class="st">&quot;example&quot;</span><span class="fu">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;stage&quot;</span><span class="fu">:</span> <span class="st">&quot;dev&quot;</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;role&quot;</span><span class="fu">:</span> <span class="st">&quot;reader&quot;</span><span class="fu">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;identity&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;COM915&quot;</span><span class="fu">,</span> <span class="dt">&quot;vid&quot;</span><span class="fu">:</span> <span class="dv">65535</span><span class="fu">,</span> <span class="dt">&quot;pid&quot;</span><span class="fu">:</span> <span class="dv">65535</span><span class="fu">,</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;serial&quot;</span><span class="fu">:</span> <span class="st">&quot;EXAMPLE&quot;</span><span class="fu">,</span> <span class="dt">&quot;interface&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;container&quot;</span><span class="fu">:</span> <span class="st">&quot;example&quot;</span><span class="fu">,</span> <span class="dt">&quot;instance&quot;</span><span class="fu">:</span> <span class="st">&quot;example&quot;</span><span class="fu">,</span> <span class="dt">&quot;location&quot;</span><span class="fu">:</span> <span class="st">&quot;example&quot;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;settings&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;baud&quot;</span><span class="fu">:</span> <span class="dv">115200</span><span class="fu">,</span> <span class="dt">&quot;data_bits&quot;</span><span class="fu">:</span> <span class="dv">8</span><span class="fu">,</span> <span class="dt">&quot;parity&quot;</span><span class="fu">:</span> <span class="st">&quot;N&quot;</span><span class="fu">,</span> <span class="dt">&quot;stop_bits&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;flow&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;dtr&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;rts&quot;</span><span class="fu">:</span> <span class="kw">false</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;observe&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;resume&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;actions&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;version&quot;</span><span class="fu">,</span> <span class="dt">&quot;ending&quot;</span><span class="fu">:</span> <span class="st">&quot;</span><span class="ch">\r\n</span><span class="st">&quot;</span><span class="fu">,</span> <span class="dt">&quot;risk&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
 <p>参数和指令均由项目提供。<code>flow</code> 可选 <code>false</code>、<code>rtscts</code>、<code>xonxoff</code> 或 <code>dsrdtr</code>。打开端口时 USB 桥可能出现控制线瞬态，接线和复位风险由现场确认。对端被 SecureCRT 等占用时，先由使用者释放。</p>
 <ul>
 <li>L0 只接收，L1 允许清单中的完整查询。L2 另需 <code>bench=true</code> 和 <code>restore</code> 恢复计划。L3 具体动作须 <code>confirmed=true</code>，L4 还需 <code>special=true</code>。L3/L4 对每个已批准动作仅允许一次尝试。二进制动作须明确 <code>hex</code> 和 <code>raw_approved=true</code>。实际编码及结束符逐字节匹配。重新批准、撤销或到期会使旧权限失效。<code>admin show bench</code> 查看，<code>admin revoke bench</code> 撤销。</li>
@@ -236,7 +252,7 @@ a{color:inherit}
 </tr>
 </tbody>
 </table></div>
-<p>断线或插拔后，先核实旧轮末端与未知副作用。直连须重新核对端口，发送另批新批次，只有稳定模式可在显式申请时按身份找回改号接口，禁止自动重发。板卡软件复位即使未导致 VCP 断开，项目也须另划应用启动边界。提前监听、构建核对、Shell 提示、两次 diag、拨码比对和 LED 实物观察归项目适配层。</p>
+<p>断线或插拔后，先核实旧轮末端与未知副作用。直连须重新核对端口。审批模式下重新批准批次。只有稳定模式可在显式申请时按身份找回改号接口，禁止自动重发。板卡软件复位即使未导致 VCP 断开，项目也须另划应用启动边界。提前监听、构建核对、Shell 提示、两次 diag、拨码比对和 LED 实物观察归项目适配层。</p>
 <p>被取消的纯等待可用 <code>serial_wait.continue_from</code> 提交原操作号，沿用原条件、编码、授权、轮次、进度和剩余期限，不重发且只保留最近可续的一次。明确要求历史补读时，<code>serial_read</code> 和 <code>serial_export</code> 可传 <code>backfill=true</code>。按 <code>parts</code>、<code>masked</code> 和缺口复核位置，不把历史内容送入本轮匹配。</p>
 </section>
 </section>
@@ -249,16 +265,16 @@ a{color:inherit}
 </section>
 <section id="开发自测" class="level2">
 <h2>开发自测</h2>
-<div class="sourceCode" id="cb3"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>uv run <span class="op">--</span>locked python <span class="op">-</span>m pytest <span class="op">-</span>q <span class="op">--</span>ignore Tests<span class="op">/</span>Host<span class="op">/</span>test_pipe<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>ignore Tests<span class="op">/</span>Host<span class="op">/</span>test_multi<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>ignore Tests<span class="op">/</span>Host<span class="op">/</span>test_installed<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>ignore Tests<span class="op">/</span>Host<span class="op">/</span>test_process<span class="op">.</span><span class="fu">py</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>uv run <span class="op">--</span>locked python Tests<span class="op">/</span>Host<span class="op">/</span><span class="fu">measure</span><span class="op">.</span><span class="fu">py</span> <span class="st">&quot;</span><span class="va">$env</span><span class="op">:</span><span class="va">TEMP</span><span class="st">\serial-unit-new&quot;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>uv run <span class="op">--</span>locked python Tests<span class="op">/</span>Host<span class="op">/</span><span class="fu">measure</span><span class="op">.</span><span class="fu">py</span> <span class="st">&quot;</span><span class="va">$env</span><span class="op">:</span><span class="va">TEMP</span><span class="st">\serial-unit-new&quot;</span> <span class="op">--</span>statements</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">RUN_WINDOWS_IPC</span> <span class="op">=</span> <span class="st">&quot;1&quot;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>uv run <span class="op">--</span>locked python <span class="op">-</span>m pytest <span class="op">-</span>q Tests<span class="op">/</span>Host<span class="op">/</span>test_pipe<span class="op">.</span><span class="fu">py</span> Tests<span class="op">/</span>Host<span class="op">/</span>test_multi<span class="op">.</span><span class="fu">py</span> Tests<span class="op">/</span>Host<span class="op">/</span>test_installed<span class="op">.</span><span class="fu">py</span></span></code></pre></div>
-<p>安装包取证时，在独立候选环境另装测试依赖，仅复制 <code>Tests/Host</code> 到临时目录并将其放入 <code>PYTHONPATH</code>，排除源码路径再运行后面三份脚本。另测 <code>test_process.py</code> 时将 <code>QA_OLD_PYTHON</code> 指向隔离的 dev4 解释器，并用 dev5 解释器运行，测试将中断自己创建的模拟子进程。跨版测试还需设置 <code>QA_MANAGER</code>、<code>QA_LOCK</code>、<code>QA_COMMIT</code>、<code>QA_OLD_KIT</code>、<code>QA_NEW_KIT</code>，分别指向管理脚本、依赖锁、已核实的开发包提交号及两套材料根目录。Windows 下用短的临时目录运行 <code>--basetemp</code>，完整扩展路径过长会导致依赖 DLL 加载失败。每次指定全新空路径。<code>Tests/Host/codex_discovery.py</code> 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。<code>Tests/Host/lcm_fixture.py</code> 只存协议样本。实板操作留待实际项目获准后执行。开发自测不启用工作区或用户目录中的现场批准。</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>uv run <span class="op">--</span>locked python <span class="op">-</span>m pytest <span class="op">-</span>q <span class="op">--</span>ignore Tests<span class="op">/</span>Host<span class="op">/</span>test_pipe<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>ignore Tests<span class="op">/</span>Host<span class="op">/</span>test_multi<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>ignore Tests<span class="op">/</span>Host<span class="op">/</span>test_installed<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>ignore Tests<span class="op">/</span>Host<span class="op">/</span>test_process<span class="op">.</span><span class="fu">py</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>uv run <span class="op">--</span>locked python Tests<span class="op">/</span>Host<span class="op">/</span><span class="fu">measure</span><span class="op">.</span><span class="fu">py</span> <span class="st">&quot;</span><span class="va">$env</span><span class="op">:</span><span class="va">TEMP</span><span class="st">\serial-unit-new&quot;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>uv run <span class="op">--</span>locked python Tests<span class="op">/</span>Host<span class="op">/</span><span class="fu">measure</span><span class="op">.</span><span class="fu">py</span> <span class="st">&quot;</span><span class="va">$env</span><span class="op">:</span><span class="va">TEMP</span><span class="st">\serial-unit-new&quot;</span> <span class="op">--</span>statements</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">RUN_WINDOWS_IPC</span> <span class="op">=</span> <span class="st">&quot;1&quot;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>uv run <span class="op">--</span>locked python <span class="op">-</span>m pytest <span class="op">-</span>q Tests<span class="op">/</span>Host<span class="op">/</span>test_pipe<span class="op">.</span><span class="fu">py</span> Tests<span class="op">/</span>Host<span class="op">/</span>test_multi<span class="op">.</span><span class="fu">py</span> Tests<span class="op">/</span>Host<span class="op">/</span>test_installed<span class="op">.</span><span class="fu">py</span></span></code></pre></div>
+<p>安装包取证时，在独立候选环境另装测试依赖，仅复制 <code>Tests/Host</code> 到临时目录并将其放入 <code>PYTHONPATH</code>，排除源码路径再运行后面三份脚本。另测 <code>test_process.py</code> 时将 <code>QA_OLD_PYTHON</code> 指向隔离的 dev5 解释器，并用 dev6 解释器运行，测试将中断自己创建的模拟子进程。跨版测试还需设置 <code>QA_MANAGER</code>、<code>QA_LOCK</code>、<code>QA_COMMIT</code>、<code>QA_OLD_KIT</code>、<code>QA_NEW_KIT</code>，分别指向管理脚本、依赖锁、已核实的开发包提交号及两套材料根目录。Windows 下用短的临时目录运行 <code>--basetemp</code>，完整扩展路径过长会导致依赖 DLL 加载失败。每次指定全新空路径。<code>Tests/Host/codex_discovery.py</code> 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。<code>Tests/Host/lcm_fixture.py</code> 只存协议样本。实板操作留待实际项目获准后执行。开发自测不启用工作区或用户目录中的现场批准。</p>
 </section>
 </section>
 </main>
 </div>
 </body>
 </html>
-<!-- dev-workflow 45d6a8b495f4ee5d5a0d4738b1d7c30eacc7ced21a19ead9178f5d126a6a8aea -->
+<!-- dev-workflow 40d1e4c85eead9469eb32a26bc43e65aa394e211b5e57f8840bb24d588887cca -->

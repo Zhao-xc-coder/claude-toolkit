@@ -11,9 +11,9 @@ TOOLS = {
     "status": ("查看任务、轮次及接收位置", "task", ""),
     "bind": ("绑定空闲的通信接口", "alias device", ""),
     "acquire": (
-        "仅传 COM 号自动只收。按批准清单收发须同时指定 project 和 batch，稳定别名沿用独立授权",
+        "先查 serial_info。development_mode=true 时直接指定 COM 口即可收发。只收可加 read_only=true。审批模式发送需批准的 project 和 batch 或稳定别名",
         "device",
-        "baud data_bits parity stop_bits flow duration_ms dtr rts project batch",
+        "baud data_bits parity stop_bits flow duration_ms dtr rts project batch read_only",
     ),
     "tasks": ("列出当前入口可见任务", "", "state"),
     "observe": ("从授权区间创建独立的只读位置", "task", "start end"),
@@ -23,7 +23,7 @@ TOOLS = {
     "mark": ("标记当前已就绪轮次的字节位置，可选限时人工暂停", "task", "pause_ms"),
     "read": ("读取本读者范围，返回文本及原始十六进制", "task", "start limit epoch encoding backfill"),
     "send": (
-        "发送已批准的完整动作，或仅按凭据别名完成受保护会话，不接收明文凭据",
+        "开发模式直接发送文本或二进制。审批模式按完整动作清单发送或使用已批准的凭据别名。禁止传入明文凭据",
         "task",
         "data format encoding ending write_ms first_ms total_ms operation credential epoch start",
     ),
@@ -68,8 +68,9 @@ FIELDS = {
     },
     "batch": {
         "type": "string",
-        "description": "本机批准的直连批次名，须同时提供项目名 project。缺少任一项时拒绝。",
+        "description": "审批模式直连发送时与 project 一起指定。开发模式无需提供。",
     },
+    "read_only": {"type": "boolean", "description": "仅用于直连 COM，只接收，禁止发送及主动握手。"},
     "backfill": {"type": "boolean"},
     "mode": {"enum": ["continuous", "formal", "fault"]},
     "capture": {"type": "boolean"},
@@ -122,7 +123,7 @@ def definitions():
     ]
 
 
-def info(instance, require=(), *, physical=True):
+def info(instance, require=(), *, physical=True, development=False):
     """@brief 报告当前实例的版本与实际能力。@param instance 本地后台编号。@param require 必需能力集合。"""
     # 能力表示已安装的驱动路径，不表示设备存在、已授权或通过实板验证。
     supported = (
@@ -139,7 +140,9 @@ def info(instance, require=(), *, physical=True):
             if physical
             else ["simulated"]
         )
+        + (["development_io"] if physical and development else [])
         + [
+            "development_mode",
             "authorization_mode",
             "connection_mode",
             "binary",
@@ -164,6 +167,7 @@ def info(instance, require=(), *, physical=True):
         "evidence": 1,
         "backend": "pyserial" if physical else "simulation",
         "physical": physical,
+        "development_mode": physical and development,
         "credentials": physical,
         "capabilities": supported,
         "missing": missing,

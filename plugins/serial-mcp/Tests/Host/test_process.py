@@ -146,13 +146,13 @@ def test_versions_06_04(tmp_path):
         params = StdioServerParameters(command=exe, args=["-m", "hostsim"], env=env)
         with Client(home) as owner:
             info = owner.call("info")
-            assert info["product"].endswith("dev5" if has_new else "dev4")
+            assert info["product"].endswith("dev6" if has_new else "dev5")
             for stage in ("dev", "verify"):
                 assert contract.compatible(info, ["binary"])
-                assert contract.compatible(info, ["authorization_mode"]) == has_new
+                assert contract.compatible(info, ["development_mode"]) == has_new
             async with stdio_client(params) as p, ClientSession(*p) as client:
                 await client.initialize()
-                for name, want in [("binary", True), ("authorization_mode", has_new)]:
+                for name, want in [("binary", True), ("development_mode", has_new)]:
                     r = (await client.call_tool("serial_info", {"require": [name]})).structured_content
                     assert r["ok"] == want and r["instance"] == info["instance"]
                     if not want:
@@ -283,8 +283,8 @@ def test_versions_06_01_05_06_07(tmp_path):
     with pytest.raises(Refusal, match="unexpected_files"):
         release.check_delivery(local, source, lock, __version__)
     manage("install", str(old / "package.json"))
-    manage("activate", "0.1.0.dev4")
-    assert version() == "0.1.0.dev4"
+    manage("activate", "0.1.0.dev5")
+    assert version() == "0.1.0.dev5"
     # 空缓存和空 wheelhouse 仅影响这一次子进程，旧配置与入口保持原状。
     (local / "wheelhouse").mkdir()
     err = manage(
@@ -294,22 +294,22 @@ def test_versions_06_01_05_06_07(tmp_path):
         variables=env | {"UV_CACHE_DIR": str(tmp_path / "empty")},
     )
     assert b"offline" in err.lower() or b"no solution" in err.lower()
-    assert not (home / "versions" / __version__).exists() and version() == "0.1.0.dev4"
-    oldexe = home / "versions" / "0.1.0.dev4" / "Scripts" / "python.exe"
+    assert not (home / "versions" / __version__).exists() and version() == "0.1.0.dev5"
+    oldexe = home / "versions" / "0.1.0.dev5" / "Scripts" / "python.exe"
     with start(configuration, oldexe, idle=60000), Client(configuration) as c:
         serial = c.call("info")["instance"]
         task = c.call("acquire", device="SIM-B", duration_ms=120000)["task"]
         assert c.call("capture", task=task, duration_ms=120000)["ready"]
         manage("install", str(kit / "package.json"))
         assert b"service_active" in manage("activate", __version__, success=False)
-        assert version() == "0.1.0.dev4" and c.call("info")["instance"] == serial
+        assert version() == "0.1.0.dev5" and c.call("info")["instance"] == serial
         time.sleep(1.2)
         rows = c.call("read", task=task)["text"].splitlines()
         assert rows == [f"N{i + 1}" for i in range(len(rows))] and rows
 
         def refused():
             assert b"service_active" in manage("activate", __version__, success=False)
-            assert version() == "0.1.0.dev4" and c.call("info")["instance"] == serial
+            assert version() == "0.1.0.dev5" and c.call("info")["instance"] == serial
 
         assert c.call("cancel", task=task, capture=True)["ok"]
         refused()
@@ -330,6 +330,6 @@ def test_versions_06_01_05_06_07(tmp_path):
         assert c.call("info")["product"] == __version__ and not c.call("tasks")["tasks"]
         assert c.call("storage_status")["known_bytes"] > 0
     manage("rollback")
-    assert version() == "0.1.0.dev4"
+    assert version() == "0.1.0.dev5"
     with start(configuration, oldexe), Client(configuration) as c:
-        assert c.call("info")["product"] == "0.1.0.dev4" and c.call("storage_status")["known_bytes"] > 0
+        assert c.call("info")["product"] == "0.1.0.dev5" and c.call("storage_status")["known_bytes"] > 0

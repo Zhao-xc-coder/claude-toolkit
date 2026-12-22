@@ -1,4 +1,4 @@
-"""由本机操作员批准的设备范围。MCP 不能批准自己，角色与完整动作只从本机清单取得。"""
+"""本机串口策略。开发模式由本地管理入口切换，工具参数不能选择或改变策略。"""
 
 import argparse
 import getpass
@@ -211,6 +211,54 @@ class Approvals:
     def __init__(self, home):
         """@brief 只允许在当前用户启动时指定的目录读取。"""
         self.folder = safe_dir(home / "approvals")
+        self.mode_file = home / "development.json"
+
+    def development_id(self):
+        """@brief 本地开关缺失、损坏或不可读时使用审批模式。每次重新启用均换代。"""
+        try:
+            if self.mode_file.is_symlink():
+                return None
+            data = json.loads(self.mode_file.read_bytes())
+            if isinstance(data, dict) and data.keys() == {"development"}:
+                value = data["development"]
+                if (
+                    isinstance(value, str)
+                    and len(value) == 32
+                    and all(c in "0123456789abcdef" for c in value)
+                ):
+                    return value
+        except (OSError, ValueError, RecursionError):
+            pass
+        return None
+
+    def development(self, enabled):
+        """@brief 仅本机管理员命令调用。重复启用不会中断当前开发任务。"""
+        ensure(type(enabled) is bool and not self.mode_file.is_symlink(), "unsafe_path")
+        self.mode_file.parent.mkdir(parents=True, exist_ok=True)
+        revision = (self.development_id() or uuid4().hex) if enabled else None
+        atom(self.mode_file, {"development": revision})
+
+    def for_device(self, name, args, settings):
+        """@brief 仅从后台本地设置选择策略。开发任务不读写批准文件或占用批次。"""
+        port = port_name(name)
+        if args.get("read_only"):
+            ensure(port and not {"project", "batch"}.intersection(args), "batch_scope")
+            return self.for_port(port, args, settings)
+        revision = self.development_id()
+        if not revision:
+            return self.for_port(port, args, settings) if port else self.read(name)
+        project = args.get("project", "local")
+        # 兼容现有调用的标记，但不以这些标记签发或宣称批次许可。
+        for label in (project, args.get("batch", "dev")):
+            ensure(label.isprintable() and label.strip() and len(label) <= 80, "batch_scope")
+        return {
+            "port" if port else "alias": port or name,
+            "development": revision,
+            "role": "developer",
+            "stage": "dev",
+            "project": project,
+            "settings": settings,
+        }
 
     def path(self, name):
         """@brief 检查文件位置，调用端只能选择已确认的逻辑名称。"""
@@ -319,6 +367,9 @@ class Approvals:
 
     def current(self, task):
         """@brief 每次敏感操作前复核完整快照，撤销、替换或过期后旧任务不可复活。"""
+        if "development" in task.approval:
+            ensure(task.approval["development"] == self.development_id(), "approval_changed")
+            return task.approval
         if task.approval.get("passive") is True:
             return task.approval
         record = self.read(target(task.approval))
@@ -328,6 +379,9 @@ class Approvals:
     def allow(self, task, wire, *, commit=False):
         """@brief 以最终字节匹配单个模板，不拼接，不推断风险。"""
         record = self.current(task)
+        if "development" in record:
+            ensure(0 < len(wire) <= 65536, "action_format")
+            return
         item = next((i for i in record.get("actions", []) if wire_for(i) == wire), None)
         ensure(item, "action_denied")
         scope = (task.id, task.device.key, task.lease.generation)
@@ -373,6 +427,7 @@ def main():
     parser.add_argument(
         "command",
         choices=[
+            "development",
             "approve",
             "port",
             "revoke",
@@ -384,12 +439,26 @@ def main():
             "stop-cleanup",
         ],
     )
-    parser.add_argument("value", help="批准时为配置文件路径，其他操作为别名")
+    parser.add_argument("value", help="development 取 on、off 或 status，批准时为清单路径")
     parser.add_argument("--seconds", type=int, default=900)
     parser.add_argument("--baud", type=int, default=115200, help="port 只收模式的波特率")
     parser.add_argument("--project", default="local", help="port 只收模式的项目")
     args = parser.parse_args()
     store = Approvals(base_dir())
+    if args.command == "development":
+        if args.value not in {"on", "off", "status"}:
+            parser.error("development on | off | status")
+        if args.value != "status":
+            store.development(args.value == "on")
+        print(
+            "development on (serial approval disabled)"
+            if store.development_id()
+            else "development off (serial approval enabled)"
+        )
+        return
+    if args.command in {"approve", "port"} and store.development_id():
+        print("Development mode: serial approval skipped, no grant created.")
+        return
     if args.command == "show":
         print(json.dumps(store.read(args.value), ensure_ascii=False, indent=2))
         return

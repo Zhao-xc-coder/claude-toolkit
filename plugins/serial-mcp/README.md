@@ -1,12 +1,30 @@
 # Serial MCP · Windows 通用串口
 
-**0.1.0.dev5 开发版**　指定任意可用的 Windows COM 口即可申请直连。例如 `serial_acquire(device="COM5")` 或 `device="COM120"`。默认打开、接收、释放无需串口工具的交互审批。无需预先枚举、绑定或提供 USB 标识。发送按项目、批次和完整动作授权。pySerial 3.5 独占打开 Windows 串口。主板串口、USB 转串口、设备 VCP 均可按 COM 号使用，具体参数和可用性由驱动决定。ST-LINK 仅为一种设备示例。模拟设备和 `loop://` 仅用于开发自测。
+**0.1.0.dev6 开发版**　指定任意可用的 Windows COM 口即可申请直连。例如 `serial_acquire(device="COM5")` 或 `device="COM120"`。默认打开、接收、释放无需串口工具的交互审批。无需预先枚举、绑定或提供 USB 标识。本机开发模式下直接收发，审批模式下发送需批准。pySerial 3.5 独占打开 Windows 串口。主板串口、USB 转串口、设备 VCP 均可按 COM 号使用，具体参数和可用性由驱动决定。ST-LINK 仅为一种设备示例。模拟设备和 `loop://` 仅用于开发自测。
 
 [中文手册](docs/USER-GUIDE.html) · [AI 调用指南](docs/AI-GUIDE.html) · [Skill 调用指南](docs/SKILL-GUIDE.html) · [Python 调用指南](docs/PYTHON-GUIDE.html)
 
 [需求](docs/PRD.html) · [技术设计](docs/DESIGN.html) · [用例 v0.4 与开发自测](Tests/Reports/00-overview.html) · [开发记录 Markdown](Tests/Reports/00-overview.md)
 
 本轮执行主机开发自测，范围和未闭环项见最新报告。物理串口、接线、实板收发、Windows 真实凭据和长期负载尚待验证。不得从驱动存在、命令回执或主机回环推断实板通过。
+
+## 开发机关闭串口审批
+
+只在可信开发机上启用一次。开关保存在当前用户的 Serial MCP 数据目录，跨项目和重启有效。默认目录为 `%LOCALAPPDATA%\serial-mcp\local`，可由 `SERIAL_MCP_HOME` 隔离。全新安装缺省使用审批模式。
+
+```powershell
+$manage = Join-Path $env:LOCALAPPDATA 'serial-mcp\bin\manage.py'
+py -3.13 -I $manage admin development on
+py -3.13 -I $manage admin development status
+```
+
+1. 先查 `serial_info`，核实 `development_mode=true` 和 `development_io`。不运行 approve，不需要项目配置、批次、动作清单或重复输入端口名。
+2. 用 `serial_acquire(device="COM5", baud=115200)` 打开实际指定的端口，检查 `ready` 和 `authorization_mode=development`。只想监听时加 `read_only=true`，应得到 `passive`。
+3. 通过 `serial_send` 或 `serial_exchange` 发送文本、十六进制或 Base64，结束后 `serial_release`。新任务可反复打开。端口独占、控制租约、单轮时限和断线保护仍有效。
+
+**开发模式允许同一用户和数据目录下的调用者直接发送任意协议字节。** 不再按动作风险分级拦截。调用方负责核实接线、危险指令与恢复条件。普通报文和回显可能进入日志，禁止把明文口令交给 AI 或普通 MCP 参数。切换只影响串口收发及绑定，不放开凭据库、跨任务访问、日志删除或系统权限。
+
+恢复审批执行 `py -3.13 -I $manage admin development off`。旧开发任务失效，之前的只收任务也不会因打开开关变成可写。切换前先释放任务。旧版客户端若只接受 passive 或 batch，需按实际返回的 development 判断收发模式。完整步骤见[手册](docs/USER-GUIDE.html)。
 
 ## 先检查当前真正使用的版本
 
@@ -21,13 +39,13 @@
 ```powershell
 uv sync --locked --python 3.13
 $python = ".\.venv\Scripts\python.exe"
-$manifest = "dist\0.1.0.dev5\package.json"
+$manifest = "dist\0.1.0.dev6\package.json"
 $source = git log -1 --format=%H -- README.md pyproject.toml uv.lock src tools
 if (-not $source -or (git status --porcelain -- README.md pyproject.toml uv.lock src tools)) {
     throw "请先核实打包输入与源码版本"
 }
 if (-not (Test-Path -LiteralPath $manifest)) {
-    & $python tools\package.py dist\0.1.0.dev5 $source
+    & $python tools\package.py dist\0.1.0.dev6 $source
     if ($LASTEXITCODE) { throw "构建失败" }
 }
 if ((Get-Content -LiteralPath $manifest -Raw -Encoding UTF8 | ConvertFrom-Json).source -ne $source) {
@@ -37,7 +55,7 @@ if ((Get-Content -LiteralPath $manifest -Raw -Encoding UTF8 | ConvertFrom-Json).
 if ($LASTEXITCODE) { throw "计划检查失败" }
 & $python tools\manage.py install $manifest
 if ($LASTEXITCODE) { throw "安装失败" }
-& $python tools\manage.py activate 0.1.0.dev5
+& $python tools\manage.py activate 0.1.0.dev6
 if ($LASTEXITCODE) { throw "启用失败" }
 & $python tools\manage.py show
 ```
@@ -49,9 +67,11 @@ if ($LASTEXITCODE) { throw "启用失败" }
 
 ### 与旧安装配合
 
-dev5 对应候选目标 `serial-mcp-v0.1.0`，尚未发布。固定启动器、入口、Python 客户端和后台按同批清单核验。dev-workflow v0.3.12 及项目适配层独立维护。dev4 和 dev5 的工具 API 为 1，内部协议为 2，配置和证据格式均为 1。dev5 新增 `passive_com`、`batch_actions` 与 `authorization_mode`。旧版直连批准不扩大权限，升级后要发送请重新审批批次。稳定别名仍按原规则。原来使用 COM 加数字作为别名的项目必须先更名、审批和绑定。切换和回退均应先停止任务并复查本地授权。使用新功能前查询 `archive_backfill` 和 `wait_continuation`，缺能力时暂停对应步骤。不同提交不得沿用同一交付号。核对副本时将可信提交、依赖锁原文和目标版本交给 `serial_mcp.release.check_delivery`，勿从待验清单反取可信输入。
+dev6 对应候选目标 `serial-mcp-v0.1.0`。dev5 和 dev6 的工具 API 为 1，内部协议为 2，配置和证据格式均为 1。dev6 新增本机开发开关与显式只收参数。缺少 `development_mode` 字段的旧后台不能使用新模式。升级、回退前先停止任务，确认活动后台版本。回退前建议关闭开发开关，避免将来再升级时复用。原有批准文件不迁移、不删除。应独立核实提交、依赖锁和版本，再用 `serial_mcp.release.check_delivery` 验证。
 
 ## 从发现到释放
+
+以下审批清单、受保护登录及分级确认适用于 `development_mode=false`。
 
 | 任务 | 调用方法 | 本机确认 |
 | --- | --- | --- |
@@ -102,7 +122,7 @@ dev5 对应候选目标 `serial-mcp-v0.1.0`，尚未发布。固定启动器、�
 | 收发 | `serial_mark`、`serial_send`、`serial_wait`、`serial_exchange`、`serial_read`、`serial_cancel`。等待不发送，交换先装接收窗口再写。`text/hex/base64` 输入，返回字节区间、十六进制、可解码文本和状态。`write_ms/first_ms/gap_ms/total_ms` 分别约束适用阶段，未知结果、超时或短写不自动重发。 |
 | 证据 | `serial_capture`、`serial_export`、`serial_storage_status`、`serial_storage_cleanup`。独立监听可在释放控制后继续，需显式取消或等到限时结束。 |
 
-断线或插拔后，先核实旧轮末端与未知副作用。直连须重新核对端口，发送另批新批次，只有稳定模式可在显式申请时按身份找回改号接口，禁止自动重发。板卡软件复位即使未导致 VCP 断开，项目也须另划应用启动边界。提前监听、构建核对、Shell 提示、两次 diag、拨码比对和 LED 实物观察归项目适配层。
+断线或插拔后，先核实旧轮末端与未知副作用。直连须重新核对端口。审批模式下重新批准批次。只有稳定模式可在显式申请时按身份找回改号接口，禁止自动重发。板卡软件复位即使未导致 VCP 断开，项目也须另划应用启动边界。提前监听、构建核对、Shell 提示、两次 diag、拨码比对和 LED 实物观察归项目适配层。
 
 被取消的纯等待可用 `serial_wait.continue_from` 提交原操作号，沿用原条件、编码、授权、轮次、进度和剩余期限，不重发且只保留最近可续的一次。明确要求历史补读时，`serial_read` 和 `serial_export` 可传 `backfill=true`。按 `parts`、`masked` 和缺口复核位置，不把历史内容送入本轮匹配。
 
@@ -126,4 +146,4 @@ $env:RUN_WINDOWS_IPC = "1"
 uv run --locked python -m pytest -q Tests/Host/test_pipe.py Tests/Host/test_multi.py Tests/Host/test_installed.py
 ```
 
-安装包取证时，在独立候选环境另装测试依赖，仅复制 `Tests/Host` 到临时目录并将其放入 `PYTHONPATH`，排除源码路径再运行后面三份脚本。另测 `test_process.py` 时将 `QA_OLD_PYTHON` 指向隔离的 dev4 解释器，并用 dev5 解释器运行，测试将中断自己创建的模拟子进程。跨版测试还需设置 `QA_MANAGER`、`QA_LOCK`、`QA_COMMIT`、`QA_OLD_KIT`、`QA_NEW_KIT`，分别指向管理脚本、依赖锁、已核实的开发包提交号及两套材料根目录。Windows 下用短的临时目录运行 `--basetemp`，完整扩展路径过长会导致依赖 DLL 加载失败。每次指定全新空路径。`Tests/Host/codex_discovery.py` 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。`Tests/Host/lcm_fixture.py` 只存协议样本。实板操作留待实际项目获准后执行。开发自测不启用工作区或用户目录中的现场批准。
+安装包取证时，在独立候选环境另装测试依赖，仅复制 `Tests/Host` 到临时目录并将其放入 `PYTHONPATH`，排除源码路径再运行后面三份脚本。另测 `test_process.py` 时将 `QA_OLD_PYTHON` 指向隔离的 dev5 解释器，并用 dev6 解释器运行，测试将中断自己创建的模拟子进程。跨版测试还需设置 `QA_MANAGER`、`QA_LOCK`、`QA_COMMIT`、`QA_OLD_KIT`、`QA_NEW_KIT`，分别指向管理脚本、依赖锁、已核实的开发包提交号及两套材料根目录。Windows 下用短的临时目录运行 `--basetemp`，完整扩展路径过长会导致依赖 DLL 加载失败。每次指定全新空路径。`Tests/Host/codex_discovery.py` 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。`Tests/Host/lcm_fixture.py` 只存协议样本。实板操作留待实际项目获准后执行。开发自测不启用工作区或用户目录中的现场批准。
