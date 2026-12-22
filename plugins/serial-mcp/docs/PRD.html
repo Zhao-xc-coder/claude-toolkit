@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="ba6defc10860df0603b5d08cf1e2cb9681107e33b2a5449e76c575577dcb5125">
+<meta name="source-sha256" content="b8ed533dc51c0a6e3bdb448a8dd777f6538072d090968a4d71ce99c34e05d02b">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 产品需求文档 · 评审稿</title>
 <style>
@@ -105,11 +105,17 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-产品需求文档" class="level1">
 <h1>Serial MCP 产品需求文档</h1>
-<p><strong>PRD 1.3 · 0.1.0.dev6 · 2026-12-22 · 1.0 已评审，授权增补待复核</strong></p>
+<p><strong>PRD 1.4 · 0.1.0.dev7 · 2026-12-23 · 1.0 已评审，增补待复核</strong></p>
 <p><a href="DESIGN.html">技术设计总览</a> · <a href="#需求与验收">需求与验收</a> · <a href="#实板场景">实板场景</a> · <a href="#待确认事项">待确认事项</a> · <a href="#待实测事项">待实测事项</a></p>
 <blockquote>
 <p><strong>首版目标</strong>　用户只需指定可用的 Windows COM 号和通信参数，在本机开发模式直接反复收发，审批模式按已批准批次发送，无 USB 身份、板型或项目协议前提。同一台 Windows 电脑上，研发人员能让 Codex 或 Python 可靠地使用同一组串口。每条测试结论都能追溯到本轮设备、固件、操作和证据。首个必须跑通的实板场景是 LCM 下载后的 Shell 验证。</p>
 </blockquote>
+<section id="日志增补r-10r-11" class="level3">
+<h3>日志增补（R-10、R-11）</h3>
+<p>用户级日志根在 AppData 之外，普通项目不必单独指定。服务应返回可由资源管理器、终端和 Python 打开的实际路径。更换目录不迁移或丢弃历史证据。项目选择采集时机，工具不依赖具体的协议、账号、提示符或板卡。</p>
+<p>采集默认同时生成可实时查看的 UTF-8 .log 和结构化 JSONL。文本按本地毫秒时间和收发方向标注，保留换行、空行、提示符与异步消息。分包不额外换行，二进制支持 HEX。对普通收发及回显不脱敏、不筛选，禁止将原始敏感记录直接放入报告、聊天或版本库。受保护的凭据别名会话继续保留隔离。原脱敏条款适用于受保护会话和向外提供的材料。</p>
+<p>验收包含持续查看、主动停止、到期、重复采集、异常中断、轮转与保护回收。以同一任务的驱动确认写入字节和接收字节核对记录。真实设备通信与长期负载结论另行记录。</p>
+</section>
 <section id="开发模式增补r-03r-08r-09" class="level3">
 <h3>开发模式增补（R-03、R-08、R-09）</h3>
 <p>开发机可由本机操作者为当前用户和 Serial MCP 数据目录一次性关闭串口收发审批。该设置跨项目、跨聊天和进程重启保留。无需项目文件、批次、预先列举命令、首次输入端口名或续期。调用方可显式限制为只收，设备输出始终仅作数据。不得将收发免审批扩展到其他任务控制权、凭据访问、日志清理或其他工具。</p>
@@ -623,7 +629,7 @@ a{color:inherit}
 <tr>
 <td>Q08 · R-11</td>
 <td>日志根目录及旧目录索引</td>
-<td>本机首次配置时确认实际目录，核实换目录后旧记录仍可查询</td>
+<td>dev7 选用用户主目录下的 SerialMCP/logs，允许更改。旧记录保持原位，索引核对实际路径</td>
 </tr>
 <tr>
 <td>Q09 · R-10、R-11</td>
@@ -867,4 +873,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow c6ffe5d8b1bd92a9da76e2ebd3404e6a8823f6ee3b7e617f2ebf724abcf4fce3 -->
+<!-- dev-workflow 660bc1f615f00cf29197e2eca7ed2657321394f18bf5aad9119e3fd2b761eef4 -->

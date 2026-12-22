@@ -1,6 +1,6 @@
 # Serial MCP 中文使用手册
 
-**Windows · 0.1.0.dev6 · 开发版**
+**Windows · 0.1.0.dev7 · 开发版**
 
 [使用手册](USER-GUIDE.html) · [AI 调用](AI-GUIDE.html) · [Skill 调用](SKILL-GUIDE.html) · [Python 调用](PYTHON-GUIDE.html) · [工具总览](../README.html) · [测试记录](../Tests/Reports/00-overview.html)
 
@@ -104,7 +104,43 @@ USB 虚拟串口（VCP）是驱动映射到 Windows 的 COM 口，例如开发�
 
 ## 6. 日志和常见问题
 
-实际目录优先查 `serial_info.log_root` 和 `serial_capture.directory`。默认 `%LOCALAPPDATA%\serial-mcp\local\logs`，导出在相邻 `exports`。使用 `serial_storage_status` 检查各根用量和受保护原因，`serial_storage_cleanup` 先预览。查看[轮转、保护及本机清理](../README.html#日志与清理)。现场原件、批准记录和秘密保存在本机。
+### 日志存在哪里
+
+默认位置为 `%USERPROFILE%\SerialMCP\logs`，通常可以把这个地址直接粘贴进资源管理器。实际目录以 `serial_info.log_root` 或 `serial_capture.directory` 为准。服务通过 Windows 实际文件句柄核实地址，避免应用重定向后地址失效。使用相同 Windows 用户和默认数据域的所有项目共享这一设置。
+
+如需自定义，在已设置第 1 节 PowerShell 变量的终端运行一次。下例改为 D 盘。
+
+```powershell
+& $python -I $manage admin log-root 'D:\SerialMCP\logs'
+```
+
+使用本地绝对路径。目录不存在时自动创建。恢复默认运行 `& $python -I $manage admin log-root default`。设置保存到 `%USERPROFILE%\SerialMCP\log-root.json`。现有采集继续写原目录。全部结束后，下次查询或开启采集应用新设置。旧日志不移动，原索引继续计量。显式指定 `SERIAL_MCP_HOME` 的独立测试环境按自身目录配置。
+
+### 开始、查看、停止
+
+1. 先查 `serial_info`，确认 `text_log` 和 `resolved_log_root`。取得任务并确认 ready 后，调用 `serial_capture(task=任务号, duration_ms=60000)`，示例采集 60 秒。按实际需求设置时长，上限 24 小时。
+2. 将返回的 `log_file` 交给记事本或 VS Code。写入实时追加，部分编辑器需手动刷新。需跟踪追加时可用 `Get-Content -LiteralPath '实际文件路径' -Encoding UTF8 -Wait`。轮转后查 `serial_status.log_file`。
+3. 提前结束用 `serial_cancel(task=任务号, capture=true)`。检查 `issue`、文本分段 `log_files`、结构化分段 `files` 和合计 `run_bytes`。释放控制前先停自己的采集。到期或断线查 `serial_storage_status.completed`，进程重启后按任务查 `details`。再次启动生成独立文件。
+4. `serial_storage_status` 汇总各目录用量和保护原因。使用 `serial_storage_cleanup` 先预览。查看[轮转、保护及本机清理](../README.html#日志与清理)。
+
+| log_format | 显示 | 结构化原文 |
+|---|---|---|
+| auto（默认） | 本地毫秒时间、TX 或 RX、UTF-8 原文，控制字节及无效编码显示为 HEX | 保留 |
+| hex | 所有字节按十六进制显示，包括 CR 和 LF | 保留 |
+| off | 不生成文本文件 | 保留 |
+
+以下为合成样本，仅演示排版。
+
+```text
+[2026-12-23 00:01:45.123] TX  help
+[2026-12-23 00:01:45.135] RX  Available commands:
+[2026-12-23 00:01:45.136] RX
+[2026-12-23 00:01:45.137] RX  device>
+```
+
+同一方向按行显示，时间取该行首个字节所在事件。保留 CR、LF、CRLF 和空行。无换行提示符直接追加，方向切换时另起一行。TX 按驱动确认写入的前缀记载，未知写入量不猜测。二进制协议可选 hex。需要区分格式换行、方向、实际字节、尝试写入和结果时核对 JSONL。
+
+**普通输入输出及回显不脱敏。** 现场原件只在本机保存。项目如需避免账号、口令入档，请把采集窗口放在敏感步骤之外，并避开会包含历史数据的 fault 模式。关闭文本副本仍有结构化归档。受保护凭据别名登录保留原有隔离。禁止向 AI 或报告直接粘贴原始敏感内容。
 
 | 现象 | 下一步 |
 | --- | --- |

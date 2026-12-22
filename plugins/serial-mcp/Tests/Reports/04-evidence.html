@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="81771f031c694cc43b4bde3d768b0c1815a618dbeff042677f0de048a111a1ef">
+<meta name="source-sha256" content="8cc5e9f48f7f2e7e063d9aaa7a4a68a60f0511be7eb58e30ce5355011ec04f42">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 04 证据、日志与工作流测试报告 · 评审稿</title>
 <style>
@@ -93,6 +93,7 @@ a{color:inherit}
 <div class="layout">
 <nav aria-label="评审目录">
 <strong>评审目录</strong>
+<a href="#dev7-日志增补">dev7 日志增补</a>
 <a href="#1-范围与结论">1. 范围与结论</a>
 <a href="#2-测试用例">2. 测试用例</a>
 <a href="#3-开发自测">3. 开发自测</a>
@@ -103,11 +104,44 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-04-证据日志与工作流测试报告" class="level1">
 <h1>Serial MCP 04 证据、日志与工作流测试报告</h1>
+<p><strong>报告 v0.5 · 目标 0.1.0.dev7 · 2026-12-23 · 原 v0.2 已评审，新增检查仅为开发自测</strong></p>
+<section id="dev7-日志增补" class="level2">
+<h2>dev7 日志增补</h2>
+<p>依据用户本轮明确的目录与文本日志要求，沿用 A-10、A-11 的相关判据。产品提交 <code>3a926a6</code>。运行编号 DEV-20261223-01。开发自测使用 Windows、Python 3.13、pySerial 3.5、内存回环和隔离临时文件。未接入实板。参见<a href="../Evidence/DEV-20261223-01/checks.json">逐项结果</a>和<a href="../Evidence/DEV-20261223-01/coverage.json">语句、分支与未命中项</a>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>判据与关联用例</th>
+<th>验证方法及结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04-06、04-12，目录与定位</td>
+<td>同一用户默认目录在 AppData 外。用文件句柄与资源管理器 Shell 查询同一实时 .log。Python、Windows PowerShell、PowerShell 7 读取的文件摘要一致。旧日志路径修正，原件留在原处，未发现不可达登记。切换目录不打断在途采集。</td>
+</tr>
+<tr>
+<td>04-07、04-09，内容与顺序</td>
+<td>覆盖中文逐字节分包、毫秒前缀、空行、CR、LF、CRLF、提示符、异步 RX、纯 HEX、无效字节、写入前缀和写入结果未知。安装包额外完成 50 轮内存回环，读取 300 行可核验的带方向记录。</td>
+</tr>
+<tr>
+<td>04-07、04-08、04-13，轮转和清理</td>
+<td>重复采集、到期、主动停止、只存 JSONL、容量和时间轮转、两种文件合计、正式与中断保护、普通文件预览及回收通过。</td>
+</tr>
+<tr>
+<td>04-09、04-10、04-14，异常</td>
+<td>强制结束隔离测试子进程，重启后核对可能缺口、保护状态和已写入前缀。初次 Windows 回归因旧检查固定读取第一项而失败。改为分别核对 JSONL 的最后序号及 .log 的已写 TX，重跑全部 12 项通过。没有修改被测产品或放宽原始序号要求。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>统计范围</strong>　213 项主机检查含 13 项新增日志检查，另有 12 项 Windows 进程及安装检查，均通过。118 项单元子集分别测定语句和分支，不重复计入总数。textlog.py 语句 125/125、分支 44/44。storage.py 语句 403/407、分支 110/114。按文件列示实际计数，不据此推定所有功能的独立验收达标。</p>
+<p><strong>仍待实测</strong>　真实串口和实板逐字节比对、长期连续采集和资源上限未实测。进程异常终止可能丢失尚在队列中的数据。日志中普通收发及回显未脱敏，实际项目应限制采集时机和原件访问。下文为旧版评审及执行记录。</p>
 <p><strong>报告 v0.4 · 目标 0.1.0.dev5 · 2026-12-21 · 原 v0.2 已评审，本册无新增用例</strong></p>
 <p><a href="00-overview.html">测试总览</a> · <a href="../../docs/PRD.html#需求与验收">PRD 1.2</a> · <a href="../../docs/design/04-evidence.html">设计 1.0 · 04</a> · <a href="../../docs/PRD.html#四层验收">四层验收</a></p>
 <blockquote>
 <p>从报告逆向核对构建、数据行和原始范围。存储变更仅用隔离样本目录，按独立文件清单复算占用和回收量。</p>
 </blockquote>
+</section>
 <section id="1-范围与结论" class="level2">
 <h2>1. 范围与结论</h2>
 <div class="scroll" tabindex="0"><table>
@@ -2547,4 +2581,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 07981afc9b10cefdafe9e49fbc482841a3e073bd456978f5557d45627f28b7f5 -->
+<!-- dev-workflow 57e6dd144495675f337a8d0c632be133af2403d96a78cea1c12514f0eefda75f -->

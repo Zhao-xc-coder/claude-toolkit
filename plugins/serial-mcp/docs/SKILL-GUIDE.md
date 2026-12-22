@@ -1,6 +1,6 @@
 # Skill 调用 Serial MCP
 
-**dev-workflow v0.3.12 · Serial MCP 0.1.0.dev6**
+**dev-workflow v0.3.12 · Serial MCP 0.1.0.dev7**
 
 [使用手册](USER-GUIDE.html) · [AI 调用](AI-GUIDE.html) · [Skill 调用](SKILL-GUIDE.html) · [Python 调用](PYTHON-GUIDE.html) · [工具总览](../README.html) · [测试记录](../Tests/Reports/00-overview.html)
 
@@ -38,6 +38,10 @@ Skill 给出执行步骤和判据。运行时由拥有工具权限的 AI 会话�
 | LCM Shell | 先监听，再由外部安排启动。受保护登录使用可信稳定别名和本机凭据别名 | 新启动边界、本次构建标识、两次 diag 间隔和心跳变化，以及退出证据 |
 | 人工拨码 | 给出目标位置和确认期限，反馈后新标记并重采 | 真实位置、必要的上电边界和独立预期值 |
 | LED 亮灭 | 保存批准指令与设备回执 | 人工或仪器确认实际灯态、未选灯和最终恢复 |
+
+## 日志采集交接
+
+项目决定开始与结束时机。机上目录由 Serial MCP 统一管理。预检 text_log、resolved_log_root 后，用 serial_capture 开启采集。保留 task、epoch、directory、log_file 及起点。需要纯二进制显示时指定 log_format=hex。停止时 serial_cancel 传 capture=true，再核对 issue、log_files 和 files，最后释放。错误路径也要停止自己启动的监听。按运行号记录脱敏索引，禁止将普通原始收发、账号或回显带入报告。故障采集还会包含历史前窗。
 
 ## 无人值守循环
 

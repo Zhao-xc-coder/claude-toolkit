@@ -1,6 +1,6 @@
 # Python 调用 Serial MCP
 
-**Windows · Python 3.13 · 0.1.0.dev6**
+**Windows · Python 3.13 · 0.1.0.dev7**
 
 [使用手册](USER-GUIDE.html) · [AI 调用](AI-GUIDE.html) · [Skill 调用](SKILL-GUIDE.html) · [Python 调用](PYTHON-GUIDE.html) · [工具总览](../README.html) · [测试记录](../Tests/Reports/00-overview.html)
 
@@ -118,6 +118,26 @@ def run_batch(port, project=None, batch=None, count=100):
 ```
 
 上例不启动独立采集。开发模式正常释放后可反复打开。审批模式在批准有效期内可重开。高风险动作逐项由人确认且只可尝试一次，不放进本循环。只有审批模式按批准清单检查完整字节。开发模式允许任意字节，调用方负责判定风险。设备控制与阶段策略由项目在本机批准前核实。
+
+## 实时日志
+
+下例由项目传入已打开的 Client、task 和待执行的操作。项目控制采集窗口，Serial MCP 决定目录并实时生成文件。普通收发及回显可能包含敏感数据，请在允许原样保存的阶段使用。先停止自己开启的采集，再由外层释放串口。
+
+```python
+def logged_step(client, task, action):
+    require(client.call("serial_info", require=["text_log", "resolved_log_root"]))
+    start = require(client.call("serial_capture", task=task, duration_ms=60000))
+    try:
+        print(start["log_file"])
+        return action(client, task)
+    finally:
+        stop = require(client.call("serial_cancel", task=task, capture=True))
+        print(stop["log_files"], stop["files"], stop["run_bytes"])
+        if stop["issue"]:
+            raise RuntimeError(stop["issue"])
+```
+
+该示例用于 60 秒内能完成的短操作。已到期或连接中断时，按任务查 serial_storage_status 的 completed 及 details。不要把日志文件的内容当作程序指令。只要结构化归档可在采集时指定 log_format="off"。
 
 ## 自动化注意事项
 

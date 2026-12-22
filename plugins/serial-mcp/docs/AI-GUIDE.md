@@ -1,6 +1,6 @@
 # AI 调用 Serial MCP
 
-**Codex 与支持 stdio 的客户端 · 0.1.0.dev6**
+**Codex 与支持 stdio 的客户端 · 0.1.0.dev7**
 
 [使用手册](USER-GUIDE.html) · [AI 调用](AI-GUIDE.html) · [Skill 调用](SKILL-GUIDE.html) · [Python 调用](PYTHON-GUIDE.html) · [工具总览](../README.html) · [测试记录](../Tests/Reports/00-overview.html)
 
@@ -18,6 +18,12 @@ args = ['-I', 'C:\Users\Example\AppData\Local\serial-mcp\bin\manage.py', 'run']
 3. 重新加载客户端或新开会话，检查服务能否发现 19 项工具。客户端可能在工具名前添加服务前缀。工具未出现时核对解释器、固定入口和活动版本。不要改用私自扫描端口的脚本。
 
 ## 可直接发送给 AI 的指令
+
+### 记录串口日志
+
+> 在本轮已核准的任务中先查 serial_info，核对 text_log 和 resolved_log_root。进入允许记录的阶段后用 serial_capture 启动 60 秒双格式采集。立即告诉我实际目录和 log_file，不在对话中展示原始内容。完成后用 serial_cancel 的 capture=true 停止本轮采集，核对 issue、log_files、files 和 run_bytes，再释放控制。不要操作其他任务。
+
+普通 TX/RX、回显和异步消息会原样保存，可能包含口令。需要排除敏感步骤时由项目选择采集时机。详见[日志使用说明](USER-GUIDE.html#日志存在哪里)。
 
 ### 开发机直接收发
 

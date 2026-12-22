@@ -107,11 +107,16 @@ def test_worker_01_09_04_06(tmp_path):
         with start(tmp_path), Client(tmp_path) as owner:
             assert old.call("info")["instance"] != first
             details = owner.call("storage_status", run=task)["details"]
-            assert (
-                details[0]["possible_gap"]
-                and details[0]["effect"] == "unknown"
-                and details[0]["last_saved"] == last
+            # 新增 .log 后按格式检查，目录登记顺序不能用来推断哪个文件含结构化序号。
+            assert len(details) == 2
+            assert all(
+                row["possible_gap"] and row["effect"] == "unknown" and "interrupted" in row["reasons"]
+                for row in details
             )
+            by_type = {Path(row["path"]).suffix: row for row in details}
+            assert by_type[".jsonl"]["last_saved"] == last
+            assert by_type[".log"]["last_saved"] is None
+            assert Path(by_type[".log"]["path"]).read_bytes().endswith(b"TX  SILENT")
             assert not owner.call("tasks")["tasks"]
             now = owner.call("acquire", device="SIM-A")
             assert (

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="c4b4bcd22113182aa2bd6821b7df9a6bf0a0c136f3610244e16ad3ccbf80a8c6">
+<meta name="source-sha256" content="82324ea9f3e7771868d84b3c96990742a482d15d22a12b0b890609ab41c8d939">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 统一测试总览 · 评审稿</title>
 <style>
@@ -93,6 +93,7 @@ a{color:inherit}
 <div class="layout">
 <nav aria-label="评审目录">
 <strong>评审目录</strong>
+<a href="#日志功能开发自测">日志功能开发自测</a>
 <a href="#本机开发模式自测">本机开发模式自测</a>
 <a href="#010dev5--用例集与报告-v04--2026-12-21">0.1.0.dev5 · 用例集与报告 v0.4 · 2026-12-21</a>
 <a href="#1-优先处理事项">1. 优先处理事项</a>
@@ -104,7 +105,13 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-统一测试总览" class="level1">
 <h1>Serial MCP 统一测试总览</h1>
+<p><strong>0.1.0.dev7 · 2026-12-23 日志增补 · 原用例评审与历史执行记录保留</strong></p>
+<section id="日志功能开发自测" class="level2">
+<h2>日志功能开发自测</h2>
+<p><a href="04-evidence.html#dev7-日志增补">04 日志专项</a> · <a href="../Evidence/DEV-20261223-01/checks.json">225 项结果</a> · <a href="../Evidence/DEV-20261223-01/coverage.json">单元覆盖明细</a> · <a href="../../docs/USER-GUIDE.html#日志存在哪里">使用手册</a></p>
+<p>产品基线 <code>3a926a6</code>。213 项主机检查和 12 项 Windows 进程及安装检查通过，零跳过。另用独立安装包执行 50 轮 pySerial 内存回环，实时文件、Windows 资源管理器 Shell 和两个 PowerShell 入口核对一致。当前 Codex、新建临时会话及 Python 确认同一后台、dev7 日志能力和免审批状态。未改判此前受阻的实板与长期验收项。</p>
 <p><strong>0.1.0.dev6 · 2026-12-22 开发模式增补 · 原 v0.4 用例与结论保留</strong></p>
+</section>
 <section id="本机开发模式自测" class="level2">
 <h2>本机开发模式自测</h2>
 <p>本次按开发机免审批要求验证通用接口。产品基线 <code>488c1aa</code>，运行编号 <code>DEV-20261222-01</code>。启用和恢复方式见<a href="../../docs/USER-GUIDE.html">使用手册</a>。以下结果为开发自测，未开展实板或独立验证。</p>
@@ -2546,4 +2553,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow a3a93c893bb42611147cebe44057280e80a50ae224261422c0ccadc3de22529a -->
+<!-- dev-workflow d15b6e0d8825ed99003294dadd48e2f1185c56132661b2e0c8d5d28f5ac7678a -->

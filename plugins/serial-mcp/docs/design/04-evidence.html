@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="01aa385a0a06ce5474c26851b088e3b68d8beb943dcb3e1b55a443f0a9f1bffe">
+<meta name="source-sha256" content="df88edf4f74a65da1c80cdcbd97c7729a4f2d9854f1abe0580b6c14be81c62f8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>04　证据与存储 · 评审稿</title>
 <style>
@@ -101,7 +101,7 @@ a{color:inherit}
 <main>
 <section id="04-证据与存储" class="level1">
 <h1>04　证据与存储</h1>
-<p><strong>Serial MCP · 技术设计 1.0 · v0.1.0 · 2026-12-19 · D02.5、D02.9</strong></p>
+<p><strong>Serial MCP · 技术设计 1.4 · 0.1.0.dev7 · 2026-12-23 · D02.5、D02.9</strong></p>
 <p><a href="../DESIGN.html">技术总览</a>　/　<a href="../PRD.html#需求与验收">需求与验收</a>　/　<a href="../PRD.html#待确认事项">待确认事项</a></p>
 <p><strong>适用范围</strong>　R-06、R-08、R-10、R-11，对应 A-06、A-08、A-10、A-11。沿用总体方案。下文接口细节为评审稿，候选值与未实测行为保留原状态。</p>
 <section id="日志到报告" class="level2">
@@ -203,12 +203,16 @@ a{color:inherit}
 </tr>
 </tbody>
 </table></div>
-<p>首次配置显示实际根目录并允许指定。候选为 <code>D:\SerialMCP_Data\</code> 或用户本机数据目录，Q08 尚未冻结。变更根目录保留旧索引和历史位置，不静默迁移原证据。启动、结束、取消或异常时显示可打开的本轮目录，结束摘要同时提供本轮量、总量、可清理量、正式证据位置及清理入口。路径不可访问时显示原因，不能将不可访问计作零占用。</p>
+<p><strong>目录</strong>　普通数据域使用 <code>%USERPROFILE%\SerialMCP\logs</code>。当前用户可通过 <code>admin log-root &lt;本地绝对目录&gt;</code> 持久修改，也可用 <code>admin log-root default</code> 恢复默认。未显式设置时兼容旧版本的 log-root.json。独立数据域保留自己的目录与设置。通过实际写入的临时文件句柄查找 Windows 最终路径，再核实文件标识。已登记旧根按原文件身份复核，只更新能证明是同一文件的索引。不可达项不计作零，禁止凭不完整清单删除。</p>
+<p><strong>采集</strong>　新能力为 text_log 和 resolved_log_root。serial_capture 的 log_format 默认 auto，可选 hex 或 off。采集成功后立即给出目录及可打开的 .log 路径。采集中的目录在本轮保持固定。最后一项采集关闭后，下次查询或采集再应用目录变更。</p>
+<p><strong>数据与顺序</strong>　接收线程不执行文本转换。归档线程使用同一轮事件按方向生成 .log。TX 只有驱动报告的写入前缀可进入文本，未知结果不推断为成功。写入期间到达的 RX 暂存并按序写出，未决窗口受队列上限约束。普通收发原样保留，包括可能的账号与回显。受保护的凭据别名会话继续在事件进入归档前隔离。</p>
+<p><strong>文本展示</strong>　行首为本地毫秒时间和 TX 或 RX。保留 CR、LF、CRLF、空行和制表符，使用增量 UTF-8 解码。分包不增加行首。无换行的提示符即时追加，方向变化时增加显示分隔。控制字节及无效编码以 HEX 标示。纯 HEX 模式显示完整字节，包括换行字节。普通 .log 保持未压缩状态。JSONL 负责字节准确回放，旧读者只处理 files。普通日志和原始证据均不得直接用于公开报告。</p>
+<p><strong>关闭与中断</strong>　serial_cancel(capture=true) 排空队列，返回 log_files、files、run_bytes 及 issue。两种文件各按容量和时间分段，均登记到同一受管索引。停止、断线或异常后保护不完整的文件。进程突然结束只能保证已经写入的前缀，不能保证内存中未落盘的事件。恢复后 JSONL 的 last_saved 取可核实的最后完整事件序号，文本无对应序号，返回空值。</p>
 </section>
 <section id="容量与异常" class="level2">
 <h2>容量与异常</h2>
 <ul>
-<li><strong>临时调试</strong>可只保留近期内存和按需导出。<strong>正式测试</strong>保留完整本轮脱敏记录。<strong>长期监听</strong>按容量分段、封存后压缩。<strong>故障捕获</strong>冻结事件前后的窗口，明确缺少的时间段。</li>
+<li><strong>临时调试</strong>可只保留近期内存和按需导出。<strong>正式测试</strong>保留完整本轮脱敏记录。<strong>长期监听</strong>按容量分段，连续 JSONL 封存后压缩，.log 保持可直接阅读。<strong>故障捕获</strong>冻结事件前后的窗口，明确缺少的时间段。</li>
 <li>对 115200、8N1，单向满速每字节 10 位，原始载荷约 11 520 字节/秒，连续一天约 0.995 GB。该估算未计双向、时间、编码及索引成本。实际按 T06、T07、T12 测量，不能据此承诺保留天数。</li>
 <li><a href="../PRD.html#候选参数">候选参数</a>中的 80% 提示、90% 清理提醒和普通日志限额待 Q07。达到上限后仅按已授权策略处理到期且可清理的普通记录。手动操作先预览。</li>
 <li>活动文件、尚未归档的正式引用、未关闭缺陷必要证据、用户标记与关键级必要证据均受保护。建议预览绑定文件集合和身份，提交前再核实路径仍在受管根目录并重新计算保护状态。范围变化须重做预览。</li>
@@ -223,4 +227,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow ef2e656322a212a26ba3c62fd7c92c8c0232787979e635d6eeac086a3d739601 -->
+<!-- dev-workflow a9ee812a663d33babf4a76b6e5b41daa6919b34555377df7d1f57355f8c50ac0 -->

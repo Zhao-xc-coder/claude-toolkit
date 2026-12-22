@@ -1,0 +1,378 @@
+{
+  "product": "0.1.0.dev7",
+  "source": "3a926a63a8046496400bc85b1fbc9ce8f6af8a13",
+  "tool": "7.18.0",
+  "files": {
+    "src/serial_mcp/approval.py": {
+      "statements": 289,
+      "covered_statements": 260,
+      "missing_statements": [
+        "220:16:Return",
+        "222:12:If",
+        "223:16:Assign",
+        "224:16:If",
+        "229:20:Return",
+        "236:8:Expr",
+        "237:8:Expr",
+        "238:8:Assign",
+        "239:8:Expr",
+        "245:12:Expr",
+        "246:12:Return",
+        "250:8:Assign",
+        "252:8:For",
+        "253:12:Expr",
+        "254:8:Return",
+        "371:12:Expr",
+        "372:12:Return",
+        "383:12:Expr",
+        "384:12:Return",
+        "411:20:Raise",
+        "449:8:If",
+        "450:12:Expr",
+        "451:8:If",
+        "452:12:Expr",
+        "453:8:Expr",
+        "458:8:Return",
+        "460:8:Expr",
+        "461:8:Return",
+        "582:4:Expr"
+      ],
+      "branches": 84,
+      "covered_branches": 66,
+      "missing_branches": [
+        [
+          219,
+          220
+        ],
+        [
+          222,
+          223
+        ],
+        [
+          222,
+          232
+        ],
+        [
+          224,
+          229
+        ],
+        [
+          224,
+          232
+        ],
+        [
+          244,
+          245
+        ],
+        [
+          248,
+          250
+        ],
+        [
+          252,
+          253
+        ],
+        [
+          252,
+          254
+        ],
+        [
+          370,
+          371
+        ],
+        [
+          382,
+          383
+        ],
+        [
+          448,
+          449
+        ],
+        [
+          449,
+          450
+        ],
+        [
+          449,
+          451
+        ],
+        [
+          451,
+          452
+        ],
+        [
+          451,
+          453
+        ],
+        [
+          459,
+          460
+        ],
+        [
+          581,
+          582
+        ]
+      ]
+    },
+    "src/serial_mcp/archive.py": {
+      "statements": 77,
+      "covered_statements": 75,
+      "missing_statements": [
+        "19:16:Continue",
+        "35:16:Continue"
+      ],
+      "branches": 30,
+      "covered_branches": 29,
+      "missing_branches": [
+        [
+          18,
+          19
+        ]
+      ]
+    },
+    "src/serial_mcp/contract.py": {
+      "statements": 52,
+      "covered_statements": 52,
+      "missing_statements": [],
+      "branches": 28,
+      "covered_branches": 28,
+      "missing_branches": []
+    },
+    "src/serial_mcp/pipe.py": {
+      "statements": 172,
+      "covered_statements": 170,
+      "missing_statements": [
+        "273:16:Return",
+        "285:4:Expr"
+      ],
+      "branches": 28,
+      "covered_branches": 27,
+      "missing_branches": [
+        [
+          284,
+          285
+        ]
+      ]
+    },
+    "src/serial_mcp/service.py": {
+      "statements": 685,
+      "covered_statements": 677,
+      "missing_statements": [
+        "221:12:Assign",
+        "277:16:Try",
+        "278:20:Expr",
+        "280:20:Assign",
+        "674:20:Expr",
+        "811:16:Expr",
+        "812:16:Raise",
+        "997:20:Return"
+      ],
+      "branches": 264,
+      "covered_branches": 253,
+      "missing_branches": [
+        [
+          189,
+          192
+        ],
+        [
+          199,
+          198
+        ],
+        [
+          272,
+          277
+        ],
+        [
+          468,
+          470
+        ],
+        [
+          491,
+          493
+        ],
+        [
+          518,
+          520
+        ],
+        [
+          672,
+          674
+        ],
+        [
+          761,
+          765
+        ],
+        [
+          810,
+          811
+        ],
+        [
+          829,
+          833
+        ],
+        [
+          996,
+          997
+        ]
+      ]
+    },
+    "src/serial_mcp/storage.py": {
+      "statements": 407,
+      "covered_statements": 403,
+      "missing_statements": [
+        "71:8:Return",
+        "272:16:Expr",
+        "416:24:Break",
+        "682:12:Assign"
+      ],
+      "branches": 114,
+      "covered_branches": 110,
+      "missing_branches": [
+        [
+          70,
+          71
+        ],
+        [
+          189,
+          167
+        ],
+        [
+          415,
+          416
+        ],
+        [
+          419,
+          414
+        ]
+      ]
+    },
+    "src/serial_mcp/textlog.py": {
+      "statements": 125,
+      "covered_statements": 125,
+      "missing_statements": [],
+      "branches": 44,
+      "covered_branches": 44,
+      "missing_branches": []
+    }
+  },
+  "unit_nodes": [
+    "Tests/Host/test_additional.py::test_duration_01_07",
+    "Tests/Host/test_additional.py::test_matching_02_03_04",
+    "Tests/Host/test_additional.py::test_history_04_14",
+    "Tests/Host/test_additional.py::test_diagnosis_05_04",
+    "Tests/Host/test_additional.py::test_indicators_05_07_09",
+    "Tests/Host/test_additional.py::test_approval_03_01",
+    "Tests/Host/test_batch.py::test_passive_01_17",
+    "Tests/Host/test_batch.py::test_scope_03_12",
+    "Tests/Host/test_batch.py::test_confirm_03_13",
+    "Tests/Host/test_batch.py::test_privilege_03_12_13",
+    "Tests/Host/test_batch.py::test_interrupted_03_14[lost]",
+    "Tests/Host/test_batch.py::test_interrupted_03_14[crash]",
+    "Tests/Host/test_batch.py::test_interrupted_03_14[short]",
+    "Tests/Host/test_batch.py::test_interrupted_03_14[marker]",
+    "Tests/Host/test_batch.py::test_interrupted_03_14[late]",
+    "Tests/Host/test_contract.py::test_discovery_06_08",
+    "Tests/Host/test_contract.py::test_negotiation_06_03[peer0-need0-True]",
+    "Tests/Host/test_contract.py::test_negotiation_06_03[peer1-need1-True]",
+    "Tests/Host/test_contract.py::test_negotiation_06_03[peer2-need2-False]",
+    "Tests/Host/test_contract.py::test_negotiation_06_03[peer3-need3-False]",
+    "Tests/Host/test_contract.py::test_negotiation_06_03[peer4-need4-True]",
+    "Tests/Host/test_contract.py::test_negotiation_06_03[peer5-need5-False]",
+    "Tests/Host/test_direct.py::test_names_01_14",
+    "Tests/Host/test_direct.py::test_local_03_11",
+    "Tests/Host/test_direct.py::test_listing_01_14",
+    "Tests/Host/test_direct.py::test_access_01_14_03_11",
+    "Tests/Host/test_direct.py::test_guards_01_15_03_11",
+    "Tests/Host/test_install.py::test_package_06_07_09",
+    "Tests/Host/test_install.py::test_installer_06_01_05",
+    "Tests/Host/test_install.py::test_release_06_05_06",
+    "Tests/Host/test_install.py::test_release_06_06_restore",
+    "Tests/Host/test_lcm.py::test_version_05_03",
+    "Tests/Host/test_lcm.py::test_heartbeat_05_04[800-6-10]",
+    "Tests/Host/test_lcm.py::test_heartbeat_05_04[1000-8-12]",
+    "Tests/Host/test_lcm.py::test_heartbeat_05_04[1200-10-14]",
+    "Tests/Host/test_lcm.py::test_heartbeat_05_04[1500-13-17]",
+    "Tests/Host/test_lcm.py::test_switches_05_06",
+    "Tests/Host/test_lifecycle.py::test_idle_01_11",
+    "Tests/Host/test_lifecycle.py::test_rollback_01_12[allocated]",
+    "Tests/Host/test_lifecycle.py::test_rollback_01_12[opened]",
+    "Tests/Host/test_lifecycle.py::test_rollback_01_12[pre_ready]",
+    "Tests/Host/test_lifecycle.py::test_matrix_06_03_08",
+    "Tests/Host/test_matrix.py::test_clock_02_10",
+    "Tests/Host/test_matrix.py::test_cross_02_12_04_11",
+    "Tests/Host/test_matrix.py::test_result_04_03",
+    "Tests/Host/test_matrix.py::test_volume_04_12",
+    "Tests/Host/test_matrix.py::test_manifest_05_03",
+    "Tests/Host/test_physical.py::test_metadata_01_02",
+    "Tests/Host/test_physical.py::test_grant_format_03_04_10",
+    "Tests/Host/test_platform.py::test_native_01_02",
+    "Tests/Host/test_release.py::test_release_06_09",
+    "Tests/Host/test_review.py::test_locate_04_11",
+    "Tests/Host/test_review.py::test_results_04_03",
+    "Tests/Host/test_review.py::test_continuity_04_14",
+    "Tests/Host/test_review.py::test_lights_05_11[target0]",
+    "Tests/Host/test_review.py::test_lights_05_11[target1]",
+    "Tests/Host/test_rules.py::test_role_03_04_05",
+    "Tests/Host/test_rules.py::test_template_03_04_05_10",
+    "Tests/Host/test_rules.py::test_source_03_06_07_10",
+    "Tests/Host/test_rules.py::test_switch_01_07_03_06[revoke]",
+    "Tests/Host/test_rules.py::test_switch_01_07_03_06[expire]",
+    "Tests/Host/test_rules.py::test_switch_01_07_03_06[freeze]",
+    "Tests/Host/test_rules.py::test_switch_01_07_03_06[disconnect]",
+    "Tests/Host/test_runtime.py::test_identity_01_02",
+    "Tests/Host/test_runtime.py::test_lease_01_07[59]",
+    "Tests/Host/test_runtime.py::test_lease_01_07[60]",
+    "Tests/Host/test_runtime.py::test_lease_01_07[61]",
+    "Tests/Host/test_runtime.py::test_deadline_01_07",
+    "Tests/Host/test_runtime.py::test_readers_01_13",
+    "Tests/Host/test_runtime.py::test_policy_03_04",
+    "Tests/Host/test_runtime.py::test_origin_03_10",
+    "Tests/Host/test_runtime.py::test_mask_03_09",
+    "Tests/Host/test_scenarios.py::test_build_05_02_03",
+    "Tests/Host/test_scenarios.py::test_lookup_04_01_02",
+    "Tests/Host/test_scenarios.py::test_review_04_01_04",
+    "Tests/Host/test_scenarios.py::test_review_05_07_09",
+    "Tests/Host/test_segments.py::test_hidden_02_12_04_02",
+    "Tests/Host/test_segments.py::test_rotation_04_07",
+    "Tests/Host/test_segments.py::test_preview_04_08",
+    "Tests/Host/test_segments.py::test_budget_04_08_09",
+    "Tests/Host/test_segments.py::test_budget_04_06_09_interrupted",
+    "Tests/Host/test_service.py::test_isolation_02_12",
+    "Tests/Host/test_storage.py::test_directories_04_06_12",
+    "Tests/Host/test_storage.py::test_protect_04_08_13",
+    "Tests/Host/test_storage.py::test_reader_bytes_01_13",
+    "Tests/Host/test_stream.py::test_split_02_01[utf-8-E4 B8 AD]",
+    "Tests/Host/test_stream.py::test_split_02_01[gbk-D6 D0]",
+    "Tests/Host/test_stream.py::test_binary_02_02",
+    "Tests/Host/test_stream.py::test_text_02_03",
+    "Tests/Host/test_stream.py::test_scope_02_04",
+    "Tests/Host/test_stream.py::test_boundary_02_10[write-60-20]",
+    "Tests/Host/test_stream.py::test_boundary_02_10[first-40-40]",
+    "Tests/Host/test_stream.py::test_boundary_02_10[gap-70-10]",
+    "Tests/Host/test_textlog.py::test_lines_04_07",
+    "Tests/Host/test_textlog.py::test_textwriter_legacy_roots_04_06_12",
+    "Tests/Host/test_textlog.py::test_textwriter_incomplete_04_07_09",
+    "Tests/Host/test_textlog.py::test_textwriter_orders_04_07_09",
+    "Tests/Host/test_textlog.py::test_rotate_04_07_08_09",
+    "Tests/Host/test_unit.py::test_wire_02_06_11",
+    "Tests/Host/test_unit.py::test_service_01_04_07_02_11",
+    "Tests/Host/test_unit.py::test_service_01_02_04_09_02_08",
+    "Tests/Host/test_unit.py::test_login_03_01_02_03",
+    "Tests/Host/test_unit.py::test_approval_03_01_04_10",
+    "Tests/Host/test_unit.py::test_contract_06_01_02_08",
+    "Tests/Host/test_unit.py::test_pipe_01_01_04_03_07",
+    "Tests/Host/test_unit.py::test_startup_01_01_09",
+    "Tests/Host/test_unit.py::test_service_01_04_09_late",
+    "Tests/Host/test_unit.py::test_service_01_05_08_02_09_04_06",
+    "Tests/Host/test_unit.py::test_service_02_08_10_11_limits",
+    "Tests/Host/test_unit.py::test_pipe_01_01_05_accept",
+    "Tests/Host/test_unit.py::test_archive_04_07_09_02_12",
+    "Tests/Host/test_unit.py::test_service_01_05_private",
+    "Tests/Host/test_vectors.py::test_split_02_02",
+    "Tests/Host/test_vectors.py::test_lines_02_01",
+    "Tests/Host/test_vectors.py::test_recheck_04_13",
+    "Tests/Host/test_windows.py::test_deadline_01_07",
+    "Tests/Host/test_windows.py::test_pattern_02_03_04",
+    "Tests/Host/test_windows.py::test_timing_02_10_11"
+  ]
+}

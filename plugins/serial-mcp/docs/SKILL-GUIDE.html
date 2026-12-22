@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="6212e67250acdda186b052a859064f847cc4a1cd765ada6b0bceb9f624a16d18">
+<meta name="source-sha256" content="47d4b9ee2da6ebe9d524dabd354126cbc660ef286186cd3ecf93ec2fc7f0b03c">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Skill 调用 Serial MCP · 评审稿</title>
 <style>
@@ -96,6 +96,7 @@ a{color:inherit}
 <a href="#选择执行者">选择执行者</a>
 <a href="#可复用的任务描述">可复用的任务描述</a>
 <a href="#一次执行如何交接">一次执行如何交接</a>
+<a href="#日志采集交接">日志采集交接</a>
 <a href="#无人值守循环">无人值守循环</a>
 <a href="#写入项目报告">写入项目报告</a>
 <a class="top" href="#top">↑ 返回顶部</a>
@@ -103,7 +104,7 @@ a{color:inherit}
 <main>
 <section id="skill-调用-serial-mcp" class="level1">
 <h1>Skill 调用 Serial MCP</h1>
-<p><strong>dev-workflow v0.3.12 · Serial MCP 0.1.0.dev6</strong></p>
+<p><strong>dev-workflow v0.3.12 · Serial MCP 0.1.0.dev7</strong></p>
 <p><a href="USER-GUIDE.html">使用手册</a> · <a href="AI-GUIDE.html">AI 调用</a> · <a href="SKILL-GUIDE.html">Skill 调用</a> · <a href="PYTHON-GUIDE.html">Python 调用</a> · <a href="../README.html">工具总览</a> · <a href="../Tests/Reports/00-overview.html">测试记录</a></p>
 <p>Skill 给出执行步骤和判据。运行时由拥有工具权限的 AI 会话调用 MCP，或由项目运行器使用 <a href="PYTHON-GUIDE.html">Python 客户端</a>。安装 Skill 并不会注册后台，也不会授权端口。下述约定可以写进项目任务说明，无需修改公共 Skill。</p>
 <section id="选择执行者" class="level2">
@@ -182,6 +183,10 @@ a{color:inherit}
 </tbody>
 </table></div>
 </section>
+<section id="日志采集交接" class="level2">
+<h2>日志采集交接</h2>
+<p>项目决定开始与结束时机。机上目录由 Serial MCP 统一管理。预检 text_log、resolved_log_root 后，用 serial_capture 开启采集。保留 task、epoch、directory、log_file 及起点。需要纯二进制显示时指定 log_format=hex。停止时 serial_cancel 传 capture=true，再核对 issue、log_files 和 files，最后释放。错误路径也要停止自己启动的监听。按运行号记录脱敏索引，禁止将普通原始收发、账号或回显带入报告。故障采集还会包含历史前窗。</p>
+</section>
 <section id="无人值守循环" class="level2">
 <h2>无人值守循环</h2>
 <ul>
@@ -206,4 +211,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 732b9c8cb847cd66e701fea904321bfa7d2d032a785d6b498ad8ccd5f49383c1 -->
+<!-- dev-workflow 6786920a17f8e08f38446a929341c853522a0991a366502c3a94c37a63812d85 -->

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="60d7cb2b8870db6644413cea70d94b12d85ff5c8be189e6b80d09899b08dc540">
+<meta name="source-sha256" content="33fb57bbf4d8c794eda6446000f22c9eee749d269afe1a4f4194e5165db6077d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>AI 调用 Serial MCP · 评审稿</title>
 <style>
@@ -101,7 +101,7 @@ a{color:inherit}
 <main>
 <section id="ai-调用-serial-mcp" class="level1">
 <h1>AI 调用 Serial MCP</h1>
-<p><strong>Codex 与支持 stdio 的客户端 · 0.1.0.dev6</strong></p>
+<p><strong>Codex 与支持 stdio 的客户端 · 0.1.0.dev7</strong></p>
 <p><a href="USER-GUIDE.html">使用手册</a> · <a href="AI-GUIDE.html">AI 调用</a> · <a href="SKILL-GUIDE.html">Skill 调用</a> · <a href="PYTHON-GUIDE.html">Python 调用</a> · <a href="../README.html">工具总览</a> · <a href="../Tests/Reports/00-overview.html">测试记录</a></p>
 <section id="让-ai-看到工具" class="level2">
 <h2>让 AI 看到工具</h2>
@@ -118,6 +118,13 @@ a{color:inherit}
 </section>
 <section id="可直接发送给-ai-的指令" class="level2">
 <h2>可直接发送给 AI 的指令</h2>
+<section id="记录串口日志" class="level3">
+<h3>记录串口日志</h3>
+<blockquote>
+<p>在本轮已核准的任务中先查 serial_info，核对 text_log 和 resolved_log_root。进入允许记录的阶段后用 serial_capture 启动 60 秒双格式采集。立即告诉我实际目录和 log_file，不在对话中展示原始内容。完成后用 serial_cancel 的 capture=true 停止本轮采集，核对 issue、log_files、files 和 run_bytes，再释放控制。不要操作其他任务。</p>
+</blockquote>
+<p>普通 TX/RX、回显和异步消息会原样保存，可能包含口令。需要排除敏感步骤时由项目选择采集时机。详见<a href="USER-GUIDE.html#日志存在哪里">日志使用说明</a>。</p>
+</section>
 <section id="开发机直接收发" class="level3">
 <h3>开发机直接收发</h3>
 <blockquote>
@@ -213,4 +220,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 617308af2114d6a26ceb855962efbf9d5b728a3215ef36e18b258695ae264399 -->
+<!-- dev-workflow f5ce153afbe0736f0cf8fbfc6d477de9a49177670285a93c3e2db256ca5f958e -->

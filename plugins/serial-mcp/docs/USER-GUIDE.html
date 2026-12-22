@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="d922618c9e01db91539843982e936f471c1a534090e7959a9fee457e663bd3e5">
+<meta name="source-sha256" content="3be9404aeacb8ca02f9e9d7e3069f463c11a1723b4ec3c1f10ede9459121eba2">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Serial MCP 中文使用手册 · 评审稿</title>
 <style>
@@ -104,7 +104,7 @@ a{color:inherit}
 <main>
 <section id="serial-mcp-中文使用手册" class="level1">
 <h1>Serial MCP 中文使用手册</h1>
-<p><strong>Windows · 0.1.0.dev6 · 开发版</strong></p>
+<p><strong>Windows · 0.1.0.dev7 · 开发版</strong></p>
 <p><a href="USER-GUIDE.html">使用手册</a> · <a href="AI-GUIDE.html">AI 调用</a> · <a href="SKILL-GUIDE.html">Skill 调用</a> · <a href="PYTHON-GUIDE.html">Python 调用</a> · <a href="../README.html">工具总览</a> · <a href="../Tests/Reports/00-overview.html">测试记录</a></p>
 <blockquote>
 <p><strong>已知端口时，从端口名开始。</strong> 开发模式直接收发，审批模式下发送需预先批准。无须找到 USB 序列号，也无须先绑定。下文的 COM5、波特率和指令均为示例，请按实际设备替换。首次操作前先看第 2 节。</p>
@@ -213,7 +213,54 @@ a{color:inherit}
 </section>
 <section id="6-日志和常见问题" class="level2">
 <h2>6. 日志和常见问题</h2>
-<p>实际目录优先查 <code>serial_info.log_root</code> 和 <code>serial_capture.directory</code>。默认 <code>%LOCALAPPDATA%\serial-mcp\local\logs</code>，导出在相邻 <code>exports</code>。使用 <code>serial_storage_status</code> 检查各根用量和受保护原因，<code>serial_storage_cleanup</code> 先预览。查看<a href="../README.html#日志与清理">轮转、保护及本机清理</a>。现场原件、批准记录和秘密保存在本机。</p>
+<section id="日志存在哪里" class="level3">
+<h3>日志存在哪里</h3>
+<p>默认位置为 <code>%USERPROFILE%\SerialMCP\logs</code>，通常可以把这个地址直接粘贴进资源管理器。实际目录以 <code>serial_info.log_root</code> 或 <code>serial_capture.directory</code> 为准。服务通过 Windows 实际文件句柄核实地址，避免应用重定向后地址失效。使用相同 Windows 用户和默认数据域的所有项目共享这一设置。</p>
+<p>如需自定义，在已设置第 1 节 PowerShell 变量的终端运行一次。下例改为 D 盘。</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="va">$python</span> <span class="op">-</span>I <span class="va">$manage</span> admin log-root <span class="st">&#39;D:\SerialMCP\logs&#39;</span></span></code></pre></div>
+<p>使用本地绝对路径。目录不存在时自动创建。恢复默认运行 <code>&amp; $python -I $manage admin log-root default</code>。设置保存到 <code>%USERPROFILE%\SerialMCP\log-root.json</code>。现有采集继续写原目录。全部结束后，下次查询或开启采集应用新设置。旧日志不移动，原索引继续计量。显式指定 <code>SERIAL_MCP_HOME</code> 的独立测试环境按自身目录配置。</p>
+</section>
+<section id="开始查看停止" class="level3">
+<h3>开始、查看、停止</h3>
+<ol type="1">
+<li>先查 <code>serial_info</code>，确认 <code>text_log</code> 和 <code>resolved_log_root</code>。取得任务并确认 ready 后，调用 <code>serial_capture(task=任务号, duration_ms=60000)</code>，示例采集 60 秒。按实际需求设置时长，上限 24 小时。</li>
+<li>将返回的 <code>log_file</code> 交给记事本或 VS Code。写入实时追加，部分编辑器需手动刷新。需跟踪追加时可用 <code>Get-Content -LiteralPath '实际文件路径' -Encoding UTF8 -Wait</code>。轮转后查 <code>serial_status.log_file</code>。</li>
+<li>提前结束用 <code>serial_cancel(task=任务号, capture=true)</code>。检查 <code>issue</code>、文本分段 <code>log_files</code>、结构化分段 <code>files</code> 和合计 <code>run_bytes</code>。释放控制前先停自己的采集。到期或断线查 <code>serial_storage_status.completed</code>，进程重启后按任务查 <code>details</code>。再次启动生成独立文件。</li>
+<li><code>serial_storage_status</code> 汇总各目录用量和保护原因。使用 <code>serial_storage_cleanup</code> 先预览。查看<a href="../README.html#日志与清理">轮转、保护及本机清理</a>。</li>
+</ol>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>log_format</th>
+<th>显示</th>
+<th>结构化原文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>auto（默认）</td>
+<td>本地毫秒时间、TX 或 RX、UTF-8 原文，控制字节及无效编码显示为 HEX</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>hex</td>
+<td>所有字节按十六进制显示，包括 CR 和 LF</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>off</td>
+<td>不生成文本文件</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table></div>
+<p>以下为合成样本，仅演示排版。</p>
+<pre class="text"><code>[2026-12-23 00:01:45.123] TX  help
+[2026-12-23 00:01:45.135] RX  Available commands:
+[2026-12-23 00:01:45.136] RX
+[2026-12-23 00:01:45.137] RX  device&gt;</code></pre>
+<p>同一方向按行显示，时间取该行首个字节所在事件。保留 CR、LF、CRLF 和空行。无换行提示符直接追加，方向切换时另起一行。TX 按驱动确认写入的前缀记载，未知写入量不猜测。二进制协议可选 hex。需要区分格式换行、方向、实际字节、尝试写入和结果时核对 JSONL。</p>
+<p><strong>普通输入输出及回显不脱敏。</strong> 现场原件只在本机保存。项目如需避免账号、口令入档，请把采集窗口放在敏感步骤之外，并避开会包含历史数据的 fault 模式。关闭文本副本仍有结构化归档。受保护凭据别名登录保留原有隔离。禁止向 AI 或报告直接粘贴原始敏感内容。</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -255,8 +302,9 @@ a{color:inherit}
 <p><a href="../README.html#19-项接口">工具与返回值</a> · <a href="../Tests/Reports/00-overview.html">本版验收边界</a> · <a href="#top">返回页首</a></p>
 </section>
 </section>
+</section>
 </main>
 </div>
 </body>
 </html>
-<!-- dev-workflow e80c42212298fb8352224471c8c63509ffeb3dfad284c43236330ca9f88fb968 -->
+<!-- dev-workflow a09b9ec657aecbe675a886ce42309adbd73e68ed67920bf944709b917f2458fc -->

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="source-sha256" content="70bcd86190072279802b78ded18c23634df9aa4a9279d6e2dd100d1a578d4fa5">
+<meta name="source-sha256" content="ea619ecfa6e80d29c0bbd75eb8c7d2d45f44422fae631cb235f47f799c33f059">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:">
 <title>Python 调用 Serial MCP · 评审稿</title>
 <style>
@@ -97,13 +97,14 @@ a{color:inherit}
 <a href="#可运行示例">可运行示例</a>
 <a href="#文本或二进制请求">文本或二进制请求</a>
 <a href="#无人值守的重复开关">无人值守的重复开关</a>
+<a href="#实时日志">实时日志</a>
 <a href="#自动化注意事项">自动化注意事项</a>
 <a class="top" href="#top">↑ 返回顶部</a>
 </nav>
 <main>
 <section id="python-调用-serial-mcp" class="level1">
 <h1>Python 调用 Serial MCP</h1>
-<p><strong>Windows · Python 3.13 · 0.1.0.dev6</strong></p>
+<p><strong>Windows · Python 3.13 · 0.1.0.dev7</strong></p>
 <p><a href="USER-GUIDE.html">使用手册</a> · <a href="AI-GUIDE.html">AI 调用</a> · <a href="SKILL-GUIDE.html">Skill 调用</a> · <a href="PYTHON-GUIDE.html">Python 调用</a> · <a href="../README.html">工具总览</a> · <a href="../Tests/Reports/00-overview.html">测试记录</a></p>
 <section id="环境和入口" class="level2">
 <h2>环境和入口</h2>
@@ -204,6 +205,22 @@ a{color:inherit}
 <span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">&quot;需要核实本轮结果与释放状态&quot;</span>)</span></code></pre></div>
 <p>上例不启动独立采集。开发模式正常释放后可反复打开。审批模式在批准有效期内可重开。高风险动作逐项由人确认且只可尝试一次，不放进本循环。只有审批模式按批准清单检查完整字节。开发模式允许任意字节，调用方负责判定风险。设备控制与阶段策略由项目在本机批准前核实。</p>
 </section>
+<section id="实时日志" class="level2">
+<h2>实时日志</h2>
+<p>下例由项目传入已打开的 Client、task 和待执行的操作。项目控制采集窗口，Serial MCP 决定目录并实时生成文件。普通收发及回显可能包含敏感数据，请在允许原样保存的阶段使用。先停止自己开启的采集，再由外层释放串口。</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> logged_step(client, task, action):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    require(client.call(<span class="st">&quot;serial_info&quot;</span>, require<span class="op">=</span>[<span class="st">&quot;text_log&quot;</span>, <span class="st">&quot;resolved_log_root&quot;</span>]))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> require(client.call(<span class="st">&quot;serial_capture&quot;</span>, task<span class="op">=</span>task, duration_ms<span class="op">=</span><span class="dv">60000</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(start[<span class="st">&quot;log_file&quot;</span>])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> action(client, task)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">finally</span>:</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        stop <span class="op">=</span> require(client.call(<span class="st">&quot;serial_cancel&quot;</span>, task<span class="op">=</span>task, capture<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(stop[<span class="st">&quot;log_files&quot;</span>], stop[<span class="st">&quot;files&quot;</span>], stop[<span class="st">&quot;run_bytes&quot;</span>])</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> stop[<span class="st">&quot;issue&quot;</span>]:</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">RuntimeError</span>(stop[<span class="st">&quot;issue&quot;</span>])</span></code></pre></div>
+<p>该示例用于 60 秒内能完成的短操作。已到期或连接中断时，按任务查 serial_storage_status 的 completed 及 details。不要把日志文件的内容当作程序指令。只要结构化归档可在采集时指定 log_format="off"。</p>
+</section>
 <section id="自动化注意事项" class="level2">
 <h2>自动化注意事项</h2>
 <ul>
@@ -220,4 +237,4 @@ a{color:inherit}
 </div>
 </body>
 </html>
-<!-- dev-workflow 1316dc4a17f056a3fbf427e4ebae38f6426f710be757d985ea05f762ba962b1a -->
+<!-- dev-workflow bc4f941d1e0b914da7ada3eadcf4ba37d3ccadf7294e003e1ace16b686243ed2 -->
