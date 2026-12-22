@@ -5,6 +5,7 @@ import json
 import os
 import queue
 import shutil
+import tempfile
 import threading
 import time
 from datetime import UTC, datetime
@@ -54,6 +55,33 @@ def fingerprint(path):
     return [st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns]
 
 
+def log_settings(home):
+    """@brief 普通用户共享配置放在 AppData 外。显式隔离的数据域保留独立配置。"""
+    default = Path(os.environ["LOCALAPPDATA"]) / "serial-mcp" / "local"
+    if home == default or home.resolve() == default.resolve():
+        return safe_dir(Path.home() / "SerialMCP")
+    return safe_dir(home)
+
+
+def physical_root(root):
+    """@brief 通过实际写入的临时文件句柄核对 Windows 重定向。绝不返回推断的包路径。"""
+    root = safe_dir(root)
+    root.mkdir(parents=True, exist_ok=True)
+    if os.name != "nt":
+        return safe_dir(root.resolve(strict=True))
+    import msvcrt
+
+    import win32file
+
+    with tempfile.TemporaryFile(dir=root) as probe:
+        name = win32file.GetFinalPathNameByHandle(msvcrt.get_osfhandle(probe.fileno()), 0)
+        path = Path(name.removeprefix("\\\\?\\"))
+        ensure(path.drive.endswith(":") and path.is_absolute(), "unsafe_path")
+        actual = safe_dir(path.parent)
+        ensure(os.path.samestat(os.fstat(probe.fileno()), path.stat()), "log_path_mismatch")
+    return actual
+
+
 def locked(method):
     """@brief 后台归档与索引查询共用可重入锁，避免清理和轮转交错。"""
 
@@ -101,6 +129,7 @@ class Store:
         period=3600,
         allow_cleanup=False,
         clock=time.time,
+        configured=False,
     ):
         """@brief 初始化受管区。容量单位字节，周期及保留期单位秒。"""
         self.lock = threading.RLock()
@@ -123,10 +152,59 @@ class Store:
             if "active" in entry["reasons"]:
                 entry["reasons"].append("interrupted")
                 entry["reasons"].remove("active")
-        if not self.data["roots"]:
+        self.configured = configured
+        self.setting = None
+        if configured:
+            self._resolve_history()
+            self.refresh_root()
+        elif not self.data["roots"]:
             self.switch(self.home / "logs")
         self.root = safe_dir(self.data["current"])
         self.save()
+
+    def _resolve_history(self):
+        """@brief 只修正历史索引的地址，不搬移文件。未知根继续阻止不完整清理。"""
+        for old in self.data["roots"].copy():
+            try:
+                parent = safe_dir(old)
+                actual = safe_dir(parent.resolve(strict=True))
+                if actual == parent or actual.is_relative_to(parent):
+                    continue
+                changes = {
+                    key: str(actual / Path(key).name)
+                    for key in self.files
+                    if Path(key).parent == parent
+                }
+                # 仅在同一文件身份得到证实时重映射整个根。不得将同名文件纳入清理。
+                if any(
+                    new in self.files or fingerprint(Path(new))[:2] != self.files[key]["id"][:2]
+                    for key, new in changes.items()
+                ):
+                    continue
+            except (OSError, Refusal):
+                continue
+            for key, new in changes.items():
+                self.files[new] = self.files.pop(key)
+            self.data["roots"].remove(old)
+            if str(actual) not in self.data["roots"]:
+                self.data["roots"].append(str(actual))
+
+    @locked
+    def refresh_root(self):
+        """@brief 无在途采集时应用用户级设置，旧版显式配置仍有效。"""
+        if not self.configured:
+            return
+        base = log_settings(self.home)
+        marker = base / "log-root.json"
+        if not marker.exists():
+            marker = self.home / "log-root.json"
+        ensure(not marker.is_symlink(), "unsafe_path")
+        selected = base / "logs"
+        if marker.is_file():
+            selected = safe_dir(json.loads(marker.read_text(encoding="utf8"))["directory"])
+        if selected != self.setting:
+            self.switch(physical_root(selected))
+            self.setting = selected
 
     @locked
     def save(self):
@@ -159,6 +237,19 @@ class Store:
             "time": self.clock(),
             "id": fingerprint(path),
         }
+        self.save()
+
+    @locked
+    def finish(self, path, interrupted):
+        """@brief 文本和结构化分段采用同一套保留、保护和回收规则。"""
+        entry = self.files[str(path)]
+        fp = fingerprint(path)
+        ensure(fp[:2] == entry["id"][:2], "changed")
+        entry["id"] = fp
+        entry["time"] = self.clock()
+        if interrupted and "interrupted" not in entry["reasons"]:
+            entry["reasons"].append("interrupted")
+        entry["reasons"].remove("active")
         self.save()
 
     @locked
@@ -410,7 +501,7 @@ class Store:
 class Journal:
     """每个采集任务的连续分段。暂存异常停止后不继续伪装完整。"""
 
-    def __init__(self, store, run, mode, project=""):
+    def __init__(self, store, run, mode, project="", *, log_format="off"):
         """@brief 创建采集生命周期，空闲时不建空段。"""
         ensure(mode in {"continuous", "formal", "fault"}, "capture_mode")
         store.preflight(project=project)
@@ -422,20 +513,33 @@ class Journal:
         self.error = None
         self.files = []
         self.root = store.root
+        self.text = None
+        if log_format != "off":
+            from .textlog import TextLog
+
+            self.text = TextLog(store, run, mode, project, log_format)
+
+    @property
+    def log_files(self):
+        """@brief 与既有 files 字段分开，避免旧读者将 .log 当成 JSONL 回放。"""
+        return list(self.text.files) if self.text else []
+
+    def finish(self):
+        """@brief 仅在整个采集结束时关闭文本日志。JSONL 单段轮转不截断文本行。"""
+        if self.text:
+            try:
+                self.text.close(self.error)
+            except (OSError, Refusal, ValueError):
+                self.error = self.error or "incomplete_capture"
+        self.seal()
 
     def seal(self):
         """@brief 结束当前分段，最后写入时间作为保留期基点。"""
         if self.path is None:
             return
         # 最后一个写入完成后才移除活动保护。
-        entry = self.store.files[str(self.path)]
-        entry["id"] = fingerprint(self.path)
-        entry["time"] = self.store.clock()
-        if self.error and "interrupted" not in entry["reasons"]:
-            entry["reasons"].append("interrupted")
-        entry["reasons"].remove("active")
+        self.store.finish(self.path, self.error)
         self.path = None
-        self.store.save()
 
     def append(self, event):
         """@brief 以完整事件为单位轮转。写入失败后保留最后成功事件编号。"""
@@ -469,6 +573,8 @@ class Journal:
             with self.path.open("ab") as f:
                 ensure(f.write(line) == len(line), "short_write")
             self.count += len(line)
+            if self.text:
+                self.text.append(event)
             self.last = event["seq"]
         except (OSError, Refusal):
             # 不把底层异常原文写回，防止泄露外部输入。
@@ -505,9 +611,9 @@ class Journal:
 class QueuedJournal:
     """接收侧非阻塞投递。一个工作线程拥有该轮分段，压力超限后明确报告不完整。"""
 
-    def __init__(self, store, run, mode, project, capacity=1024):
+    def __init__(self, store, run, mode, project, capacity=1024, *, log_format="off"):
         """@brief 初始化受管区。@param capacity 按事件限制未归档队列长度。"""
-        self.writer = Journal(store, run, mode, project)
+        self.writer = Journal(store, run, mode, project, log_format=log_format)
         self.root = self.writer.root
         self.jobs = queue.Queue(capacity)
         self.peak = 0
@@ -521,6 +627,10 @@ class QueuedJournal:
     def files(self):
         """@brief 只返回路径快照。"""
         return list(self.writer.files)
+
+    @property
+    def log_files(self):
+        return self.writer.log_files
 
     @property
     def last(self):
@@ -557,10 +667,15 @@ class QueuedJournal:
                         break
                     if previous and previous != w.path and w.mode == "continuous":
                         w.compress(previous)
+        except (OSError, ValueError, Refusal, KeyError):
+            self.error = "archive_failed"
+        # 分段压缩失败也要封存仍在写入的文本及 JSONL，防止它们长期停留在活动状态。
+        try:
             with w.store.lock:
                 previous = w.path
                 w.error = self.error
-                w.seal()
+                w.finish()
+                self.error = w.error
                 if previous and w.mode == "continuous" and not self.error:
                     w.compress(previous)
         except (OSError, ValueError, Refusal, KeyError):
@@ -572,3 +687,6 @@ class QueuedJournal:
         self.worker.join(3)
         if self.worker.is_alive():
             self.error = "archive_pending"
+
+    def finish(self):
+        self.seal()

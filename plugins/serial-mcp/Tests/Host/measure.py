@@ -26,6 +26,7 @@ UNITS = {
     "test_lcm": "version heartbeat switches",
     "test_lifecycle": "idle rollback matrix",
     "test_release": "release",
+    "test_textlog": "lines rotate textwriter",
     "test_vectors": "split lines recheck",
     "test_physical": "metadata grant",
     "test_matrix": "clock cross result volume manifest",

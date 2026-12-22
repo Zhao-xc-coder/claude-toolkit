@@ -10,7 +10,7 @@ from uuid import uuid4
 
 from .access import Permission
 from .runtime import Device, Refusal, ensure, port_name, resolve
-from .storage import atom, safe_dir
+from .storage import atom, log_settings, physical_root, safe_dir
 
 
 def principal():
@@ -462,6 +462,13 @@ def main():
     if args.command == "show":
         print(json.dumps(store.read(args.value), ensure_ascii=False, indent=2))
         return
+    if args.command == "log-root":
+        base = log_settings(store.folder.parent)
+        root = physical_root(base / "logs" if args.value == "default" else Path(args.value))
+        base.mkdir(parents=True, exist_ok=True)
+        atom(base / "log-root.json", {"directory": str(root)})
+        print(root)
+        return
     ensure(sys.stdin.isatty() and sys.stdout.isatty(), "interactive_required")
     if args.command in ("auto-cleanup", "stop-cleanup"):
         from .pipe import Client
@@ -514,13 +521,6 @@ def main():
                 )
             finally:
                 file.unlink(missing_ok=True)
-        return
-    if args.command == "log-root":
-        root = safe_dir(Path(args.value))
-        ensure(root.is_dir(), "directory_missing")
-        ensure(input("下次服务冷启动启用新目录，输入完整路径确认 ") == str(root), "unconfirmed")
-        store.folder.parent.mkdir(parents=True, exist_ok=True)
-        atom(store.folder.parent / "log-root.json", {"directory": str(root)})
         return
     if args.command == "credential":
         import win32cred

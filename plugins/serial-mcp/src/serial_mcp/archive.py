@@ -18,6 +18,8 @@ def restore(store, task, epoch, start, end):
             if meta["run"] != task or "active" in meta["reasons"]:
                 continue
             path = Path(name)
+            if path.suffix == ".log":
+                continue
             try:
                 ensure(
                     str(path.parent) in store.data["roots"] and path.name.startswith("run-"),

@@ -137,10 +137,7 @@ async def serve(home, idle, factory=Service):
         if exc.winerror in (5, 231):
             return
         raise
-    store = Store(home)
-    marker = home / "log-root.json"
-    if marker.is_file() and not marker.is_symlink():
-        store.switch(json.loads(marker.read_text(encoding="utf8"))["directory"])
+    store = Store(home, configured=True)
     service = factory(store)
     loop = asyncio.get_running_loop()
     threading.Thread(target=accept, args=(address, pipe, loop, service), daemon=True).start()

@@ -1,6 +1,6 @@
 # Serial MCP · Windows 通用串口
 
-**0.1.0.dev6 开发版**　指定任意可用的 Windows COM 口即可申请直连。例如 `serial_acquire(device="COM5")` 或 `device="COM120"`。默认打开、接收、释放无需串口工具的交互审批。无需预先枚举、绑定或提供 USB 标识。本机开发模式下直接收发，审批模式下发送需批准。pySerial 3.5 独占打开 Windows 串口。主板串口、USB 转串口、设备 VCP 均可按 COM 号使用，具体参数和可用性由驱动决定。ST-LINK 仅为一种设备示例。模拟设备和 `loop://` 仅用于开发自测。
+**0.1.0.dev7 开发版**　指定任意可用的 Windows COM 口即可申请直连。例如 `serial_acquire(device="COM5")` 或 `device="COM120"`。默认打开、接收、释放无需串口工具的交互审批。无需预先枚举、绑定或提供 USB 标识。本机开发模式下直接收发，审批模式下发送需批准。pySerial 3.5 独占打开 Windows 串口。主板串口、USB 转串口、设备 VCP 均可按 COM 号使用，具体参数和可用性由驱动决定。ST-LINK 仅为一种设备示例。模拟设备和 `loop://` 仅用于开发自测。
 
 [中文手册](docs/USER-GUIDE.html) · [AI 调用指南](docs/AI-GUIDE.html) · [Skill 调用指南](docs/SKILL-GUIDE.html) · [Python 调用指南](docs/PYTHON-GUIDE.html)
 
@@ -39,13 +39,13 @@ py -3.13 -I $manage admin development status
 ```powershell
 uv sync --locked --python 3.13
 $python = ".\.venv\Scripts\python.exe"
-$manifest = "dist\0.1.0.dev6\package.json"
+$manifest = "dist\0.1.0.dev7\package.json"
 $source = git log -1 --format=%H -- README.md pyproject.toml uv.lock src tools
 if (-not $source -or (git status --porcelain -- README.md pyproject.toml uv.lock src tools)) {
     throw "请先核实打包输入与源码版本"
 }
 if (-not (Test-Path -LiteralPath $manifest)) {
-    & $python tools\package.py dist\0.1.0.dev6 $source
+    & $python tools\package.py dist\0.1.0.dev7 $source
     if ($LASTEXITCODE) { throw "构建失败" }
 }
 if ((Get-Content -LiteralPath $manifest -Raw -Encoding UTF8 | ConvertFrom-Json).source -ne $source) {
@@ -55,7 +55,7 @@ if ((Get-Content -LiteralPath $manifest -Raw -Encoding UTF8 | ConvertFrom-Json).
 if ($LASTEXITCODE) { throw "计划检查失败" }
 & $python tools\manage.py install $manifest
 if ($LASTEXITCODE) { throw "安装失败" }
-& $python tools\manage.py activate 0.1.0.dev6
+& $python tools\manage.py activate 0.1.0.dev7
 if ($LASTEXITCODE) { throw "启用失败" }
 & $python tools\manage.py show
 ```
@@ -67,7 +67,7 @@ if ($LASTEXITCODE) { throw "启用失败" }
 
 ### 与旧安装配合
 
-dev6 对应候选目标 `serial-mcp-v0.1.0`。dev5 和 dev6 的工具 API 为 1，内部协议为 2，配置和证据格式均为 1。dev6 新增本机开发开关与显式只收参数。缺少 `development_mode` 字段的旧后台不能使用新模式。升级、回退前先停止任务，确认活动后台版本。回退前建议关闭开发开关，避免将来再升级时复用。原有批准文件不迁移、不删除。应独立核实提交、依赖锁和版本，再用 `serial_mcp.release.check_delivery` 验证。
+dev7 对应候选目标 `serial-mcp-v0.1.0`。dev6 和 dev7 的工具 API 为 1，内部协议为 2，配置和证据格式均为 1。dev7 新增 text_log、resolved_log_root 和用户级日志目录。早期后台缺少新能力时须先完成切换。缺少 `development_mode` 字段的旧后台不能使用新模式。升级、回退前先停止任务，确认活动后台版本。回退前建议关闭开发开关，避免将来再升级时复用。原有批准文件不迁移、不删除。应独立核实提交、依赖锁和版本，再用 `serial_mcp.release.check_delivery` 验证。
 
 ## 从发现到释放
 
@@ -128,9 +128,23 @@ dev6 对应候选目标 `serial-mcp-v0.1.0`。dev5 和 dev6 的工具 API 为 1�
 
 ## 日志与清理
 
-`serial_info.log_root` 和 `serial_capture.directory` 显示实际目录。默认数据根为 `%LOCALAPPDATA%\serial-mcp\local`，可在启动前用 `SERIAL_MCP_HOME` 指定本机独立绝对目录。`logs` 存分段，`exports` 存人工导出，`approvals`、`bindings.json` 和 `storage-index.json` 为本机状态。`admin log-root <已存在目录>` 在下次冷启动生效并保留旧索引。
+默认把日志保存至 **`%USERPROFILE%\SerialMCP\logs`**。目录位于 AppData 之外。所有使用本机默认后台的项目共用这个设置。查询 `serial_info.log_root` 可得到经 Windows 文件句柄核对的实际路径。历史记录保留在原目录。显式使用 `SERIAL_MCP_HOME` 的隔离环境仍独立管理自己的日志。
 
-`serial_storage_status` 显示各根、占用量、不可达项、保护原因和可回收量。查询可按项目、任务、根和时间过滤。普通段封存后压缩，正式、故障、中断、活动和异常证据受保护。默认候选为 64 MB 或 1 小时轮转、普通日志保留 30 天、10 GB 配额及 1 GB 剩余空间。80% 和 90% 分级提示。到限不静默覆盖。以 `issue`、`last_saved` 和缺口复核完整性。
+```powershell
+$manage = Join-Path $env:LOCALAPPDATA 'serial-mcp\bin\manage.py'
+py -3.13 -I $manage admin log-root 'D:\SerialMCP\logs'
+```
+
+上例一次性修改当前用户的目录。恢复默认用 `admin log-root default`。全部在途采集结束后，下次查询或开启采集应用新目录。切换不移动或删除历史文件。
+
+- 在已取得的任务上调用 `serial_capture(task=任务号, duration_ms=60000)`。默认同时写入可直接查看的 UTF-8 文本和 JSONL。返回 `directory`、`log_file` 与截止时间。打开 `log_file` 即可查看实时追加的收发记录。轮转后查 `serial_status.log_file`。
+- 需要全十六进制时指定 `log_format="hex"`。默认 `auto` 保留换行、提示符和空行，控制字节或无效 UTF-8 显示为 HEX。仅需结构化归档选 `off`。这是关闭文本副本，JSONL 仍保存内容。
+- 调用 `serial_cancel(task=任务号, capture=true)` 停止本轮采集。核对 `issue`、`log_files`、`files` 与 `run_bytes`。到期或断线后查 `serial_storage_status.completed`。独立监听不会因释放控制自动结束。
+- **普通串口数据原样入档，可能含账号、口令和设备回显。** 项目负责选择采集范围，避免在敏感操作时开启采集。故障模式还会回收前窗。不要将原始日志直接提交、上传或发给 AI。受保护的凭据别名登录沿用原有隔离。
+
+`storage-index.json`、`approvals`、`bindings.json` 等本地状态仍留在数据根。具体用法见[使用手册](docs/USER-GUIDE.html)和 [Python 示例](docs/PYTHON-GUIDE.html)。
+
+`serial_storage_status` 显示各根、占用量、不可达项、保护原因和可回收量。查询可按项目、任务、根和时间过滤。连续 JSONL 段封存后压缩，.log 保持可读，正式、故障、中断、活动和异常证据受保护。默认候选为 64 MB 或 1 小时轮转、普通日志保留 30 天、10 GB 配额及 1 GB 剩余空间。80% 和 90% 分级提示。到限不静默覆盖。以 `issue`、`last_saved` 和缺口复核完整性。
 
 MCP 清理默认只预览。人工执行用 `admin cleanup <项目名>` 或 `admin cleanup all`，核对预览后输入本次完整标识。清单变动或过期须重新预览。导出副本及项目归档另行管理。正式报告仅引用已脱敏的证据及本轮版本，不提交现场原始日志和本机路径。
 
@@ -146,4 +160,4 @@ $env:RUN_WINDOWS_IPC = "1"
 uv run --locked python -m pytest -q Tests/Host/test_pipe.py Tests/Host/test_multi.py Tests/Host/test_installed.py
 ```
 
-安装包取证时，在独立候选环境另装测试依赖，仅复制 `Tests/Host` 到临时目录并将其放入 `PYTHONPATH`，排除源码路径再运行后面三份脚本。另测 `test_process.py` 时将 `QA_OLD_PYTHON` 指向隔离的 dev5 解释器，并用 dev6 解释器运行，测试将中断自己创建的模拟子进程。跨版测试还需设置 `QA_MANAGER`、`QA_LOCK`、`QA_COMMIT`、`QA_OLD_KIT`、`QA_NEW_KIT`，分别指向管理脚本、依赖锁、已核实的开发包提交号及两套材料根目录。Windows 下用短的临时目录运行 `--basetemp`，完整扩展路径过长会导致依赖 DLL 加载失败。每次指定全新空路径。`Tests/Host/codex_discovery.py` 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。`Tests/Host/lcm_fixture.py` 只存协议样本。实板操作留待实际项目获准后执行。开发自测不启用工作区或用户目录中的现场批准。
+安装包取证时，在独立候选环境另装测试依赖，仅复制 `Tests/Host` 到临时目录并将其放入 `PYTHONPATH`，排除源码路径再运行后面三份脚本。另测 `test_process.py` 时将 `QA_OLD_PYTHON` 指向隔离的 dev6 解释器，并用 dev7 解释器运行，测试将中断自己创建的模拟子进程。跨版测试还需设置 `QA_MANAGER`、`QA_LOCK`、`QA_COMMIT`、`QA_OLD_KIT`、`QA_NEW_KIT`，分别指向管理脚本、依赖锁、已核实的开发包提交号及两套材料根目录。Windows 下用短的临时目录运行 `--basetemp`，完整扩展路径过长会导致依赖 DLL 加载失败。每次指定全新空路径。`Tests/Host/codex_discovery.py` 接收已安装的固定启动器路径，用临时空白 Codex 配置检查工具发现。主机自测用合成身份、Windows API 替身和 pySerial 内存回环，不操作现场串口或真实凭据。`Tests/Host/lcm_fixture.py` 只存协议样本。实板操作留待实际项目获准后执行。开发自测不启用工作区或用户目录中的现场批准。

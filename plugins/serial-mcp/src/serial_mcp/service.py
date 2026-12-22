@@ -216,7 +216,7 @@ class Service:
         if journal is None:
             return {}
         try:
-            journal.seal()
+            journal.finish()
         except (OSError, Refusal):
             journal.error = "seal_failed"
         t.capture = None
@@ -232,8 +232,9 @@ class Service:
             "memory": [t.rx.start, t.rx.tail],
             "recovery": "check_archive_or_change_root" if journal.error else "none",
             "files": [str(x) for x in journal.files],
+            "log_files": [str(x) for x in journal.log_files],
             "peak_events": getattr(journal, "peak", 0),
-            "run_bytes": self._run_size(journal.files),
+            "run_bytes": self._run_size(journal.files + journal.log_files),
         }
         self.completed.append(record)
         del self.completed[:-20]
@@ -351,6 +352,7 @@ class Service:
             "history": list(t.history) if actor == t.owner else [],
             "human_until": t.lease.human_until,
             "directory": str(t.capture.root) if t.capture else None,
+            "log_file": str(t.capture.log_files[-1]) if t.capture and t.capture.log_files else None,
         }
 
     def _approved(self, t):
@@ -528,7 +530,9 @@ class Service:
             folder.mkdir(exist_ok=True)
             dest = folder / (identity() + ".json")
             atom(dest, payload)
-            return {k: v for k, v in payload.items() if k not in ("hex", "parts")} | {"file": str(dest)}
+            return {k: v for k, v in payload.items() if k not in ("hex", "parts")} | {
+                "file": str(dest.resolve(strict=True))
+            }
         encoding = a.get("encoding", "utf-8")
         ensure(encoding in {"utf-8", "gbk", "ascii"}, "encoding")
         try:
@@ -592,6 +596,10 @@ class Service:
 
     async def _dispatch(self, actor, name, a):
         """@brief 首先处理无需端口的动作，随后按任务角色收窄权限。"""
+        if name in {"info", "storage_status", "capture"} and not any(
+            task.capture for task in self.tasks.values()
+        ):
+            self.store.refresh_root()
         if name == "info":
             return info(
                 self.instance,
@@ -781,12 +789,16 @@ class Service:
             }
         if name == "capture":
             ensure(not t.capture and 0 < a["duration_ms"] <= 86_400_000, "capture_state")
+            ensure(not t.writing, "writer_pending")
             self.store.preflight(a.get("expected_bytes", 0), (t.approval or {}).get("project", ""))
             mode = a.get("mode", "continuous")
+            display = a.get("log_format", "auto")
             if self.physical:
-                t.capture = QueuedJournal(self.store, t.id, mode, t.approval["project"])
+                t.capture = QueuedJournal(
+                    self.store, t.id, mode, t.approval["project"], log_format=display
+                )
             else:
-                t.capture = Journal(self.store, t.id, mode)
+                t.capture = Journal(self.store, t.id, mode, log_format=display)
             history_ms = 0
             if mode == "fault" and t.recent:
                 history_ms = self.clock() - t.recent[0]["ms"]
@@ -807,6 +819,8 @@ class Service:
                 "pretrigger_ms": history_ms,
                 "pretrigger_short": mode == "fault" and history_ms < 300000,
                 "directory": str(t.capture.root),
+                "log_file": str(t.capture.log_files[-1]) if t.capture.log_files else None,
+                "log_format": display,
                 "storage": self.store.status(),
             }
         if name == "cancel":
@@ -1006,14 +1020,15 @@ class Service:
                 else:
                     written = t.driver.write(wire, lambda data: self.receive(t, data))
             except OSError:
+                written = None
                 return self._finish(t, op, wire, None, "write_unknown", self.clock())
             finally:
                 t.writing = False
                 t.active_write = None
-            now = self.clock()
-            if written is not None:
-                t.tx += written
+                if written is not None:
+                    t.tx += written
                 self._event(t, "tx_result", written=written, end=t.tx)
+            now = self.clock()
             t.lease.refresh(now)
             if t.lease.grant != op.grant:
                 return self._finish(t, op, wire, written, "control_lost", now)

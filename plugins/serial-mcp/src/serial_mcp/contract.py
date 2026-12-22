@@ -38,9 +38,9 @@ TOOLS = {
         "format encoding ending write_ms first_ms gap_ms total_ms operation",
     ),
     "capture": (
-        "限时后台接收并保留日志，返回任务和实际路径",
+        "启动限时采集，默认实时写入 UTF-8 .log 和 JSONL，普通收发及回显原样记录，可能包含敏感信息。停止用 serial_cancel(capture=true)",
         "task duration_ms",
-        "mode expected_bytes",
+        "mode expected_bytes log_format",
     ),
     "export": ("导出已授权的原始片段到受管目录", "task start end epoch", "backfill"),
     "storage_status": ("统计日志目录、保护与可回收量", "", "project run root after before"),
@@ -73,6 +73,10 @@ FIELDS = {
     "read_only": {"type": "boolean", "description": "仅用于直连 COM，只接收，禁止发送及主动握手。"},
     "backfill": {"type": "boolean"},
     "mode": {"enum": ["continuous", "formal", "fault"]},
+    "log_format": {
+        "enum": ["auto", "hex", "off"],
+        "description": "auto 显示 UTF-8 文本和不可打印字节的 HEX，hex 全部以十六进制显示，off 只保留 JSONL。",
+    },
     "capture": {"type": "boolean"},
     "feedback": {"type": "boolean"},
     "flow": {"oneOf": [{"type": "boolean"}, {"enum": ["xonxoff", "rtscts", "dsrdtr"]}]},
@@ -143,6 +147,8 @@ def info(instance, require=(), *, physical=True, development=False):
         + (["development_io"] if physical and development else [])
         + [
             "development_mode",
+            "text_log",
+            "resolved_log_root",
             "authorization_mode",
             "connection_mode",
             "binary",
