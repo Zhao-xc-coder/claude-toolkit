@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow",
-  "version": "0.3.12",
+  "version": "0.3.14",
   "description": "需求访谈、模块设计评审、测试用例设计与覆盖分析、开发自测和独立验证",
   "author": { "name": "Zhao-xc-coder" },
   "repository": "https://github.com/Zhao-xc-coder/claude-toolkit",
