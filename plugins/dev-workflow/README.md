@@ -12,6 +12,8 @@
 
 Claude Code 的插件入口形如 `/dev-workflow:idea-to-prd`。Codex 使用 `$idea-to-prd`、`$prd-to-design`、`$test-case-design`、`$design-to-code`、`$code-to-test`。
 
+`$prd-to-design` 按场景和复杂度成组评审，每轮最多 5 项。每项从具体问题出发，在同一场景下比较方案，说明推荐依据、代价和改选条件。可按编号分别答复，也可整组确认。前提变化时先复核相关决定、接口和验收，只把仍需取舍的项目带入后续评审。
+
 技术设计确认后，先用 `$test-case-design` 编制当前模块的测试用例，单独交给用户评审。评审通过后，`$design-to-code` 核对用例版本及覆盖范围，再按用户授权实现并自测。实现后由 `$code-to-test` 按评审通过的用例独立验证。
 
 `$test-case-design` 维护[单条用例](skills/test-case-design/assets/test-case.md)、[模块报告](skills/test-case-design/assets/module-report.md)和[项目总览](skills/test-case-design/assets/test-overview.md)三份模板。每个模块使用一份测试报告，分开记录“测试用例”“开发自测”和“独立验证”。用例沿用稳定编号，执行时关联用例版本和被测版本。“测试用例”中记录评审范围、意见和结论，已有报告保留原记录。用例评审通过后，尚未执行的测试仍标为“未执行”。
@@ -50,7 +52,9 @@ Claude Code 的插件入口形如 `/dev-workflow:idea-to-prd`。Codex 使用 `$i
 
 Markdown 便于查编号、看 Git 差异和逐条更新。HTML 便于导航、读表格和打印。两者都可以供 AI 阅读。把关键结论放在正文和表格中，图示附上文字说明。只拿到 HTML 时，可以通过 `main` 定位正文。编号和确认状态比表现样式更重要。
 
-使用插件目录下的可选工具和 Pandoc 3 处理带一级标题的 Markdown。输出与原稿同目录，保留相对链接。脚本只生成评审页，原稿有变更后重新运行。修改评审意见时先改原稿。
+PRD 先给出产品行为和验收，设计稿区分现有实现与待定方案。测试用例将连续步骤和独立数据分开，共用前提列一次。报告分阶段记录实际观察、判定和证据。已有稿件可直接生成新版页面，原编号和链接沿用。仅调整排版无需重审用例，改变判据仍须按影响复审。
+
+使用插件目录下的可选工具和 Pandoc 3 处理带一级标题的 Markdown。`review.py`、`review.html`、`review.lua` 需放在同一目录。Lua 过滤器由 Pandoc 加载，保留原稿中的 HTML 代码示例，无需单独安装 Lua。窄屏通过页眉展开目录，测试步骤按行显示。输出与原稿同目录，保留相对链接。脚本只生成评审页，原稿有变更后重新运行。修改评审意见时先改原稿。
 
 ```sh
 python review.py path/to/design.md

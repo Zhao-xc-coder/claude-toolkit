@@ -20,7 +20,7 @@
       "name": "fire-sys",
       "source": "./plugins/fire-sys",
       "description": "火灾报警控制器研发与认证流程 skill：变更影响评估、代码影响评估",
-      "version": "0.2.1",
+      "version": "0.2.6",
       "category": "engineering",
       "keywords": ["fire-alarm", "facp", "certification", "ccc", "ul864", "en54", "impact-analysis"],
       "license": "MIT"
@@ -29,7 +29,7 @@
       "name": "dev-workflow",
       "source": "./plugins/dev-workflow",
       "description": "需求访谈、模块设计评审、测试用例设计与覆盖分析、开发自测和独立验证",
-      "version": "0.3.14",
+      "version": "0.3.17",
       "category": "engineering",
       "keywords": ["prd", "design", "implementation", "testing"],
       "license": "MIT"
