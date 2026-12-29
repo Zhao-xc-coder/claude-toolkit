@@ -5,14 +5,14 @@
 | 技能 | 交接内容 |
 |---|---|
 | [idea-to-prd](skills/idea-to-prd/SKILL.md) | 产品行为、使用场景、需求 R、验收 A、未决问题 Q |
-| [prd-to-design](skills/prd-to-design/SKILL.md) | 总体架构图、各模块流程图、关键时序图，以及设计 D 与验收的对应关系 |
+| [prd-to-design](skills/prd-to-design/SKILL.md) | 总体架构图、各模块按场景选择的可编辑图示，以及设计 D 与验收的对应关系 |
 | [test-case-design](skills/test-case-design/SKILL.md) | 编码前设计和独立评审测试用例，维护统一模板，分析测试深度、覆盖缺口和变更影响 |
 | [design-to-code](skills/design-to-code/SKILL.md) | 编码前核对用例评审结论，按确认范围实现并按原编号记录开发自测 |
 | [code-to-test](skills/code-to-test/SKILL.md) | 实现后按已评审的用例独立验证，记录实板、集成与回归结果 |
 
 Claude Code 的插件入口形如 `/dev-workflow:idea-to-prd`。Codex 使用 `$idea-to-prd`、`$prd-to-design`、`$test-case-design`、`$design-to-code`、`$code-to-test`。
 
-`$prd-to-design` 按场景和复杂度成组评审，每轮最多 5 项。每项从具体问题出发，在同一场景下比较方案，说明推荐依据、代价和改选条件。可按编号分别答复，也可整组确认。前提变化时先复核相关决定、接口和验收，只把仍需取舍的项目带入后续评审。
+从需求到独立验证，需用户取舍时按复杂度成组评审，每轮最多 5 项。逐题说明为什么要决定、各方案在同一场景下的收益和代价、推荐依据及改选条件。前提未定的问题留到下一轮。按编号或明确的整组答复确认，先复核受影响的决定和验收，再讨论仍需取舍的项目。各阶段的批准范围保持独立。
 
 技术设计确认后，先用 `$test-case-design` 编制当前模块的测试用例，单独交给用户评审。评审通过后，`$design-to-code` 核对用例版本及覆盖范围，再按用户授权实现并自测。实现后由 `$code-to-test` 按评审通过的用例独立验证。
 
